@@ -1,0 +1,86 @@
+---
+import type { Person } from "../data/types";
+
+interface Props {
+  team: Person[];
+}
+const { team } = Astro.props;
+const first = team[0];
+---
+<div class="team">
+  <h2 class="t-h2">Who you’ll hear from:</h2>
+  <div class="team__tabs t-body-sub" role="tablist" aria-label="Office">
+    {team.map((p, i) => (
+      <button class="team__tab" role="tab" type="button" id={`tab-${p.id}`} aria-controls="team-panel" aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{p.label}</button>
+    ))}
+  </div>
+  <div class="card" role="tabpanel" id="team-panel" aria-live="polite" aria-labelledby={`tab-${first.id}`}>
+    <div class="card__text t-large-body">
+      <p class="t-large-body-sub" data-team-name>{first.name}</p>
+      <p data-team-role>{first.role.map((line, i) => <>{i > 0 && <br>}{line}</>)}</p>
+    </div>
+    <div class:list={["card__img", { ph: !first.image }]} data-team-img>
+      {first.image
+        ? <img src={first.image.src} alt={first.image.alt ?? `Portrait of ${first.name}`} width="400" height="400">
+        : <span role="img" aria-label={`Portrait of ${first.name}`}>Portrait</span>}
+    </div>
+  </div>
+  <script type="application/json" id="team-data" set:html={JSON.stringify(team).replace(/</g, "\\u003c")} />
+</div>
+
+<script>
+  /* Office tabs: click, or arrow keys to move between them. Choosing a
+     location in the contact form also switches the card. */
+  import type { Person } from "../data/types";
+
+  const team: Person[] = JSON.parse((document.getElementById("team-data") as HTMLElement).textContent ?? "[]");
+  const tabs = document.querySelector(".team__tabs") as HTMLElement;
+  const panel = document.getElementById("team-panel") as HTMLElement;
+  const nameEl = panel.querySelector("[data-team-name]") as HTMLElement;
+  const roleEl = panel.querySelector("[data-team-role]") as HTMLElement;
+  const imgEl = panel.querySelector("[data-team-img]") as HTMLElement;
+
+  const setTeam = (id: string) => {
+    const p = team.find(x => x.id === id);
+    if (!p) return;
+    tabs.querySelectorAll<HTMLElement>(".team__tab").forEach(b => {
+      const on = b.id === "tab-" + id;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    nameEl.textContent = p.name;
+    roleEl.replaceChildren(...p.role.flatMap((line, i) =>
+      i ? [document.createElement("br"), document.createTextNode(line)] : [document.createTextNode(line)]));
+    imgEl.classList.toggle("ph", !p.image);
+    if (p.image) {
+      const img = document.createElement("img");
+      img.src = p.image.src;
+      img.alt = p.image.alt ?? `Portrait of ${p.name}`;
+      img.width = 400; img.height = 400;
+      imgEl.replaceChildren(img);
+    } else {
+      const ph = document.createElement("span");
+      ph.setAttribute("role", "img");
+      ph.setAttribute("aria-label", `Portrait of ${p.name}`);
+      ph.textContent = "Portrait";
+      imgEl.replaceChildren(ph);
+    }
+    panel.setAttribute("aria-labelledby", "tab-" + id);
+  };
+
+  tabs.addEventListener("click", e => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>(".team__tab");
+    if (b) setTeam(b.id.slice(4));
+  });
+  tabs.addEventListener("keydown", e => {
+    if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+    const list = [...tabs.children] as HTMLElement[];
+    const cur = list.findIndex(b => b.getAttribute("aria-selected") === "true");
+    const next = list[(cur + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length];
+    setTeam(next.id.slice(4));
+    next.focus();
+  });
+
+  document.querySelectorAll<HTMLInputElement>('input[name="location"]').forEach(r =>
+    r.addEventListener("change", () => setTeam(r.value)));
+</script>

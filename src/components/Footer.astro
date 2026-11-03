@@ -1,0 +1,57 @@
+---
+import Logo from "./Logo.astro";
+---
+<footer class="footer page">
+  <div class="footer__inner wrap">
+    <div class="footer__top">
+      <div><span class="logo logo--footer" role="img" aria-label="Dave Clark"><Logo viewBox="0 12 141 21.4" width={141} height={21} /></span></div>
+      <div class="footer__links t-body-sub">
+        <ul>
+          <li><a class="link" href="#">About</a></li>
+          <li><a class="link" href="#services">Services</a></li>
+          <li><a class="link" href="#">Work</a></li>
+          <li><span>Ideas</span></li>
+        </ul>
+        <ul>
+          <li><a class="link" href="https://www.instagram.com/">Instagram</a></li>
+          <li><a class="link" href="https://www.linkedin.com/">LinkedIn</a></li>
+          <li><a class="link" href="https://github.com/">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div>
+        <div class="coat" role="img" aria-label="New Zealand coat of arms"></div>
+        <p class="muted t-small">Proud <a href="https://www.dia.govt.nz/">Department of Internal Affairs</a> Supplier</p>
+      </div>
+      <div class="right">
+        <p class="t-body">Dave Clark acknowledges the Traditional Owners of Country throughout Australia. We pay our respects to Elders past and present.</p>
+        <div class="legal muted t-small">
+          <span>©2026 Dave Clark</span>
+          <a href="#">Privacy policy</a>
+          <button class="theme-toggle t-small" type="button" data-theme-toggle>Switch to dark mode</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Theme switch. Dark is the default for now (set on <html> in BaseLayout);
+     the choice is remembered in localStorage. This button will move to the
+     top nav once the theme decision is made. */
+  const root = document.documentElement;
+  const toggle = document.querySelector("[data-theme-toggle]") as HTMLButtonElement;
+  const isDark = () => root.dataset.theme
+    ? root.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  const label = () => { toggle.textContent = isDark() ? "Switch to light mode" : "Switch to dark mode"; };
+  try { const saved = localStorage.getItem("dc-theme"); if (saved) root.dataset.theme = saved; } catch {}
+  label();
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("dc-theme", root.dataset.theme); } catch {}
+    label();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
+</script>

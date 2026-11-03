@@ -1,0 +1,12 @@
+[
+  {
+    "id": "NZ",
+    "label": "New Zealand",
+    "name": "Katie Tat",
+    "role": ["General Manager", "New Zealand"],
+    "image": { "src": "/assets/img/katie.webp" }
+  },
+  { "id": "AU", "label": "Australia", "name": "Paul Whitworth", "role": ["General Manager Australia"] },
+  { "id": "SG", "label": "Singapore", "name": "Andrew Martin", "role": ["General Manager Singapore"] },
+  { "id": "HK", "label": "Hong Kong", "name": "Jonathan Tillick", "role": ["Group Digital Director/Partner"] }
+]

@@ -1,0 +1,37 @@
+---
+import Logo from "./Logo.astro";
+---
+<div class="menu" id="menu" data-open="false" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu__top">
+    <a href="#top" class="logo" aria-label="Dave Clark home"><Logo /></a>
+    <button class="menu-btn t-body" type="button" data-menu-close>
+      Close
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+  <ul>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Work</a></li>
+    <li><a href="#" data-menu-close>Services</a></li>
+  </ul>
+  <a class="cta t-body" href="#contact" data-menu-close>Get in touch →</a>
+</div>
+
+<script>
+  /* The menu opens from the "Menu" button in Nav. Escape closes it and
+     focus returns to the button. */
+  const menu = document.getElementById("menu") as HTMLElement;
+  const opener = document.querySelector("[data-menu-open]") as HTMLButtonElement;
+  const setMenu = (open: boolean) => {
+    menu.dataset.open = String(open);
+    opener.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) (menu.querySelector("[data-menu-close]") as HTMLElement).focus();
+    else opener.focus();
+  };
+  opener.addEventListener("click", () => setMenu(true));
+  menu.querySelectorAll("[data-menu-close]").forEach(b => b.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.dataset.open === "true") setMenu(false);
+  });
+</script>
