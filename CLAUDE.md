@@ -8,6 +8,9 @@ It is client-facing and represents a premium design agency, so visual quality,
 speed and accessibility matter as much as working code.
 
 - Visual source of truth: Figma design file `jflBE0QjXmZldgiO0i8i8t` (DC-Website).
+  The Figma connector is available for reading this file (page structure, frames,
+  screenshots, design context). Use it to check the design rather than guessing.
+  Read only: do not edit the Figma file.
 - Behaviour and structure source of truth: this repository.
 - Design authority: Simon Brunton. Claude implements; it does not make design decisions.
   When the design is unclear, ask, or leave a note in the pull request. Do not invent.
@@ -33,7 +36,7 @@ headless CMS once the workflow is proven. Do not start that migration unless ask
 - Known token quirk: `--space-2xs` and `--space-3xs` are inverted in size. Keep as exported until Simon decides.
 - Typeface: Matter. Inter is a temporary stand-in until the Matter web licence is confirmed.
 - Text styles: use the `.t-*` classes in `site.css`, which mirror the Figma text styles.
-- Dark mode is the default, matching the published site. Light mode must keep working.
+- Dark mode is the default for now (see Open decisions). Light mode must keep working.
 - Maximum content width 1512px.
 
 ## Images
@@ -52,6 +55,15 @@ headless CMS once the workflow is proven. Do not start that migration unless ask
 - Before opening a pull request, check the page at 1280, 640 and 375px wide, and that there are no console errors.
 - Things that were workarounds in Figma Sites (60 accordion variables, variant-per-slide carousels,
   query-string anchor scripts) must not be copied into code. Use the simple native approach instead.
+  For carousels specifically, see Open decisions.
+
+## Open decisions
+Not yet decided by Simon. Do not settle these in code; ask first.
+- **Theme switch and default theme.** A light/dark switch will go in the top nav.
+  The default theme is undecided, so keep dark as the default for now.
+- **Carousel implementation.** How carousels should work is undecided. Do not copy the
+  Figma Sites variant-per-slide setup (the separate 3x, 4x and 5x carousel frames).
+  Ask before changing how the existing carousels work.
 
 ## Known content issues to confirm with Simon
 - The five tags are identical in all three service sections (placeholder copy).
