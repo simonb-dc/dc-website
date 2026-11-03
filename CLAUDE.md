@@ -16,17 +16,42 @@ speed and accessibility matter as much as working code.
   When the design is unclear, ask, or leave a note in the pull request. Do not invent.
 
 ## Current state
-A static proof of concept: plain HTML, CSS and JavaScript, no build step.
-Only the Services page exists (`/services/`). The plan is to move to Astro and a
-headless CMS once the workflow is proven. Do not start that migration unless asked.
+A static Astro site (no UI framework; behaviour is plain JavaScript in `<script>` tags
+inside the components). Astro builds every page to plain HTML at build time, and Vercel
+deploys the `dist/` folder. Only the Services page exists (`/services/`).
+Content lives in JSON files shaped for a headless CMS; the CMS itself has not been chosen
+or added yet. Do not add one unless asked.
+
+## Commands
+- `npm ci` — install the exact pinned versions from `package-lock.json`.
+- `npm run dev` — local dev server at http://localhost:4321/services/.
+- `npm run build` — build the site into `dist/`. Vercel runs this (see `vercel.json`).
+- `npm run preview` — serve the built `dist/` folder locally.
+- `npm run check` — type-check the components and data.
+- Dependency versions are pinned exactly (`.npmrc` has `save-exact=true`). Keep them pinned.
 
 ## Files
-- `css/tokens.css` — design tokens generated from the Figma variable exports. The only place values live.
-- `css/site.css` — component and page styles. Uses tokens only.
-- `js/content.js` — page content (services, carousel slides, team). This is the shape a CMS will supply later.
-- `js/site.js` — behaviour: carousels, location tabs, mobile menu, theme switch.
-- `services/index.html` — the Services page markup.
-- `assets/img/` — images, WebP.
+- `src/styles/tokens.css` — design tokens generated from the Figma variable exports. The only place values live.
+- `src/styles/site.css` — component and page styles. Uses tokens only. Imported once, in `BaseLayout.astro`.
+- `src/data/services.json` — the three service sections and their carousel slides.
+- `src/data/team.json` — the people in "Who you'll hear from", one per office.
+- `src/data/types.ts` — the shape of that content. This is the shape a CMS will supply later.
+- `src/layouts/BaseLayout.astro` — the `<html>`/`<head>` shared by every page (fonts, CSS, noindex tag, default theme).
+- `src/pages/services/index.astro` — the Services page. Puts the components together and passes in the data.
+- `src/pages/index.astro` — the root URL; redirects to `/services/` until there is a home page.
+- `src/components/` — one file per part of the page, each with its own behaviour script where needed:
+  - `Nav.astro` — top bar with logo, links and the mobile "Menu" button.
+  - `MobileMenu.astro` — full-screen mobile menu (open, close, Escape, focus return).
+  - `Header.astro` — "What we do" title, studio photo and intro.
+  - `ServiceSection.astro` — one capability (title, overview, tags) plus its carousel.
+  - `Carousel.astro` — slide track, caption and arrows (swipe, arrows, arrow keys, wrap-around).
+  - `ContactForm.astro` — the contact form (sending is not connected yet).
+  - `TeamSelector.astro` — office tabs and contact card, linked to the form's location choice.
+  - `Footer.astro` — footer links, acknowledgement and the light/dark theme switch.
+  - `Logo.astro` — the Dave Clark wordmark SVG, used by Nav, MobileMenu and Footer.
+- `public/` — copied to the site unchanged: `assets/img/` (images, WebP) and `robots.txt`.
+- `astro.config.mjs` — Astro settings (static output).
+- `vercel.json` — tells Vercel to build with Astro and serve `dist/`.
 
 ## Design rules
 - Breakpoints: mobile from 320px (base), tablet from 640px, desktop from 1280px. Mobile first. Do not add breakpoints.
@@ -35,14 +60,14 @@ headless CMS once the workflow is proven. Do not start that migration unless ask
 - Spacing tokens are semantic and change per breakpoint (for example `--space-xl` is 48 / 64 / 96px).
 - Known token quirk: `--space-2xs` and `--space-3xs` are inverted in size. Keep as exported until Simon decides.
 - Typeface: Matter. Inter is a temporary stand-in until the Matter web licence is confirmed.
-- Text styles: use the `.t-*` classes in `site.css`, which mirror the Figma text styles.
+- Text styles: use the `.t-*` classes in `src/styles/site.css`, which mirror the Figma text styles.
 - Dark mode is the default for now (see Open decisions). Light mode must keep working.
 - Maximum content width 1512px.
 
 ## Images
 - WebP, resized for their largest display size at 2x. Carousel images 1000px wide, header 2000px wide, portraits 400px.
 - Every informative image needs meaningful alt text. Decorative images get `alt=""`.
-- Never reference temporary Figma asset URLs in code. Download assets into `assets/img/`.
+- Never reference temporary Figma asset URLs in code. Download assets into `public/assets/img/`.
 
 ## Accessibility (a release requirement, not a clean-up task)
 - Keyboard access for every interaction, visible focus states, correct roles and labels.
@@ -52,7 +77,7 @@ headless CMS once the workflow is proven. Do not start that migration unless ask
 ## Working rules
 - Never commit straight to `main`. Make a branch, open a pull request, and describe what changed and why in plain English.
 - Keep each pull request to one change or one closely related set of changes.
-- Before opening a pull request, check the page at 1280, 640 and 375px wide, and that there are no console errors.
+- Before opening a pull request, run `npm run build` and `npm run check`, then check the page at 1280, 640 and 375px wide, and that there are no console errors.
 - Things that were workarounds in Figma Sites (60 accordion variables, variant-per-slide carousels,
   query-string anchor scripts) must not be copied into code. Use the simple native approach instead.
   For carousels specifically, see Open decisions.
@@ -72,6 +97,7 @@ Not yet decided by Simon. Do not settle these in code; ask first.
 - Slides 2 to 5, three of the four team portraits and the coat of arms are still placeholders.
 
 ## Before launch
-- Remove the `<meta name="robots" content="noindex, nofollow">` tag from every HTML page.
-- Replace `robots.txt` with one that allows crawling and points to the sitemap.
+- Remove the `<meta name="robots" content="noindex, nofollow">` tag from every page
+  (currently `src/layouts/BaseLayout.astro` and `src/pages/index.astro`).
+- Replace `public/robots.txt` with one that allows crawling and points to the sitemap.
 - Both were added so the in-development preview site isn't indexed by search engines.

@@ -1,0 +1,78 @@
+---
+import type { Slide } from "../data/types";
+
+interface Props {
+  label: string;
+  slides: Slide[];
+}
+const { label, slides } = Astro.props;
+const first = slides[0];
+---
+<div class="carousel" role="region" aria-roledescription="carousel" aria-label={label}>
+  <div class="carousel__track" tabindex="0">
+    {slides.map((slide, i) => (
+      <div
+        class:list={["carousel__slide", { ph: !slide.image }]}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${i + 1} of ${slides.length}: ${slide.client}`}
+        data-slide-client={slide.client}
+        data-slide-outline={slide.outline}
+      >
+        {slide.image
+          ? <img src={slide.image.src} alt={slide.image.alt} width="1000" height="600" loading={i ? "lazy" : undefined}>
+          : `${slide.client} image`}
+      </div>
+    ))}
+  </div>
+  <div class="carousel__meta">
+    <div class="carousel__caption t-h4" aria-live="polite">
+      <p data-client>{first.client}</p>
+      <p data-outline>{first.outline}</p>
+    </div>
+    <div class="carousel__arrows">
+      <button class="arrow" type="button" aria-label="Previous project" data-dir="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button class="arrow" type="button" aria-label="Next project" data-dir="1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Each carousel keeps its own state. Swipe works natively (CSS scroll snap);
+     arrows wrap around (5 → 1, 1 → 5). The caption text comes from each
+     slide's data-slide-client and data-slide-outline attributes. */
+  document.querySelectorAll<HTMLElement>(".carousel").forEach(el => {
+    const track = el.querySelector(".carousel__track") as HTMLElement;
+    const slides = [...track.children] as HTMLElement[];
+    const client = el.querySelector(".carousel__caption [data-client]") as HTMLElement;
+    const outline = el.querySelector(".carousel__caption [data-outline]") as HTMLElement;
+    let index = 0;
+
+    const update = () => {
+      client.textContent = slides[index].dataset.slideClient ?? "";
+      outline.textContent = slides[index].dataset.slideOutline ?? "";
+    };
+    const show = (i: number) => {
+      index = (i + slides.length) % slides.length;
+      track.scrollTo({ left: track.clientWidth * index });
+      update();
+    };
+    el.querySelectorAll<HTMLButtonElement>(".arrow").forEach(b =>
+      b.addEventListener("click", () => show(index + Number(b.dataset.dir))));
+    track.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
+    });
+    let t: ReturnType<typeof setTimeout>;
+    track.addEventListener("scroll", () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== index) { index = i; update(); }
+      }, 80);
+    }, { passive: true });
+    window.addEventListener("resize", () => {
+      track.scrollTo({ left: track.clientWidth * index, behavior: "auto" });
+    });
+  });
+</script>

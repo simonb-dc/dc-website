@@ -1,0 +1,20 @@
+---
+import Logo from "./Logo.astro";
+---
+<header class="nav page">
+  <div class="nav__inner wrap">
+    <a href="#top" class="logo" aria-label="Dave Clark home"><Logo /></a>
+    <nav class="nav__links t-body" aria-label="Primary">
+      <ul>
+        <li><a class="link" href="#">About</a></li>
+        <li><a class="link" href="#">Work</a></li>
+        <li><a class="link" href="#" aria-current="page">Services</a></li>
+      </ul>
+      <a class="cta t-body" href="#contact">Get in touch →</a>
+    </nav>
+    <button class="menu-btn t-body" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+      Menu
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+</header>

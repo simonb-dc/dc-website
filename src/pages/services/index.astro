@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Nav from "../../components/Nav.astro";
+import MobileMenu from "../../components/MobileMenu.astro";
+import Header from "../../components/Header.astro";
+import ServiceSection from "../../components/ServiceSection.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import TeamSelector from "../../components/TeamSelector.astro";
+import Footer from "../../components/Footer.astro";
+import type { Person, Service } from "../../data/types";
+import servicesData from "../../data/services.json";
+import teamData from "../../data/team.json";
+
+const services: Service[] = servicesData;
+const team: Person[] = teamData;
+---
+<BaseLayout title="Services — Dave Clark" description="Design, Engineer, Activate: three connected capabilities from Dave Clark.">
+  <Nav />
+  <MobileMenu />
+
+  <main id="top">
+    <Header />
+
+    <section class="page" aria-label="Capabilities">
+      <div class="services wrap" id="services">
+        {services.map(service => <ServiceSection service={service} />)}
+      </div>
+    </section>
+
+    <section class="page" id="contact">
+      <div class="contact wrap">
+        <ContactForm />
+        <TeamSelector team={team} />
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
