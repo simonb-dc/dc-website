@@ -1,0 +1,228 @@
+/* DC Website — design tokens
+   Generated from Figma variable exports (Primitaves, Tokens, Responsive).
+   Mobile-first: base = Mobile (320), overrides at 640px (Tablet) and 1280px (Desktop).
+   Do not edit values by hand in multiple places; this file is the source of truth for the build. */
+
+:root {
+  /* Primitives */
+  --neutral-0: #FFFFFF;
+  --neutral-50: #F7F7F7;
+  --neutral-100: #EEEEEE;
+  --neutral-150: #EAEAEA;
+  --neutral-200: #D9D9D9;
+  --neutral-300: #B4B4B4;
+  --neutral-400: #8D8D8D;
+  --neutral-500: #747474;
+  --neutral-600: #6A6A6A;
+  --neutral-700: #404040;
+  --neutral-800: #242424;
+  --neutral-850: #212121;
+  --neutral-950: #0F0F0F;
+  --neutral-1000: #000000;
+  --base-1: 4px;
+  --base-2: 8px;
+  --base-3: 12px;
+  --base-4: 16px;
+  --base-5: 20px;
+  --base-6: 24px;
+  --base-8: 32px;
+  --base-10: 40px;
+  --base-12: 48px;
+  --base-16: 64px;
+  --base-20: 80px;
+  --base-24: 96px;
+  --base-28: 112px;
+  --base-32: 128px;
+  --base-40: 160px;
+  --base-48: 192px;
+  --base-56: 224px;
+  --base-64: 256px;
+  --base-72: 288px;
+  --base-80: 320px;
+  --base-88: 352px;
+  --base-96: 384px;
+  --base-104: 416px;
+  --base-112: 448px;
+  --base-120: 480px;
+  --base-128: 512px;
+  --base-136: 544px;
+  --base-144: 576px;
+  --base-none: 0;
+  --base-0-5: 2px;
+
+  /* Responsive tokens — Mobile (base) */
+  --space-none: var(--base-none);
+  --space-6xs: var(--base-0-5);
+  --space-5xs: var(--base-1);
+  --space-4xs: var(--base-2);
+  --space-2xs: var(--base-2);
+  --space-3xs: var(--base-2);
+  --space-xs: var(--base-3);
+  --space-sm: var(--base-4);
+  --space-md: var(--base-6);
+  --space-lg: var(--base-8);
+  --space-xl: var(--base-12);
+  --space-2xl: var(--base-16);
+  --space-3xl: var(--base-20);
+  --space-4xl: var(--base-24);
+  --space-5xl: var(--base-28);
+  --space-6xl: var(--base-32);
+  --space-7xl: var(--base-40);
+  --space-8xl: var(--base-48);
+  --space-9xl: var(--base-56);
+  --space-10xl: var(--base-64);
+  --space-11xl: var(--base-72);
+  --space-12xl: var(--base-80);
+  --layout-content-width-sm: 440px;
+  --layout-content-width-md: 590px;
+  --layout-content-width-lg: 740px;
+  --layout-max-width: 1512px;
+  --layout-corner-radius: 4px;
+  --screen-breakpoint: 320;
+  --screen-columns: 1;
+  --screen-margin: var(--base-5);
+  --screen-gutter: var(--base-4);
+  --type-giga: 68px;
+  --type-mega: 48px;
+  --type-facts: 40px;
+  --type-h1: 32px;
+  --type-h2: 26px;
+  --type-h3: 22px;
+  --type-h4: 18px;
+  --type-large-body: 20px;
+  --type-body: 16px;
+  --type-small-body: 12px;
+  --c-button-services-spacing-vertical: var(--base-1);
+  --c-button-services-spacing-horizontal: var(--base-3);
+  --c-button-services-type: 12px;
+  --c-contact-avatar-size: var(--base-32);
+  --c-contact-card-size: var(--base-72);
+  --c-contact-form: 1080px;
+  --c-contact-magic-spacer: 0;
+
+  /* Colour — Light (default) */
+  --color-border-default: var(--neutral-200);
+  --color-surface-subtle: var(--neutral-200);
+  --color-surface-page: var(--neutral-0);
+  --color-shadow-default: var(--neutral-150);
+  --color-icon-primary: var(--neutral-800);
+  --color-icon-inverse: var(--neutral-0);
+  --color-text-primary: var(--neutral-800);
+  --color-text-secondary: var(--neutral-500);
+  --color-text-body: var(--neutral-600);
+  --color-text-inverse: var(--neutral-0);
+
+  /* Typeface */
+  --font-sans: "Matter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --space-3xs: var(--base-3);
+    --space-xs: var(--base-4);
+    --space-sm: var(--base-6);
+    --space-md: var(--base-8);
+    --space-lg: var(--base-12);
+    --space-xl: var(--base-16);
+    --space-2xl: var(--base-24);
+    --space-3xl: var(--base-32);
+    --space-4xl: var(--base-40);
+    --space-5xl: var(--base-48);
+    --space-6xl: var(--base-56);
+    --space-7xl: var(--base-64);
+    --space-8xl: var(--base-72);
+    --space-9xl: var(--base-80);
+    --space-10xl: var(--base-96);
+    --space-11xl: var(--base-112);
+    --space-12xl: var(--base-128);
+    --layout-corner-radius: 6px;
+    --screen-breakpoint: 640;
+    --screen-columns: 12;
+    --screen-margin: var(--base-6);
+    --screen-gutter: var(--base-5);
+    --type-giga: 108px;
+    --type-mega: 80px;
+    --type-facts: 60px;
+    --type-h1: 40px;
+    --type-h2: 32px;
+    --c-button-services-spacing-vertical: var(--base-2);
+    --c-button-services-spacing-horizontal: var(--base-4);
+    --c-button-services-type: 16px;
+    --c-contact-card-size: var(--base-96);
+    --c-contact-form: 960px;
+    --c-contact-magic-spacer: 1;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --space-2xs: var(--base-3);
+    --space-3xs: var(--base-4);
+    --space-xs: var(--base-6);
+    --space-sm: var(--base-8);
+    --space-md: var(--base-12);
+    --space-lg: var(--base-16);
+    --space-xl: var(--base-24);
+    --space-2xl: var(--base-32);
+    --space-3xl: var(--base-40);
+    --space-4xl: var(--base-48);
+    --space-5xl: var(--base-56);
+    --space-6xl: var(--base-64);
+    --space-7xl: var(--base-72);
+    --space-8xl: var(--base-80);
+    --space-9xl: var(--base-96);
+    --space-10xl: var(--base-112);
+    --space-11xl: var(--base-128);
+    --space-12xl: var(--base-144);
+    --layout-content-width-sm: 600px;
+    --layout-content-width-md: 800px;
+    --layout-content-width-lg: 1000px;
+    --layout-corner-radius: 10px;
+    --screen-breakpoint: 1280;
+    --screen-columns: 12;
+    --screen-margin: var(--base-8);
+    --screen-gutter: var(--base-6);
+    --type-giga: 150px;
+    --type-mega: 100px;
+    --type-facts: 80px;
+    --type-h1: 60px;
+    --type-h2: 40px;
+    --type-h3: 26px;
+    --type-h4: 20px;
+    --c-button-services-spacing-vertical: var(--base-3);
+    --c-button-services-spacing-horizontal: var(--base-6);
+    --c-button-services-type: 16px;
+    --c-contact-avatar-size: var(--base-48);
+    --c-contact-card-size: var(--base-120);
+    --c-contact-form: 800px;
+    --c-contact-magic-spacer: 1;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-border-default: var(--neutral-700);
+  --color-surface-subtle: var(--neutral-700);
+  --color-surface-page: var(--neutral-850);
+  --color-shadow-default: var(--neutral-950);
+  --color-icon-primary: var(--neutral-100);
+  --color-icon-inverse: var(--neutral-1000);
+  --color-text-primary: var(--neutral-100);
+  --color-text-secondary: var(--neutral-400);
+  --color-text-body: var(--neutral-300);
+  --color-text-inverse: var(--neutral-1000);
+}
+
+/* Text styles (from Figma text styles). Letter-spacing converted from Figma % to em.
+   ASSUMED: facts + h4 weight/tracking — confirm in Figma. */
+.text-giga { font-family: var(--font-sans); font-size: var(--type-giga); font-weight: 500; line-height: 0.91; letter-spacing: -0.05em; }
+.text-mega { font-family: var(--font-sans); font-size: var(--type-mega); font-weight: 500; line-height: 0.84; letter-spacing: -0.05em; }
+.text-facts { font-family: var(--font-sans); font-size: var(--type-facts); font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; }
+.text-h1 { font-family: var(--font-sans); font-size: var(--type-h1); font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; }
+.text-h2 { font-family: var(--font-sans); font-size: var(--type-h2); font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; }
+.text-h3 { font-family: var(--font-sans); font-size: var(--type-h3); font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; }
+.text-h4 { font-family: var(--font-sans); font-size: var(--type-h4); font-weight: 500; line-height: 1.2; letter-spacing: -0.04em; }
+.text-large-body { font-family: var(--font-sans); font-size: var(--type-large-body); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; }
+.text-large-body-subheader { font-family: var(--font-sans); font-size: var(--type-large-body); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+.text-body { font-family: var(--font-sans); font-size: var(--type-body); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; }
+.text-body-subheader { font-family: var(--font-sans); font-size: var(--type-body); font-weight: 500; line-height: 1.2; letter-spacing: -0.04em; }
+.text-small-body { font-family: var(--font-sans); font-size: var(--type-small-body); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; }
