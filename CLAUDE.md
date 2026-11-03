@@ -58,3 +58,8 @@ headless CMS once the workflow is proven. Do not start that migration unless ask
 - Activate slide 1 says "Activate placeholder". ANZ goMoney appears twice in Activate.
 - Forsyth Barr's description may be borrowed from another slide.
 - Slides 2 to 5, three of the four team portraits and the coat of arms are still placeholders.
+
+## Before launch
+- Remove the `<meta name="robots" content="noindex, nofollow">` tag from every HTML page.
+- Replace `robots.txt` with one that allows crawling and points to the sitemap.
+- Both were added so the in-development preview site isn't indexed by search engines.
