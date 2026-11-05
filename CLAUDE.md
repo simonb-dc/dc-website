@@ -57,6 +57,7 @@ or added yet. Do not add one unless asked.
   - `Logo.astro` — the Dave Clark wordmark SVG, used by Nav, MobileMenu and Footer.
 - `public/` — copied to the site unchanged: `assets/img/` (images, WebP) and `robots.txt`.
 - `tests/` — Playwright layout and screenshot tests (see Layout rules → Automatic checks). `npm run test`.
+- `.claude/agents/` — the `builder`, `researcher` and `reviewer` helpers (see How the work is split).
 - `.github/workflows/` — the pull request checks and the screenshot-update workflow.
 - `astro.config.mjs` — Astro settings (static output).
 - `vercel.json` — tells Vercel to build with Astro and serve `dist/`.
@@ -177,10 +178,20 @@ Values are Desktop / Tablet / Mobile.
 - Respect `prefers-reduced-motion`.
 - Check colour contrast in both light and dark modes.
 
+## How the work is split
+To keep costs down, work is split between the main session and three helpers in `.claude/agents/`:
+- **Main session plans.** It agrees the plan with Simon, hands out the work and opens the pull request.
+- **`researcher` searches** (Haiku, low effort, read-only). Use it to find files, look things up and read Figma,
+  instead of searching in the main session.
+- **`builder` builds** (Sonnet, medium effort). It implements an approved plan following this file,
+  and flags anything unclear instead of deciding.
+- **`reviewer` checks before every pull request** (Opus, high effort, read-only). It checks the finished work
+  against Figma and this file. Fix what it finds, or note it in the pull request, before opening one.
+
 ## Working rules
 - Never commit straight to `main`. Make a branch, open a pull request, and describe what changed and why in plain English.
 - Keep each pull request to one change or one closely related set of changes.
-- Before opening a pull request, run `npm run build` and `npm run check`, then check the page at 1280, 640 and 375px wide, and that there are no console errors.
+- Before opening a pull request, have `reviewer` check the work, run `npm run build` and `npm run check`, then check the page at 1280, 640 and 375px wide, and that there are no console errors.
 - Things that were workarounds in Figma Sites (60 accordion variables, variant-per-slide carousels,
   query-string anchor scripts) must not be copied into code. Use the simple native approach instead.
   For carousels specifically, see Open decisions.
