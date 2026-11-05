@@ -1,10 +1,157 @@
 [
-  { "name": "Andy Brown", "role": "Managing Director / Partner", "image": { "src": "/assets/img/about/andy-brown.webp" } },
-  { "name": "Andrew Smith", "role": "Group Creative Director/Partner", "image": { "src": "/assets/img/about/andrew-smith.webp" } },
-  { "name": "Katie Tat", "role": "General Manager New Zealand", "image": { "src": "/assets/img/about/katie-tat.webp" } },
-  { "name": "Jonathan Tillick", "role": "Group Digital Director/Partner", "image": { "src": "/assets/img/about/jonathan-tillick.webp" } },
-  { "name": "Georgie McCowan", "role": "Group Business Director", "image": { "src": "/assets/img/about/georgie-mccowan.webp" } },
-  { "name": "Gligor Kotushevski", "role": "Technical Director", "image": { "src": "/assets/img/about/gligor-kotushevski.webp" } },
-  { "name": "Geoffrey Ballenden", "role": "Head of Technology", "image": { "src": "/assets/img/about/geoffrey-ballenden.webp" } },
-  { "name": "Lynne Paynter", "role": "Finance Director/HR", "image": { "src": "/assets/img/about/lynne-paynter.webp" } }
+  {
+    "slug": "andy-brown",
+    "name": "Andy Brown",
+    "role": "Managing Director / Partner",
+    "image": {
+      "src": "/assets/img/about/andy-brown.webp"
+    },
+    "bio": [
+      "Andy is responsible for the overall performance of all five Dave Clark offices. As a qualified designer with a background in advertising, design and production there’s no one better placed to understand the many facets of our business. When Andy’s not working side by side with senior management on matters of strategy and project management, he’s taking care of the finer details of resourcing and operations."
+    ],
+    "linkedin": "https://www.linkedin.com/in/andy-brown-896b5675",
+    "profileImage": {
+      "src": "/assets/img/leadership/andy-brown.webp",
+      "alt": "Andy Brown smiling, seated at a table in a navy jacket and checked shirt"
+    },
+    "supportingImage": {
+      "src": "/assets/img/leadership/andy-brown-supporting.webp",
+      "alt": ""
+    }
+  },
+  {
+    "slug": "andrew-smith",
+    "name": "Andrew Smith",
+    "role": "Group Creative Director/Partner",
+    "image": {
+      "src": "/assets/img/about/andrew-smith.webp"
+    },
+    "bio": [
+      "Andrew is the creative head of Dave Clark, and guides the processes and direction across all of our studios. As a creative director for more than 20 years, Andrew holds a special interest in bringing together cross-discipline teams to work cohesively on projects. With a long history of understanding and developing brands, Andrew knows what’s going to resonate with audiences to meet clients needs. Andrew's guidance achieves a remarkable balance between creativity and practicality, resulting in stunning work and impactful collaborations at scale."
+    ],
+    "linkedin": "https://www.linkedin.com/in/andrew-smith-946b4518/",
+    "profileImage": {
+      "src": "/assets/img/leadership/andrew-smith.webp",
+      "alt": "Andrew Smith smiling, seated at a table in a black T-shirt"
+    },
+    "supportingImage": {
+      "src": "/assets/img/leadership/andrew-smith-supporting.webp",
+      "alt": ""
+    }
+  },
+  {
+    "slug": "katie-tat",
+    "name": "Katie Tat",
+    "role": "General Manager New Zealand",
+    "image": {
+      "src": "/assets/img/about/katie-tat.webp"
+    },
+    "bio": [
+      "Katie is our Auckland GM and head of client services, managing senior stakeholder relationships for Dave Clark client partners. With over 19 years in creative agencies, she’s led teams and guided clients through business challenges with smart, effective solutions. Her experience spans integrated campaigns for brands like Apple, PlayStation, Adidas, and ANZ. Armed with enthusiasm, Katie excels in leadership, cultivating relationships, management and strategy to bring positive change and drive excellent results."
+    ],
+    "profileImage": {
+      "src": "/assets/img/leadership/katie-tat.webp",
+      "alt": "Katie Tat smiling at a laptop, wearing a pink top"
+    },
+    "supportingImage": {
+      "src": "/assets/img/leadership/katie-tat-supporting.webp",
+      "alt": ""
+    }
+  },
+  {
+    "slug": "jonathan-tillick",
+    "name": "Jonathan Tillick",
+    "role": "Group Digital Director/Partner",
+    "image": {
+      "src": "/assets/img/about/jonathan-tillick.webp"
+    },
+    "bio": [
+      "Jonathan leads the way in setting our digital strategies and leveraging technology to serve our clients. His primary focus is ensuring that people have meaningful, authentic, and rewarding digital interactions with our digital projects. Focusing on the importance of balancing business goals with user goals, Jonathan works closely with clients to shape their project objectives. Afterward, he formulates strategies for our digital teams to implement, when building apps, products, websites, or custom-made digital solutions."
+    ],
+    "linkedin": "https://www.linkedin.com/in/tillick",
+    "profileImage": {
+      "src": "/assets/img/leadership/jonathan-tillick.webp",
+      "alt": "Jonathan Tillick smiling, wearing a dark jacket over a black T-shirt"
+    },
+    "supportingImage": {
+      "src": "/assets/img/leadership/jonathan-tillick-supporting.webp",
+      "alt": ""
+    }
+  },
+  {
+    "slug": "georgie-mccowan",
+    "name": "Georgie McCowan",
+    "role": "Group Business Director",
+    "image": {
+      "src": "/assets/img/about/georgie-mccowan.webp"
+    },
+    "bio": [
+      "With 14 years of experience in both client and agency roles in New Zealand and London, Georgie brings a wealth of knowledge to her position as Group Business Director. Her career began with one of DC’s clients, ANZ, where she served as Sponsorship Manager for Daffodil Day among other responsibilities. Now, she enjoys working with the DC team from 'the other side.' Georgie is passionate about collaborating closely with clients and leading agency teams. She has extensive experience in managing large brand and design projects, as well as digital projects such as websites and apps. She thrives on working across teams to produce beautiful yet functional work that drives outstanding results."
+    ],
+    "profileImage": {
+      "src": "/assets/img/leadership/georgie-mccowan.webp",
+      "alt": "Georgie McCowan smiling and looking down, wearing glasses"
+    },
+    "supportingImage": {
+      "src": "/assets/img/leadership/georgie-mccowan-supporting.webp",
+      "alt": ""
+    }
+  },
+  {
+    "slug": "gligor-kotushevski",
+    "name": "Gligor Kotushevski",
+    "role": "Technical Director",
+    "image": {
+      "src": "/assets/img/about/gligor-kotushevski.webp"
+    },
+    "bio": [
+      "Gligor is a highly skilled software engineer and team lead with the business acumen and technical knowledge to enhance any product under development. He defines highly scalable applications and guides a team to implement solutions while employing automated unit and integration tests to ensure the highest quality outcomes. A continuous integration and delivery enthusiast, Gligor strives to establish and improve the integration and delivery pipeline at every opportunity. A real interest in how end users engage with the digital products he creates really sets him apart."
+    ],
+    "profileImage": {
+      "src": "/assets/img/leadership/gligor-kotushevski.webp",
+      "alt": "Gligor Kotushevski resting his chin on his hand, wearing a striped top"
+    },
+    "supportingImage": {
+      "src": "/assets/img/leadership/gligor-kotushevski-supporting.webp",
+      "alt": ""
+    }
+  },
+  {
+    "slug": "geoffrey-ballenden",
+    "name": "Geoffrey Ballenden",
+    "role": "Head of Technology",
+    "image": {
+      "src": "/assets/img/about/geoffrey-ballenden.webp"
+    },
+    "bio": [
+      "Geoffrey has a track record of delivering high-stakes digital products under pressure. He stays close to the code by choice, which keeps him a sharper leader and a more credible partner to clients. He builds tight, autonomous teams by hiring carefully, setting clear direction, and then getting out of the way. What sets him apart is how naturally he turns ambiguous briefs and complex technical decisions into build plans that ship—and into confidence that clients can actually trust."
+    ],
+    "profileImage": {
+      "src": "/assets/img/leadership/geoffrey-ballenden.webp",
+      "alt": "Geoffrey Ballenden smiling, wearing a dark T-shirt"
+    },
+    "supportingImage": {
+      "src": "/assets/img/leadership/geoffrey-ballenden-supporting.webp",
+      "alt": ""
+    }
+  },
+  {
+    "slug": "lynne-paynter",
+    "name": "Lynne Paynter",
+    "role": "Finance Director/HR",
+    "image": {
+      "src": "/assets/img/about/lynne-paynter.webp"
+    },
+    "bio": [
+      "Lynne oversees the financial information of our global studios, leveraging expertise gained from her senior positions at Netball NZ, BBC Worldwide, and the UK telecommunications company Orange. Her work encompasses resource allocation, risk management, and she also holds a key role in HR proceedings, ensuring seamless operations throughout Dave Clark."
+    ],
+    "profileImage": {
+      "src": "/assets/img/leadership/lynne-paynter.webp",
+      "alt": "Lynne Paynter holding a pen at a table, wearing a maroon top"
+    },
+    "supportingImage": {
+      "src": "/assets/img/leadership/lynne-paynter-supporting.webp",
+      "alt": ""
+    }
+  }
 ]

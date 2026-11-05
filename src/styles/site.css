@@ -276,6 +276,41 @@ legend{padding:0;margin-bottom:16px}
   .staff__role{font-size:var(--type-large-body);font-weight:500;line-height:1.1}
 }
 @media (min-width:1280px){.staff__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* The link wraps portrait and text so the card looks the same as before */
+.staff__link{display:flex;flex-direction:column;gap:var(--space-xs);color:inherit;text-decoration:none}
+.staff__link:focus-visible{outline-offset:4px;border-radius:var(--layout-corner-radius)}
+
+/* Profile (Figma "About" block): leader profile page.
+   Mobile: back link, image, then name and role, then bio, one column.
+   Tablet and desktop: the image sits left of the name; the bio sits in the
+   right half. The supporting image overlaps the main image's bottom-left.
+   Offsets: tablet -32/0 is --space-md/none (exact). Desktop Figma -56/-56
+   has no token; rounded to --space-md (48), see the pull request. */
+#profile{overflow-x:clip}
+.profile{gap:0}
+.profile__top{position:relative;display:flex;flex-direction:column;margin-top:var(--space-sm)}
+.profile__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
+.profile__support{display:none;position:absolute;object-fit:cover;border-radius:var(--layout-corner-radius)}
+.profile__title{display:flex;flex-direction:column;gap:var(--space-5xs);margin-top:calc(var(--space-3xs) + var(--space-md));overflow-wrap:anywhere}
+.profile__role{color:var(--color-text-secondary)}
+.profile__text{margin-top:var(--space-md)}
+.profile__bio{display:flex;flex-direction:column;gap:var(--space-md);color:var(--color-text-body)}
+.profile__para{margin:0}
+.profile__linkedin{align-self:flex-start;color:var(--color-text-primary)}
+@media (min-width:640px){
+  .profile__top{display:grid;grid-template-columns:var(--space-8xl) minmax(0,1fr);column-gap:var(--screen-gutter);align-items:start}
+  .profile__img{width:var(--space-8xl)}
+  .profile__title{margin-top:0}
+  .profile__support{display:block;width:var(--space-3xl);height:var(--space-3xl);left:calc(-1 * var(--space-md));bottom:0}
+  .profile__text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--screen-gutter);margin-top:0}
+  .profile__bio{grid-column:2;gap:var(--space-sm)}
+}
+@media (min-width:1280px){
+  .profile__top{grid-template-columns:var(--space-9xl) minmax(0,1fr)}
+  .profile__img{width:var(--space-9xl)}
+  .profile__support{width:var(--space-4xl);height:var(--space-4xl);left:calc(-1 * var(--space-md));bottom:calc(-1 * var(--space-md))}
+  .profile__bio{gap:var(--space-xs)}
+}
 
 /* Wider Team and Team Member */
 .wider{gap:var(--space-lg)}

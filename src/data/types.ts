@@ -4,7 +4,7 @@
    - services.json: the three capability sections and their carousel slides
    - team.json: the people shown in "Who you'll hear from", one per office
    - about.json: the About page text, facts and "Life at Dave Clark"
-   - leadership.json: the Leadership staff grid on the About page
+   - leadership.json: the Leadership staff grid on the About page and each leader's profile page
    - wider-team.json: everyone in "Our wider team" on the About page
 
    A slide or person without an `image` shows a grey placeholder. */
@@ -58,9 +58,20 @@ export interface Paragraph {
 
 /** One person in the Leadership staff grid */
 export interface Leader {
+  /** Used for the profile page URL, for example /andy-brown/ */
+  slug: string;
   name: string;
   role: string;
+  /** Square portrait for the Leadership grid (400px) */
   image?: Image;
+  /** Bio paragraphs on the profile page */
+  bio: string[];
+  /** Only shown on the profile page when present */
+  linkedin?: string;
+  /** Main profile image (800px wide) */
+  profileImage: Image & { alt: string };
+  /** Smaller overlapping profile image (400px). `alt: ""` means decorative. */
+  supportingImage?: Image & { alt: string };
 }
 
 /** One person in "Our wider team". Without `image` or `bio` the open row
