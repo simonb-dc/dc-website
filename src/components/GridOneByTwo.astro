@@ -1,0 +1,20 @@
+---
+/* Figma "Grid 1x2": two columns, stacked below 1280 and side by side from 1280.
+   Pass the columns as the named slots column-1 and column-2. An empty column
+   (`empty-1` / `empty-2`) takes its half on desktop and is hidden below 1280. */
+import Section from "./Section.astro";
+
+interface Props {
+  empty1?: boolean;
+  empty2?: boolean;
+}
+const { empty1 = false, empty2 = false } = Astro.props;
+---
+<Section width="full" rhythm="standard" class="grid-1x2">
+  <div class:list={["grid-1x2__col", { "grid-1x2__col--empty": empty1 }]} aria-hidden={empty1 ? "true" : undefined}>
+    {!empty1 && <slot name="column-1" />}
+  </div>
+  <div class:list={["grid-1x2__col", { "grid-1x2__col--empty": empty2 }]} aria-hidden={empty2 ? "true" : undefined}>
+    {!empty2 && <slot name="column-2" />}
+  </div>
+</Section>

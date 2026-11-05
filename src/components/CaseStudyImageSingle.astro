@@ -1,0 +1,18 @@
+---
+/* Figma "Case Study Image / Single": one 16:9 image with a caption.
+   `inset` narrows it to the large content width (Figma insets it by the
+   Standard rhythm on each side). */
+import Section from "./Section.astro";
+import CaseStudyImage from "./CaseStudyImage.astro";
+import type { CaptionedImage } from "../data/types";
+
+interface Props {
+  image: CaptionedImage;
+  inset?: boolean;
+  priority?: boolean;
+}
+const { image, inset = false, priority = false } = Astro.props;
+---
+<Section width={inset ? "large" : "full"} rhythm="feature">
+  <CaseStudyImage image={image} ratio="wide" priority={priority} />
+</Section>
