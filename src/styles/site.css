@@ -349,17 +349,22 @@ legend{padding:0;margin-bottom:16px}
 
 /* Image and Text (Figma card): image, then title, subtitle and tags.
    Text gaps are the Figma component's: image to text --space-xs, title to
-   subtitle --space-5xs (mobile) / --space-4xs, subtitle to tags --space-3xs. */
+   subtitle --space-4xs, subtitle to tags --space-3xs. */
 .image-text{display:flex;flex-direction:column;gap:var(--space-xs);min-width:0;color:inherit;text-decoration:none}
 .image-text__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
 .image-text__text{display:flex;flex-direction:column;gap:var(--space-3xs)}
-.image-text__head{display:flex;flex-direction:column;gap:var(--space-5xs)}
+.image-text__head{display:flex;flex-direction:column;gap:var(--space-4xs)}
 .image-text__name{position:relative}
 .image-text__subtitle{color:var(--color-text-secondary)}
 .image-text__link:focus-visible{outline-offset:var(--space-5xs);border-radius:var(--layout-corner-radius)}
 @media (min-width:640px){
-  .image-text__head{gap:var(--space-4xs)}
   .image-text__img--wide{aspect-ratio:5/3}
+}
+/* Mobile Image Grid variant: title to subtitle --space-5xs and the subtitle
+   in Body (Regular); tablet and desktop use Large Body Subheader */
+@media (max-width:639.98px){
+  .image-grid .image-text__head{gap:var(--space-5xs)}
+  .image-grid .image-text__subtitle{font-size:var(--type-body);font-weight:400;line-height:1.2;letter-spacing:-.02em}
 }
 
 /* Work Feature: one column on mobile (cards are --space-md apart, the Section gap).
