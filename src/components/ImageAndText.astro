@@ -1,0 +1,38 @@
+---
+/* Figma "Image and Text": image with title, subtitle and tags, used for cards.
+   Used by Work Feature (the four featured projects) and Image Grid.
+
+   The image is square, except the wide variant (Work Feature card A), which is
+   5:3 from tablet up. When the project has an `href` the whole card is one link
+   (its accessible name is the title and subtitle); until the case study pages
+   exist there is no link. */
+import type { Project } from "../data/types";
+
+interface Props {
+  project: Project;
+  /** 5:3 image from tablet up (Work Feature card A) */
+  wide?: boolean;
+  /** Load the image straight away (cards at the top of the page) */
+  priority?: boolean;
+  class?: string;
+}
+const { project, wide = false, priority = false, class: className } = Astro.props;
+const { title, subtitle, tags, image, href } = project;
+const Tag = href ? "a" : "div";
+---
+<Tag class:list={["image-text", { "image-text__link": href }, className]} href={href}>
+  <img
+    class:list={["image-text__img", { "image-text__img--wide": wide }]}
+    src={image.src} alt={image.alt} width={image.width} height={image.height}
+    loading={priority ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined}
+  >
+  <div class="image-text__text">
+    <div class="image-text__head">
+      <h2 class="image-text__title t-large-body"><span class="image-text__name">{title}</span></h2>
+      <p class="image-text__subtitle t-large-body-sub">{subtitle}</p>
+    </div>
+    <ul class="tags t-small">
+      {tags.map(tag => <li>{tag}</li>)}
+    </ul>
+  </div>
+</Tag>

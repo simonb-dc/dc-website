@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Nav from "../../components/Nav.astro";
+import MobileMenu from "../../components/MobileMenu.astro";
+import Header from "../../components/Header.astro";
+import WorkFeature from "../../components/WorkFeature.astro";
+import ImageGrid from "../../components/ImageGrid.astro";
+import Footer from "../../components/Footer.astro";
+import type { WorkContent } from "../../data/types";
+import workData from "../../data/work.json";
+
+const work: WorkContent = workData;
+---
+<BaseLayout title="Work — Dave Clark" description="Public platforms, digital products and brand systems: selected work from Dave Clark.">
+  <Nav current="work" />
+  <MobileMenu current="work" />
+
+  <main id="top">
+    <Header {...work.header} />
+    <WorkFeature projects={work.featured} />
+    <ImageGrid projects={work.projects} />
+  </main>
+
+  <Footer />
+</BaseLayout>

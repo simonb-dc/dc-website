@@ -1,0 +1,26 @@
+---
+/* Figma "Work Feature": the four featured projects (cards A to D).
+   Mobile: one column. Tablet and desktop: two rows of two, staggered.
+     Row 1: A and B. A sits at the bottom of the row, B is lifted by --space-lg of space below it.
+     Row 2: C and D, inset from both sides by --space-2xl. C is pushed down so D starts higher.
+   The stagger is built with a grid and the named offset classes in site.css
+   (--low, --high, --step), all from space tokens, not the per-card padding in Figma. */
+import Section from "./Section.astro";
+import ImageAndText from "./ImageAndText.astro";
+import type { Project } from "../data/types";
+
+interface Props {
+  projects: Project[];
+}
+const [a, b, c, d] = Astro.props.projects;
+---
+<Section width="full" rhythm="compact" aria-label="Featured work" class="work-feature">
+  <div class="work-feature__row work-feature__row--top">
+    <ImageAndText project={a} wide priority class="work-feature__item--low" />
+    <ImageAndText project={b} priority class="work-feature__item--high" />
+  </div>
+  <div class="work-feature__row work-feature__row--bottom">
+    <ImageAndText project={c} class="work-feature__item--step" />
+    <ImageAndText project={d} />
+  </div>
+</Section>

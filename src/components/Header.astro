@@ -1,5 +1,5 @@
 ---
-/* Figma "Header": page header with eyebrow, H1, intro and an optional image.
+/* Figma "Header": page header with optional eyebrow, H1, intro and an optional image.
    Variants: image on/off, centred/left. */
 import Section from "./Section.astro";
 import type { HeaderContent } from "../data/types";
@@ -11,7 +11,7 @@ const { eyebrow, title, intro, image, align = "center" } = Astro.props;
 ---
 <Section width="full" rhythm="standard" class:list={["header", { "header--left": align === "left" }]}>
   <div class="header__titles">
-    <p class="header__eyebrow t-h4">{eyebrow}</p>
+    {eyebrow && <p class="header__eyebrow t-h4">{eyebrow}</p>}
     <h1 class="header__title t-h1">{title.map((line, i) => <>{i > 0 && <br>}{line}</>)}</h1>
   </div>
   {image && <img class="header__image" src={image.src} width={image.width} height={image.height} alt={image.alt} fetchpriority="high">}

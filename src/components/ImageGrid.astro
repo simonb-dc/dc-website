@@ -1,0 +1,18 @@
+---
+/* Figma "Image Grid": the projects as a grid of cards.
+   Card grid pattern: 4 columns desktop, 3 tablet, 2 mobile. The Figma "Title"
+   layer is hidden, so the section gets an aria-label instead of a heading. */
+import Section from "./Section.astro";
+import ImageAndText from "./ImageAndText.astro";
+import type { Project } from "../data/types";
+
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+---
+<Section width="full" rhythm="feature" aria-label="More work" class="image-grid">
+  <ul class="image-grid__list">
+    {projects.map(p => <li><ImageAndText project={p} /></li>)}
+  </ul>
+</Section>

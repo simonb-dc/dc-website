@@ -6,6 +6,7 @@
    - about.json: the About page text, facts and "Life at Dave Clark"
    - leadership.json: the Leadership staff grid on the About page and each leader's profile page
    - wider-team.json: everyone in "Our wider team" on the About page
+   - work.json: the Work page header, the four featured projects and the image grid of projects
 
    A slide or person without an `image` shows a grey placeholder. */
 
@@ -35,7 +36,8 @@ export interface Service {
 
 /** Page header: eyebrow, H1, intro, optional image (Figma "Header") */
 export interface HeaderContent {
-  eyebrow: string;
+  /** Optional: the Work page header has none */
+  eyebrow?: string;
   /** One entry per line */
   title: string[];
   intro: string;
@@ -117,4 +119,25 @@ export interface Person {
   /** Job title, one entry per line */
   role: string[];
   image?: Image;
+}
+
+/* ---------- Work page (work.json) ---------- */
+
+/** One project card (Figma "Image and Text"), used by Work Feature and Image Grid */
+export interface Project {
+  slug: string;
+  title: string;
+  subtitle: string;
+  tags: string[];
+  image: Image & { alt: string; width: number; height: number };
+  /** Link to the case study page. Empty until those pages exist. */
+  href?: string;
+}
+
+export interface WorkContent {
+  header: HeaderContent;
+  /** The four projects in Work Feature, in order A, B, C, D */
+  featured: Project[];
+  /** The projects in Image Grid, in order 01 to 12 */
+  projects: Project[];
 }
