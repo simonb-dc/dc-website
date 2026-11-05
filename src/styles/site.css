@@ -69,10 +69,11 @@ main > .section:last-child{padding-bottom:0}
 
 /* Link with the hover underline from the Link component */
 .link{position:relative;display:inline-block;padding-top:var(--space-6xs)}
-.link::after,.staff__name::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;
+.link::after,.staff__name::after,.image-text__name::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;
   transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
 .link:hover::after,.link:focus-visible::after,
-.staff__link:hover .staff__name::after,.staff__link:focus-visible .staff__name::after{transform:scaleX(1)}
+.staff__link:hover .staff__name::after,.staff__link:focus-visible .staff__name::after,
+.image-text__link:hover .image-text__name::after,.image-text__link:focus-visible .image-text__name::after{transform:scaleX(1)}
 
 /* ============================================================
    NAV
@@ -158,7 +159,7 @@ main > .section:last-child{padding-bottom:0}
 .arrow svg{width:16px;height:16px}
 @media (prefers-reduced-motion:reduce){
   .carousel__track{scroll-behavior:auto}
-  .link::after,.staff__name::after,.menu,.arrow,.cta{transition:none}
+  .link::after,.staff__name::after,.image-text__name::after,.menu,.arrow,.cta{transition:none}
 }
 
 /* ============================================================
@@ -345,3 +346,49 @@ legend{padding:0;margin-bottom:16px}
 .accordion__item[open] .accordion__icon-v{display:none}
 .accordion__body{color:var(--color-text-secondary);padding-bottom:var(--base-4)}
 .member__header:focus-visible,.accordion__header:focus-visible{outline-offset:2px}
+
+/* Image and Text (Figma card): image, then title, subtitle and tags.
+   Text gaps are the Figma component's: image to text --space-xs, title to
+   subtitle --space-4xs, subtitle to tags --space-3xs. */
+.image-text{display:flex;flex-direction:column;gap:var(--space-xs);min-width:0;color:inherit;text-decoration:none}
+.image-text__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
+.image-text__text{display:flex;flex-direction:column;gap:var(--space-3xs)}
+.image-text__head{display:flex;flex-direction:column;gap:var(--space-4xs)}
+.image-text__name{position:relative}
+.image-text__subtitle{color:var(--color-text-secondary)}
+.image-text__link:focus-visible{outline-offset:var(--space-5xs);border-radius:var(--layout-corner-radius)}
+@media (min-width:640px){
+  .image-text__img--wide{aspect-ratio:5/3}
+}
+/* Mobile Image Grid variant: title to subtitle --space-5xs and the subtitle
+   in Body (Regular); tablet and desktop use Large Body Subheader */
+@media (max-width:639.98px){
+  .image-grid .image-text__head{gap:var(--space-5xs)}
+  .image-grid .image-text__subtitle{font-size:var(--type-body);font-weight:400;line-height:1.2;letter-spacing:-.02em}
+}
+
+/* Work Feature: one column on mobile (cards are --space-md apart, the Section gap).
+   From tablet: two rows of two, staggered with the offset classes below.
+   Row 1 columns are --space-lg apart (Figma: --space-sm padding on each card).
+   Row 2 is inset --space-2xl each side, columns --space-lg apart. */
+.work-feature__row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-md)}
+@media (min-width:640px){
+  .work-feature{gap:0}
+  .work-feature__row{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-lg)}
+  .work-feature__row--top{align-items:end}
+  .work-feature__row--bottom{align-items:start;padding-inline:var(--space-2xl)}
+  /* A: bottom of the row, --space-5xs (4px) above it */
+  .work-feature__item--low{margin-bottom:var(--space-5xs)}
+  /* B: --space-lg of space below, so A hangs lower than B */
+  .work-feature__item--high{margin-bottom:var(--space-lg)}
+  /* C: pushed down so D starts higher (tablet --space-lg, desktop --space-2xl) */
+  .work-feature__item--step{margin-top:var(--space-lg)}
+}
+@media (min-width:1280px){.work-feature__item--step{margin-top:var(--space-2xl)}}
+
+/* Image Grid: Card grid pattern, 2 / 3 / 4 columns. Row gap is --space-md on
+   mobile (24, Figma), --space-sm from tablet (24 / 32, Figma). */
+.image-grid__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md) var(--space-xs)}
+.image-grid__list > li{min-width:0}
+@media (min-width:640px){.image-grid__list{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--space-sm)}}
+@media (min-width:1280px){.image-grid__list{grid-template-columns:repeat(4,minmax(0,1fr))}}

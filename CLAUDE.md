@@ -21,7 +21,7 @@ speed and accessibility matter as much as working code.
 ## Current state
 A static Astro site (no UI framework; behaviour is plain JavaScript in `<script>` tags
 inside the components). Astro builds every page to plain HTML at build time, and Vercel
-deploys the `dist/` folder. Two pages exist: Services (`/services/`) and About us (`/about-us/`).
+deploys the `dist/` folder. Three pages exist: Services (`/services/`), About us (`/about-us/`) and Work (`/work/`).
 Content lives in JSON files shaped for a headless CMS; the CMS itself has not been chosen
 or added yet. Do not add one unless asked.
 
@@ -39,10 +39,12 @@ or added yet. Do not add one unless asked.
 - `src/styles/tokens.css` — design tokens generated from the DC Design System Figma library. The only place values live. Never edit by hand.
 - `src/styles/site.css` — component and page styles. Uses tokens only. Imported once, in `BaseLayout.astro`.
 - `src/data/services.json` — the three service sections and their carousel slides.
+- `src/data/work.json` — the Work page: header, the four featured projects and the twelve grid projects (images in `public/assets/img/work/`).
 - `src/data/team.json` — the people in "Who you'll hear from", one per office.
 - `src/data/types.ts` — the shape of that content. This is the shape a CMS will supply later.
 - `src/layouts/BaseLayout.astro` — the `<html>`/`<head>` shared by every page (fonts, CSS, noindex tag, default theme).
 - `src/pages/services/index.astro` — the Services page. Puts the components together and passes in the data.
+- `src/pages/work/index.astro` — the Work page (Header, Work Feature, Image Grid).
 - `src/pages/index.astro` — the root URL; redirects to `/services/` until there is a home page.
 - `src/components/` — one file per part of the page, each with its own behaviour script where needed:
   - `Section.astro` — the wrapper every page block sits in (width and rhythm). See Layout rules.
@@ -53,6 +55,9 @@ or added yet. Do not add one unless asked.
   - `Carousel.astro` — slide track, caption and arrows (swipe, arrows, arrow keys, wrap-around).
   - `ContactForm.astro` — the contact form (sending is not connected yet).
   - `TeamSelector.astro` — office tabs and contact card, linked to the form's location choice.
+  - `ImageAndText.astro` — the project card (Figma "Image and Text"): image, title, subtitle, tags.
+  - `WorkFeature.astro` — the four staggered featured projects on the Work page.
+  - `ImageGrid.astro` — the grid of projects on the Work page.
   - `Footer.astro` — footer links, acknowledgement and the light/dark theme switch.
   - `Logo.astro` — the Dave Clark wordmark SVG, used by Nav, MobileMenu and Footer.
 - `public/` — copied to the site unchanged: `assets/img/` (images, WebP) and `robots.txt`.

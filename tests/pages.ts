@@ -2,6 +2,7 @@
 export const pages = [
   { name: "services", path: "/services/" },
   { name: "about-us", path: "/about-us/" },
+  { name: "work", path: "/work/" },
   { name: "andy-brown", path: "/andy-brown/" },
   { name: "andrew-smith", path: "/andrew-smith/" },
   { name: "katie-tat", path: "/katie-tat/" },
