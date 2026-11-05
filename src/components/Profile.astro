@@ -1,0 +1,32 @@
+---
+/* Figma "About" (profile block): one leader's profile. Back link, main
+   portrait with an overlapping supporting image (tablet and desktop only),
+   name and role, bio and an optional LinkedIn link. Filled from leadership.json. */
+import Section from "./Section.astro";
+import type { Leader } from "../data/types";
+
+interface Props {
+  person: Leader;
+}
+const { person } = Astro.props;
+const { name, role, bio, linkedin, profileImage, supportingImage } = person;
+---
+<Section width="medium" rhythm="standard" id="profile" aria-labelledby="profile-name" class="profile">
+  <a class="link t-body profile__back" href="/about-us/#leadership">← Back</a>
+  <div class="profile__top">
+    <img class="profile__img" src={profileImage.src} alt={profileImage.alt} width="1200" height="1200">
+    {supportingImage && (
+      <img class="profile__support" src={supportingImage.src} alt={supportingImage.alt} width="400" height="400" loading="lazy">
+    )}
+    <div class="profile__title">
+      <h1 class="t-h3" id="profile-name">{name}</h1>
+      <p class="t-h3 profile__role">{role}</p>
+    </div>
+  </div>
+  <div class="profile__text">
+    <div class="profile__bio t-body">
+      {bio.map(paragraph => <p class="profile__para">{paragraph}</p>)}
+      {linkedin && <a class="link t-body profile__linkedin" href={linkedin} aria-label={`${name} on LinkedIn`}>LinkedIn</a>}
+    </div>
+  </div>
+</Section>

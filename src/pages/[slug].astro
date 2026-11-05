@@ -1,0 +1,31 @@
+---
+/* One profile page per leader in leadership.json, for example /andy-brown/. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import MobileMenu from "../components/MobileMenu.astro";
+import Profile from "../components/Profile.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import type { Leader, Person } from "../data/types";
+import leadershipData from "../data/leadership.json";
+import teamData from "../data/team.json";
+
+export function getStaticPaths() {
+  const leadership: Leader[] = leadershipData;
+  return leadership.map(person => ({ params: { slug: person.slug }, props: { person } }));
+}
+
+const { person } = Astro.props;
+const team: Person[] = teamData;
+---
+<BaseLayout title={`${person.name} — Dave Clark`} description={`${person.name}, ${person.role} at Dave Clark.`}>
+  <Nav current="about" />
+  <MobileMenu current="about" />
+
+  <main id="top">
+    <Profile person={person} />
+    <Contact team={team} />
+  </main>
+
+  <Footer />
+</BaseLayout>

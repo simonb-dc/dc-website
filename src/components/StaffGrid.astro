@@ -1,7 +1,7 @@
 ---
 /* Figma "Staff Grid": leadership grid of portraits. One variant per breakpoint
-   (4 columns desktop, 3 tablet, 2 mobile). In Figma each person links to a
-   profile page; those pages don't exist yet, so there are no links for now. */
+   (4 columns desktop, 3 tablet, 2 mobile). Each portrait and name links to the
+   person's profile page (one link per person; its accessible name is the name and role). */
 import Section from "./Section.astro";
 import type { Leader } from "../data/types";
 
@@ -16,13 +16,15 @@ const { title, people } = Astro.props;
   <ul class="staff__grid">
     {people.map(p => (
       <li class="staff__person">
-        {p.image
-          ? <img class="staff__img" src={p.image.src} alt={p.image.alt ?? `Portrait of ${p.name}`} width="400" height="400" loading="lazy">
-          : <div class="staff__img ph" role="img" aria-label={`Portrait of ${p.name}`}></div>}
-        <div class="staff__text">
-          <p class="t-large-body">{p.name}</p>
-          <p class="staff__role">{p.role}</p>
-        </div>
+        <a class="staff__link" href={`/${p.slug}/`}>
+          {p.image
+            ? <img class="staff__img" src={p.image.src} alt="" width="400" height="400" loading="lazy">
+            : <div class="staff__img ph" aria-hidden="true"></div>}
+          <div class="staff__text">
+            <p class="t-large-body"><span class="staff__name">{p.name}</span></p>
+            <p class="staff__role">{p.role}</p>
+          </div>
+        </a>
       </li>
     ))}
   </ul>

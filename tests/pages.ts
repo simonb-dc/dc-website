@@ -2,6 +2,14 @@
 export const pages = [
   { name: "services", path: "/services/" },
   { name: "about-us", path: "/about-us/" },
+  { name: "andy-brown", path: "/andy-brown/" },
+  { name: "andrew-smith", path: "/andrew-smith/" },
+  { name: "katie-tat", path: "/katie-tat/" },
+  { name: "jonathan-tillick", path: "/jonathan-tillick/" },
+  { name: "georgie-mccowan", path: "/georgie-mccowan/" },
+  { name: "gligor-kotushevski", path: "/gligor-kotushevski/" },
+  { name: "geoffrey-ballenden", path: "/geoffrey-ballenden/" },
+  { name: "lynne-paynter", path: "/lynne-paynter/" },
 ];
 
 /* The widths every page is checked at, and the Figma frame each falls in. */
