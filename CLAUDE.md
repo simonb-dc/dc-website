@@ -21,7 +21,7 @@ speed and accessibility matter as much as working code.
 ## Current state
 A static Astro site (no UI framework; behaviour is plain JavaScript in `<script>` tags
 inside the components). Astro builds every page to plain HTML at build time, and Vercel
-deploys the `dist/` folder. Three pages exist: Services (`/services/`), About us (`/about-us/`) and Work (`/work/`).
+deploys the `dist/` folder. Pages: Services (`/services/`), About us (`/about-us/`), Work (`/work/`), one profile page per leader (`/<slug>/`) and one case study page per entry in `case-studies.json` (`/work/<slug>/`).
 Content lives in JSON files shaped for a headless CMS; the CMS itself has not been chosen
 or added yet. Do not add one unless asked.
 

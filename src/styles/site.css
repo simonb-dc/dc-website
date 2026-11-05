@@ -396,8 +396,7 @@ legend{padding:0;margin-bottom:16px}
 /* ============================================================
    CASE STUDY PAGE (/work/<slug>/)
    Text Lockup with tags, Case Study Image Single / Double, Grid 1x2,
-   Quote and Related. Where Figma uses a fixed value (24, 32) rather than a
-   semantic token, the matching primitive (--base-*) is used.
+   Quote and Related.
    ============================================================ */
 /* Text Lockup with tags: lines sit together, --space-sm to the tags */
 .lockup--tagged{gap:var(--space-sm)}
@@ -412,10 +411,11 @@ legend{padding:0;margin-bottom:16px}
 .cs-caption{display:flex;flex-direction:column;gap:var(--space-5xs)}
 .cs-caption__text{color:var(--color-text-secondary)}
 
-/* Case Study Image / Double: stacked on mobile, side by side from 640 */
-.cs-double{gap:var(--space-xs)}
+/* Case Study Image / Double: stacked on mobile (--space-xl apart, Figma 48),
+   side by side from 640 (--space-xs) */
+.cs-double{gap:var(--space-xl)}
 @media (min-width:640px){
-  .cs-double{flex-direction:row}
+  .cs-double{flex-direction:row;gap:var(--space-xs)}
   .cs-double > .cs-figure{flex:1 1 0}
 }
 
@@ -430,8 +430,9 @@ legend{padding:0;margin-bottom:16px}
   .grid-1x2__col--empty{display:block}
 }
 
-/* Quote */
-.quote{margin:0;display:flex;flex-direction:column;gap:var(--space-md);text-align:center}
+/* Quote: left-aligned on mobile, centred from 640 */
+.quote{margin:0;display:flex;flex-direction:column;gap:var(--space-md)}
+@media (min-width:640px){.quote{text-align:center}}
 .quote__text{margin:0}
 .quote__text p{margin:0}
 .quote__role{color:var(--color-text-secondary)}
@@ -439,4 +440,4 @@ legend{padding:0;margin-bottom:16px}
 /* Related: title, then two cards at every breakpoint */
 .related{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-md)}
 .related__title{margin:0}
-.related__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--base-6);row-gap:var(--base-8)}
+.related__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-xs);row-gap:var(--base-8)}

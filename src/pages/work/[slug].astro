@@ -69,6 +69,11 @@ const isEmpty = (column: GridColumn | null): column is null => column === null;
             </GridOneByTwo>
           );
         }
+        default: {
+          /* An unknown block type (for example a typo in the data) fails the build. */
+          const unknown: never = block;
+          throw new Error(`Case study "${study.slug}": unknown block type "${(unknown as { type: string }).type}"`);
+        }
       }
     })}
     <Contact team={team} />
