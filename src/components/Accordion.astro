@@ -1,0 +1,25 @@
+---
+/* Figma "Accordion": expandable list items. Built on <details>; items share a
+   `name` so only one is open at a time. All start closed. */
+import type { AccordionItem } from "../data/types";
+
+interface Props {
+  items: AccordionItem[];
+  group: string;
+}
+const { items, group } = Astro.props;
+---
+<div class="accordion">
+  {items.map((item, i) => (
+    <details class="accordion__item" name={group} data-index={i}>
+      <summary class="accordion__header t-h4">
+        {item.title}
+        <svg class="accordion__icon" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+          <path d="M0 5h10" stroke="currentColor" stroke-width="1.5"/>
+          <path class="accordion__icon-v" d="M5 0v10" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </summary>
+      <p class="accordion__body t-body">{item.body}</p>
+    </details>
+  ))}
+</div>

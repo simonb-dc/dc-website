@@ -1,14 +1,21 @@
 ---
 import Logo from "./Logo.astro";
+import { navLinks, type NavPage } from "./navLinks";
+
+interface Props {
+  /** The page being shown, marked with aria-current */
+  current?: NavPage;
+}
+const { current } = Astro.props;
 ---
 <header class="nav page">
   <div class="nav__inner wrap">
     <a href="#top" class="logo" aria-label="Dave Clark home"><Logo /></a>
     <nav class="nav__links t-body" aria-label="Primary">
       <ul>
-        <li><a class="link" href="#">About</a></li>
-        <li><a class="link" href="#">Work</a></li>
-        <li><a class="link" href="#" aria-current="page">Services</a></li>
+        {navLinks.map(l => (
+          <li><a class="link" href={l.href} aria-current={l.id === current ? "page" : undefined}>{l.label}</a></li>
+        ))}
       </ul>
       <a class="cta t-body" href="#contact">Get in touch →</a>
     </nav>

@@ -1,0 +1,38 @@
+---
+/* Figma "Accordion + Image": accordion paired with an image that changes per
+   open item (Life at Dave Clark). Shows the default image while every item is
+   closed, or when the open item has no image of its own. */
+import Accordion from "./Accordion.astro";
+import type { AccordionItem, Image } from "../data/types";
+
+interface Props {
+  title: string;
+  image: Image & { alt: string };
+  items: AccordionItem[];
+}
+const { title, image, items } = Astro.props;
+---
+<section class="page" aria-labelledby="life-title">
+  <div class="acc-img wrap" data-acc-img>
+    <div class="acc-img__text">
+      <h2 class="t-h2" id="life-title">{title}</h2>
+      <Accordion items={items} group="life" />
+    </div>
+    <img class="acc-img__img" src={image.src} alt={image.alt} width="1000" height="1000" loading="lazy" data-acc-img-pic>
+    <script type="application/json" data-acc-img-data set:html={JSON.stringify({ image, items: items.map(i => i.image ?? null) }).replace(/</g, "\\u003c")} />
+  </div>
+</section>
+
+<script>
+  /* Swap the picture to the open item's image, or back to the default. */
+  document.querySelectorAll<HTMLElement>("[data-acc-img]").forEach(block => {
+    const pic = block.querySelector("[data-acc-img-pic]") as HTMLImageElement;
+    const data = JSON.parse((block.querySelector("[data-acc-img-data]") as HTMLElement).textContent || "{}");
+    const show = () => {
+      const open = block.querySelector<HTMLDetailsElement>("details[open]");
+      const img = (open && data.items[Number(open.dataset.index)]) || data.image;
+      if (pic.getAttribute("src") !== img.src) { pic.src = img.src; pic.alt = img.alt; }
+    };
+    block.querySelectorAll("details").forEach(d => d.addEventListener("toggle", show));
+  });
+</script>

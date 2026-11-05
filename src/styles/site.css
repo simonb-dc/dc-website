@@ -202,3 +202,80 @@ legend{padding:0;margin-bottom:16px}
 .muted a{text-decoration:underline}
 .legal{display:flex;gap:var(--space-xs);flex-wrap:wrap;align-items:center}
 .theme-toggle{color:var(--color-text-body);text-decoration:underline}
+
+/* ============================================================
+   ABOUT PAGE
+   Where Figma uses a fixed value rather than a semantic token, the
+   matching primitive (--base-*) is used.
+   ============================================================ */
+/* Header: left-aligned variant */
+.header--left{align-items:flex-start;text-align:left}
+.header--left .header__titles{align-items:flex-start}
+
+/* Text Lockup */
+.lockup{display:flex;flex-direction:column;align-items:center;gap:var(--space-md);padding-block:var(--space-2xl);text-align:center}
+.lockup--left{align-items:flex-start;text-align:left}
+.lockup__eyebrow{color:var(--color-text-secondary);max-width:var(--layout-content-width-md)}
+.lockup__lines{display:flex;flex-direction:column;gap:var(--space-md);max-width:var(--layout-content-width-md)}
+.lockup__line--sub{color:var(--color-text-secondary)}
+
+/* Facts */
+.facts{margin:0;padding-block:var(--space-lg)}
+.fact{display:flex;gap:var(--base-5);border-top:1px solid var(--color-border-default);padding:var(--base-5) 0 var(--base-10)}
+.fact__value,.fact__text{flex:1 1 0;min-width:0;margin:0}
+.fact__text{display:flex;flex-direction:column}
+.fact__body{color:var(--color-text-secondary)}
+.fact__body a{text-decoration:underline}
+
+/* Grid 1x3 and Text Column */
+.grid-1x3{display:flex;flex-wrap:wrap;gap:var(--space-lg);padding-block:var(--space-lg)}
+.grid-1x3__col{flex:1 1 var(--base-80);display:flex}
+.text-column{flex:1;display:flex;flex-direction:column;gap:var(--space-lg);max-width:var(--layout-content-width-md)}
+.text-column__content{display:flex;flex-direction:column;gap:var(--space-xs)}
+.text-column__para{display:flex;flex-direction:column;gap:var(--space-4xs)}
+.text-column__text{color:var(--color-text-secondary)}
+@media (min-width:640px) and (max-width:1279.98px){.grid-1x3__col{flex-basis:100%}.text-column{max-width:var(--base-104)}}
+
+/* Staff Grid */
+.staff{display:flex;flex-direction:column;gap:var(--space-md);padding-block:var(--space-xl)}
+.staff__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--base-12) var(--screen-gutter)}
+.staff__person{display:flex;flex-direction:column;gap:var(--space-xs)}
+.staff__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
+.staff__text{display:flex;flex-direction:column;gap:var(--space-5xs);overflow-wrap:anywhere}
+/* Mobile Staff Grid variant sets the role in Body; tablet and desktop use Large Body Subheader */
+.staff__role{color:var(--color-text-secondary);font-size:var(--type-body);font-weight:400;line-height:1.2;letter-spacing:-.02em}
+@media (min-width:640px){
+  .staff__grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--space-sm)}
+  .staff__text{gap:var(--space-4xs)}
+  .staff__role{font-size:var(--type-large-body);font-weight:500;line-height:1.1}
+}
+@media (min-width:1280px){.staff__grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--base-8) var(--base-6)}}
+
+/* Wider Team and Team Member */
+.wider{display:flex;flex-direction:column;gap:var(--space-lg);padding-block:var(--space-xl)}
+.wider__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--base-112)),1fr));column-gap:var(--space-sm);align-items:start}
+.member{border-top:1px solid var(--color-border-default)}
+.member__header{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:var(--space-4xs) var(--space-xs);padding-block:var(--space-xs)}
+.member__header::-webkit-details-marker{display:none}
+.member__name{flex:1 1 0;min-width:1px}
+.member__meta{flex:1 1 0;min-width:var(--base-32);display:flex;gap:var(--base-6);color:var(--color-text-secondary)}
+.member__role{flex:1 1 0;min-width:1px}
+/* Figma shows the location at 60% opacity, which fails WCAG AA contrast
+   (about 2.6:1). Full secondary colour is used instead; raised in the PR. */
+.member__loc{flex-shrink:0;text-decoration:none;white-space:nowrap}
+.member__header:hover .member__name,.member[open] .member__name{text-decoration:underline;text-underline-offset:.2em}
+.member__body{display:flex;gap:var(--base-6);padding-bottom:var(--space-sm)}
+.member__img{flex-shrink:0;width:var(--base-56);height:var(--base-56);max-width:40%;object-fit:cover;border-radius:var(--layout-corner-radius)}
+.member__bio{flex:1;min-width:0;max-width:var(--base-144)}
+
+/* Accordion + Image and Accordion */
+.acc-img{display:flex;flex-wrap:wrap;gap:var(--space-lg) var(--screen-gutter);padding-block:var(--space-lg);max-width:var(--layout-content-width-lg)}
+.acc-img__text{flex:1 1 var(--base-80);display:flex;flex-direction:column;gap:var(--space-lg)}
+.acc-img__img{flex:1 1 var(--base-80);min-width:0;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
+.accordion__item{border-top:1px solid var(--color-border-default)}
+.accordion__header{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--space-xs);padding-block:var(--base-4)}
+.accordion__header::-webkit-details-marker{display:none}
+.accordion__icon{flex-shrink:0}
+.accordion__item[open] .accordion__icon-v{display:none}
+.accordion__body{color:var(--color-text-secondary);padding-bottom:var(--base-4)}
+.member__header:focus-visible,.accordion__header:focus-visible{outline-offset:2px}

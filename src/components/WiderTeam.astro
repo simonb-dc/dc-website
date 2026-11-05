@@ -1,0 +1,22 @@
+---
+/* Figma "Wider Team": every staff member across our offices, each shown as an
+   accordion row that expands to reveal their image and bio. Two columns on
+   larger screens, a single-column list on smaller ones. One row open at a time. */
+import TeamMember from "./TeamMember.astro";
+import type { TeamMember as Member } from "../data/types";
+
+interface Props {
+  title: string;
+  people: Member[];
+  placeholderBio: string;
+}
+const { title, people, placeholderBio } = Astro.props;
+---
+<section class="page" aria-labelledby="wider-team-title">
+  <div class="wider wrap">
+    <h2 class="t-h2" id="wider-team-title">{title}</h2>
+    <div class="wider__list">
+      {people.map(p => <TeamMember person={p} group="wider-team" placeholderBio={placeholderBio} />)}
+    </div>
+  </div>
+</section>
