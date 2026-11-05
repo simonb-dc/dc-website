@@ -1,0 +1,57 @@
+{
+  "header": {
+    "eyebrow": "About us",
+    "title": ["Creative intelligence.", "Technical conviction."],
+    "intro": "We tend to sit in the sweet spot between a local agency and a large consultancy — senior enough to think with you, nimble enough to move with you, and focused on what the work needs to achieve.",
+    "image": {
+      "src": "/assets/img/about/studio-about.webp",
+      "alt": "The Dave Clark studio: an open-plan office with exposed brick, timber beams, rows of desks and planter boxes",
+      "width": 2000,
+      "height": 1111
+    }
+  },
+  "lockup": {
+    "eyebrow": "Eyebrow",
+    "lines": ["Lorem by ipusm.", "Scaled by dolor sit amet."]
+  },
+  "facts": [
+    {
+      "value": "70+",
+      "label": "Our team",
+      "text": "Experienced people who think deeply, design carefully, and build properly.",
+      "link": { "label": "Meet the team →", "href": "#leadership" }
+    },
+    {
+      "value": "5",
+      "label": "Offices",
+      "text": "Find us in Auckland, Wellington, Sydney, Melbourne and Singapore. A diverse set of locations that attracts the best talent.",
+      "link": { "label": "Get in touch →", "href": "#contact" }
+    },
+    {
+      "value": "25",
+      "label": "Years in business",
+      "text": "Long enough to know what really matters. Curious enough to keep evolving with the times.",
+      "link": { "label": "About us →", "href": "#top" }
+    }
+  ],
+  "columns": [
+    [{ "title": "Dolar", "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor." }],
+    [{ "title": "Dolar", "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor." }],
+    [{ "title": "Dolar", "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor." }]
+  ],
+  "leadershipTitle": "Leadership",
+  "widerTeamTitle": "Our wider team",
+  "placeholderBio": "Person brings over 15 years of experience working with leading brands across a diverse range of industries, both locally and internationally. A passionate creative with a keen eye for detail, person combines strategic thinking with a collaborative approach to deliver thoughtful, effective solutions.",
+  "life": {
+    "title": "Life at Dave Clark",
+    "image": {
+      "src": "/assets/img/about/life-big-day-out.webp",
+      "alt": "A Dave Clark team member at a summer party, wearing daisy sunglasses, a flower lei and a floral shirt, making peace signs"
+    },
+    "items": [
+      { "title": "Big Day Out", "body": "Placeholder: a short description of the Big Day Out." },
+      { "title": "Flexible working", "body": "Placeholder: a short description of how flexible working works at Dave Clark." },
+      { "title": "Space to grow", "body": "Placeholder: a short description of learning and development at Dave Clark." }
+    ]
+  }
+}

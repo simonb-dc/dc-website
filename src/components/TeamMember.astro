@@ -1,0 +1,33 @@
+---
+/* Figma ".Team Member": wider-team accordion row with name, role and location;
+   expands to photo and bio. The summary is the ".Team Member / Header" row
+   (with its hover state).
+
+   Built on <details>. Rows that share a `name` are exclusive: the browser
+   closes the open one when another opens. Keyboard access is native. */
+import type { TeamMember } from "../data/types";
+
+interface Props {
+  person: TeamMember;
+  /** Shared by every row in the same list so only one is open at a time */
+  group: string;
+  placeholderBio: string;
+}
+const { person, group, placeholderBio } = Astro.props;
+const places = { NZ: "New Zealand", AUS: "Australia", SG: "Singapore" };
+---
+<details class="member" name={group}>
+  <summary class="member__header t-body-sub">
+    <span class="member__name">{person.name}</span>
+    <span class="member__meta">
+      <span class="member__role">{person.role}</span>
+      <abbr class="member__loc" title={places[person.location]}>{person.location}</abbr>
+    </span>
+  </summary>
+  <div class="member__body">
+    {person.image
+      ? <img class="member__img" src={person.image.src} alt={person.image.alt ?? `Portrait of ${person.name}`} width="400" height="400" loading="lazy">
+      : <div class="member__img ph" role="img" aria-label={`Portrait of ${person.name} (placeholder)`}></div>}
+    <p class="member__bio t-small">{person.bio ?? placeholderBio}</p>
+  </div>
+</details>

@@ -1,0 +1,22 @@
+---
+/* Figma "Facts": three key numbers (Facts style) with labels and supporting text. */
+import type { Fact } from "../data/types";
+
+interface Props {
+  facts: Fact[];
+}
+const { facts } = Astro.props;
+---
+<section class="page" aria-label="Dave Clark in numbers">
+  <dl class="facts wrap">
+    {facts.map(f => (
+      <div class="fact">
+        <dt class="fact__value t-facts">{f.value}</dt>
+        <dd class="fact__text t-body">
+          <span class="fact__label">{f.label}</span>
+          <span class="fact__body">{f.text}{f.link && <> <a href={f.link.href}>{f.link.label}</a></>}</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

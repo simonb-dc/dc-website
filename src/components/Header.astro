@@ -1,10 +1,20 @@
+---
+/* Figma "Header": page header with eyebrow, H1, intro and an optional image.
+   Variants: image on/off, centred/left. */
+import type { HeaderContent } from "../data/types";
+
+interface Props extends HeaderContent {
+  align?: "center" | "left";
+}
+const { eyebrow, title, intro, image, align = "center" } = Astro.props;
+---
 <section class="page">
-  <div class="header wrap">
+  <div class:list={["header wrap", { "header--left": align === "left" }]}>
     <div class="header__titles">
-      <p class="header__eyebrow t-h4">What we do</p>
-      <h1 class="header__title t-h1">Thinking and building<br>in the same room.</h1>
+      <p class="header__eyebrow t-h4">{eyebrow}</p>
+      <h1 class="header__title t-h1">{title.map((line, i) => <>{i > 0 && <br>}{line}</>)}</h1>
     </div>
-    <img class="header__image" src="/assets/img/studio.webp" width="2000" height="1111" alt="The Dave Clark studio: an open-plan space with timber beams, hanging plants and high tables" fetchpriority="high">
-    <p class="header__intro t-h4">We work across three connected capabilities. Clients might come to us for one, but often end up working with us on all three.</p>
+    {image && <img class="header__image" src={image.src} width={image.width} height={image.height} alt={image.alt} fetchpriority="high">}
+    <p class="header__intro t-h4">{intro}</p>
   </div>
 </section>

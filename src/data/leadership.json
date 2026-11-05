@@ -1,0 +1,10 @@
+[
+  { "name": "Andy Brown", "role": "Managing Director / Partner", "image": { "src": "/assets/img/about/andy-brown.webp" } },
+  { "name": "Andrew Smith", "role": "Group Creative Director/Partner", "image": { "src": "/assets/img/about/andrew-smith.webp" } },
+  { "name": "Katie Tat", "role": "General Manager New Zealand", "image": { "src": "/assets/img/about/katie-tat.webp" } },
+  { "name": "Jonathan Tillick", "role": "Group Digital Director/Partner", "image": { "src": "/assets/img/about/jonathan-tillick.webp" } },
+  { "name": "Georgie McCowan", "role": "Group Business Director", "image": { "src": "/assets/img/about/georgie-mccowan.webp" } },
+  { "name": "Gligor Kotushevski", "role": "Technical Director", "image": { "src": "/assets/img/about/gligor-kotushevski.webp" } },
+  { "name": "Geoffrey Ballenden", "role": "Head of Technology", "image": { "src": "/assets/img/about/geoffrey-ballenden.webp" } },
+  { "name": "Lynne Paynter", "role": "Finance Director/HR", "image": { "src": "/assets/img/about/lynne-paynter.webp" } }
+]

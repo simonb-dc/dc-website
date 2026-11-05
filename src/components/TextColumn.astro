@@ -1,0 +1,22 @@
+---
+/* Figma "Text Column": column of body copy for editorial content.
+   Up to three paragraphs, each with a short label, and an optional section title. */
+import type { Paragraph } from "../data/types";
+
+interface Props {
+  paragraphs: Paragraph[];
+  sectionTitle?: string;
+}
+const { paragraphs, sectionTitle } = Astro.props;
+---
+<div class="text-column">
+  {sectionTitle && <h2 class="t-h2">{sectionTitle}</h2>}
+  <div class="text-column__content t-body">
+    {paragraphs.map(p => (
+      <div class="text-column__para">
+        <p class="text-column__title">{p.title}</p>
+        <p class="text-column__text">{p.text}</p>
+      </div>
+    ))}
+  </div>
+</div>

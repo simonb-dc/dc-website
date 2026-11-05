@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Nav from "../../components/Nav.astro";
+import MobileMenu from "../../components/MobileMenu.astro";
+import Header from "../../components/Header.astro";
+import TextLockup from "../../components/TextLockup.astro";
+import Facts from "../../components/Facts.astro";
+import GridOneByThree from "../../components/GridOneByThree.astro";
+import TextColumn from "../../components/TextColumn.astro";
+import StaffGrid from "../../components/StaffGrid.astro";
+import WiderTeam from "../../components/WiderTeam.astro";
+import AccordionImage from "../../components/AccordionImage.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import TeamSelector from "../../components/TeamSelector.astro";
+import Footer from "../../components/Footer.astro";
+import type { AboutContent, Leader, Person, TeamMember } from "../../data/types";
+import aboutData from "../../data/about.json";
+import leadershipData from "../../data/leadership.json";
+import widerTeamData from "../../data/wider-team.json";
+import teamData from "../../data/team.json";
+
+const about: AboutContent = aboutData;
+const leadership: Leader[] = leadershipData;
+const widerTeam = widerTeamData as TeamMember[];
+const team: Person[] = teamData;
+const [col1, col2, col3] = about.columns;
+---
+<BaseLayout title="About us — Dave Clark" description="Dave Clark: creative intelligence and technical conviction, from a team of 70+ across Auckland, Wellington, Sydney, Melbourne and Singapore.">
+  <Nav current="about" />
+  <MobileMenu current="about" />
+
+  <main id="top">
+    <Header {...about.header} />
+    <TextLockup {...about.lockup} />
+    <Facts facts={about.facts} />
+    <GridOneByThree>
+      <TextColumn slot="column-1" paragraphs={col1} />
+      <TextColumn slot="column-2" paragraphs={col2} />
+      <TextColumn slot="column-3" paragraphs={col3} />
+    </GridOneByThree>
+    <StaffGrid title={about.leadershipTitle} people={leadership} />
+    <WiderTeam title={about.widerTeamTitle} people={widerTeam} placeholderBio={about.placeholderBio} />
+    <AccordionImage {...about.life} />
+
+    <section class="page" id="contact">
+      <div class="contact wrap">
+        <ContactForm />
+        <TeamSelector team={team} />
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

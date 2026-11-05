@@ -3,6 +3,9 @@
 
    - services.json: the three capability sections and their carousel slides
    - team.json: the people shown in "Who you'll hear from", one per office
+   - about.json: the About page text, facts and "Life at Dave Clark"
+   - leadership.json: the Leadership staff grid on the About page
+   - wider-team.json: everyone in "Our wider team" on the About page
 
    A slide or person without an `image` shows a grey placeholder. */
 
@@ -26,6 +29,72 @@ export interface Service {
   overview: string;
   tags: string[];
   slides: Slide[];
+}
+
+/* ---------- About page (about.json, leadership.json, wider-team.json) ---------- */
+
+/** Page header: eyebrow, H1, intro, optional image (Figma "Header") */
+export interface HeaderContent {
+  eyebrow: string;
+  /** One entry per line */
+  title: string[];
+  intro: string;
+  image?: Image & { alt: string; width: number; height: number };
+}
+
+/** One number in the Facts block */
+export interface Fact {
+  value: string;
+  label: string;
+  text: string;
+  link?: { label: string; href: string };
+}
+
+/** A label and paragraph in a Text Column */
+export interface Paragraph {
+  title: string;
+  text: string;
+}
+
+/** One person in the Leadership staff grid */
+export interface Leader {
+  name: string;
+  role: string;
+  image?: Image;
+}
+
+/** One person in "Our wider team". Without `image` or `bio` the open row
+    shows a grey placeholder and placeholder bio. */
+export interface TeamMember {
+  name: string;
+  role: string;
+  location: "NZ" | "AUS" | "SG";
+  image?: Image;
+  bio?: string;
+}
+
+/** One item in an Accordion. `image` replaces the Accordion + Image picture
+    while the item is open. */
+export interface AccordionItem {
+  title: string;
+  body: string;
+  image?: Image & { alt: string };
+}
+
+export interface AboutContent {
+  header: HeaderContent;
+  lockup: { eyebrow: string; lines: string[] };
+  facts: Fact[];
+  columns: Paragraph[][];
+  leadershipTitle: string;
+  widerTeamTitle: string;
+  /** Shown in an open wider-team row until the person has their own bio */
+  placeholderBio: string;
+  life: {
+    title: string;
+    image: Image & { alt: string };
+    items: AccordionItem[];
+  };
 }
 
 export interface Person {
