@@ -1,7 +1,11 @@
 /* DC Website — design tokens
-   Generated from Figma variable exports (Primitaves, Tokens, Responsive).
+   Generated from the DC Design System Figma library (file Cqgnv95u1nRFuvZmxSLy0S),
+   collections Primitaves, Tokens (Light/Dark) and Responsive (Desktop/Tablet/Mobile).
+   Names are the code names set on each Figma variable.
    Mobile-first: base = Mobile (320), overrides at 640px (Tablet) and 1280px (Desktop).
-   Do not edit values by hand in multiple places; this file is the source of truth for the build. */
+   Light is the base theme; Dark applies on :root[data-theme="dark"].
+   Never edit token values by hand: re-read the library and regenerate this file.
+   Text styles live in site.css (.t-* classes). */
 
 :root {
   /* Primitives */
@@ -98,7 +102,7 @@
   --c-contact-avatar-size: var(--base-32);
   --c-contact-card-size: var(--base-72);
   --c-contact-form: 1080px;
-  --c-contact-magic-spacer: 0;
+  --c-contact-magic-spacer: 0; /* Boolean in Figma (true/false); written as 1/0 */
 
   /* Colour — Light (default) */
   --color-border-default: var(--neutral-200);
@@ -211,18 +215,3 @@
   --color-text-body: var(--neutral-300);
   --color-text-inverse: var(--neutral-1000);
 }
-
-/* Text styles (from Figma text styles). Letter-spacing converted from Figma % to em.
-   ASSUMED: facts + h4 weight/tracking — confirm in Figma. */
-.text-giga { font-family: var(--font-sans); font-size: var(--type-giga); font-weight: 500; line-height: 0.91; letter-spacing: -0.05em; }
-.text-mega { font-family: var(--font-sans); font-size: var(--type-mega); font-weight: 500; line-height: 0.84; letter-spacing: -0.05em; }
-.text-facts { font-family: var(--font-sans); font-size: var(--type-facts); font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; }
-.text-h1 { font-family: var(--font-sans); font-size: var(--type-h1); font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; }
-.text-h2 { font-family: var(--font-sans); font-size: var(--type-h2); font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; }
-.text-h3 { font-family: var(--font-sans); font-size: var(--type-h3); font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; }
-.text-h4 { font-family: var(--font-sans); font-size: var(--type-h4); font-weight: 500; line-height: 1.2; letter-spacing: -0.04em; }
-.text-large-body { font-family: var(--font-sans); font-size: var(--type-large-body); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; }
-.text-large-body-subheader { font-family: var(--font-sans); font-size: var(--type-large-body); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
-.text-body { font-family: var(--font-sans); font-size: var(--type-body); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; }
-.text-body-subheader { font-family: var(--font-sans); font-size: var(--type-body); font-weight: 500; line-height: 1.2; letter-spacing: -0.04em; }
-.text-small-body { font-family: var(--font-sans); font-size: var(--type-small-body); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; }

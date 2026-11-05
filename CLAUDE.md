@@ -7,6 +7,9 @@ The Dave Clark agency website, rebuilt in code from the Figma designs.
 It is client-facing and represents a premium design agency, so visual quality,
 speed and accessibility matter as much as working code.
 
+- Design tokens and text styles source of truth: Figma library `Cqgnv95u1nRFuvZmxSLy0S`
+  (DC Design System): variable collections Primitaves, Tokens and Responsive, and its 12 text styles.
+  Design tokens come from the DC Design System Figma library. To update, re-read the library and regenerate tokens.css. Never edit token values by hand.
 - Visual source of truth: Figma design file `jflBE0QjXmZldgiO0i8i8t` (DC-Website).
   The Figma connector is available for reading this file (page structure, frames,
   screenshots, design context). Use it to check the design rather than guessing.
@@ -31,7 +34,7 @@ or added yet. Do not add one unless asked.
 - Dependency versions are pinned exactly (`.npmrc` has `save-exact=true`). Keep them pinned.
 
 ## Files
-- `src/styles/tokens.css` — design tokens generated from the Figma variable exports. The only place values live.
+- `src/styles/tokens.css` — design tokens generated from the DC Design System Figma library. The only place values live. Never edit by hand.
 - `src/styles/site.css` — component and page styles. Uses tokens only. Imported once, in `BaseLayout.astro`.
 - `src/data/services.json` — the three service sections and their carousel slides.
 - `src/data/team.json` — the people in "Who you'll hear from", one per office.
