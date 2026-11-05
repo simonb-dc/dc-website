@@ -12,9 +12,9 @@ interface Props {
 }
 const { eyebrow, lines, size = "mega", align = "center" } = Astro.props;
 ---
-<Section width="full" rhythm="statement" class:list={["lockup", { "lockup--left": align === "left" }]}>
-    <p class="lockup__eyebrow t-h4">{eyebrow}</p>
-    <h2 class:list={["lockup__lines", `t-${size}`]}>
-      {lines.map((line, i) => <span class:list={["lockup__line", { "lockup__line--sub": i > 0 }]}>{line}</span>)}
-    </h2>
+<Section width="medium" rhythm="statement" class:list={["lockup", { "lockup--left": align === "left" }]}>
+  <p class="lockup__eyebrow t-h4">{eyebrow}</p>
+  <h2 class:list={["lockup__lines", `t-${size}`]}>
+    {lines.map((line, i) => <span class:list={["lockup__line", { "lockup__line--sub": i > 0 }]}>{line}</span>)}
+  </h2>
 </Section>

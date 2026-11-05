@@ -14,12 +14,12 @@ interface Props {
 const { title, image, items } = Astro.props;
 ---
 <Section width="large" rhythm="standard" aria-labelledby="life-title" class="acc-img" data-acc-img>
-    <div class="acc-img__text">
-      <h2 class="t-h2" id="life-title">{title}</h2>
-      <Accordion items={items} group="life" />
-    </div>
-    <img class="acc-img__img" src={image.src} alt={image.alt} width="1000" height="1000" loading="lazy" data-acc-img-pic>
-    <script type="application/json" data-acc-img-data set:html={JSON.stringify({ image, items: items.map(i => i.image ?? null) }).replace(/</g, "\\u003c")} />
+  <div class="acc-img__text">
+    <h2 class="t-h2" id="life-title">{title}</h2>
+    <Accordion items={items} group="life" />
+  </div>
+  <img class="acc-img__img" src={image.src} alt={image.alt} width="1000" height="1000" loading="lazy" data-acc-img-pic>
+  <script type="application/json" data-acc-img-data set:html={JSON.stringify({ image, items: items.map(i => i.image ?? null) }).replace(/</g, "\\u003c")} />
 </Section>
 
 <script>

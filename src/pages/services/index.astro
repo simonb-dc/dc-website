@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Nav from "../../components/Nav.astro";
 import MobileMenu from "../../components/MobileMenu.astro";
 import Header from "../../components/Header.astro";
+import Section from "../../components/Section.astro";
 import ServiceSection from "../../components/ServiceSection.astro";
 import Contact from "../../components/Contact.astro";
 import Footer from "../../components/Footer.astro";
@@ -25,11 +26,9 @@ const team: Person[] = teamData;
       intro="We work across three connected capabilities. Clients might come to us for one, but often end up working with us on all three."
     />
 
-    <section class="page" aria-label="Capabilities">
-      <div class="services wrap" id="services">
-        {services.map(service => <ServiceSection service={service} />)}
-      </div>
-    </section>
+    <Section width="full" rhythm="feature" id="services" aria-label="Capabilities" class="services">
+      {services.map(service => <ServiceSection service={service} />)}
+    </Section>
 
     <Contact team={team} />
   </main>
