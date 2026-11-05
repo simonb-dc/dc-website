@@ -3,6 +3,7 @@ export const pages = [
   { name: "services", path: "/services/" },
   { name: "about-us", path: "/about-us/" },
   { name: "work", path: "/work/" },
+  { name: "work-tax-traders", path: "/work/tax-traders/" },
   { name: "andy-brown", path: "/andy-brown/" },
   { name: "andrew-smith", path: "/andrew-smith/" },
   { name: "katie-tat", path: "/katie-tat/" },

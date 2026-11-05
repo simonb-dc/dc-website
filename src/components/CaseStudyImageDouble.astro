@@ -1,0 +1,15 @@
+---
+/* Figma "Case Study Image / Double": two square images side by side with
+   captions. Stacked on mobile, two columns from 640. */
+import Section from "./Section.astro";
+import CaseStudyImage from "./CaseStudyImage.astro";
+import type { CaptionedImage } from "../data/types";
+
+interface Props {
+  images: [CaptionedImage, CaptionedImage];
+}
+const { images } = Astro.props;
+---
+<Section width="full" rhythm="compact" class="cs-double">
+  {images.map(image => <CaseStudyImage image={image} ratio="square" />)}
+</Section>

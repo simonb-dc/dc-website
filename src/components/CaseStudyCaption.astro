@@ -1,0 +1,15 @@
+---
+/* Caption under a case study image (Figma "Label"): title in the primary
+   colour, text in the secondary colour. Used inside <figure>. */
+interface Props {
+  title?: string;
+  caption?: string;
+}
+const { title, caption } = Astro.props;
+---
+{(title || caption) && (
+  <figcaption class="cs-caption t-small">
+    {title && <span class="cs-caption__title">{title}</span>}
+    {caption && <span class="cs-caption__text">{caption}</span>}
+  </figcaption>
+)}

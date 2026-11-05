@@ -14,9 +14,12 @@ interface Props {
   wide?: boolean;
   /** Load the image straight away (cards at the top of the page) */
   priority?: boolean;
+  /** Heading level of the title: 2 on the Work page, 3 inside Related */
+  headingLevel?: 2 | 3;
   class?: string;
 }
-const { project, wide = false, priority = false, class: className } = Astro.props;
+const { project, wide = false, priority = false, headingLevel = 2, class: className } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3";
 const { title, subtitle, tags, image, href } = project;
 const Tag = href ? "a" : "div";
 ---
@@ -28,7 +31,7 @@ const Tag = href ? "a" : "div";
   >
   <div class="image-text__text">
     <div class="image-text__head">
-      <h2 class="image-text__title t-large-body"><span class="image-text__name">{title}</span></h2>
+      <Heading class="image-text__title t-large-body"><span class="image-text__name">{title}</span></Heading>
       <p class="image-text__subtitle t-large-body-sub">{subtitle}</p>
     </div>
     <ul class="tags t-small">

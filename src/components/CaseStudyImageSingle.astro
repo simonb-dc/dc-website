@@ -1,0 +1,21 @@
+---
+/* Figma "Case Study Image / Single": one 16:9 image with a caption.
+   `inset` narrows it: the large content width on desktop (Figma 1088) and the
+   small content width on tablet (Figma 496), the nearest smaller tokens.
+   No inset on mobile, as in Figma. */
+import Section from "./Section.astro";
+import CaseStudyImage from "./CaseStudyImage.astro";
+import type { CaptionedImage } from "../data/types";
+
+interface Props {
+  image: CaptionedImage;
+  inset?: boolean;
+  priority?: boolean;
+}
+const { image, inset = false, priority = false } = Astro.props;
+---
+<Section width={inset ? "large" : "full"} rhythm="feature">
+  <div class:list={["cs-single", { "cs-single--inset": inset }]}>
+    <CaseStudyImage image={image} ratio="wide" priority={priority} />
+  </div>
+</Section>

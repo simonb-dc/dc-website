@@ -1,20 +1,34 @@
 ---
 /* Figma "Text Lockup": eyebrow and heading block for section introductions.
    Variants: text size Mega/H1, centred/left. The first line is primary
-   colour, any further lines secondary. */
+   colour, any further lines secondary. Optional tags (pills) sit below the
+   lines, as on a case study page; with tags the lines sit together with no
+   gap and the block uses --space-sm between lines and tags.
+   `width` is the Section width; `level` lets a page title be an h1. */
 import Section from "./Section.astro";
+import type { SectionWidth } from "./Section.astro";
 
 interface Props {
-  eyebrow: string;
+  eyebrow?: string;
   lines: string[];
+  tags?: string[];
   size?: "mega" | "h1";
   align?: "center" | "left";
+  width?: SectionWidth;
+  level?: "h1" | "h2";
 }
-const { eyebrow, lines, size = "mega", align = "center" } = Astro.props;
+const { eyebrow, lines, tags, size = "mega", align = "center", width = "medium", level = "h2" } = Astro.props;
+const Heading = level;
+const hasTags = !!tags?.length;
 ---
-<Section width="medium" rhythm="statement" class:list={["lockup", { "lockup--left": align === "left" }]}>
-  <p class="lockup__eyebrow t-h4">{eyebrow}</p>
-  <h2 class:list={["lockup__lines", `t-${size}`]}>
+<Section width={width} rhythm="statement" class:list={["lockup", { "lockup--left": align === "left", "lockup--tagged": hasTags }]}>
+  {eyebrow && <p class="lockup__eyebrow t-h4">{eyebrow}</p>}
+  <Heading class:list={["lockup__lines", `t-${size}`]}>
     {lines.map((line, i) => <span class:list={["lockup__line", { "lockup__line--sub": i > 0 }]}>{line}</span>)}
-  </h2>
+  </Heading>
+  {hasTags && (
+    <ul class="tags t-small lockup__tags">
+      {tags!.map(tag => <li>{tag}</li>)}
+    </ul>
+  )}
 </Section>

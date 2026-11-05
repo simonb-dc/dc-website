@@ -1,0 +1,21 @@
+---
+/* One image with its caption, shared by Case Study Image / Single and / Double. */
+import type { CaptionedImage } from "../data/types";
+import CaseStudyCaption from "./CaseStudyCaption.astro";
+
+interface Props {
+  image: CaptionedImage;
+  /** 16:9 (Single) or 1:1 (Double) */
+  ratio: "wide" | "square";
+  priority?: boolean;
+}
+const { image, ratio, priority = false } = Astro.props;
+---
+<figure class="cs-figure">
+  <img
+    class:list={["cs-figure__img", `cs-figure__img--${ratio}`]}
+    src={image.src} alt={image.alt} width={image.width} height={image.height}
+    loading={priority ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined}
+  >
+  <CaseStudyCaption title={image.title} caption={image.caption} />
+</figure>
