@@ -162,8 +162,9 @@ Values are Desktop / Tablet / Mobile.
   at 375, 640, 1280 and 1920px.
 - Screenshot test (`tests/visual.spec.ts`): every page at 375, 640, 1280 and 1920px compared with the
   approved screenshots in `tests/visual.spec.ts-snapshots/`. When a visual change is intended, add the
-  `update screenshots` label to the pull request: a workflow re-takes the screenshots and commits them
-  to the branch, so the new images show up in the pull request for review. Merging approves them.
+  `update screenshots` label to the pull request: a workflow re-takes the screenshots, commits them
+  to the branch so the new images show up in the pull request for review, and re-runs the Checks.
+  Merging approves them.
 - New pages must be added to `tests/pages.ts` so both tests cover them.
 
 ## Images

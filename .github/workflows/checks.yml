@@ -6,6 +6,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Started by the "Update screenshots" workflow after it commits new
+  # screenshots, because a workflow's own push doesn't trigger other workflows.
+  workflow_dispatch:
 
 concurrency:
   group: checks-${{ github.ref }}

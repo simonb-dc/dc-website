@@ -2,9 +2,9 @@
 # request. This re-takes every page screenshot in the same container the
 # Checks workflow uses, commits any that changed to the pull request's
 # branch, and removes the label. Review the new images in the pull request's
-# "Files changed" tab; merging approves them. Then re-run the Checks (push
-# any commit, or use "Re-run jobs"), because commits made by a workflow do
-# not start other workflows.
+# "Files changed" tab; merging approves them. A workflow's own commit does not
+# start other workflows, so this one then starts the Checks workflow on the
+# branch itself.
 name: Update screenshots
 
 on:
@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 jobs:
   update:
@@ -31,6 +32,7 @@ jobs:
         env:
           CI: "true"
       - name: Commit the new screenshots
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -40,7 +42,16 @@ jobs:
           else
             git commit -m "Update approved screenshots"
             git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Re-run the Checks on the new commit
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS --fail -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/checks.yml/dispatches" \
+            -d '{"ref":"${{ github.event.pull_request.head.ref }}"}'
       - name: Remove the label
         if: always()
         env:
