@@ -1,6 +1,6 @@
 ---
-/* Figma "Quote": pull quote with attribution (name, then role in the
-   secondary colour). Feature rhythm, medium width. */
+/* Figma "Quote": pull quote with attribution (name in Body Subheader, then
+   role in Body, secondary colour). Feature rhythm, medium width. */
 import Section from "./Section.astro";
 
 interface Props {
@@ -13,8 +13,8 @@ const { text, name, role } = Astro.props;
 <Section width="medium" rhythm="feature">
   <figure class="quote">
     <blockquote class="quote__text t-h2"><p>{text}</p></blockquote>
-    <figcaption class="quote__by t-body-sub">
-      <span class="quote__name">{name}, </span><span class="quote__role">{role}</span>
+    <figcaption class="quote__by">
+      <span class="quote__name t-body-sub">{name}, </span><span class="quote__role t-body">{role}</span>
     </figcaption>
   </figure>
 </Section>

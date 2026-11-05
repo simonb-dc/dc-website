@@ -411,6 +411,12 @@ legend{padding:0;margin-bottom:16px}
 .cs-caption{display:flex;flex-direction:column;gap:var(--space-5xs)}
 .cs-caption__text{color:var(--color-text-secondary)}
 
+/* Case Study Image / Single, inset: the small content width on tablet only
+   (desktop is capped by the Section's large width; mobile has no inset) */
+@media (min-width:640px) and (max-width:1279px){
+  .cs-single--inset{width:100%;max-width:var(--layout-content-width-sm);margin-inline:auto}
+}
+
 /* Case Study Image / Double: stacked on mobile (--space-xl apart, Figma 48),
    side by side from 640 (--space-xs) */
 .cs-double{gap:var(--space-xl)}
