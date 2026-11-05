@@ -1,0 +1,40 @@
+---
+/* Figma "Section" (DC Design System library): the wrapper every page block sits in.
+   A page is a vertical stack of Sections with no gap between them.
+
+   - The section always fills the page; its side padding is the screen margin.
+   - `width` caps the content and centres it:
+       full   = --layout-max-width          (1512)
+       large  = --layout-content-width-lg   (1000 / 740 / 740)
+       medium = --layout-content-width-md   (800 / 590 / 590)
+       small  = --layout-content-width-sm   (600 / 440 / 440)
+   - `rhythm` sets equal top and bottom padding:
+       compact   = --space-md   (48 / 32 / 24)
+       standard  = --space-lg   (64 / 48 / 32)
+       feature   = --space-xl   (96 / 64 / 48)
+       statement = --space-2xl  (128 / 96 / 64)
+   - The last section in <main> (the one directly above the Footer) has no
+     bottom padding; the Footer's own top padding provides the space.
+   - Inside, the content is a column with --space-md between children
+     (the "section title and its content" gap).
+
+   Values above are Desktop / Tablet / Mobile. Rules: Figma library
+   Cqgnv95u1nRFuvZmxSLy0S, page "Layout rules". */
+import type { HTMLAttributes } from "astro/types";
+
+export type SectionWidth = "full" | "large" | "medium" | "small";
+export type SectionRhythm = "compact" | "standard" | "feature" | "statement";
+
+interface Props extends Omit<HTMLAttributes<"section">, "class"> {
+  width?: SectionWidth;
+  rhythm?: SectionRhythm;
+  /** Extra classes for the content box (the element that holds the slot) */
+  class?: string;
+}
+const { width = "full", rhythm = "standard", class: className, ...attrs } = Astro.props;
+---
+<section class={`section section--${rhythm}`} data-section data-width={width} data-rhythm={rhythm} {...attrs}>
+  <div class:list={["section__content", `section__content--${width}`, className]}>
+    <slot />
+  </div>
+</section>

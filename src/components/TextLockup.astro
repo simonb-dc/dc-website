@@ -2,6 +2,8 @@
 /* Figma "Text Lockup": eyebrow and heading block for section introductions.
    Variants: text size Mega/H1, centred/left. The first line is primary
    colour, any further lines secondary. */
+import Section from "./Section.astro";
+
 interface Props {
   eyebrow: string;
   lines: string[];
@@ -10,11 +12,9 @@ interface Props {
 }
 const { eyebrow, lines, size = "mega", align = "center" } = Astro.props;
 ---
-<section class="page">
-  <div class:list={["lockup wrap", { "lockup--left": align === "left" }]}>
-    <p class="lockup__eyebrow t-h4">{eyebrow}</p>
-    <h2 class:list={["lockup__lines", `t-${size}`]}>
-      {lines.map((line, i) => <span class:list={["lockup__line", { "lockup__line--sub": i > 0 }]}>{line}</span>)}
-    </h2>
-  </div>
-</section>
+<Section width="medium" rhythm="statement" class:list={["lockup", { "lockup--left": align === "left" }]}>
+  <p class="lockup__eyebrow t-h4">{eyebrow}</p>
+  <h2 class:list={["lockup__lines", `t-${size}`]}>
+    {lines.map((line, i) => <span class:list={["lockup__line", { "lockup__line--sub": i > 0 }]}>{line}</span>)}
+  </h2>
+</Section>

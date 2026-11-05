@@ -1,0 +1,98 @@
+import { test, expect } from "@playwright/test";
+import { pages, widths, type Frame } from "./pages";
+import { settle } from "./helpers";
+
+/* The Layout rules page in the DC Design System Figma library
+   (Cqgnv95u1nRFuvZmxSLy0S), as numbers. These are written out here on
+   purpose rather than read from tokens.css, so a token that drifts from the
+   rules is caught too. */
+const margin: Record<Frame, number> = { desktop: 32, tablet: 24, mobile: 20 };
+const maxWidth: Record<string, Record<Frame, number>> = {
+  full: { desktop: 1512, tablet: 1512, mobile: 1512 },
+  large: { desktop: 1000, tablet: 740, mobile: 740 },
+  medium: { desktop: 800, tablet: 590, mobile: 590 },
+  small: { desktop: 600, tablet: 440, mobile: 440 },
+};
+const padding: Record<string, Record<Frame, number>> = {
+  compact: { desktop: 48, tablet: 32, mobile: 24 },
+  standard: { desktop: 64, tablet: 48, mobile: 32 },
+  feature: { desktop: 96, tablet: 64, mobile: 48 },
+  statement: { desktop: 128, tablet: 96, mobile: 64 },
+};
+const footerTop = padding.feature;
+
+for (const { name, path } of pages) {
+  for (const { width, frame } of widths) {
+    test(`${name} at ${width}px: sections follow the layout rules`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      await settle(page);
+
+      const m = await page.evaluate(() => {
+        const px = (v: string) => parseFloat(v) || 0;
+        const main = document.querySelector("main")!;
+        const children = [...main.children].filter(el => el.tagName !== "SCRIPT");
+        const footer = document.querySelector("footer")!;
+        return {
+          pageWidth: document.documentElement.clientWidth,
+          scrollWidth: document.documentElement.scrollWidth,
+          footerTop: px(getComputedStyle(footer).paddingTop),
+          mainBottom: main.getBoundingClientRect().bottom,
+          footerStart: footer.getBoundingClientRect().top,
+          nonSections: children.filter(el => !el.hasAttribute("data-section")).map(el => el.outerHTML.slice(0, 80)),
+          sections: children.filter(el => el.hasAttribute("data-section")).map(el => {
+            const s = getComputedStyle(el);
+            const r = el.getBoundingClientRect();
+            const content = el.querySelector(":scope > .section__content")!;
+            const c = content.getBoundingClientRect();
+            return {
+              label: el.id || el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") || el.className,
+              width: el.getAttribute("data-width")!,
+              rhythm: el.getAttribute("data-rhythm")!,
+              left: r.left, right: r.right, top: r.top, bottom: r.bottom,
+              padTop: px(s.paddingTop), padBottom: px(s.paddingBottom),
+              padLeft: px(s.paddingLeft), padRight: px(s.paddingRight),
+              contentLeft: c.left, contentRight: c.right, contentWidth: c.width,
+              scrollWidth: el.scrollWidth, clientWidth: el.clientWidth,
+            };
+          }),
+        };
+      });
+
+      expect(m.scrollWidth, "page scrolls sideways").toBeLessThanOrEqual(m.pageWidth);
+      expect(m.nonSections, "everything in <main> sits in a Section").toEqual([]);
+      expect(m.sections.length, "page has sections").toBeGreaterThan(0);
+      expect.soft(m.footerTop, "Footer top padding is Spacing/xl").toBe(footerTop[frame]);
+      expect.soft(Math.round(m.footerStart - m.mainBottom), "no gap between the last section and the Footer").toBe(0);
+
+      m.sections.forEach((s, i) => {
+        const at = `${s.label} (${s.width}, ${s.rhythm})`;
+        const last = i === m.sections.length - 1;
+        expect.soft(maxWidth[s.width], `${at}: known width`).toBeDefined();
+        expect.soft(padding[s.rhythm], `${at}: known rhythm`).toBeDefined();
+        if (!maxWidth[s.width] || !padding[s.rhythm]) return;
+
+        // The section fills the page and its side padding is the screen margin
+        expect.soft(Math.round(s.left), `${at}: starts at the page edge`).toBe(0);
+        expect.soft(Math.round(s.right), `${at}: ends at the page edge`).toBe(m.pageWidth);
+        expect.soft(s.padLeft, `${at}: left margin`).toBe(margin[frame]);
+        expect.soft(s.padRight, `${at}: right margin`).toBe(margin[frame]);
+
+        // Width caps the content, and the content is centred
+        const expected = Math.min(maxWidth[s.width][frame], m.pageWidth - 2 * margin[frame]);
+        expect.soft(Math.abs(s.contentWidth - expected), `${at}: content width ${s.contentWidth} should be ${expected}`).toBeLessThan(1);
+        const gapLeft = s.contentLeft - s.left;
+        const gapRight = s.right - s.contentRight;
+        expect.soft(Math.abs(gapLeft - gapRight), `${at}: content centred (${gapLeft} left, ${gapRight} right)`).toBeLessThan(1);
+        expect.soft(s.scrollWidth, `${at}: nothing overflows the section`).toBeLessThanOrEqual(s.clientWidth);
+
+        // Rhythm: equal top and bottom padding, none at the bottom above the Footer
+        expect.soft(s.padTop, `${at}: top padding`).toBe(padding[s.rhythm][frame]);
+        expect.soft(s.padBottom, `${at}: bottom padding`).toBe(last ? 0 : padding[s.rhythm][frame]);
+
+        // Sections stack with no gap between them
+        if (!last) expect.soft(Math.round(m.sections[i + 1].top - s.bottom), `${at}: no gap to the next section`).toBe(0);
+      });
+    });
+  }
+}

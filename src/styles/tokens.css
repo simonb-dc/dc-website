@@ -99,7 +99,7 @@
   --c-button-services-spacing-vertical: var(--base-1);
   --c-button-services-spacing-horizontal: var(--base-3);
   --c-button-services-type: 12px;
-  --c-contact-avatar-size: var(--base-32);
+  --c-contact-avatar-size: var(--base-24);
   --c-contact-card-size: var(--base-72);
   --c-contact-form: 1080px;
   --c-contact-magic-spacer: 0; /* Boolean in Figma (true/false); written as 1/0 */
@@ -152,6 +152,7 @@
     --c-button-services-spacing-vertical: var(--base-2);
     --c-button-services-spacing-horizontal: var(--base-4);
     --c-button-services-type: 16px;
+    --c-contact-avatar-size: var(--base-40);
     --c-contact-card-size: var(--base-96);
     --c-contact-form: 960px;
     --c-contact-magic-spacer: 1;
