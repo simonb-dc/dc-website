@@ -1,0 +1,18 @@
+---
+/* Figma "Contact": the enquiry form and "Who you'll hear from", in one
+   Feature section. Used at the bottom of a page, directly above the Footer,
+   so (like every last section) it has no bottom padding. */
+import Section from "./Section.astro";
+import ContactForm from "./ContactForm.astro";
+import TeamSelector from "./TeamSelector.astro";
+import type { Person } from "../data/types";
+
+interface Props {
+  team: Person[];
+}
+const { team } = Astro.props;
+---
+<Section width="full" rhythm="feature" id="contact" aria-label="Contact" class="contact">
+  <ContactForm />
+  <TeamSelector team={team} />
+</Section>

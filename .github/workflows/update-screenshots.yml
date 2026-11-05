@@ -1,0 +1,50 @@
+# Approving a visual change: add the label "update screenshots" to a pull
+# request. This re-takes every page screenshot in the same container the
+# Checks workflow uses, commits any that changed to the pull request's
+# branch, and removes the label. Review the new images in the pull request's
+# "Files changed" tab; merging approves them. Then re-run the Checks (push
+# any commit, or use "Re-run jobs"), because commits made by a workflow do
+# not start other workflows.
+name: Update screenshots
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    if: github.event.label.name == 'update screenshots' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright test tests/visual.spec.ts --update-snapshots=changed
+        env:
+          CI: "true"
+      - name: Commit the new screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/visual.spec.ts-snapshots
+          if git diff --cached --quiet; then
+            echo "Screenshots already match."
+          else
+            git commit -m "Update approved screenshots"
+            git push
+          fi
+      - name: Remove the label
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -X DELETE -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/update%20screenshots" || true

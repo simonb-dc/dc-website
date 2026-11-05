@@ -9,13 +9,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "playwright test",
+    "test:update-screenshots": "playwright test tests/visual.spec.ts --update-snapshots=changed"
   },
   "dependencies": {
     "astro": "7.4.2"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.63.0",
     "typescript": "6.0.3"
   }
 }

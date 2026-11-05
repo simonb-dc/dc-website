@@ -10,8 +10,7 @@ import TextColumn from "../../components/TextColumn.astro";
 import StaffGrid from "../../components/StaffGrid.astro";
 import WiderTeam from "../../components/WiderTeam.astro";
 import AccordionImage from "../../components/AccordionImage.astro";
-import ContactForm from "../../components/ContactForm.astro";
-import TeamSelector from "../../components/TeamSelector.astro";
+import Contact from "../../components/Contact.astro";
 import Footer from "../../components/Footer.astro";
 import type { AboutContent, Leader, Person, TeamMember } from "../../data/types";
 import aboutData from "../../data/about.json";
@@ -42,12 +41,7 @@ const [col1, col2, col3] = about.columns;
     <WiderTeam title={about.widerTeamTitle} people={widerTeam} placeholderBio={about.placeholderBio} />
     <AccordionImage {...about.life} />
 
-    <section class="page" id="contact">
-      <div class="contact wrap">
-        <ContactForm />
-        <TeamSelector team={team} />
-      </div>
-    </section>
+    <Contact team={team} />
   </main>
 
   <Footer />

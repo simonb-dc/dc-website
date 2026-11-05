@@ -21,7 +21,7 @@ speed and accessibility matter as much as working code.
 ## Current state
 A static Astro site (no UI framework; behaviour is plain JavaScript in `<script>` tags
 inside the components). Astro builds every page to plain HTML at build time, and Vercel
-deploys the `dist/` folder. Only the Services page exists (`/services/`).
+deploys the `dist/` folder. Two pages exist: Services (`/services/`) and About us (`/about-us/`).
 Content lives in JSON files shaped for a headless CMS; the CMS itself has not been chosen
 or added yet. Do not add one unless asked.
 
@@ -31,6 +31,8 @@ or added yet. Do not add one unless asked.
 - `npm run build` — build the site into `dist/`. Vercel runs this (see `vercel.json`).
 - `npm run preview` — serve the built `dist/` folder locally.
 - `npm run check` — type-check the components and data.
+- `npm run test` — layout and screenshot tests against the built site (run `npm run build` first).
+  Screenshots are only compared in CI, because fonts render differently on each machine.
 - Dependency versions are pinned exactly (`.npmrc` has `save-exact=true`). Keep them pinned.
 
 ## Files
@@ -43,6 +45,7 @@ or added yet. Do not add one unless asked.
 - `src/pages/services/index.astro` — the Services page. Puts the components together and passes in the data.
 - `src/pages/index.astro` — the root URL; redirects to `/services/` until there is a home page.
 - `src/components/` — one file per part of the page, each with its own behaviour script where needed:
+  - `Section.astro` — the wrapper every page block sits in (width and rhythm). See Layout rules.
   - `Nav.astro` — top bar with logo, links and the mobile "Menu" button.
   - `MobileMenu.astro` — full-screen mobile menu (open, close, Escape, focus return).
   - `Header.astro` — "What we do" title, studio photo and intro.
@@ -53,6 +56,8 @@ or added yet. Do not add one unless asked.
   - `Footer.astro` — footer links, acknowledgement and the light/dark theme switch.
   - `Logo.astro` — the Dave Clark wordmark SVG, used by Nav, MobileMenu and Footer.
 - `public/` — copied to the site unchanged: `assets/img/` (images, WebP) and `robots.txt`.
+- `tests/` — Playwright layout and screenshot tests (see Layout rules → Automatic checks). `npm run test`.
+- `.github/workflows/` — the pull request checks and the screenshot-update workflow.
 - `astro.config.mjs` — Astro settings (static output).
 - `vercel.json` — tells Vercel to build with Astro and serve `dist/`.
 
@@ -66,6 +71,100 @@ or added yet. Do not add one unless asked.
 - Text styles: use the `.t-*` classes in `src/styles/site.css`, which mirror the Figma text styles.
 - Dark mode is the default for now (see Open decisions). Light mode must keep working.
 - Maximum content width 1512px.
+
+## Layout rules
+Source of truth: the **Layout rules** page in the DC Design System Figma library
+(`Cqgnv95u1nRFuvZmxSLy0S`) and its **Section** component. This is a summary; if the two
+disagree, the Figma page wins. Read it with the Figma connector before changing layout.
+Values are Desktop / Tablet / Mobile.
+
+**Page structure**
+- Three frames: Desktop (1280 and up, 12 columns, gutter 24, side margin 32),
+  Tablet (640 to 1279, 12 columns, gutter 20, margin 24), Mobile (320 to 639, 1 column, gutter 16, margin 20).
+  Margins and gutters are `--screen-margin` and `--screen-gutter`.
+- Order: Nav → Sections → Contact (where used) → Footer. Mobile Menu overlay below 640.
+- A page is a vertical stack of full-width Sections, centred, with no gap between them.
+  Space between sections comes only from each section's own padding.
+- Content never exceeds `--layout-max-width` (1512) and is always centred.
+
+**Section** (`src/components/Section.astro`, mirrors the Figma component)
+- Every block on a page sits in a `<Section width rhythm>`. The section fills the page;
+  `width` caps the content and centres it:
+
+  | width  | token                        | value            | use for |
+  |--------|------------------------------|------------------|---------|
+  | full   | `--layout-max-width`         | 1512             | grids, lists, full-width media, most sections |
+  | large  | `--layout-content-width-lg`  | 1000 / 740 / 740 | feature media, image pairs, Life at Dave Clark |
+  | medium | `--layout-content-width-md`  | 800 / 590 / 590  | long-form text, intros, profiles |
+  | small  | `--layout-content-width-sm`  | 600 / 440 / 440  | headlines and short statements |
+
+- `rhythm` sets equal top and bottom padding:
+
+  | rhythm    | token         | value          | use for |
+  |-----------|---------------|----------------|---------|
+  | compact   | `--space-md`  | 48 / 32 / 24   | tight pairs (Case Study Image / Double) |
+  | standard  | `--space-lg`  | 64 / 48 / 32   | most content blocks: Header, Facts, About, Grid 1x2/1x3, Accordion + Image |
+  | feature   | `--space-xl`  | 96 / 64 / 48   | major blocks: Hero, Staff Grid, Image Grid, single case study images, Contact, Footer |
+  | statement | `--space-2xl` | 128 / 96 / 64  | Text Lockup statements |
+
+- Exception: the section directly above the Footer has **no bottom padding**. The Footer's
+  own top padding (`--space-xl`) gives the space, so the gap to the footer line is the same on every page.
+  `Section.astro` does this automatically for the last section in `<main>`.
+
+**Spacing inside a section**
+- Section title and its content: `--space-md` (48 / 32 / 24). This is the Section's built-in gap.
+- Large blocks inside a section (hero text and image, columns): `--space-lg` (64 / 48 / 32).
+- Text and its supporting text: `--space-xs` (24 / 16 / 12) or `--space-sm` (32 / 24 / 16).
+- Tags and small items: `--space-4xs` (8).
+
+**Responsive grids** (same order at every breakpoint; columns drop as the screen narrows)
+
+| pattern       | desktop | tablet | mobile | components |
+|---------------|---------|--------|--------|------------|
+| Card grid     | 4 | 3 | 2 | Staff Grid, Image Grid |
+| Location grid | 3 | 2 | 1 | Offices |
+| Text columns  | 3 | 3 | 1 | Grid 1x3 (columns wrap below 192) |
+| Two-up        | 2 | 2 | 1 | Grid 1x2, Contact form fields |
+| List          | 2 | 1 | 1 | Wider Team (column min 448) |
+
+**Text styles by role** (always a `.t-*` class; never set size, line height or letter spacing by hand)
+- Display: Giga, Mega — service names, home headline, statements, mobile menu links.
+- Page title: H1 — Header title, Contact title.
+- Section title: H2 — Leadership, Our studios, Life at Dave Clark, Quote.
+- Lead / subtitle: H3 — hero intro, office subtitle, profile name.
+- Eyebrow and intro line: H4 — Header eyebrow and intro, Text Lockup eyebrow, accordion titles.
+- Card text: Large Body, Large Body Subheader — card titles and details in grids.
+- Body: Body — paragraphs, nav, buttons, labels, fact descriptions.
+- List rows: Body Subheader — Wider Team rows, quote attribution.
+- Small print: Small Body — tags, captions, footer legal, bios.
+- Numbers: Facts — statistics.
+
+**Shape and colour**
+- Images, cards, form fields: `--layout-corner-radius` (10 / 6 / 4).
+- Pills and round buttons: fully rounded (999). Pill button padding `--base-3` top and bottom, `--base-4` sides.
+- Page background `--color-surface-page`; headings and key text `--color-text-primary`;
+  supporting text `--color-text-secondary` (never opacity on text: it fails contrast);
+  dividers and field borders `--color-border-default`; image placeholders `--color-surface-subtle`.
+
+**Always / never**
+- Always link every colour, spacing, size and radius to a token. If one is missing, it is added to the
+  Figma library first, then `tokens.css` is regenerated; never invent one in code.
+- Always build pages from `Section` and existing components.
+- Always build and check all three breakpoints.
+- Always use a text style.
+- Never use opacity to make text lighter; use `--color-text-secondary`.
+- Never copy Figma Sites workarounds (variant-per-slide carousels, 60 accordion variables, padding used to position things).
+- Code follows the Figma file: `tokens.css` and `Section.astro` mirror these rules.
+
+**Automatic checks** (`.github/workflows/checks.yml`, run on every pull request; the pull request fails if any fails)
+- Build and type check (`npm run build`, `npm run check`).
+- Layout test (`tests/layout.spec.ts`): every section's width, centring and padding follow the tables above,
+  at 375, 640, 1280 and 1920px.
+- Screenshot test (`tests/visual.spec.ts`): every page at 375, 640, 1280 and 1920px compared with the
+  approved screenshots in `tests/visual.spec.ts-snapshots/`. When a visual change is intended, add the
+  `update screenshots` label to the pull request: a workflow re-takes the screenshots and commits them
+  to the branch, so the new images show up in the pull request for review. Merging approves them.
+- New pages must be added to `tests/pages.ts` so both tests cover them.
 
 ## Images
 - WebP, resized for their largest display size at 2x. Carousel images 1000px wide, header 2000px wide, portraits 400px.

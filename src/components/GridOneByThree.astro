@@ -1,11 +1,10 @@
 ---
 /* Figma "Grid 1x3": three columns that wrap to one column on smaller screens.
    Pass the three columns as the named slots column-1, column-2 and column-3. */
+import Section from "./Section.astro";
 ---
-<section class="page">
-  <div class="grid-1x3 wrap">
+<Section width="full" rhythm="standard" class="grid-1x3">
     <div class="grid-1x3__col"><slot name="column-1" /></div>
     <div class="grid-1x3__col"><slot name="column-2" /></div>
     <div class="grid-1x3__col"><slot name="column-3" /></div>
-  </div>
-</section>
+</Section>

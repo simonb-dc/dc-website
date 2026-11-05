@@ -2,6 +2,7 @@
 /* Figma "Staff Grid": leadership grid of portraits. One variant per breakpoint
    (4 columns desktop, 3 tablet, 2 mobile). In Figma each person links to a
    profile page; those pages don't exist yet, so there are no links for now. */
+import Section from "./Section.astro";
 import type { Leader } from "../data/types";
 
 interface Props {
@@ -10,8 +11,7 @@ interface Props {
 }
 const { title, people } = Astro.props;
 ---
-<section class="page" id="leadership" aria-labelledby="leadership-title">
-  <div class="staff wrap">
+<Section width="full" rhythm="feature" id="leadership" aria-labelledby="leadership-title" class="staff">
     <h2 class="t-h2" id="leadership-title">{title}</h2>
     <ul class="staff__grid">
       {people.map(p => (
@@ -26,5 +26,4 @@ const { title, people } = Astro.props;
         </li>
       ))}
     </ul>
-  </div>
-</section>
+</Section>

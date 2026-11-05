@@ -1,5 +1,6 @@
 ---
 /* Figma "Facts": three key numbers (Facts style) with labels and supporting text. */
+import Section from "./Section.astro";
 import type { Fact } from "../data/types";
 
 interface Props {
@@ -7,8 +8,8 @@ interface Props {
 }
 const { facts } = Astro.props;
 ---
-<section class="page" aria-label="Dave Clark in numbers">
-  <dl class="facts wrap">
+<Section width="full" rhythm="standard" aria-label="Dave Clark in numbers">
+  <dl class="facts">
     {facts.map(f => (
       <div class="fact">
         <dt class="fact__value t-facts">{f.value}</dt>
@@ -19,4 +20,4 @@ const { facts } = Astro.props;
       </div>
     ))}
   </dl>
-</section>
+</Section>

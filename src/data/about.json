@@ -31,7 +31,7 @@
       "value": "25",
       "label": "Years in business",
       "text": "Long enough to know what really matters. Curious enough to keep evolving with the times.",
-      "link": { "label": "About us →", "href": "#top" }
+      "link": { "label": "About us →", "href": "/about-us/" }
     }
   ],
   "columns": [

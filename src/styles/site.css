@@ -48,6 +48,25 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .page{padding-inline:var(--screen-margin)}
 .wrap{max-width:var(--layout-max-width);margin-inline:auto;width:100%}
 
+/* ============================================================
+   SECTION — Section.astro, mirroring the Figma Section component.
+   Fills the page; side padding is the screen margin. Width caps and
+   centres the content; rhythm is equal top and bottom padding.
+   See CLAUDE.md → Layout rules.
+   ============================================================ */
+.section{padding:var(--section-rhythm) var(--screen-margin)}
+.section--compact{--section-rhythm:var(--space-md)}
+.section--standard{--section-rhythm:var(--space-lg)}
+.section--feature{--section-rhythm:var(--space-xl)}
+.section--statement{--section-rhythm:var(--space-2xl)}
+/* The section directly above the Footer has no bottom padding */
+main > .section:last-child{padding-bottom:0}
+.section__content{width:100%;margin-inline:auto;display:flex;flex-direction:column;gap:var(--space-md)}
+.section__content--full{max-width:var(--layout-max-width)}
+.section__content--large{max-width:var(--layout-content-width-lg)}
+.section__content--medium{max-width:var(--layout-content-width-md)}
+.section__content--small{max-width:var(--layout-content-width-sm)}
+
 /* Link with the hover underline from the Link component */
 .link{position:relative;display:inline-block;padding-top:var(--space-6xs)}
 .link::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;
