@@ -1,5 +1,7 @@
 ---
-/* Figma "Facts": three key numbers (Facts style) with labels and supporting text. */
+/* Figma "Facts": three key numbers (Facts style) with labels and supporting text.
+   A fact's link is left out on the page it points to, so a page never links to
+   itself (for example "About us →" on the About page). */
 import Section from "./Section.astro";
 import type { Fact } from "../data/types";
 
@@ -7,6 +9,8 @@ interface Props {
   facts: Fact[];
 }
 const { facts } = Astro.props;
+const withSlash = (path: string) => (path.endsWith("/") ? path : `${path}/`);
+const isThisPage = (href: string) => withSlash(href) === withSlash(Astro.url.pathname);
 ---
 <Section width="full" rhythm="standard" aria-label="Dave Clark in numbers">
   <dl class="facts">
@@ -15,7 +19,7 @@ const { facts } = Astro.props;
         <dt class="fact__value t-facts">{f.value}</dt>
         <dd class="fact__text t-body">
           <span class="fact__label">{f.label}</span>
-          <span class="fact__body">{f.text}{f.link && <> <a href={f.link.href}>{f.link.label}</a></>}</span>
+          <span class="fact__body">{f.text}{f.link && !isThisPage(f.link.href) && <> <a href={f.link.href}>{f.link.label}</a></>}</span>
         </dd>
       </div>
     ))}
