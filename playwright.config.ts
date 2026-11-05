@@ -12,7 +12,11 @@ export default defineConfig({
   // approved images are always taken in CI's Playwright container.
   snapshotPathTemplate: "{testDir}/{testFilePath}-snapshots/{arg}{ext}",
   expect: {
-    toHaveScreenshot: { maxDiffPixelRatio: 0.001, animations: "disabled", caret: "hide" },
+    // Screenshots are always taken in the same container, so rendering is
+    // repeatable and the limit can be tight: 100 pixels is far smaller than a
+    // removed word, but absorbs the odd anti-aliased edge. (A percentage of a
+    // full page would be thousands of pixels and let small changes through.)
+    toHaveScreenshot: { maxDiffPixels: 100, animations: "disabled", caret: "hide" },
   },
   use: {
     ...devices["Desktop Chrome"],
