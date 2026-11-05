@@ -26,7 +26,7 @@ const { name, role, bio, linkedin, profileImage, supportingImage } = person;
   <div class="profile__text">
     <div class="profile__bio t-body">
       {bio.map(paragraph => <p class="profile__para">{paragraph}</p>)}
-      {linkedin && <a class="link t-body profile__linkedin" href={linkedin} aria-label={`${name} on LinkedIn`}>Linkedin</a>}
+      {linkedin && <a class="link t-body profile__linkedin" href={linkedin} aria-label={`${name} on LinkedIn`}>LinkedIn</a>}
     </div>
   </div>
 </Section>
