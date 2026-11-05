@@ -1,4 +1,9 @@
 ---
+/* Inter (stand-in for Matter, which needs a web licence) is served from this
+   site, not Google Fonts, so every visitor and every test run gets the same
+   font file. Only the weights the site uses: 400 and 500. */
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
 import "../styles/tokens.css";
 import "../styles/site.css";
 
@@ -17,10 +22,6 @@ const { title, description } = Astro.props;
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content={description}>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Stand-in for Matter, which needs a web licence before it can be self-hosted -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 <slot />
