@@ -33,8 +33,8 @@ Not yet decided by Simon. Do not settle these in code.
 
 ## Before launch
 
-- [ ] Remove `<meta name="robots" content="noindex, nofollow">` from every page (currently `src/layouts/BaseLayout.astro` and `src/pages/index.astro`).
-- [ ] Replace `public/robots.txt` with one that allows crawling and points to the sitemap.
+- [ ] Remove `<meta name="robots" content="noindex, nofollow">` from every page (currently `src/layouts/BaseLayout.astro` and `src/pages/index.astro`). It stops the preview site appearing in search results, so it must stay until launch.
+- [ ] Replace `public/robots.txt` with one that allows crawling and points to the sitemap. It also stops the preview site appearing in search results, so it must stay until launch.
 - [ ] Connect the contact form to a form service.
 - [ ] Move GitHub and Vercel to Dave Clark accounts, on paid plans or Cloudflare.
 - [ ] Domain, analytics, cookie consent, and redirects from the old site's URLs.
