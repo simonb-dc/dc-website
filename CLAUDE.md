@@ -204,27 +204,8 @@ To keep costs down, work is split between the main session and three helpers in 
 - Before opening a pull request, have `reviewer` check the work, run `npm run build` and `npm run check`, then check the page at 1280, 640 and 375px wide, and that there are no console errors.
 - Things that were workarounds in Figma Sites (60 accordion variables, variant-per-slide carousels,
   query-string anchor scripts) must not be copied into code. Use the simple native approach instead.
-  For carousels specifically, see Open decisions.
-
-## Open decisions
-Not yet decided by Simon. Do not settle these in code; ask first.
-- **Theme switch and default theme.** A light/dark switch will go in the top nav.
-  The default theme is undecided, so keep dark as the default for now.
-- **Carousel implementation.** How carousels should work is undecided. Do not copy the
-  Figma Sites variant-per-slide setup (the separate 3x, 4x and 5x carousel frames).
-  Ask before changing how the existing carousels work.
+  For carousels specifically, see Decisions in `docs/open-items.md`.
 
 ## Open items
+Everything waiting on Simon, undecided or due before launch is in `docs/open-items.md`. Do not settle its Decisions in code; ask first.
 When a PR raises something Simon needs to supply or decide, add it to `docs/open-items.md`, and tick items off when they're done.
-
-## Known content issues to confirm with Simon
-- The five tags are identical in all three service sections (placeholder copy).
-- Activate slide 1 says "Activate placeholder". ANZ goMoney appears twice in Activate.
-- Forsyth Barr's description may be borrowed from another slide.
-- Slides 2 to 5, three of the four team portraits and the coat of arms are still placeholders.
-
-## Before launch
-- Remove the `<meta name="robots" content="noindex, nofollow">` tag from every page
-  (currently `src/layouts/BaseLayout.astro` and `src/pages/index.astro`).
-- Replace `public/robots.txt` with one that allows crawling and points to the sitemap.
-- Both were added so the in-development preview site isn't indexed by search engines.
