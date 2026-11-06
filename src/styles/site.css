@@ -80,13 +80,11 @@ main > .section:last-child{padding-bottom:0}
 
 /* Link with the hover underline from the Link component */
 .link{position:relative;display:inline-block;padding-top:var(--space-6xs)}
-.link::after,.staff__name::after,.image-text__name::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;
+.link::after,.staff__name::after,.image-text__name::after{content:"";position:absolute;left:0;right:0;top:calc(100% + var(--space-6xs));height:1px;background:currentColor;
   opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
 .link:hover::after,.link:focus-visible::after,
 .staff__link:hover .staff__name::after,.staff__link:focus-visible .staff__name::after,
 .image-text__link:hover .image-text__name::after,.image-text__link:focus-visible .image-text__name::after{opacity:1}
-/* Link Bold (Figma 1:2619): same underline as Link. Weight and tracking come from the
-   t-body-sub class set in the markup, so the modifier adds no values of its own. */
 
 /* ============================================================
    NAV
@@ -106,7 +104,7 @@ main > .section:last-child{padding-bottom:0}
 }
 /* CTA hover: a 1px underline under the label fades in */
 .cta__label{position:relative;display:inline-block}
-.cta__label::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--color-icon-inverse);
+.cta__label::after{content:"";position:absolute;left:0;right:0;top:calc(100% + var(--space-6xs));height:1px;background:var(--color-icon-inverse);
   opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
 .cta:hover .cta__label::after,.cta:focus-visible .cta__label::after{opacity:1}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;height:45px;padding:0 20px;border-radius:300px;background:var(--color-text-primary);color:var(--color-text-inverse)}
@@ -125,7 +123,7 @@ main > .section:last-child{padding-bottom:0}
 .menu .cta{margin-top:auto;align-self:flex-start}
 /* Menu Links (Figma 1:2270): a 4px bar under the link fades in */
 .menu__link{position:relative;display:inline-block}
-.menu__link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--base-1);background:var(--color-text-primary);
+.menu__link::after{content:"";position:absolute;left:0;right:0;top:calc(100% + var(--space-4xs));height:var(--base-1);background:var(--color-text-primary);
   opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
 .menu__link:hover::after,.menu__link:focus-visible::after{opacity:1}
 
@@ -177,7 +175,7 @@ main > .section:last-child{padding-bottom:0}
 .carousel__arrows{display:flex;gap:var(--space-4xs);flex-shrink:0}
 .arrow{width:40px;height:40px;border-radius:999px;border:1px solid var(--color-icon-primary);
   display:inline-flex;align-items:center;justify-content:center;transition:background var(--motion-duration-fast) var(--motion-ease-out),color var(--motion-duration-fast) var(--motion-ease-out)}
-.arrow:hover{background:var(--color-text-primary);color:var(--color-text-inverse)}
+.arrow:hover,.arrow:focus-visible{background:var(--color-text-primary);color:var(--color-text-inverse)}
 .arrow svg{width:16px;height:16px}
 @media (prefers-reduced-motion:reduce){
   .carousel__track{scroll-behavior:auto}
@@ -222,10 +220,10 @@ legend{padding:0;margin-bottom:16px}
 @media (min-width:640px){.team__tabs{row-gap:var(--base-4)}}
 .team__tab{display:inline-flex;align-items:center;gap:var(--space-5xs);min-width:64px;color:var(--color-text-secondary);
   transition:color var(--motion-duration-medium) var(--motion-ease-out)}
-.team__tab::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--color-text-primary);
-  opacity:0;transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
+.team__tab::before{content:"";width:0;height:11px;margin-right:calc(-1 * var(--space-5xs));border-radius:50%;background:var(--color-text-primary);
+  opacity:0;transition:opacity var(--motion-duration-medium) var(--motion-ease-out),width var(--motion-duration-medium) var(--motion-ease-out),margin var(--motion-duration-medium) var(--motion-ease-out)}
 .team__tab[aria-selected="true"]{color:var(--color-text-primary)}
-.team__tab[aria-selected="true"]::before{opacity:1}
+.team__tab[aria-selected="true"]::before{width:11px;margin-right:0;opacity:1}
 .card{width:100%;max-width:var(--c-contact-card-size);background:var(--color-surface-page);border-radius:var(--layout-corner-radius);padding:var(--space-xs);
   box-shadow:0 4px 20px var(--color-shadow-default);display:flex;gap:var(--space-xs)}
 .card__text{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:var(--c-contact-avatar-size)}
@@ -323,9 +321,8 @@ legend{padding:0;margin-bottom:16px}
 .office__text{display:flex;flex-direction:column;gap:var(--space-4xs);overflow-wrap:anywhere}
 .office__city{margin:0;color:var(--color-text-primary)}
 .office__address{display:flex;flex-direction:column;font-style:normal;color:var(--color-text-secondary)}
-.office__email{align-self:flex-start;color:var(--color-text-secondary);text-decoration:underline}
-.office__email{transition:color var(--motion-duration-fast) var(--motion-ease-out)}
-.office__email:hover{color:var(--color-text-primary)}
+.office__email{align-self:flex-start;color:var(--color-text-secondary);text-decoration:underline;transition:color var(--motion-duration-fast) var(--motion-ease-out)}
+.office__email:hover,.office__email:focus-visible{color:var(--color-text-primary)}
 @media (max-width:639.98px){
   .office__text .t-large-body,.office__text .t-large-body-sub{font-size:var(--type-body);font-weight:400;line-height:1.2}
 }
@@ -529,8 +526,8 @@ legend{padding:0;margin-bottom:16px}
 .what-we-do__header{display:flex;flex-direction:column;gap:var(--space-xs)}
 .what-we-do__eyebrow{margin:0;color:var(--color-text-body)}
 .what-we-do__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center}
-.what-we-do__item{height:1em}
-.what-we-do__link{position:relative;color:var(--color-text-primary);text-decoration:none}
+.what-we-do__item{position:relative;height:1em}
+.what-we-do__link{color:var(--color-text-primary);text-decoration:none}
 .what-we-do__word{display:inline-block}
 /* Services pill (Figma 1:1454, 1:1460, 1:1466): centred over the word, shown on hover and keyboard focus */
 .what-we-do__pill{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;pointer-events:none;opacity:0;

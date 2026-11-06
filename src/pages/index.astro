@@ -8,11 +8,23 @@ import WhatWeDo from "../components/WhatWeDo.astro";
 import Facts from "../components/Facts.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
-import type { HomeContent, Person } from "../data/types";
+import type { HomeContent, Person, ServiceKey } from "../data/types";
 import homeData from "../data/home.json";
 import teamData from "../data/team.json";
 
-const home = homeData as HomeContent;
+// JSON widens each What we do key to string: check it is a known service at build time.
+const serviceKeys: readonly string[] = ["design", "engineer", "activate"] satisfies ServiceKey[];
+const isServiceKey = (key: string): key is ServiceKey => serviceKeys.includes(key);
+const home: HomeContent = {
+  ...homeData,
+  whatWeDo: {
+    ...homeData.whatWeDo,
+    items: homeData.whatWeDo.items.map((item) => {
+      if (!isServiceKey(item.key)) throw new Error(`Unknown What we do key "${item.key}" in home.json`);
+      return { ...item, key: item.key };
+    }),
+  },
+};
 const team: Person[] = teamData;
 ---
 <BaseLayout title="Dave Clark" description={home.hero.intro}>
