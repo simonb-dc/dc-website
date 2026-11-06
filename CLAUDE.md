@@ -21,7 +21,7 @@ speed and accessibility matter as much as working code.
 ## Current state
 A static Astro site (no UI framework; behaviour is plain JavaScript in `<script>` tags
 inside the components). Astro builds every page to plain HTML at build time, and Vercel
-deploys the `dist/` folder. Pages: Services (`/services/`), About us (`/about-us/`), Work (`/work/`), one profile page per leader (`/<slug>/`) and one case study page per entry in `case-studies.json` (`/work/<slug>/`).
+deploys the `dist/` folder. Pages: Services (`/services/`), About us (`/about-us/`), Work (`/work/`), Contact (`/contact/`), one profile page per leader (`/<slug>/`) and one case study page per entry in `case-studies.json` (`/work/<slug>/`).
 Content lives in JSON files shaped for a headless CMS; the CMS itself has not been chosen
 or added yet. Do not add one unless asked.
 
@@ -40,6 +40,7 @@ or added yet. Do not add one unless asked.
 - `src/styles/site.css` — component and page styles. Uses tokens only. Imported once, in `BaseLayout.astro`.
 - `src/data/services.json` — the three service sections and their carousel slides.
 - `src/data/work.json` — the Work page: header, the four featured projects and the twelve grid projects (images in `public/assets/img/work/`).
+- `src/data/offices.json` — the Contact page's "Our studios" lockup and the five office cards (address lines, optional email; images in `public/assets/img/offices/`).
 - `src/data/case-studies.json` — the case study pages (`/work/<slug>/`): each is an ordered list of content blocks (text lockup, single and double images, quote, grid 1x2). Related cards name projects in `work.json` by slug. Images in `public/assets/img/case-studies/<slug>/`.
 - `src/data/team.json` — the people in "Who you'll hear from", one per office.
 - `src/data/types.ts` — the shape of that content. This is the shape a CMS will supply later.
@@ -47,6 +48,7 @@ or added yet. Do not add one unless asked.
 - `src/pages/services/index.astro` — the Services page. Puts the components together and passes in the data.
 - `src/pages/work/index.astro` — the Work page (Header, Work Feature, Image Grid).
 - `src/pages/work/[slug].astro` — one case study page per entry in `case-studies.json`; renders the blocks in order, then Contact.
+- `src/pages/contact/index.astro` — the Contact page: Contact (form and team) as the page `<h1>` block, then Offices.
 - `src/pages/index.astro` — the root URL; redirects to `/services/` until there is a home page.
 - `src/components/` — one file per part of the page, each with its own behaviour script where needed:
   - `Section.astro` — the wrapper every page block sits in (width and rhythm). See Layout rules.
@@ -59,6 +61,7 @@ or added yet. Do not add one unless asked.
   - `TeamSelector.astro` — office tabs and contact card, linked to the form's location choice.
   - `ImageAndText.astro` — the project card (Figma "Image and Text"): image, title, subtitle, tags.
   - `WorkFeature.astro` — the four staggered featured projects on the Work page.
+  - `Offices.astro` — "Our studios" lockup and the studio cards grid (Contact page).
   - `ImageGrid.astro` — the grid of projects on the Work page.
   - `CaseStudyImageSingle.astro`, `CaseStudyImageDouble.astro` (with `CaseStudyImage.astro` and `CaseStudyCaption.astro`), `Quote.astro`, `GridOneByTwo.astro` and `Related.astro` — the case study page blocks. `TextLockup.astro` also takes optional tags there.
   - `Footer.astro` — footer links, acknowledgement and the light/dark theme switch.

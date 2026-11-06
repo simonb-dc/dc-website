@@ -17,7 +17,7 @@ const { current } = Astro.props;
           <li><a class="link" href={l.href} aria-current={l.id === current ? "page" : undefined}>{l.label}</a></li>
         ))}
       </ul>
-      <a class="cta t-body" href="#contact">Get in touch →</a>
+      <a class="cta t-body" href="/contact/" aria-current={current === "contact" ? "page" : undefined}>Get in touch →</a>
     </nav>
     <button class="menu-btn t-body" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
       Menu

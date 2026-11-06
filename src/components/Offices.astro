@@ -1,0 +1,34 @@
+---
+/* Figma "Offices": "Our studios" lockup and a Location grid of studio cards
+   (1 column mobile, 2 tablet, 3 desktop), in the numbered order 01 to 05.
+   The email line is optional and hidden when an office has none. */
+import Section from "./Section.astro";
+import type { Office } from "../data/types";
+
+interface Props {
+  title: string;
+  intro: string;
+  offices: Office[];
+}
+const { title, intro, offices } = Astro.props;
+---
+<Section width="full" rhythm="feature" id="studios" aria-labelledby="studios-title" class="offices">
+  <div class="offices__lockup">
+    <h2 class="t-h2" id="studios-title">{title}</h2>
+    <p class="offices__intro t-h3">{intro}</p>
+  </div>
+  <ul class="offices__grid">
+    {offices.map(o => (
+      <li class="office">
+        <img class="office__img" src={o.image.src} alt={o.image.alt} width="1000" height="600" loading="lazy" decoding="async">
+        <div class="office__text">
+          <h3 class="office__city t-large-body">{o.city}</h3>
+          <address class="office__address t-large-body-sub">
+            {o.address.map(line => <span>{line}</span>)}
+          </address>
+          {o.email && <a class="office__email t-large-body" href={`mailto:${o.email}`}>{o.email}</a>}
+        </div>
+      </li>
+    ))}
+  </ul>
+</Section>

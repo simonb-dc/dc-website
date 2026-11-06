@@ -25,7 +25,7 @@
       "value": "5",
       "label": "Offices",
       "text": "Find us in Auckland, Wellington, Sydney, Melbourne and Singapore. A diverse set of locations that attracts the best talent.",
-      "link": { "label": "Get in touch →", "href": "#contact" }
+      "link": { "label": "Get in touch →", "href": "/contact/" }
     },
     {
       "value": "25",

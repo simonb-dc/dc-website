@@ -167,6 +167,8 @@ main > .section:last-child{padding-bottom:0}
    ============================================================ */
 .contact{gap:var(--space-lg)}
 .contact__form-wrap{border-top:1px solid var(--color-border-default);padding-top:var(--space-2xl);display:flex;justify-content:center}
+/* First block on the Contact page: no divider, only the section's Feature padding above the form */
+.contact--first .contact__form-wrap{border-top:0;padding-top:0}
 .contact__inner{width:100%;max-width:726px;display:flex;flex-direction:column;gap:var(--space-lg);align-items:center}
 .contact__title{text-align:center}
 .form{width:100%;display:flex;flex-direction:column;gap:32px}
@@ -281,6 +283,26 @@ legend{padding:0;margin-bottom:16px}
 .staff__link{display:flex;flex-direction:column;gap:var(--space-xs);color:inherit;text-decoration:none}
 .staff__name{position:relative}
 .staff__link:focus-visible{outline-offset:var(--space-5xs);border-radius:var(--layout-corner-radius)}
+
+/* Offices (Figma "Offices"): lockup and Location grid, 1 / 2 / 3 columns.
+   Tablet and desktop set the card text in Large Body (city, email) and
+   Large Body Subheader (address); the mobile variant uses Body for all three. */
+.offices{gap:var(--space-lg)}
+.offices__lockup{display:flex;flex-direction:column;gap:var(--space-sm);width:100%;max-width:var(--layout-content-width-sm);margin-inline:auto;text-align:center}
+.offices__intro{margin:0;color:var(--color-text-secondary)}
+.offices__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-sm) var(--space-xs)}
+.office{display:flex;flex-direction:column;gap:var(--space-xs)}
+.office__img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;background:var(--color-surface-subtle);border-radius:var(--layout-corner-radius)}
+.office__text{display:flex;flex-direction:column;gap:var(--space-4xs);overflow-wrap:anywhere}
+.office__city{margin:0;color:var(--color-text-primary)}
+.office__address{display:flex;flex-direction:column;font-style:normal;color:var(--color-text-secondary)}
+.office__email{align-self:flex-start;color:var(--color-text-secondary);text-decoration:underline}
+.office__email:hover{color:var(--color-text-primary)}
+@media (max-width:639.98px){
+  .office__text .t-large-body,.office__text .t-large-body-sub{font-size:var(--type-body);font-weight:400;line-height:1.2}
+}
+@media (min-width:640px){.offices__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1280px){.offices__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Profile (Figma "About" block): leader profile page.
    Mobile: back link, image, then name and role, then bio, one column.
