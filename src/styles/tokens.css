@@ -53,6 +53,10 @@
   --base-144: 576px;
   --base-none: 0;
   --base-0-5: 2px;
+  --accent-lime: #C5FF45;
+  --accent-navy: #121C4D;
+  --accent-pink: #FF3A6F;
+  --accent-blue: #0061FE;
 
   /* Responsive tokens — Mobile (base) */
   --space-none: var(--base-none);
@@ -115,6 +119,12 @@
   --color-text-secondary: var(--neutral-500);
   --color-text-body: var(--neutral-600);
   --color-text-inverse: var(--neutral-0);
+  --color-service-design: var(--accent-lime);
+  --color-service-on-design: var(--accent-navy);
+  --color-service-engineer: var(--accent-pink);
+  --color-service-on-engineer: var(--neutral-0);
+  --color-service-activate: var(--accent-blue);
+  --color-service-on-activate: var(--neutral-0);
 
   /* Typeface */
   --font-sans: "Matter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -215,4 +225,10 @@
   --color-text-secondary: var(--neutral-400);
   --color-text-body: var(--neutral-300);
   --color-text-inverse: var(--neutral-1000);
+  --color-service-design: var(--accent-lime);
+  --color-service-on-design: var(--accent-navy);
+  --color-service-engineer: var(--accent-pink);
+  --color-service-on-engineer: var(--neutral-0);
+  --color-service-activate: var(--accent-blue);
+  --color-service-on-activate: var(--neutral-0);
 }

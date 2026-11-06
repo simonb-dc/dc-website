@@ -37,7 +37,7 @@ or added yet. Do not add one unless asked.
 
 ## Files
 - `src/styles/tokens.css` — design tokens generated from the DC Design System Figma library. The only place values live. Never edit by hand.
-- `src/styles/site.css` — component and page styles. Uses tokens only. Imported once, in `BaseLayout.astro`.
+- `src/styles/site.css` — component and page styles. Uses tokens only. Imported once, in `BaseLayout.astro`. Its top `:root` block also holds the `--motion-*` tokens (durations and easing), a temporary home until they are added to the Figma library.
 - `src/data/services.json` — the three service sections and their carousel slides.
 - `src/data/work.json` — the Work page: header, the four featured projects and the twelve grid projects (images in `public/assets/img/work/`).
 - `src/data/offices.json` — the Contact page's "Our studios" lockup and the five office cards (address lines, optional email; images in `public/assets/img/offices/`).
@@ -85,6 +85,8 @@ or added yet. Do not add one unless asked.
 - Typeface: Matter. Inter is a temporary stand-in until the Matter web licence is confirmed.
   Inter is self-hosted with the pinned `@fontsource/inter` package (weights 400 and 500), imported in
   `BaseLayout.astro`. Do not load fonts from Google Fonts: the file can change between test runs and break the screenshot check.
+- Every Figma component state and interaction must exist in code (hover, focus, open/close, selected).
+- Use the `--motion-*` tokens for every duration and easing. Never hard-code a duration or easing (an instant `0s` step for `visibility` is fine).
 - Text styles: use the `.t-*` classes in `src/styles/site.css`, which mirror the Figma text styles.
 - Dark mode is the default for now (see Decisions in `docs/open-items.md`). Light mode must keep working.
 - Maximum content width 1512px.

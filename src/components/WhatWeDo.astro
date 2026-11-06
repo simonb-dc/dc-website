@@ -17,7 +17,7 @@ const { eyebrow, items, text } = Astro.props;
     <p class="what-we-do__eyebrow t-large-body-sub" id="what-we-do-title">{eyebrow}</p>
     <ul class="what-we-do__list">
       {items.map(item => (
-        <li class="what-we-do__item t-giga"><a class="what-we-do__link" href={item.href}><span class="what-we-do__word">{item.label}</span></a></li>
+        <li class="what-we-do__item t-giga"><a class="what-we-do__link" href={item.href}><span class="what-we-do__word">{item.label}</span><span class={`what-we-do__pill what-we-do__pill--${item.key} t-body`} aria-hidden="true">See services →</span></a></li>
       ))}
     </ul>
   </div>

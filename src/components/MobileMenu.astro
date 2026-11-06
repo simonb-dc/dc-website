@@ -17,10 +17,10 @@ const { current } = Astro.props;
   </div>
   <ul>
     {navLinks.map(l => (
-      <li><a class="t-mega" href={l.href} aria-current={l.id === current ? "page" : undefined}>{l.label}</a></li>
+      <li><a class="menu__link t-mega" href={l.href} aria-current={l.id === current ? "page" : undefined}>{l.label}</a></li>
     ))}
   </ul>
-  <a class="cta t-body" href="/contact/" aria-current={current === "contact" ? "page" : undefined} data-menu-close>Get in touch →</a>
+  <a class="cta t-body" href="/contact/" aria-current={current === "contact" ? "page" : undefined} data-menu-close><span class="cta__label">Get in touch →</span></a>
 </div>
 
 <script>

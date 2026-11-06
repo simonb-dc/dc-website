@@ -32,6 +32,8 @@ Check the change against:
    decide (open questions, placeholders, design gaps, missing tokens) is added to
    `docs/open-items.md` in the right group, and that items finished by this change are
    ticked. You do not edit the file: list anything missing or unticked under Must fix.
+7. **Component states.** Every Figma component state and interaction must exist in code
+   (hover, focus, open/close, selected), using `--motion-*` tokens.
 
 Run `npm run build`, `npm run check` and `npm run test` and include the results.
 

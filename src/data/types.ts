@@ -206,6 +206,9 @@ export interface OfficesContent {
 
 /* ---------- Home page (home.json) ---------- */
 
+/** The three services; picks each What we do pill's colour tokens */
+export type ServiceKey = "design" | "engineer" | "activate";
+
 export interface HomeContent {
   hero: {
     title: string;
@@ -219,7 +222,7 @@ export interface HomeContent {
   whatWeDo: {
     eyebrow: string;
     /** Each word links to its section on the Services page */
-    items: { label: string; href: string }[];
+    items: { key: ServiceKey; label: string; href: string }[];
     text: string;
   };
   facts: Fact[];
