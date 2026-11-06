@@ -80,7 +80,7 @@ or added yet. Do not add one unless asked.
   Inter is self-hosted with the pinned `@fontsource/inter` package (weights 400 and 500), imported in
   `BaseLayout.astro`. Do not load fonts from Google Fonts: the file can change between test runs and break the screenshot check.
 - Text styles: use the `.t-*` classes in `src/styles/site.css`, which mirror the Figma text styles.
-- Dark mode is the default for now (see Open decisions). Light mode must keep working.
+- Dark mode is the default for now (see Decisions in `docs/open-items.md`). Light mode must keep working.
 - Maximum content width 1512px.
 
 ## Layout rules
