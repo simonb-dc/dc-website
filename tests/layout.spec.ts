@@ -31,7 +31,7 @@ for (const { name, path } of pages) {
       const m = await page.evaluate(() => {
         const px = (v: string) => parseFloat(v) || 0;
         const main = document.querySelector("main")!;
-        const children = [...main.children].filter(el => el.tagName !== "SCRIPT");
+        const children = [...main.children].filter(el => el.tagName !== "SCRIPT" && !el.hasAttribute("hidden"));
         const footer = document.querySelector("footer")!;
         return {
           pageWidth: document.documentElement.clientWidth,

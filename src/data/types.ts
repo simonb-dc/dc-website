@@ -2,6 +2,7 @@
    shape later; for now it comes from the JSON files in this folder.
 
    - services.json: the three capability sections and their carousel slides
+   - tags.json: the eight official service tags, in group order
    - team.json: the people shown in "Who you'll hear from", one per office
    - about.json: the About page text, facts and "Life at Dave Clark"
    - leadership.json: the Leadership staff grid on the About page and each leader's profile page
@@ -26,12 +27,22 @@ export interface Slide {
   image?: Image & { alt: string };
 }
 
+/** The three groups of tags. A group's id matches a Service id, so each Services section shows its group's tags. */
+export type TagGroup = "design" | "engineer" | "activate";
+
+/** One official service tag (tags.json). The order of the file is the order tags show in everywhere. */
+export interface Tag {
+  /** Used in URLs and in `tags` on projects, for example "ux-design" */
+  slug: string;
+  label: string;
+  group: TagGroup;
+}
+
 export interface Service {
   /** Used for the section's anchor, for example /services/#design */
   id: string;
   title: string;
   overview: string;
-  tags: string[];
   slides: Slide[];
 }
 
@@ -131,6 +142,7 @@ export interface Project {
   slug: string;
   title: string;
   subtitle: string;
+  /** Tag slugs from tags.json */
   tags: string[];
   image: Image & { alt: string; width: number; height: number };
   /** Link to the project's case study page (src/data/case-studies.json). Empty for projects without one. */
@@ -166,7 +178,7 @@ export type GridColumn =
 
 /** One content block of a case study. The page renders the blocks in order. */
 export type CaseStudyBlock =
-  | { type: "text-lockup"; eyebrow?: string; lines: string[]; tags?: string[] }
+  | { type: "text-lockup"; eyebrow?: string; lines: string[]; /** Tag slugs from tags.json */ tags?: string[] }
   /** `inset` narrows the image (Figma pads the Single image on both sides) */
   | { type: "image-single"; image: CaptionedImage; inset?: boolean }
   | { type: "image-double"; images: [CaptionedImage, CaptionedImage] }

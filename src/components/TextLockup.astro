@@ -7,10 +7,12 @@
    `width` is the Section width; `level` lets a page title be an h1. */
 import Section from "./Section.astro";
 import type { SectionWidth } from "./Section.astro";
+import TagList from "./TagList.astro";
 
 interface Props {
   eyebrow?: string;
   lines: string[];
+  /** Tag slugs from tags.json */
   tags?: string[];
   size?: "mega" | "h1";
   align?: "center" | "left";
@@ -27,8 +29,6 @@ const hasTags = !!tags?.length;
     {lines.map((line, i) => <span class:list={["lockup__line", { "lockup__line--sub": i > 0 }]}>{line}</span>)}
   </Heading>
   {hasTags && (
-    <ul class="tags t-small lockup__tags">
-      {tags!.map(tag => <li>{tag}</li>)}
-    </ul>
+    <TagList slugs={tags} class="lockup__tags" />
   )}
 </Section>

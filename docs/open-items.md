@@ -7,7 +7,7 @@ Tick items off when they are done. See `CLAUDE.md` for the full brief.
 
 Content to confirm or supply.
 
-- [ ] Replace the five tags that are identical in all three service sections (placeholder copy).
+- [x] Replace the five tags that are identical in all three service sections (placeholder copy).
 - [ ] Activate slide 1 says "Activate placeholder": supply the real copy.
 - [ ] ANZ goMoney appears twice in Activate: confirm which is correct.
 - [ ] Forsyth Barr's description may be borrowed from another slide: confirm it.
@@ -49,4 +49,5 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] Replace `public/robots.txt` with one that allows crawling and points to the sitemap. It also stops the preview site appearing in search results, so it must stay until launch.
 - [ ] Connect the contact form to a form service.
 - [ ] Move GitHub and Vercel to Dave Clark accounts, on paid plans or Cloudflare.
+- [ ] Redirect the current site's 8 service pages and their ~32 sub-pages to the matching section of the Services page.
 - [ ] Domain, analytics, cookie consent, and redirects from the old site's URLs.

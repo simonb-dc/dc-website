@@ -1,0 +1,21 @@
+---
+/* A list of tags as links to the Work page filtered by that tag (Figma ".Tag").
+   `max` shows only the first few, in tags.json order (cards show 3).
+   On the Work page the filter script intercepts the click and filters in place. */
+import { resolveTags, tagHref } from "../data/tags";
+import type { Tag } from "../data/types";
+
+interface Props {
+  /** Tag slugs from tags.json */
+  slugs?: string[];
+  /** Already-resolved tags (used by Services, from a group) */
+  tags?: Tag[];
+  max?: number;
+  class?: string;
+}
+const { slugs, tags, max, class: className } = Astro.props;
+const list = (tags ?? resolveTags(slugs ?? [])).slice(0, max);
+---
+<ul class:list={["tags", "t-small", className]}>
+  {list.map(tag => <li><a class="tag" href={tagHref(tag.slug)} data-tag={tag.slug}>{tag.label}</a></li>)}
+</ul>
