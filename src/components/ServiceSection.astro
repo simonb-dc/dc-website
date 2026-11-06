@@ -2,7 +2,7 @@
 import Carousel from "./Carousel.astro";
 import TagList from "./TagList.astro";
 import { tagsForGroup } from "../data/tags";
-import type { Service } from "../data/types";
+import type { Service, TagGroup } from "../data/types";
 
 interface Props {
   service: Service;
@@ -14,7 +14,7 @@ const { service } = Astro.props;
     <h2 class="t-h2" id={`${service.id}-title`}>{service.title}</h2>
     <div class="service__body">
       <p class="t-body">{service.overview}</p>
-      <TagList tags={tagsForGroup(service.id)} />
+      <TagList tags={tagsForGroup(service.id as TagGroup)} />
     </div>
   </div>
   <Carousel label={`${service.title} projects`} slides={service.slides} />

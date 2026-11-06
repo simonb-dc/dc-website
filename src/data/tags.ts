@@ -1,6 +1,6 @@
 /* Helpers for the official tags (tags.json). Projects and text lockups store
    tag slugs; these turn them into labelled tags, in tags.json order. */
-import type { Tag } from "./types";
+import type { Tag, TagGroup } from "./types";
 import tagsData from "./tags.json";
 
 export const tags: Tag[] = tagsData as Tag[];
@@ -18,6 +18,9 @@ export function tagHref(slug: string): string {
   return `/work/?tag=${slug}`;
 }
 
-export function tagsForGroup(group: string): Tag[] {
-  return tags.filter(t => t.group === group);
+/** The tags in a group. A group with no tags fails the build. */
+export function tagsForGroup(group: TagGroup): Tag[] {
+  const found = tags.filter(t => t.group === group);
+  if (!found.length) throw new Error(`No tags in group "${group}".`);
+  return found;
 }

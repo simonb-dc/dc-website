@@ -157,7 +157,7 @@ main > .section:last-child{padding-bottom:0}
 /* Tag (Figma ".Tag"): Default, Hover and Selected. Used as a link in the
    lists and as a button in the Work filter. */
 .tag{display:inline-block;border:1px solid var(--color-border-default);border-radius:999px;padding:var(--space-4xs) var(--space-xs);
-  background:transparent;color:var(--color-text-primary);font:inherit;letter-spacing:inherit;line-height:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;
+  background:transparent;color:var(--color-text-primary);text-decoration:none;white-space:nowrap;cursor:pointer;
   transition:border-color var(--motion-duration-fast) var(--motion-ease-out),background-color var(--motion-duration-fast) var(--motion-ease-out),color var(--motion-duration-fast) var(--motion-ease-out)}
 .tag:hover{border-color:var(--color-text-primary)}
 .tag:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
@@ -222,7 +222,7 @@ legend{padding:0;margin-bottom:16px}
 .option input:focus-visible + span{outline:2px solid var(--color-text-primary);outline-offset:2px}
 .details{height:220px;border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius);display:flex;flex-direction:column}
 .details textarea{resize:none}
-.details .cta{margin:0 12px 12px;align-self:flex-start;padding:var(--base-3) var(--base-4);border:0;cursor:pointer}
+.details .cta{margin:0 var(--base-3) var(--base-3);align-self:flex-start;padding:var(--base-3) var(--base-4);border:0;cursor:pointer}
 .form__note{color:var(--color-text-secondary);min-height:1.2em}
 
 /* Team */

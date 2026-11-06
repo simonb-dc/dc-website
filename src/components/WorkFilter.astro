@@ -23,7 +23,6 @@ import { tags } from "../data/tags";
     const buttons = [...section.querySelectorAll<HTMLButtonElement>("button[data-filter]")];
     const status = section.querySelector<HTMLElement>("[data-filter-status]")!;
     const feature = document.querySelector<HTMLElement>(".work-feature")?.closest<HTMLElement>("[data-section]");
-    const grid = document.querySelector<HTMLElement>(".image-grid");
     const items = [...document.querySelectorAll<HTMLElement>(".image-grid__list > li")];
     const empty = document.querySelector<HTMLElement>(".image-grid__empty");
     const known = buttons.map(b => b.dataset.filter!).filter(Boolean);
@@ -33,7 +32,10 @@ import { tags } from "../data/tags";
       return known.includes(slug) ? slug : "";
     };
 
+    let current: string | null = null;
     const apply = (slug: string, announce: boolean) => {
+      if (slug === current) return;
+      current = slug;
       buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === slug)));
       if (feature) feature.hidden = slug !== "";
       let shown = 0;
@@ -71,7 +73,10 @@ import { tags } from "../data/tags";
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
         select(a.dataset.tag!);
-        grid?.scrollIntoView({ block: "start" });
+        // The link may now be hidden (featured cards): move focus to the selected filter
+        const pressed = buttons.find(b => b.dataset.filter === a.dataset.tag);
+        section.scrollIntoView({ block: "start" });
+        pressed?.focus({ preventScroll: true });
       });
     });
     window.addEventListener("popstate", () => apply(fromUrl(), true));
