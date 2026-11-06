@@ -1,7 +1,10 @@
 ---
 /* Figma "Contact": the enquiry form and "Who you'll hear from", in one
-   Feature section. Used at the bottom of a page, directly above the Footer,
-   so (like every last section) it has no bottom padding. */
+   Feature section. Usually the last block on a page, directly above the
+   Footer, so (like every last section) it has no bottom padding there.
+   On the Contact page it is the first block (`first`): the title becomes the
+   page <h1>, and the divider line and extra space above the form are dropped
+   so the section uses the normal Feature padding. */
 import Section from "./Section.astro";
 import ContactForm from "./ContactForm.astro";
 import TeamSelector from "./TeamSelector.astro";
@@ -9,10 +12,12 @@ import type { Person } from "../data/types";
 
 interface Props {
   team: Person[];
+  /** true on the Contact page, where this is the first block */
+  first?: boolean;
 }
-const { team } = Astro.props;
+const { team, first = false } = Astro.props;
 ---
-<Section width="full" rhythm="feature" id="contact" aria-label="Contact" class="contact">
-  <ContactForm />
+<Section width="full" rhythm="feature" id="contact" aria-label="Contact" class={first ? "contact contact--first" : "contact"}>
+  <ContactForm headingLevel={first ? "h1" : "h2"} />
   <TeamSelector team={team} />
 </Section>

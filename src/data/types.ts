@@ -7,6 +7,7 @@
    - leadership.json: the Leadership staff grid on the About page and each leader's profile page
    - wider-team.json: everyone in "Our wider team" on the About page
    - work.json: the Work page header, the four featured projects and the image grid of projects
+   - offices.json: the Contact page's "Our studios" lockup and office cards
    - case-studies.json: one case study page per entry (/work/<slug>/), as an ordered list of content blocks
 
    A slide or person without an `image` shows a grey placeholder. */
@@ -180,4 +181,24 @@ export interface CaseStudy {
   /** Meta description */
   description: string;
   blocks: CaseStudyBlock[];
+}
+
+/* ---------- Contact page (offices.json) ---------- */
+
+/** One studio card (Figma "Offices" grid item) */
+export interface Office {
+  id: string;
+  city: string;
+  /** One entry per line */
+  address: string[];
+  /** Optional: the email line is hidden when absent */
+  email?: string;
+  image: Image & { alt: string };
+}
+
+/** Figma "Offices": lockup and the location grid */
+export interface OfficesContent {
+  title: string;
+  intro: string;
+  offices: Office[];
 }

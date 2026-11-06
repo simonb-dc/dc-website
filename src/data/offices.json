@@ -1,0 +1,36 @@
+{
+  "title": "Our studios",
+  "intro": "Tell us a little about the brief, the problem, the scale of it, and what you're trying to achieve.",
+  "offices": [
+    {
+      "id": "auckland",
+      "city": "Auckland",
+      "address": ["Level 13, 19 Victoria Street West", "Auckland CBD, 1010"],
+      "image": { "src": "/assets/img/offices/auckland.webp", "alt": "Inside the Dave Clark Auckland studio: an open-plan workspace with timber floors and exposed beams" }
+    },
+    {
+      "id": "wellington",
+      "city": "Wellington",
+      "address": ["Level 5, 58 Victoria Street", "Wellington Central, 6011"],
+      "image": { "src": "/assets/img/offices/wellington.webp", "alt": "Inside the Dave Clark Wellington studio: a meeting room with a long white table and brick walls" }
+    },
+    {
+      "id": "melbourne",
+      "city": "Melbourne",
+      "address": ["Level 2, 4-6 Gold Street", "Collingwood, VIC 3066"],
+      "image": { "src": "/assets/img/offices/melbourne.webp", "alt": "Inside the Dave Clark Melbourne studio: a long meeting table in a timber and brick room" }
+    },
+    {
+      "id": "sydney",
+      "city": "Sydney",
+      "address": ["Suite 44, Jones Bay Wharf, 26-32 Pirrama Rd, Pyrmont NSW 2009, Australia"],
+      "image": { "src": "/assets/img/offices/sydney.webp", "alt": "Inside the Dave Clark Sydney studio: a meeting table and chairs beside tall windows" }
+    },
+    {
+      "id": "singapore",
+      "city": "Singapore",
+      "address": ["#17-01, 3 Phillip Street", "Singapore 048693"],
+      "image": { "src": "/assets/img/offices/singapore.webp", "alt": "Inside the Dave Clark Singapore studio: desks and monitors in front of a brick wall with large windows" }
+    }
+  ]
+}

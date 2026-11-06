@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Nav from "../../components/Nav.astro";
+import MobileMenu from "../../components/MobileMenu.astro";
+import Contact from "../../components/Contact.astro";
+import Offices from "../../components/Offices.astro";
+import Footer from "../../components/Footer.astro";
+import type { OfficesContent, Person } from "../../data/types";
+import officesData from "../../data/offices.json";
+import teamData from "../../data/team.json";
+
+const offices: OfficesContent = officesData;
+const team: Person[] = teamData;
+---
+<BaseLayout title="Contact — Dave Clark" description="Get in touch with Dave Clark. Tell us about the brief and find our studios in Auckland, Wellington, Melbourne, Sydney and Singapore.">
+  <Nav current="contact" />
+  <MobileMenu current="contact" />
+
+  <main id="top">
+    <Contact team={team} first />
+    <Offices {...offices} />
+  </main>
+
+  <Footer />
+</BaseLayout>
