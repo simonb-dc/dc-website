@@ -219,7 +219,7 @@ export interface HomeContent {
   whatWeDo: {
     eyebrow: string;
     /** Each word links to its section on the Services page */
-    items: { label: string; href: string }[];
+    items: { key: "design" | "engineer" | "activate"; label: string; href: string }[];
     text: string;
   };
   facts: Fact[];

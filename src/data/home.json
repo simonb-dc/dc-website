@@ -20,9 +20,9 @@
   "whatWeDo": {
     "eyebrow": "What we do",
     "items": [
-      { "label": "Design", "href": "/services/#design" },
-      { "label": "Engineer", "href": "/services/#engineer" },
-      { "label": "Activate", "href": "/services/#activate" }
+      { "key": "design", "label": "Design", "href": "/services/#design" },
+      { "key": "engineer", "label": "Engineer", "href": "/services/#engineer" },
+      { "key": "activate", "label": "Activate", "href": "/services/#activate" }
     ],
     "text": "Creative intelligence runs through everything. It's what connects thinking to making to sharing into one coherent output. And what makes the whole greater than its parts."
   },

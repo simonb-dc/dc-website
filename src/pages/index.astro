@@ -12,7 +12,7 @@ import type { HomeContent, Person } from "../data/types";
 import homeData from "../data/home.json";
 import teamData from "../data/team.json";
 
-const home: HomeContent = homeData;
+const home = homeData as HomeContent;
 const team: Person[] = teamData;
 ---
 <BaseLayout title="Dave Clark" description={home.hero.intro}>

@@ -38,6 +38,10 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Home logo tile size.** Figma tiles are 92 / 92 / 60px, which has no token; code uses `--base-24` / `--base-24` / `--base-16` (96 / 96 / 64).
 - [ ] **Kia logo tile in dark mode.** Figma colours it `--color-surface-subtle` (#404040 in dark mode); the exported SVG keeps it #D9D9D9 so the black Kia mark stays readable. Confirm.
 - [ ] **Temp form embed for testing.** The Figma Home page has an orange Figma Sites test placeholder between the feature image and Contact. It is skipped in code. Decide whether a form embed belongs there.
+- [ ] Add the motion tokens to the Figma library (fast 150ms, medium 300ms, slow 600ms, ease-out, and Figma's exact ease-out curve). They live in `site.css` for now and move into `tokens.css` on the next regenerate.
+- [ ] Arrow hover (carousel arrows): not in Figma. Code fills the circle on hover; confirm or supply the design.
+- [ ] Team Member "Open" state: Figma has no Open=true variant. Code keeps the name underline when a row is open; confirm.
+- [ ] **Engineer pill contrast.** White on the Engineer pink is about 3.5:1, below the 4.5:1 minimum. Built as designed; needs a brand decision (a darker pink or a different text colour).
 
 ## Before launch
 

@@ -43,6 +43,10 @@ const first = team[0];
   const setTeam = (id: string) => {
     const p = team.find(x => x.id === id);
     if (!p) return;
+    /* Fade the card in after the content changes. The duration and easing live in
+       the CSS (.card, --motion-duration-slow). Skipped when nothing changes. */
+    const changed = panel.getAttribute("aria-labelledby") !== "tab-" + id;
+    if (changed) panel.classList.add("is-swapping");
     tabs.querySelectorAll<HTMLElement>(".team__tab").forEach(b => {
       const on = b.id === "tab-" + id;
       b.setAttribute("aria-selected", String(on));
@@ -66,6 +70,10 @@ const first = team[0];
       imgEl.replaceChildren(ph);
     }
     panel.setAttribute("aria-labelledby", "tab-" + id);
+    if (changed) {
+      void panel.offsetWidth; /* force a reflow so the opacity transition runs */
+      panel.classList.remove("is-swapping");
+    }
   };
 
   tabs.addEventListener("click", e => {
