@@ -17,5 +17,5 @@ npm ci
 npm run dev
 ```
 
-Then open http://localhost:4321/services/. `npm run build` makes the production
+Then open http://localhost:4321/. `npm run build` makes the production
 site in `dist/`, which is what Vercel deploys.

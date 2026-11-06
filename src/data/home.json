@@ -4,7 +4,7 @@
     "intro": "We bring creative intelligence and technical conviction to organisations with something significant to build.",
     "cards": [
       {
-        "image": { "src": "/assets/img/home/kia.webp", "alt": "A silver concept car parked in front of a stone-clad wall.", "width": 406, "height": 720 },
+        "image": { "src": "/assets/img/home/kia.webp", "alt": "A champagne concept car parked in front of a stone-clad wall.", "width": 406, "height": 720 },
         "logo": { "src": "/assets/img/home/kia.svg", "alt": "Kia" }
       },
       {

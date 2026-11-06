@@ -41,6 +41,7 @@ or added yet. Do not add one unless asked.
 - `src/data/services.json` — the three service sections and their carousel slides.
 - `src/data/work.json` — the Work page: header, the four featured projects and the twelve grid projects (images in `public/assets/img/work/`).
 - `src/data/offices.json` — the Contact page's "Our studios" lockup and the five office cards (address lines, optional email; images in `public/assets/img/offices/`).
+- `src/data/home.json` — the Home page: hero text and three photo cards (images and logo tiles in `public/assets/img/home/`), "What we do" words, facts and the feature image.
 - `src/data/case-studies.json` — the case study pages (`/work/<slug>/`): each is an ordered list of content blocks (text lockup, single and double images, quote, grid 1x2). Related cards name projects in `work.json` by slug. Images in `public/assets/img/case-studies/<slug>/`.
 - `src/data/team.json` — the people in "Who you'll hear from", one per office.
 - `src/data/types.ts` — the shape of that content. This is the shape a CMS will supply later.
@@ -50,7 +51,6 @@ or added yet. Do not add one unless asked.
 - `src/pages/work/[slug].astro` — one case study page per entry in `case-studies.json`; renders the blocks in order, then Contact.
 - `src/pages/contact/index.astro` — the Contact page: Contact (form and team) as the page `<h1>` block, then Offices.
 - `src/pages/index.astro` — the Home page (`/`): Hero, What we do, Facts, feature image, Contact.
-- `src/data/home.json` — the Home page: hero text and three photo cards (images and logo tiles in `public/assets/img/home/`), "What we do" words, facts and the feature image.
 - `src/components/` — one file per part of the page, each with its own behaviour script where needed:
   - `Section.astro` — the wrapper every page block sits in (width and rhythm). See Layout rules.
   - `Nav.astro` — top bar with logo, links and the mobile "Menu" button.
