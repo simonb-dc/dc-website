@@ -15,10 +15,13 @@ Content to confirm or supply.
 - [ ] Supply three of the four team portraits (still placeholders).
 - [ ] Supply the coat of arms (still a placeholder).
 - [ ] Studio email addresses (Contact page).
-- [ ] Larger original photos for the case study and office cards (Figma copies are low resolution).
+- [ ] Larger original photos for the case study and office cards, the three Home hero photos (Figma copies are 406×720, about 1x) and the Home feature image (Figma source 2040×1134, upscaled to 2432 wide).
 - [ ] Real copy for placeholders: About page "Lorem"/"Dolar" text, Life at Dave Clark descriptions, case study text, "Subtitle" on QT Hotels and Octagon (Work page).
 - [ ] Wider Team photos and bios (53 people).
-- [ ] Review all Claude-written alt text.
+- [ ] Review all Claude-written alt text, including the three Home hero photos and the Home feature image (the lavender "26" panel).
+- [ ] Home feature image: Figma annotation says "Animated with DC event photos". Confirm whether it should animate.
+- [ ] Home Facts links: Figma gives no destinations. Assumed "Meet the team" to /about-us/#leadership, "Get in touch" to /contact/, "About us" to /about-us/.
+- [ ] Footer "Ideas" link destination (no page yet).
 
 ## Decisions
 
@@ -30,10 +33,15 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Matter web licence.** Inter is a temporary stand-in until the licence is confirmed.
 - [ ] Design for an opened Wider Team row (in Figma).
 - [ ] Which CMS to use.
+- [ ] **Logo link to Home.** The Nav and Mobile Menu logo links to `#top` on every page, so nothing links to `/` now that Home exists. Should the logo link to `/`?
+- [ ] **Section rhythm for 160px.** Figma's "What we do" block uses `--space-3xl` (160 / 128 / 80) as padding, which is not a Section rhythm, so code uses statement (`--space-2xl`, 128 / 96 / 64). Add a rhythm, or keep statement?
+- [ ] **Home logo tile size.** Figma tiles are 92 / 92 / 60px, which has no token; code uses `--base-24` / `--base-24` / `--base-16` (96 / 96 / 64).
+- [ ] **Kia logo tile in dark mode.** Figma colours it `--color-surface-subtle` (#404040 in dark mode); the exported SVG keeps it #D9D9D9 so the black Kia mark stays readable. Confirm.
+- [ ] **Temp form embed for testing.** The Figma Home page has an orange Figma Sites test placeholder between the feature image and Contact. It is skipped in code. Decide whether a form embed belongs there.
 
 ## Before launch
 
-- [ ] Remove `<meta name="robots" content="noindex, nofollow">` from every page (currently `src/layouts/BaseLayout.astro` and `src/pages/index.astro`). It stops the preview site appearing in search results, so it must stay until launch.
+- [ ] Remove `<meta name="robots" content="noindex, nofollow">` from every page (currently `src/layouts/BaseLayout.astro`, which every page including Home uses). It stops the preview site appearing in search results, so it must stay until launch.
 - [ ] Replace `public/robots.txt` with one that allows crawling and points to the sitemap. It also stops the preview site appearing in search results, so it must stay until launch.
 - [ ] Connect the contact form to a form service.
 - [ ] Move GitHub and Vercel to Dave Clark accounts, on paid plans or Cloudflare.

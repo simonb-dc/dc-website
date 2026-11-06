@@ -1,5 +1,6 @@
 /* Every page the automatic checks cover. Add new pages here. */
 export const pages = [
+  { name: "home", path: "/" },
   { name: "services", path: "/services/" },
   { name: "about-us", path: "/about-us/" },
   { name: "work", path: "/work/" },

@@ -8,6 +8,7 @@
    - wider-team.json: everyone in "Our wider team" on the About page
    - work.json: the Work page header, the four featured projects and the image grid of projects
    - offices.json: the Contact page's "Our studios" lockup and office cards
+   - home.json: the Home page hero cards, "What we do" words, facts and feature image
    - case-studies.json: one case study page per entry (/work/<slug>/), as an ordered list of content blocks
 
    A slide or person without an `image` shows a grey placeholder. */
@@ -201,4 +202,26 @@ export interface OfficesContent {
   title: string;
   intro: string;
   offices: Office[];
+}
+
+/* ---------- Home page (home.json) ---------- */
+
+export interface HomeContent {
+  hero: {
+    title: string;
+    intro: string;
+    /** Three photo cards, each with a client logo tile in the bottom-left corner */
+    cards: {
+      image: Image & { alt: string; width: number; height: number };
+      logo: { src: string; alt: string };
+    }[];
+  };
+  whatWeDo: {
+    eyebrow: string;
+    /** Each word links to its section on the Services page */
+    items: { label: string; href: string }[];
+    text: string;
+  };
+  facts: Fact[];
+  feature: Image & { alt: string; width: number; height: number };
 }
