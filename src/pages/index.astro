@@ -1,9 +1,33 @@
 ---
-/* There is no home page yet, so the root sends visitors to /services/. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import MobileMenu from "../components/MobileMenu.astro";
+import Section from "../components/Section.astro";
+import Hero from "../components/Hero.astro";
+import WhatWeDo from "../components/WhatWeDo.astro";
+import Facts from "../components/Facts.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import type { HomeContent, Person } from "../data/types";
+import homeData from "../data/home.json";
+import teamData from "../data/team.json";
+
+const home: HomeContent = homeData;
+const team: Person[] = teamData;
 ---
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<!-- Development only: stops search engines indexing the preview site. Remove at launch. -->
-<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dave Clark</title><meta http-equiv="refresh" content="0; url=/services/"></head>
-<body><p><a href="/services/">Go to Services</a></p></body></html>
+<BaseLayout title="Dave Clark" description={home.hero.intro}>
+  <Nav />
+  <MobileMenu />
+
+  <main id="top">
+    <Hero {...home.hero} />
+    <WhatWeDo {...home.whatWeDo} />
+    <Facts facts={home.facts} />
+    <Section width="full" rhythm="feature">
+      <img class="home-feature" src={home.feature.src} alt={home.feature.alt} width={home.feature.width} height={home.feature.height} loading="lazy" decoding="async" />
+    </Section>
+    <Contact team={team} />
+  </main>
+
+  <Footer />
+</BaseLayout>

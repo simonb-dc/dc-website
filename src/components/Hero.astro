@@ -1,0 +1,38 @@
+---
+/* Figma "Hero": Home headline, intro and three photo cards. Each card has the
+   client's logo tile sitting flush in its bottom-left corner (the card's
+   radius clips it). One Feature section, so the padding below the cards
+   comes from the Section. */
+import Section from "./Section.astro";
+import type { HomeContent } from "../data/types";
+
+interface Props {
+  title: HomeContent["hero"]["title"];
+  intro: HomeContent["hero"]["intro"];
+  cards: HomeContent["hero"]["cards"];
+}
+const { title, intro, cards } = Astro.props;
+---
+<Section width="full" rhythm="feature" class="hero">
+  <div class="hero__text">
+    <h1 class="hero__title t-mega">{title}</h1>
+    <p class="hero__intro t-h3">{intro}</p>
+  </div>
+  <ul class="hero__cards">
+    {cards.map((card, i) => (
+      <li class="hero__card">
+        <img
+          class="hero__photo"
+          src={card.image.src}
+          alt={card.image.alt}
+          width={card.image.width}
+          height={card.image.height}
+          loading={i === 0 ? "eager" : "lazy"}
+          fetchpriority={i === 0 ? "high" : undefined}
+          decoding="async"
+        />
+        <img class="hero__logo" src={card.logo.src} alt={card.logo.alt} width="92" height="92" />
+      </li>
+    ))}
+  </ul>
+</Section>

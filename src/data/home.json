@@ -1,0 +1,40 @@
+{
+  "hero": {
+    "title": "What you build defines you.",
+    "intro": "We bring creative intelligence and technical conviction to organisations with something significant to build.",
+    "cards": [
+      {
+        "image": { "src": "/assets/img/home/kia.webp", "alt": "A silver concept car parked in front of a stone-clad wall.", "width": 406, "height": 720 },
+        "logo": { "src": "/assets/img/home/kia.svg", "alt": "Kia" }
+      },
+      {
+        "image": { "src": "/assets/img/home/tencent.webp", "alt": "A woman in sunglasses and an orange top, cut out against a red and grey collage.", "width": 406, "height": 720 },
+        "logo": { "src": "/assets/img/home/tencent.svg", "alt": "Tencent" }
+      },
+      {
+        "image": { "src": "/assets/img/home/anz.webp", "alt": "A popcorn box with blue and white stripes and a pair of 3D glasses, on a pale blue background.", "width": 406, "height": 720 },
+        "logo": { "src": "/assets/img/home/anz.svg", "alt": "ANZ" }
+      }
+    ]
+  },
+  "whatWeDo": {
+    "eyebrow": "What we do",
+    "items": [
+      { "label": "Design", "href": "/services/#design" },
+      { "label": "Engineer", "href": "/services/#engineer" },
+      { "label": "Activate", "href": "/services/#activate" }
+    ],
+    "text": "Creative intelligence runs through everything. It's what connects thinking to making to sharing into one coherent output. And what makes the whole greater than its parts."
+  },
+  "facts": [
+    { "value": "70+", "label": "Our team", "text": "Diverse problem-solvers transforming brands, growing businesses and making your competitors wish they were you.", "link": { "label": "Meet the team →", "href": "/about-us/#leadership" } },
+    { "value": "5", "label": "Offices", "text": "Find us in Auckland, Wellington, Sydney, Melbourne and Singapore. A diverse set of locations that attracts the best talent.", "link": { "label": "Get in touch →", "href": "/contact/" } },
+    { "value": "25", "label": "Years in business", "text": "Long enough to know what really matters. Curious enough to keep evolving with the times.", "link": { "label": "About us →", "href": "/about-us/" } }
+  ],
+  "feature": {
+    "src": "/assets/img/home/dinz.webp",
+    "alt": "A lavender panel of Dave Clark event photos around a large \"26\" graphic.",
+    "width": 2432,
+    "height": 1093
+  }
+}

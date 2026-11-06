@@ -21,13 +21,13 @@ speed and accessibility matter as much as working code.
 ## Current state
 A static Astro site (no UI framework; behaviour is plain JavaScript in `<script>` tags
 inside the components). Astro builds every page to plain HTML at build time, and Vercel
-deploys the `dist/` folder. Pages: Services (`/services/`), About us (`/about-us/`), Work (`/work/`), Contact (`/contact/`), one profile page per leader (`/<slug>/`) and one case study page per entry in `case-studies.json` (`/work/<slug>/`).
+deploys the `dist/` folder. Pages: Home (`/`), Services (`/services/`), About us (`/about-us/`), Work (`/work/`), Contact (`/contact/`), one profile page per leader (`/<slug>/`) and one case study page per entry in `case-studies.json` (`/work/<slug>/`).
 Content lives in JSON files shaped for a headless CMS; the CMS itself has not been chosen
 or added yet. Do not add one unless asked.
 
 ## Commands
 - `npm ci` — install the exact pinned versions from `package-lock.json`.
-- `npm run dev` — local dev server at http://localhost:4321/services/.
+- `npm run dev` — local dev server at http://localhost:4321/.
 - `npm run build` — build the site into `dist/`. Vercel runs this (see `vercel.json`).
 - `npm run preview` — serve the built `dist/` folder locally.
 - `npm run check` — type-check the components and data.
@@ -49,11 +49,14 @@ or added yet. Do not add one unless asked.
 - `src/pages/work/index.astro` — the Work page (Header, Work Feature, Image Grid).
 - `src/pages/work/[slug].astro` — one case study page per entry in `case-studies.json`; renders the blocks in order, then Contact.
 - `src/pages/contact/index.astro` — the Contact page: Contact (form and team) as the page `<h1>` block, then Offices.
-- `src/pages/index.astro` — the root URL; redirects to `/services/` until there is a home page.
+- `src/pages/index.astro` — the Home page (`/`): Hero, What we do, Facts, feature image, Contact.
+- `src/data/home.json` — the Home page: hero text and three photo cards (images and logo tiles in `public/assets/img/home/`), "What we do" words, facts and the feature image.
 - `src/components/` — one file per part of the page, each with its own behaviour script where needed:
   - `Section.astro` — the wrapper every page block sits in (width and rhythm). See Layout rules.
   - `Nav.astro` — top bar with logo, links and the mobile "Menu" button.
   - `MobileMenu.astro` — full-screen mobile menu (open, close, Escape, focus return).
+  - `Hero.astro` — Home headline, intro and three photo cards with client logo tiles.
+  - `WhatWeDo.astro` — Home "What we do": Design, Engineer, Activate words linking to the Services sections.
   - `Header.astro` — "What we do" title, studio photo and intro.
   - `ServiceSection.astro` — one capability (title, overview, tags) plus its carousel.
   - `Carousel.astro` — slide track, caption and arrows (swipe, arrows, arrow keys, wrap-around).

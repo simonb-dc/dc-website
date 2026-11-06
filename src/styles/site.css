@@ -69,11 +69,12 @@ main > .section:last-child{padding-bottom:0}
 
 /* Link with the hover underline from the Link component */
 .link{position:relative;display:inline-block;padding-top:var(--space-6xs)}
-.link::after,.staff__name::after,.image-text__name::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;
+.link::after,.staff__name::after,.image-text__name::after,.what-we-do__word::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;
   transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
 .link:hover::after,.link:focus-visible::after,
 .staff__link:hover .staff__name::after,.staff__link:focus-visible .staff__name::after,
-.image-text__link:hover .image-text__name::after,.image-text__link:focus-visible .image-text__name::after{transform:scaleX(1)}
+.image-text__link:hover .image-text__name::after,.image-text__link:focus-visible .image-text__name::after,
+.what-we-do__link:hover .what-we-do__word::after,.what-we-do__link:focus-visible .what-we-do__word::after{transform:scaleX(1)}
 
 /* ============================================================
    NAV
@@ -159,7 +160,7 @@ main > .section:last-child{padding-bottom:0}
 .arrow svg{width:16px;height:16px}
 @media (prefers-reduced-motion:reduce){
   .carousel__track{scroll-behavior:auto}
-  .link::after,.staff__name::after,.image-text__name::after,.menu,.arrow,.cta{transition:none}
+  .link::after,.staff__name::after,.image-text__name::after,.what-we-do__word::after,.menu,.arrow,.cta{transition:none}
 }
 
 /* ============================================================
@@ -469,3 +470,41 @@ legend{padding:0;margin-bottom:16px}
 .related{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-md)}
 .related__title{margin:0}
 .related__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-xs);row-gap:var(--base-8)}
+
+/* ============================================================
+   HOME PAGE
+   Logo tile: Figma 92 / 92 / 60 has no token, so the nearest --base-* step
+   is used (96 / 96 / 64).
+   ============================================================ */
+/* Hero: text, then three cards. Desktop and tablet: three columns, the middle
+   card dropped by --space-lg. Mobile: stacked, each card --space-xl short of
+   the full width, the middle one pushed right. */
+.hero{gap:var(--space-xl)}
+.hero__text{display:flex;flex-direction:column;align-items:center;gap:var(--space-lg);width:100%;max-width:var(--layout-content-width-md);margin-inline:auto;text-align:center}
+.hero__title,.hero__intro{margin:0}
+.hero__intro{color:var(--color-text-secondary)}
+.hero__cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-sm)}
+.hero__card{display:grid;width:calc(100% - var(--space-xl));aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:var(--layout-corner-radius);background:var(--color-surface-subtle)}
+.hero__card:nth-child(2){align-self:flex-end}
+.hero__photo,.hero__logo{grid-area:1/1;min-width:0;min-height:0}
+.hero__photo{width:100%;height:100%;object-fit:cover}
+.hero__logo{align-self:end;justify-self:start;width:var(--base-16);height:var(--base-16)}
+@media (min-width:640px){
+  .hero__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--screen-gutter);align-items:start}
+  .hero__card{width:auto;aspect-ratio:486/728}
+  .hero__card:nth-child(2){align-self:auto;margin-top:var(--space-lg)}
+  .hero__logo{width:var(--base-24);height:var(--base-24)}
+}
+
+/* What we do: eyebrow, three display words (links), closing statement */
+.what-we-do{gap:var(--space-lg);align-items:stretch;text-align:center}
+.what-we-do__header{display:flex;flex-direction:column;gap:var(--space-xs)}
+.what-we-do__eyebrow{margin:0;color:var(--color-text-body)}
+.what-we-do__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center}
+.what-we-do__item{height:1em}
+.what-we-do__link{color:var(--color-text-primary);text-decoration:none}
+.what-we-do__word{position:relative;display:inline-block}
+.what-we-do__text{margin:0;color:var(--color-text-secondary)}
+
+/* Feature image: full-width picture below the facts */
+.home-feature{display:block;width:100%;height:auto;aspect-ratio:1472/661;object-fit:cover;border-radius:var(--layout-corner-radius)}
