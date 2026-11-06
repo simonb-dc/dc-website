@@ -22,11 +22,16 @@ Check the change against:
 2. **CLAUDE.md rules.** Tokens only (no hard-coded values, `tokens.css` untouched), Section
    widths and rhythms, `.t-*` text styles, three breakpoints only, no opacity on text,
    images (WebP, sizes, alt text, no Figma URLs), new pages in `tests/pages.ts`,
-   dependencies pinned, no Figma Sites workarounds, Open decisions not settled in code.
+   dependencies pinned, no Figma Sites workarounds, Decisions in `docs/open-items.md` not
+   settled in code.
 3. **Accessibility.** Keyboard access, visible focus, roles and labels, reduced motion,
    contrast in light and dark mode.
 4. **Correctness.** Bugs, console errors, broken behaviour at 1280, 640 and 375px.
 5. **Scope.** The change does only what was planned; one change per pull request.
+6. **Open items.** Before every pull request, check that anything Simon needs to supply or
+   decide (open questions, placeholders, design gaps, missing tokens) is added to
+   `docs/open-items.md` in the right group, and that items finished by this change are
+   ticked. You do not edit the file: list anything missing or unticked under Must fix.
 
 Run `npm run build`, `npm run check` and `npm run test` and include the results.
 
@@ -37,5 +42,6 @@ Report:
   and what is wrong.
 - **Should fix:** smaller issues.
 - **Questions for Simon:** anything that needs a design decision. Do not decide these yourself.
+  Say whether each one is already in `docs/open-items.md`.
 
 Only report problems you have checked. Say plainly when something could not be checked.
