@@ -43,6 +43,8 @@ or added yet. Do not add one unless asked.
 - `src/data/offices.json` — the Contact page's "Our studios" lockup and the five office cards (address lines, optional email; images in `public/assets/img/offices/`).
 - `src/data/home.json` — the Home page: hero text and three photo cards (images and logo tiles in `public/assets/img/home/`), "What we do" words, facts and the feature image.
 - `src/data/case-studies.json` — the case study pages (`/work/<slug>/`): each is an ordered list of content blocks (text lockup, single and double images, quote, grid 1x2). Related cards name projects in `work.json` by slug. Images in `public/assets/img/case-studies/<slug>/`.
+- `src/data/tags.json` — the eight official service tags (slug, label, group), in the order they show everywhere. Projects and case study lockups store tag slugs; each Services section shows the group whose id matches it.
+- `src/data/tags.ts` — `resolveTags` (slugs to tags in file order, fails the build on an unknown slug), `tagHref` (`/work/?tag=<slug>`) and `tagsForGroup`.
 - `src/data/team.json` — the people in "Who you'll hear from", one per office.
 - `src/data/types.ts` — the shape of that content. This is the shape a CMS will supply later.
 - `src/layouts/BaseLayout.astro` — the `<html>`/`<head>` shared by every page (fonts, CSS, noindex tag, default theme).
@@ -66,6 +68,8 @@ or added yet. Do not add one unless asked.
   - `WorkFeature.astro` — the four staggered featured projects on the Work page.
   - `Offices.astro` — "Our studios" lockup and the studio cards grid (Contact page).
   - `ImageGrid.astro` — the grid of projects on the Work page.
+  - `WorkFilter.astro` — the "All" plus eight tags filter under the Work header (filters in place, updates `?tag=`).
+  - `TagList.astro` — a list of tags as links to the filtered Work page, used by cards, text lockups and Services.
   - `CaseStudyImageSingle.astro`, `CaseStudyImageDouble.astro` (with `CaseStudyImage.astro` and `CaseStudyCaption.astro`), `Quote.astro`, `GridOneByTwo.astro` and `Related.astro` — the case study page blocks. `TextLockup.astro` also takes optional tags there.
   - `Footer.astro` — footer links, acknowledgement and the light/dark theme switch.
   - `Logo.astro` — the Dave Clark wordmark SVG, used by Nav, MobileMenu and Footer.

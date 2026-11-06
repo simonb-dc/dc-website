@@ -99,8 +99,8 @@ main > .section:last-child{padding-bottom:0}
 .logo--footer{min-height:0}
 .nav__links{display:none;gap:var(--space-sm);align-items:center}
 .nav__links ul{display:flex;gap:var(--space-xs);list-style:none;margin:0;padding:0}
-.cta{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:14px 17px 12px;
-  border-radius:300px;background:var(--color-text-primary);color:var(--color-text-inverse);
+.cta{display:inline-flex;align-items:center;justify-content:center;padding:var(--base-3) var(--base-4);
+  border-radius:999px;background:var(--color-text-primary);color:var(--color-text-inverse);
 }
 /* CTA hover: a 1px underline under the label fades in */
 .cta__label{position:relative;display:inline-block}
@@ -154,7 +154,18 @@ main > .section:last-child{padding-bottom:0}
 .service__text{display:flex;flex-direction:column;gap:var(--space-sm);justify-content:space-between}
 .service__body{display:flex;flex-direction:column;gap:var(--space-xs)}
 .tags{display:flex;flex-wrap:wrap;gap:var(--space-4xs);list-style:none;margin:0;padding:0}
-.tags li{border:1px solid var(--color-border-default);border-radius:999px;padding:var(--space-4xs) var(--space-xs);white-space:nowrap}
+/* Tag (Figma ".Tag"): Default, Hover and Selected. Used as a link in the
+   lists and as a button in the Work filter. */
+.tag{display:inline-block;border:1px solid var(--color-border-default);border-radius:999px;padding:var(--space-4xs) var(--space-xs);
+  background:transparent;color:var(--color-text-primary);text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:border-color var(--motion-duration-fast) var(--motion-ease-out),background-color var(--motion-duration-fast) var(--motion-ease-out),color var(--motion-duration-fast) var(--motion-ease-out)}
+.tag:hover{border-color:var(--color-text-primary)}
+.tag:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
+.tag[aria-pressed="true"]{background:var(--color-text-primary);border-color:var(--color-text-primary);color:var(--color-text-inverse)}
+
+/* Work filter (Figma "Filter"): All plus the eight tags, wrapping, left aligned */
+.work-filter__row{display:flex;flex-wrap:wrap;gap:var(--space-4xs)}
+.image-grid__empty{color:var(--color-text-secondary)}
 @media (min-width:640px){
   .service{grid-template-columns:1fr 1fr;gap:var(--space-lg)}
 }
@@ -211,7 +222,7 @@ legend{padding:0;margin-bottom:16px}
 .option input:focus-visible + span{outline:2px solid var(--color-text-primary);outline-offset:2px}
 .details{height:220px;border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius);display:flex;flex-direction:column}
 .details textarea{resize:none}
-.details .cta{margin:0 12px 12px;align-self:flex-start;height:auto;padding:13px 17px;border:0;cursor:pointer}
+.details .cta{margin:0 var(--base-3) var(--base-3);align-self:flex-start;padding:var(--base-3) var(--base-4);border:0;cursor:pointer}
 .form__note{color:var(--color-text-secondary);min-height:1.2em}
 
 /* Team */
@@ -398,9 +409,9 @@ legend{padding:0;margin-bottom:16px}
 /* Image and Text (Figma card): image, then title, subtitle and tags.
    Text gaps are the Figma component's: image to text --space-xs, title to
    subtitle --space-4xs, subtitle to tags --space-3xs. */
-.image-text{display:flex;flex-direction:column;gap:var(--space-xs);min-width:0;color:inherit;text-decoration:none}
+.image-text{display:flex;flex-direction:column;gap:var(--space-3xs);min-width:0}
+.image-text__main{display:flex;flex-direction:column;gap:var(--space-xs);color:inherit;text-decoration:none}
 .image-text__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
-.image-text__text{display:flex;flex-direction:column;gap:var(--space-3xs)}
 .image-text__head{display:flex;flex-direction:column;gap:var(--space-4xs)}
 .image-text__name{position:relative}
 .image-text__subtitle{color:var(--color-text-secondary)}

@@ -1,18 +1,27 @@
 ---
 /* Figma "Image Grid": the projects as a grid of cards.
    Card grid pattern: 4 columns desktop, 3 tablet, 2 mobile. The Figma "Title"
-   layer is hidden, so the section gets an aria-label instead of a heading. */
+   layer is hidden, so the section gets an aria-label instead of a heading.
+
+   `featured` projects are rendered first as hidden cards. They only show when
+   the Work filter selects a tag, so a filtered view lists every match with the
+   featured ones first. Without JavaScript they stay hidden (they already show
+   in Work Feature). The empty-state paragraph (no Figma design) shows when a
+   filter matches nothing. */
 import Section from "./Section.astro";
 import ImageAndText from "./ImageAndText.astro";
 import type { Project } from "../data/types";
 
 interface Props {
   projects: Project[];
+  featured?: Project[];
 }
-const { projects } = Astro.props;
+const { projects, featured = [] } = Astro.props;
 ---
 <Section width="full" rhythm="feature" aria-label="More work" class="image-grid">
   <ul class="image-grid__list">
+    {featured.map(p => <li data-featured hidden><ImageAndText project={p} /></li>)}
     {projects.map(p => <li><ImageAndText project={p} /></li>)}
   </ul>
+  <p class="image-grid__empty t-body" hidden>No projects match this tag yet.</p>
 </Section>

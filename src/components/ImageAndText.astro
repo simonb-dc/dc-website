@@ -3,9 +3,12 @@
    Used by Work Feature (the four featured projects) and Image Grid.
 
    The image is square, except the wide variant (Work Feature card A), which is
-   5:3 from tablet up. When the project has an `href` the whole card is one link
-   (its accessible name is the title and subtitle); until the case study pages
-   exist there is no link. */
+   5:3 from tablet up. When the project has an `href` the image, title and
+   subtitle are one link (its accessible name is the title and subtitle). The
+   tags follow as sibling links to the filtered Work page, because links can't
+   nest. `data-tags` lists all of the project's tag slugs for the Work filter;
+   the card shows the first 3. */
+import TagList from "./TagList.astro";
 import type { Project } from "../data/types";
 
 interface Props {
@@ -21,21 +24,19 @@ interface Props {
 const { project, wide = false, priority = false, headingLevel = 2, class: className } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
 const { title, subtitle, tags, image, href } = project;
-const Tag = href ? "a" : "div";
+const Main = href ? "a" : "div";
 ---
-<Tag class:list={["image-text", { "image-text__link": href }, className]} href={href}>
-  <img
-    class:list={["image-text__img", { "image-text__img--wide": wide }]}
-    src={image.src} alt={image.alt} width={image.width} height={image.height}
-    loading={priority ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined}
-  >
-  <div class="image-text__text">
+<div class:list={["image-text", className]} data-tags={tags.join(" ")}>
+  <Main class:list={["image-text__main", { "image-text__link": href }]} href={href}>
+    <img
+      class:list={["image-text__img", { "image-text__img--wide": wide }]}
+      src={image.src} alt={image.alt} width={image.width} height={image.height}
+      loading={priority ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined}
+    >
     <div class="image-text__head">
       <Heading class="image-text__title t-large-body"><span class="image-text__name">{title}</span></Heading>
       <p class="image-text__subtitle t-large-body-sub">{subtitle}</p>
     </div>
-    <ul class="tags t-small">
-      {tags.map(tag => <li>{tag}</li>)}
-    </ul>
-  </div>
-</Tag>
+  </Main>
+  <TagList slugs={tags} max={3} />
+</div>

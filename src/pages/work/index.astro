@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Nav from "../../components/Nav.astro";
 import MobileMenu from "../../components/MobileMenu.astro";
 import Header from "../../components/Header.astro";
+import WorkFilter from "../../components/WorkFilter.astro";
 import WorkFeature from "../../components/WorkFeature.astro";
 import ImageGrid from "../../components/ImageGrid.astro";
 import Footer from "../../components/Footer.astro";
@@ -17,8 +18,9 @@ const work: WorkContent = workData;
 
   <main id="top">
     <Header {...work.header} />
+    <WorkFilter />
     <WorkFeature projects={work.featured} />
-    <ImageGrid projects={work.projects} />
+    <ImageGrid projects={work.projects} featured={work.featured} />
   </main>
 
   <Footer />

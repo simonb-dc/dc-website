@@ -7,7 +7,7 @@ Tick items off when they are done. See `CLAUDE.md` for the full brief.
 
 Content to confirm or supply.
 
-- [ ] Replace the five tags that are identical in all three service sections (placeholder copy).
+- [x] Replace the five tags that are identical in all three service sections (placeholder copy).
 - [ ] Activate slide 1 says "Activate placeholder": supply the real copy.
 - [ ] ANZ goMoney appears twice in Activate: confirm which is correct.
 - [ ] Forsyth Barr's description may be borrowed from another slide: confirm it.
@@ -38,6 +38,8 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Section rhythm for 160px.** Figma's "What we do" block uses `--space-3xl` (160 / 128 / 80) as padding, which is not a Section rhythm, so code uses statement (`--space-2xl`, 128 / 96 / 64). Add a rhythm, or keep statement?
 - [ ] **Home logo tile size.** Figma tiles are 92 / 92 / 60px, which has no token; code uses `--base-24` / `--base-24` / `--base-16` (96 / 96 / 64).
 - [ ] **Kia logo tile in dark mode.** Figma colours it `--color-surface-subtle` (#404040 in dark mode); the exported SVG keeps it #D9D9D9 so the black Kia mark stays readable. Confirm.
+- [ ] **Work filter empty state.** Figma has no design for "no projects match". Code shows "No projects match this tag yet." in Body, secondary colour (it can't appear today: every tag has projects). Confirm the copy and design.
+- [ ] **Work filter spacing.** Figma's Filter is a fixed 96px frame, so wrapped rows overflow into Work Feature on tablet and mobile. Code uses even `--space-md` padding above and below the pills (compact Section). Confirm, or give the gap below.
 - [ ] **Temp form embed for testing.** The Figma Home page has an orange Figma Sites test placeholder between the feature image and Contact. It is skipped in code. Decide whether a form embed belongs there.
 - [ ] **Carousel arrow hover.** Not in Figma. Code fills the circle on hover; confirm or supply the design.
 - [ ] **Team Member open state.** Figma has no Open=true variant. Code keeps the name underline when a row is open; confirm.
@@ -49,4 +51,5 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] Replace `public/robots.txt` with one that allows crawling and points to the sitemap. It also stops the preview site appearing in search results, so it must stay until launch.
 - [ ] Connect the contact form to a form service.
 - [ ] Move GitHub and Vercel to Dave Clark accounts, on paid plans or Cloudflare.
+- [ ] Redirect the current site's 8 service pages and their ~32 sub-pages to the matching section of the Services page.
 - [ ] Domain, analytics, cookie consent, and redirects from the old site's URLs.

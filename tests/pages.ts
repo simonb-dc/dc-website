@@ -5,6 +5,7 @@ export const pages = [
   { name: "about-us", path: "/about-us/" },
   { name: "work", path: "/work/" },
   { name: "contact", path: "/contact/" },
+  { name: "work-tag-ux-design", path: "/work/?tag=ux-design" },
   { name: "work-tax-traders", path: "/work/tax-traders/" },
   { name: "andy-brown", path: "/andy-brown/" },
   { name: "andrew-smith", path: "/andrew-smith/" },

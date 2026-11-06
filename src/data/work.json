@@ -9,10 +9,9 @@
       "title": "Govt.nz App",
       "subtitle": "Bringing government services together in one secure app",
       "tags": [
-        "UX Design",
-        "Digital Design",
-        "Product Design",
-        "App Design"
+        "ux-design",
+        "digital-design",
+        "saas"
       ],
       "image": {
         "src": "/assets/img/work/govt-nz-app.webp",
@@ -26,10 +25,9 @@
       "title": "Tencent",
       "subtitle": "Rebuilding a global digital platform for future growth",
       "tags": [
-        "UX Design",
-        "Digital Design",
-        "Web Development",
-        "Global Experience"
+        "ux-design",
+        "digital-design",
+        "web-development"
       ],
       "image": {
         "src": "/assets/img/work/tencent.webp",
@@ -43,11 +41,13 @@
       "title": "Tax Traders",
       "subtitle": "Refreshing a trusted brand for its next chapter",
       "tags": [
-        "Design",
-        "Digital",
-        "Web Development",
-        "UX/UI",
-        "Brand Strategy"
+        "brand-strategy",
+        "graphic-design",
+        "ux-design",
+        "digital-design",
+        "web-development",
+        "content-creation",
+        "motion-design"
       ],
       "image": {
         "src": "/assets/img/work/tax-traders.webp",
@@ -62,9 +62,9 @@
       "title": "ANZ goMoney",
       "subtitle": "Creating a simpler, smarter mobile banking experience for customers",
       "tags": [
-        "Digital",
-        "App",
-        "UI/UX"
+        "ux-design",
+        "digital-design",
+        "saas"
       ],
       "image": {
         "src": "/assets/img/work/anz-gomoney.webp",
@@ -80,9 +80,9 @@
       "title": "ANZ Internal Brand",
       "subtitle": "Transformational change",
       "tags": [
-        "Branding Strategy",
-        "Design",
-        "Content Creation"
+        "brand-strategy",
+        "graphic-design",
+        "content-creation"
       ],
       "image": {
         "src": "/assets/img/work/anz-internal-brand.webp",
@@ -96,9 +96,9 @@
       "title": "Level Infinite",
       "subtitle": "Built to level up",
       "tags": [
-        "UX",
-        "Digital Design",
-        "Web Development"
+        "ux-design",
+        "digital-design",
+        "web-development"
       ],
       "image": {
         "src": "/assets/img/work/level-infinite.webp",
@@ -112,11 +112,13 @@
       "title": "ANZ Agency Partnership",
       "subtitle": "Consistency at scale",
       "tags": [
-        "Branding",
-        "Digital",
-        "App",
-        "Website",
-        "UX/UI"
+        "brand-strategy",
+        "graphic-design",
+        "ux-design",
+        "digital-design",
+        "web-development",
+        "saas",
+        "content-creation"
       ],
       "image": {
         "src": "/assets/img/work/anz-agency-partnership.webp",
@@ -130,10 +132,9 @@
       "title": "Rest",
       "subtitle": "Super at scale",
       "tags": [
-        "Digital",
-        "Branding",
-        "Campaign",
-        "Social"
+        "brand-strategy",
+        "digital-design",
+        "content-creation"
       ],
       "image": {
         "src": "/assets/img/work/rest.webp",
@@ -147,9 +148,9 @@
       "title": "Kia Website",
       "subtitle": "Designed to evolve",
       "tags": [
-        "Digital",
-        "Web",
-        "UX/UI"
+        "ux-design",
+        "digital-design",
+        "web-development"
       ],
       "image": {
         "src": "/assets/img/work/kia-website.webp",
@@ -163,9 +164,8 @@
       "title": "All Blacks Silver Fern",
       "subtitle": "A national mark",
       "tags": [
-        "Illustration",
-        "Brand Strategy",
-        "Design"
+        "brand-strategy",
+        "graphic-design"
       ],
       "image": {
         "src": "/assets/img/work/all-blacks-silver-fern.webp",
@@ -179,11 +179,11 @@
       "title": "Foxtel Group",
       "subtitle": "A stronger platform",
       "tags": [
-        "Digital",
-        "Website",
-        "UX/UI",
-        "Branding",
-        "Motion"
+        "brand-strategy",
+        "ux-design",
+        "digital-design",
+        "web-development",
+        "motion-design"
       ],
       "image": {
         "src": "/assets/img/work/foxtel-group.webp",
@@ -197,9 +197,9 @@
       "title": "Leveraged Equities",
       "subtitle": "A sharper identity",
       "tags": [
-        "Design",
-        "Digital",
-        "Web Development"
+        "brand-strategy",
+        "graphic-design",
+        "digital-design"
       ],
       "image": {
         "src": "/assets/img/work/leveraged-equities.webp",
@@ -213,11 +213,8 @@
       "title": "Worldline",
       "subtitle": "A new chapter",
       "tags": [
-        "Design",
-        "Print Collateral",
-        "Content Writing",
-        "Video Production",
-        "Illustration"
+        "brand-strategy",
+        "graphic-design"
       ],
       "image": {
         "src": "/assets/img/work/worldline.webp",
@@ -231,9 +228,8 @@
       "title": "QT Hotels - Reds",
       "subtitle": "Subtitle",
       "tags": [
-        "Brand Strategy",
-        "Graphic Design",
-        "Content Creation"
+        "brand-strategy",
+        "graphic-design"
       ],
       "image": {
         "src": "/assets/img/work/qt-hotels-reds.webp",
@@ -247,11 +243,11 @@
       "title": "Octagon",
       "subtitle": "Subtitle",
       "tags": [
-        "UX Design",
-        "Brand Strategy",
-        "Design",
-        "Digital",
-        "Web Development"
+        "graphic-design",
+        "ux-design",
+        "digital-design",
+        "web-development",
+        "saas"
       ],
       "image": {
         "src": "/assets/img/work/octagon.webp",
@@ -265,11 +261,9 @@
       "title": "Z Espress",
       "subtitle": "Freshly packaged",
       "tags": [
-        "Brand Strategy",
-        "Design",
-        "Motion Design",
-        "Content Creation",
-        "Illustration"
+        "brand-strategy",
+        "graphic-design",
+        "motion-design"
       ],
       "image": {
         "src": "/assets/img/work/z-espress.webp",

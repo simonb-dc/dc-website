@@ -1,0 +1,84 @@
+---
+/* Figma "Filter": "All" plus the eight official tags, single select, no
+   visible heading. Sits directly under the Header on the Work page.
+   Without JavaScript the row stays `hidden` and every project shows; the
+   script reveals it and filters the Image Grid in place.
+   The Section uses even top and bottom padding (compact, --space-md); Figma's
+   fixed-height frame lets wrapped rows overflow on tablet and mobile.
+   The empty-state paragraph has no Figma design. */
+import Section from "./Section.astro";
+import { tags } from "../data/tags";
+---
+<Section width="full" rhythm="compact" aria-label="Filter work" class="work-filter" id="work-filter" hidden>
+  <div class="work-filter__row" role="group" aria-label="Filter by service">
+    <button type="button" class="tag t-small" data-filter="" aria-pressed="true">All</button>
+    {tags.map(tag => <button type="button" class="tag t-small" data-filter={tag.slug} aria-pressed="false">{tag.label}</button>)}
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+</Section>
+
+<script>
+  const section = document.getElementById("work-filter");
+  if (section) {
+    const buttons = [...section.querySelectorAll<HTMLButtonElement>("button[data-filter]")];
+    const status = section.querySelector<HTMLElement>("[data-filter-status]")!;
+    const feature = document.querySelector<HTMLElement>(".work-feature")?.closest<HTMLElement>("[data-section]");
+    const items = [...document.querySelectorAll<HTMLElement>(".image-grid__list > li")];
+    const empty = document.querySelector<HTMLElement>(".image-grid__empty");
+    const known = buttons.map(b => b.dataset.filter!).filter(Boolean);
+
+    const fromUrl = () => {
+      const slug = new URLSearchParams(location.search).get("tag") ?? "";
+      return known.includes(slug) ? slug : "";
+    };
+
+    let current: string | null = null;
+    const apply = (slug: string, announce: boolean) => {
+      if (slug === current) return;
+      current = slug;
+      buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === slug)));
+      if (feature) feature.hidden = slug !== "";
+      let shown = 0;
+      items.forEach(li => {
+        const card = li.querySelector<HTMLElement>(".image-text");
+        const match = slug === ""
+          ? !li.hasAttribute("data-featured")
+          : (card?.dataset.tags ?? "").split(" ").includes(slug);
+        li.hidden = !match;
+        if (match) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (announce) {
+        const label = buttons.find(b => b.dataset.filter === slug)?.textContent ?? "";
+        status.textContent = slug === ""
+          ? "Showing all work."
+          : shown === 0 ? `No projects match ${label}.` : `${shown} ${shown === 1 ? "project" : "projects"} match ${label}.`;
+      }
+    };
+
+    const select = (slug: string) => {
+      const url = new URL(location.href);
+      if (slug) url.searchParams.set("tag", slug); else url.searchParams.delete("tag");
+      if (url.href !== location.href) history.pushState({}, "", url);
+      apply(slug, true);
+    };
+
+    section.hidden = false;
+    apply(fromUrl(), false);
+
+    buttons.forEach(b => b.addEventListener("click", () => select(b.dataset.filter!)));
+    // Tag links on the cards filter in place on this page
+    document.querySelectorAll<HTMLAnchorElement>("main a.tag[data-tag]").forEach(a => {
+      a.addEventListener("click", e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        select(a.dataset.tag!);
+        // The link may now be hidden (featured cards): move focus to the selected filter
+        const pressed = buttons.find(b => b.dataset.filter === a.dataset.tag);
+        section.scrollIntoView({ block: "start" });
+        pressed?.focus({ preventScroll: true });
+      });
+    });
+    window.addEventListener("popstate", () => apply(fromUrl(), true));
+  }
+</script>
