@@ -214,6 +214,9 @@ Not yet decided by Simon. Do not settle these in code; ask first.
   Figma Sites variant-per-slide setup (the separate 3x, 4x and 5x carousel frames).
   Ask before changing how the existing carousels work.
 
+## Open items
+When a PR raises something Simon needs to supply or decide, add it to `docs/open-items.md`, and tick items off when they're done.
+
 ## Known content issues to confirm with Simon
 - The five tags are identical in all three service sections (placeholder copy).
 - Activate slide 1 says "Activate placeholder". ANZ goMoney appears twice in Activate.
