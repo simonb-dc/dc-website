@@ -201,7 +201,8 @@ each component with its exact Figma name and an "Open in Figma" link, shows ever
 (hover and selected forced with a class such as `.is-hover`), shows ideal and awkward content, and has
 a 1280 / 640 / 320 width switch. One row per component with its layout rule beside it, and a sticky index with a status dot per component.
 Its chrome uses a page-scoped Linear style (`--gallery-*` properties in `src/gallery/gallery.css`, an exception to the tokens-only rule; see `docs/open-items.md`);
-the components themselves are drawn with the real tokens on neutral plates.
+the components themselves are drawn with the real tokens on neutral plates. The chrome is always dark; the components follow the site's
+light/dark theme, set with the Light / Dark switch in the gallery bar.
 - **Every new or changed component must appear in the gallery.**
 
 ## Images

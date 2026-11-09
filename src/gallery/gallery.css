@@ -10,7 +10,8 @@
       .g-chrome elements only, so it never reaches a component.
    2. Plates (.g-plate): where the components are judged. They use the site's
       real tokens and text styles, unchanged: the page colour from tokens.css
-      and the body font from site.css.
+      and the body font from site.css. They follow the site's light/dark
+      theme (the Light / Dark switch in the bar); the chrome is always dark.
 
    The .is-hover rules live next to the hover rules they force, in site.css.
    Breakpoints are the site's own: 640 and 1280.
@@ -63,6 +64,7 @@
 
   min-height:100dvh;
   background:var(--gallery-bg);
+  color-scheme:dark; /* the frame is always dark */
 }
 
 /* ---------- Chrome type ---------- */
@@ -212,6 +214,9 @@
    gets the frame's full width: what the media queries see is what it has. */
 
 /* ---------- The plate: the site, unchanged ---------- */
+/* Plates follow the site theme (data-theme on <html>), like any site page */
+.g-plate{color-scheme:light}
+:root[data-theme="dark"] .g-plate{color-scheme:dark}
 /* The page colour and text colour come from the site's tokens; the font and
    type settings are the body's own (site.css), because the gallery font is
    only ever set on .g-chrome elements. The border sits outside the content. */

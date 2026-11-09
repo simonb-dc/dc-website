@@ -59,7 +59,7 @@ export const sections: GallerySection[] = [
         note: "Breakpoint variants are shown with the width switch at the top. Below 640px the links collapse into the Menu button.",
       }),
       e("footer", "Footer", "1:2168", ["Footer", "Logo"], {
-        note: "The theme switch does nothing here: the gallery stays dark.",
+        note: "The theme switch does nothing here: use the Light / Dark switch in the gallery bar.",
       }),
       e("mobileMenu", ".Mobile Menu", "1:2262", ["MobileMenu", "Logo"], {
         note: "Shown open inside a contained box, as a static picture: in the gallery the Menu and Close buttons do nothing and it is not a dialog. On a real page it is fixed and covers the screen.",

@@ -112,8 +112,37 @@ test("the index lists every component row once, with a status", async ({ page })
   expect(dots.every(n => n === 1)).toBe(true);
 });
 
-test("the gallery is dark even when the saved theme is light", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("dc-theme", "light"));
+test("light mode renders the components with the light tokens; the gallery frame stays dark", async ({ page }) => {
+  /* The site's own light values, read from a real page in light mode */
+  await page.addInitScript(() => { if (!sessionStorage.getItem("set")) { localStorage.setItem("dc-theme", "light"); sessionStorage.setItem("set", "1"); } });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  const site = await page.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, text: getComputedStyle(document.body).color }));
+
+  /* Start the gallery in dark, then switch to light with the gallery bar */
+  await page.evaluate(() => localStorage.setItem("dc-theme", "dark"));
   await page.goto("/components/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const plate = page.locator("#page-blocks-header .g-plate").first();
+  const bar = page.locator("[data-toolbar]");
+  const darkPlate = await plate.evaluate(el => getComputedStyle(el).backgroundColor);
+  const darkBar = await bar.evaluate(el => getComputedStyle(el).backgroundColor);
+
+  await page.getByRole("button", { name: "Light theme" }).click();
+  await expect(page.getByRole("button", { name: "Light theme" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  const light = await plate.evaluate(el => ({
+    bg: getComputedStyle(el).backgroundColor,
+    text: getComputedStyle(el).color,
+    title: getComputedStyle(el.querySelector(".t-h1")!).color,
+  }));
+  expect(light.bg).toBe(site.bg);
+  expect(light.text).toBe(site.text);
+  expect(light.title).toBe(site.text);
+  expect(light.bg).not.toBe(darkPlate);
+  // The gallery's own frame does not change
+  expect(await bar.evaluate(el => getComputedStyle(el).backgroundColor)).toBe(darkBar);
+  // The choice is kept, like the Footer's switch
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });

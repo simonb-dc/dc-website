@@ -36,18 +36,10 @@ const builtCount = all.filter(isBuilt).length;
   <script is:inline>
     /* Inside the width preview iframe (?frame=1) the toolbar and index are hidden */
     if (new URLSearchParams(location.search).has("frame")) document.documentElement.setAttribute("data-frame", "");
-    /* Dark on this page only. The Footer's theme switch may apply a saved
-       light choice: put dark back, and keep the switch's label in step. */
-    (function () {
-      var root = document.documentElement;
-      var dark = function () { if (root.dataset.theme !== "dark") root.dataset.theme = "dark"; };
-      dark();
-      new MutationObserver(dark).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-      document.addEventListener("DOMContentLoaded", function () {
-        dark();
-        document.querySelectorAll("[data-theme-toggle]").forEach(function (b) { b.textContent = "Switch to light mode"; });
-      });
-    })();
+    /* Components follow the site's theme (the same saved choice the Footer
+       switch uses), applied before the page paints. The gallery's own frame
+       is always dark: its colours are --gallery-* values, not theme tokens. */
+    try { var saved = localStorage.getItem("dc-theme"); if (saved) document.documentElement.dataset.theme = saved; } catch (e) {}
   </script>
 
   <div class="g" data-gallery-root>
@@ -63,6 +55,10 @@ const builtCount = all.filter(isBuilt).length;
             {w.label}<span class="sr-only">{w.sr}</span>
           </button>
         ))}
+      </div>
+      <div class="g-seg" role="group" aria-label="Component theme" data-theme-switch>
+        <button type="button" class="g-seg__btn" data-theme-value="light" aria-pressed="false">Light<span class="sr-only"> theme</span></button>
+        <button type="button" class="g-seg__btn" data-theme-value="dark" aria-pressed="true">Dark<span class="sr-only"> theme</span></button>
       </div>
       <a class="g-link g-bar__figma" href={figmaUrl("51:10920")} target="_blank" rel="noopener">Figma Components page<span class="sr-only"> (opens in a new tab)</span></a>
     </header>
@@ -99,7 +95,7 @@ const builtCount = all.filter(isBuilt).length;
         <main id="top" class="g-main" data-gallery>
           <header class="g-intro g-chrome">
             <h1 class="g-intro__title">Components</h1>
-            <p class="g-intro__text">The code version of the Figma Components page. One row per component: its layout rule beside its states, with ideal and awkward content (long text, missing images, fewest and most tags). Each component is drawn with the site's own tokens on a neutral plate. Use the width switch to preview 1280, 640 and 320: the page's media queries follow the width of the browser, so these open the gallery in a frame of that width. Internal tool: not linked from the site and not indexed.</p>
+            <p class="g-intro__text">The code version of the Figma Components page. One row per component: its layout rule beside its states, with ideal and awkward content (long text, missing images, fewest and most tags). Each component is drawn with the site's own tokens on a neutral plate, in the theme chosen with the Light / Dark switch. Use the width switch to preview 1280, 640 and 320: the page's media queries follow the width of the browser, so these open the gallery in a frame of that width. Internal tool: not linked from the site and not indexed.</p>
           </header>
 
           {groups.map(g => (
@@ -149,6 +145,30 @@ const builtCount = all.filter(isBuilt).length;
     }
   };
 
+  /* Theme switch: sets the site theme for the components (saved the same way
+     as the Footer's switch, so the rest of the site follows it too). The
+     framed preview is kept in step, and so is the Footer specimen's label. */
+  const root = document.documentElement;
+  const themeButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-theme-value]")];
+  const currentTheme = () => root.dataset.theme === "light" ? "light" : "dark";
+  const showTheme = () => {
+    const t = currentTheme();
+    themeButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeValue === t)));
+    const label = t === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    const docs = [document, iframe.contentDocument].filter((d): d is Document => !!d);
+    docs.forEach(d => d.querySelectorAll("[data-theme-toggle]").forEach(b => { b.textContent = label; }));
+    const inner = iframe.contentDocument?.documentElement;
+    if (inner && inner.dataset.theme !== t) inner.dataset.theme = t;
+  };
+  themeButtons.forEach(b => b.addEventListener("click", () => {
+    root.dataset.theme = b.dataset.themeValue!;
+    try { localStorage.setItem("dc-theme", root.dataset.theme); } catch {}
+    showTheme();
+  }));
+  iframe.addEventListener("load", showTheme);
+  window.addEventListener("load", showTheme);
+  showTheme();
+
   /* While a width is chosen, the index scrolls the framed gallery. */
   document.querySelectorAll<HTMLAnchorElement>("[data-index-link]").forEach(a => a.addEventListener("click", e => {
     if (frameWrap.hidden) return;
@@ -161,7 +181,7 @@ const builtCount = all.filter(isBuilt).length;
   /* The Mobile Menu in the gallery is a static picture: stop the Menu and
      Close buttons from reaching MobileMenu's script (capture phase, so it never
      opens, closes or moves focus to a hidden button). The Footer's theme
-     switch is a picture too: this page stays dark. */
+     switch is a picture too: use the theme switch in the gallery bar. */
   document.addEventListener("click", e => {
     if ((e.target as Element).closest("[data-menu-open], .g-menu-box [data-menu-close], [data-theme-toggle]")) {
       e.preventDefault();
