@@ -90,7 +90,7 @@ or added yet. Do not add one unless asked.
 - Known token quirk: `--space-2xs` and `--space-3xs` are inverted in size. Keep as exported until Simon decides.
 - Typeface: Matter. Inter is a temporary stand-in until the Matter web licence is confirmed.
   Inter is self-hosted with the pinned `@fontsource/inter` package (weights 400 and 500), imported in
-  `BaseLayout.astro`. Do not load fonts from Google Fonts: the file can change between test runs and break the screenshot check.
+  `BaseLayout.astro`. The component gallery's own chrome also loads `@fontsource-variable/inter` (gallery page only). Do not load fonts from Google Fonts: the file can change between test runs and break the screenshot check.
 - Every Figma component state and interaction must exist in code (hover, focus, open/close, selected).
 - Use the `--motion-*` tokens for every duration and easing. Never hard-code a duration or easing (an instant `0s` step for `visibility` is fine).
 - Text styles: use the `.t-*` classes in `src/styles/site.css`, which mirror the Figma text styles.
@@ -199,7 +199,10 @@ components with the design. It is hidden: not linked from the Nav or Footer, alw
 `BaseLayout`'s `noindex` prop, plus an `X-Robots-Tag` header), and must be excluded from any sitemap. It follows the Figma page's sections and order, labels
 each component with its exact Figma name and an "Open in Figma" link, shows every Figma state side by side
 (hover and selected forced with a class such as `.is-hover`), shows ideal and awkward content, and has
-375 / 640 / 1280 width buttons.
+a 1280 / 640 / 320 width switch. One row per component with its layout rule beside it, and a sticky index with a status dot per component.
+Its chrome uses a page-scoped Linear style (`--gallery-*` properties in `src/gallery/gallery.css`, an exception to the tokens-only rule; see `docs/open-items.md`);
+the components themselves are drawn with the real tokens on neutral plates. The chrome is always dark; the components follow the site's
+light/dark theme, set with the Light / Dark switch in the gallery bar.
 - **Every new or changed component must appear in the gallery.**
 
 ## Images

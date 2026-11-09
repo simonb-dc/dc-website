@@ -1,7 +1,9 @@
 ---
-/* One state of a component, labelled with its Figma variant name. `hover`
-   forces the hover look with the .is-hover class (see site.css), so the state
-   shows without moving the mouse. */
+/* One state of a component, labelled with its Figma variant name. The
+   component sits on a neutral plate: the site's own page colour and text
+   styles, untouched by the gallery's chrome. `hover` forces the hover look
+   with the .is-hover class (see site.css), so the state shows without moving
+   the mouse. */
 import { figmaUrl, type GalleryEntry } from "../data/gallery";
 
 interface Props {
@@ -16,10 +18,11 @@ const { entry, name, hover = false, caption } = Astro.props;
 const node = entry.states?.find(st => st.name === name);
 ---
 <figure class="g-state">
-  <figcaption class="g-state__label t-small">
-    <span>{name}</span>
-    {node && <a class="link" href={figmaUrl(node.nodeId)} target="_blank" rel="noopener">Figma<span class="sr-only"> ({name}, opens in a new tab)</span></a>}
+  <figcaption class="g-state__label g-chrome">
+    <span class="g-state__name">{name}</span>
+    {hover && <span class="g-chip">Forced</span>}
+    {node && <a class="g-link" href={figmaUrl(node.nodeId)} target="_blank" rel="noopener">Figma<span class="sr-only"> ({name}, opens in a new tab)</span></a>}
     {caption && <span class="g-state__caption">{caption}</span>}
   </figcaption>
-  <div class:list={["g-state__box", { "is-hover": hover }]}><slot /></div>
+  <div class:list={["g-plate", { "is-hover": hover }]}><slot /></div>
 </figure>

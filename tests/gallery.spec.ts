@@ -56,7 +56,7 @@ test("no page links to the gallery", async ({ page }) => {
   }
 });
 
-for (const width of [375, 640, 1280]) {
+for (const width of [320, 640, 1280]) {
   test(`the gallery loads at ${width}px with no console errors`, async ({ page }) => {
     const problems: string[] = [];
     page.on("console", m => { if (m.type() === "error") problems.push(m.text()); });
@@ -86,7 +86,7 @@ test("the width buttons set the iframe width", async ({ page }) => {
   await page.goto("/components/");
   const frame = page.locator("iframe");
   await expect(frame).toBeHidden();
-  for (const w of [375, 640, 1280]) {
+  for (const w of [1280, 640, 320]) {
     const button = page.getByRole("button", { name: `${w} px wide`, exact: true });
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "true");
@@ -94,10 +94,71 @@ test("the width buttons set the iframe width", async ({ page }) => {
     // The width inside the frame (what media queries see) is exactly w
     expect(await frame.evaluate(el => (el as HTMLIFrameElement).contentWindow!.innerWidth)).toBe(w);
     expect(page.url()).toContain(`w=${w}`);
-    // The toolbar is hidden inside the frame
+    // The toolbar and index are hidden inside the frame
     await expect(page.frameLocator("iframe").locator("[data-toolbar]")).toBeHidden();
+    await expect(page.frameLocator("iframe").locator("[data-gallery-index]")).toBeHidden();
   }
-  await page.getByRole("button", { name: "Full width" }).click();
+  await page.getByRole("button", { name: "Fit to window" }).click();
   await expect(frame).toBeHidden();
-  await expect(page.getByRole("button", { name: "Full width" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Fit to window" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("a 1280 preview fits a 1280 window: the index is hidden while a width is chosen", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/components/");
+  await expect(page.locator("[data-gallery-index]")).toBeVisible();
+  await page.getByRole("button", { name: "1280 px wide", exact: true }).click();
+  await expect(page.locator("[data-gallery-index]")).toBeHidden();
+  const fit = await page.evaluate(() => {
+    const wrap = document.querySelector<HTMLElement>("[data-frame-wrap]")!;
+    return { page: document.documentElement.scrollWidth, window: document.documentElement.clientWidth, wrap: wrap.scrollWidth - wrap.clientWidth };
+  });
+  expect(fit.page).toBe(fit.window);
+  expect(fit.wrap).toBe(0);
+  await page.getByRole("button", { name: "Fit to window" }).click();
+  await expect(page.locator("[data-gallery-index]")).toBeVisible();
+});
+
+test("the index lists every component row once, with a status", async ({ page }) => {
+  await page.goto("/components/");
+  const rows = await page.$$eval("[data-gallery-entry]", els => els.map(el => el.id));
+  const links = await page.$$eval(".g-index__link", as => as.map(a => (a as HTMLAnchorElement).hash.slice(1)));
+  expect(links).toEqual(rows);
+  const dots = await page.$$eval(".g-index__link", as => as.map(a => a.querySelectorAll(".g-dot--built, .g-dot--unbuilt").length));
+  expect(dots.every(n => n === 1)).toBe(true);
+});
+
+test("light mode renders the components with the light tokens; the gallery frame stays dark", async ({ page }) => {
+  /* The site's own light values, read from a real page in light mode */
+  await page.addInitScript(() => { if (!sessionStorage.getItem("set")) { localStorage.setItem("dc-theme", "light"); sessionStorage.setItem("set", "1"); } });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  const site = await page.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, text: getComputedStyle(document.body).color }));
+
+  /* Start the gallery in dark, then switch to light with the gallery bar */
+  await page.evaluate(() => localStorage.setItem("dc-theme", "dark"));
+  await page.goto("/components/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const plate = page.locator("#page-blocks-header .g-plate").first();
+  const bar = page.locator("[data-toolbar]");
+  const darkPlate = await plate.evaluate(el => getComputedStyle(el).backgroundColor);
+  const darkBar = await bar.evaluate(el => getComputedStyle(el).backgroundColor);
+
+  await page.getByRole("button", { name: "Light theme" }).click();
+  await expect(page.getByRole("button", { name: "Light theme" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  const light = await plate.evaluate(el => ({
+    bg: getComputedStyle(el).backgroundColor,
+    text: getComputedStyle(el).color,
+    title: getComputedStyle(el.querySelector(".t-h1")!).color,
+  }));
+  expect(light.bg).toBe(site.bg);
+  expect(light.text).toBe(site.text);
+  expect(light.title).toBe(site.text);
+  expect(light.bg).not.toBe(darkPlate);
+  // The gallery's own frame does not change
+  expect(await bar.evaluate(el => getComputedStyle(el).backgroundColor)).toBe(darkBar);
+  // The choice is kept, like the Footer's switch
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
