@@ -1,3 +1,5 @@
 # Development only: blocks all crawlers. Replace at launch.
 User-agent: *
 Disallow: /
+# Permanent: keep this rule in the launch version. The component gallery is internal.
+Disallow: /components/

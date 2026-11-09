@@ -3,18 +3,22 @@ import type { Person } from "../data/types";
 
 interface Props {
   team: Person[];
+  /** Office id to show first (default: the first person). Used by the component gallery to show each location. */
+  selected?: string;
+  /** Prepended to every id so the component can appear more than once on a page (component gallery). Empty on real pages. */
+  idPrefix?: string;
 }
-const { team } = Astro.props;
-const first = team[0];
+const { team, selected, idPrefix = "" } = Astro.props;
+const first = team.find(p => p.id === selected) ?? team[0];
 ---
-<div class="team">
+<div class="team" data-team>
   <h2 class="t-h2">Who you’ll hear from:</h2>
   <div class="team__tabs t-body-sub" role="tablist" aria-label="Office">
-    {team.map((p, i) => (
-      <button class="team__tab" role="tab" type="button" id={`tab-${p.id}`} aria-controls="team-panel" aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{p.label}</button>
+    {team.map(p => (
+      <button class="team__tab" role="tab" type="button" id={`${idPrefix}tab-${p.id}`} data-office={p.id} aria-controls={`${idPrefix}team-panel`} aria-selected={p.id === first.id ? "true" : "false"} tabindex={p.id === first.id ? 0 : -1}>{p.label}</button>
     ))}
   </div>
-  <div class="card" role="tabpanel" id="team-panel" aria-live="polite" aria-labelledby={`tab-${first.id}`}>
+  <div class="card" role="tabpanel" id={`${idPrefix}team-panel`} aria-live="polite" aria-labelledby={`${idPrefix}tab-${first.id}`} data-office={first.id}>
     <div class="card__text t-large-body">
       <p class="t-large-body-sub" data-team-name>{first.name}</p>
       <p data-team-role>{first.role.map((line, i) => <>{i > 0 && <br>}{line}</>)}</p>
@@ -25,70 +29,78 @@ const first = team[0];
         : <span role="img" aria-label={`Portrait of ${first.name}`}>Portrait</span>}
     </div>
   </div>
-  <script type="application/json" id="team-data" set:html={JSON.stringify(team).replace(/</g, "\\u003c")} />
+  <script type="application/json" data-team-data set:html={JSON.stringify(team).replace(/</g, "\\u003c")} />
 </div>
 
 <script>
   /* Office tabs: click, or arrow keys to move between them. Choosing a
-     location in the contact form also switches the card. */
+     location in the contact form also switches the card. Each .team block
+     keeps its own state, so the component can appear more than once. */
   import type { Person } from "../data/types";
 
-  const team: Person[] = JSON.parse((document.getElementById("team-data") as HTMLElement).textContent ?? "[]");
-  const tabs = document.querySelector(".team__tabs") as HTMLElement;
-  const panel = document.getElementById("team-panel") as HTMLElement;
-  const nameEl = panel.querySelector("[data-team-name]") as HTMLElement;
-  const roleEl = panel.querySelector("[data-team-role]") as HTMLElement;
-  const imgEl = panel.querySelector("[data-team-img]") as HTMLElement;
+  document.querySelectorAll<HTMLElement>("[data-team]").forEach(root => {
+    const team: Person[] = JSON.parse((root.querySelector("[data-team-data]") as HTMLElement).textContent ?? "[]");
+    const tabs = root.querySelector(".team__tabs") as HTMLElement;
+    const panel = root.querySelector('[role="tabpanel"]') as HTMLElement;
+    const nameEl = panel.querySelector("[data-team-name]") as HTMLElement;
+    const roleEl = panel.querySelector("[data-team-role]") as HTMLElement;
+    const imgEl = panel.querySelector("[data-team-img]") as HTMLElement;
 
-  const setTeam = (id: string) => {
-    const p = team.find(x => x.id === id);
-    if (!p) return;
-    /* Fade the card in after the content changes. The duration and easing live in
-       the CSS (.card, --motion-duration-slow). Skipped when nothing changes. */
-    const changed = panel.getAttribute("aria-labelledby") !== "tab-" + id;
-    if (changed) panel.classList.add("is-swapping");
-    tabs.querySelectorAll<HTMLElement>(".team__tab").forEach(b => {
-      const on = b.id === "tab-" + id;
-      b.setAttribute("aria-selected", String(on));
-      b.tabIndex = on ? 0 : -1;
+    const setTeam = (id: string) => {
+      const p = team.find(x => x.id === id);
+      if (!p) return;
+      /* Fade the card in after the content changes. The duration and easing live in
+         the CSS (.card, --motion-duration-slow). Skipped when nothing changes. */
+      const changed = panel.dataset.office !== id;
+      if (changed) panel.classList.add("is-swapping");
+      let tabId = "";
+      tabs.querySelectorAll<HTMLElement>(".team__tab").forEach(b => {
+        const on = b.dataset.office === id;
+        if (on) tabId = b.id;
+        b.setAttribute("aria-selected", String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      nameEl.textContent = p.name;
+      roleEl.replaceChildren(...p.role.flatMap((line, i) =>
+        i ? [document.createElement("br"), document.createTextNode(line)] : [document.createTextNode(line)]));
+      imgEl.classList.toggle("ph", !p.image);
+      if (p.image) {
+        const img = document.createElement("img");
+        img.src = p.image.src;
+        img.alt = p.image.alt ?? `Portrait of ${p.name}`;
+        img.width = 400; img.height = 400;
+        imgEl.replaceChildren(img);
+      } else {
+        const ph = document.createElement("span");
+        ph.setAttribute("role", "img");
+        ph.setAttribute("aria-label", `Portrait of ${p.name}`);
+        ph.textContent = "Portrait";
+        imgEl.replaceChildren(ph);
+      }
+      panel.setAttribute("aria-labelledby", tabId);
+      panel.dataset.office = id;
+      if (changed) {
+        void panel.offsetWidth; /* force a reflow so the opacity transition runs */
+        panel.classList.remove("is-swapping");
+      }
+    };
+
+    tabs.addEventListener("click", e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>(".team__tab");
+      if (b) setTeam(b.dataset.office!);
     });
-    nameEl.textContent = p.name;
-    roleEl.replaceChildren(...p.role.flatMap((line, i) =>
-      i ? [document.createElement("br"), document.createTextNode(line)] : [document.createTextNode(line)]));
-    imgEl.classList.toggle("ph", !p.image);
-    if (p.image) {
-      const img = document.createElement("img");
-      img.src = p.image.src;
-      img.alt = p.image.alt ?? `Portrait of ${p.name}`;
-      img.width = 400; img.height = 400;
-      imgEl.replaceChildren(img);
-    } else {
-      const ph = document.createElement("span");
-      ph.setAttribute("role", "img");
-      ph.setAttribute("aria-label", `Portrait of ${p.name}`);
-      ph.textContent = "Portrait";
-      imgEl.replaceChildren(ph);
-    }
-    panel.setAttribute("aria-labelledby", "tab-" + id);
-    if (changed) {
-      void panel.offsetWidth; /* force a reflow so the opacity transition runs */
-      panel.classList.remove("is-swapping");
-    }
-  };
+    tabs.addEventListener("keydown", e => {
+      if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+      const list = [...tabs.children] as HTMLElement[];
+      const cur = list.findIndex(b => b.getAttribute("aria-selected") === "true");
+      const next = list[(cur + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length];
+      setTeam(next.dataset.office!);
+      next.focus();
+    });
 
-  tabs.addEventListener("click", e => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>(".team__tab");
-    if (b) setTeam(b.id.slice(4));
+    /* The location choice in the contact form that sits in the same Contact block */
+    const scope = root.closest(".contact") ?? root;
+    scope.querySelectorAll<HTMLInputElement>('input[name="location"]').forEach(r =>
+      r.addEventListener("change", () => setTeam(r.value)));
   });
-  tabs.addEventListener("keydown", e => {
-    if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
-    const list = [...tabs.children] as HTMLElement[];
-    const cur = list.findIndex(b => b.getAttribute("aria-selected") === "true");
-    const next = list[(cur + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length];
-    setTeam(next.id.slice(4));
-    next.focus();
-  });
-
-  document.querySelectorAll<HTMLInputElement>('input[name="location"]').forEach(r =>
-    r.addEventListener("change", () => setTeam(r.value)));
 </script>

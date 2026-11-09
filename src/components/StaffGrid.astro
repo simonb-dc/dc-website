@@ -8,11 +8,13 @@ import type { Leader } from "../data/types";
 interface Props {
   title: string;
   people: Leader[];
+  /** Prepended to every id, so the component can appear more than once on a page (component gallery). Empty on real pages. */
+  idPrefix?: string;
 }
-const { title, people } = Astro.props;
+const { title, people, idPrefix = "" } = Astro.props;
 ---
-<Section width="full" rhythm="feature" id="leadership" aria-labelledby="leadership-title" class="staff">
-  <h2 class="t-h2" id="leadership-title">{title}</h2>
+<Section width="full" rhythm="feature" id={`${idPrefix}leadership`} aria-labelledby={`${idPrefix}leadership-title`} class="staff">
+  <h2 class="t-h2" id={`${idPrefix}leadership-title`}>{title}</h2>
   <ul class="staff__grid">
     {people.map(p => (
       <li class="staff__person">

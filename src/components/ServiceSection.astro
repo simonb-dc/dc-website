@@ -6,12 +6,14 @@ import type { Service, TagGroup } from "../data/types";
 
 interface Props {
   service: Service;
+  /** Prepended to every id, so the component can appear more than once on a page (component gallery). Empty on real pages. */
+  idPrefix?: string;
 }
-const { service } = Astro.props;
+const { service, idPrefix = "" } = Astro.props;
 ---
-<section class="service" id={service.id} aria-labelledby={`${service.id}-title`}>
+<section class="service" id={`${idPrefix}${service.id}`} aria-labelledby={`${idPrefix}${service.id}-title`}>
   <div class="service__text">
-    <h2 class="t-h2" id={`${service.id}-title`}>{service.title}</h2>
+    <h2 class="t-h2" id={`${idPrefix}${service.id}-title`}>{service.title}</h2>
     <div class="service__body">
       <p class="t-body">{service.overview}</p>
       <TagList tags={tagsForGroup(service.id as TagGroup)} />

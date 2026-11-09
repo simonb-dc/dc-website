@@ -1,0 +1,33 @@
+---
+/* One component in the gallery: its exact Figma name, an "Open in Figma" link,
+   the code files it uses (each one a data-gallery-component marker, which
+   tests/gallery.spec.ts checks against src/components/), and the demos. */
+import { figmaUrl, type GalleryEntry } from "../data/gallery";
+
+interface Props {
+  entry: GalleryEntry;
+  /** Heading id */
+  id: string;
+}
+const { entry, id } = Astro.props;
+---
+<article class="g-entry" aria-labelledby={id} data-gallery-entry={entry.key}>
+  <header class="g-entry__head">
+    <h3 class="t-h3" id={id}>{entry.figmaName}</h3>
+    <ul class="g-links t-small">
+      <li><a class="link" href={figmaUrl(entry.nodeId)} target="_blank" rel="noopener">Open in Figma<span class="sr-only"> ({entry.figmaName}, opens in a new tab)</span></a></li>
+      {entry.states?.map(st => (
+        <li><a class="link" href={figmaUrl(st.nodeId)} target="_blank" rel="noopener">{st.name}<span class="sr-only"> in Figma (opens in a new tab)</span></a></li>
+      ))}
+    </ul>
+    <p class="g-code t-small">
+      <span class="g-code__label">Code:</span>
+      {entry.components.length
+        ? entry.components.map(name => <code data-gallery-component={name}>{name}.astro</code>)
+        : <span>none of its own</span>}
+      {entry.notBuilt && <span class="g-badge">Not built as a component</span>}
+    </p>
+    {entry.note && <p class="g-note t-small">{entry.note}</p>}
+  </header>
+  <slot />
+</article>

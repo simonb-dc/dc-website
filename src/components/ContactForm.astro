@@ -5,8 +5,10 @@
 interface Props {
   /** The title's heading level: "h1" when Contact is the first block on the page (the Contact page) */
   headingLevel?: "h1" | "h2";
+  /** Prepended to every id, so the component can appear more than once on a page (component gallery). Empty on real pages. */
+  idPrefix?: string;
 }
-const { headingLevel: Heading = "h2" } = Astro.props;
+const { headingLevel: Heading = "h2", idPrefix = "" } = Astro.props;
 ---
 <div class="contact__form-wrap">
   <div class="contact__inner">
@@ -29,8 +31,8 @@ const { headingLevel: Heading = "h2" } = Astro.props;
         </div>
       </fieldset>
       <div class="details">
-        <label class="sr-only" for="details">What are you working on?</label>
-        <textarea id="details" name="details" placeholder="What are you working on?"></textarea>
+        <label class="sr-only" for={`${idPrefix}details`}>What are you working on?</label>
+        <textarea id={`${idPrefix}details`} name="details" placeholder="What are you working on?"></textarea>
         <button class="cta t-body" type="submit"><span class="cta__label">Start the conversation →</span></button>
       </div>
       <p class="form__note t-small" aria-live="polite"></p>
@@ -39,10 +41,11 @@ const { headingLevel: Heading = "h2" } = Astro.props;
 </div>
 
 <script>
-  const form = document.querySelector(".form") as HTMLFormElement;
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    (form.querySelector(".form__note") as HTMLElement).textContent =
-      "Form sending isn’t connected in this preview. In the real build it goes to your form service.";
+  document.querySelectorAll<HTMLFormElement>(".form").forEach(form => {
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      (form.querySelector(".form__note") as HTMLElement).textContent =
+        "Form sending isn’t connected in this preview. In the real build it goes to your form service.";
+    });
   });
 </script>

@@ -1,0 +1,105 @@
+---
+/* Hidden component gallery: the code version of the Figma "Components" page
+   (DC-Website, page node 51:10920). An internal tool for comparing components
+   with Figma. Not linked from anywhere, always noindex (see BaseLayout).
+   Structure and sample data: src/data/gallery.ts. Demos: src/gallery/Demo.astro.
+   Not in tests/pages.ts on purpose (see tests/gallery.spec.ts). */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Entry from "../../gallery/Entry.astro";
+import Demo from "../../gallery/Demo.astro";
+import { sections, codeOnly, figmaUrl, type GalleryEntry } from "../../data/gallery";
+
+const widths = ["Full width", "375", "640", "1280"];
+const codeOnlyEntries: GalleryEntry[] = codeOnly.map(c => ({
+  key: c.key, figmaName: c.name, nodeId: "51:10920", components: c.components, note: c.note, notBuilt: true,
+}));
+---
+<BaseLayout title="Component gallery — Dave Clark" description="Internal gallery of every component, for comparing with Figma." noindex>
+  <script is:inline>
+    /* Inside the width preview iframe (?frame=1) the toolbar is hidden */
+    if (new URLSearchParams(location.search).has("frame")) document.documentElement.setAttribute("data-frame", "");
+  </script>
+
+  <div class="g-toolbar page" data-toolbar>
+    <div class="g-toolbar__inner wrap">
+      <p class="t-body-sub g-toolbar__title">Component gallery</p>
+      <div class="g-toolbar__buttons" role="group" aria-label="Preview width">
+        {widths.map((w, i) => (
+          <button type="button" class="tag t-small" data-width={i === 0 ? "full" : w} aria-pressed={i === 0 ? "true" : "false"}>{w}</button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="g-frame" data-frame-wrap hidden>
+    <iframe class="g-frame__iframe" title="Component gallery preview" data-src="/components/?frame=1"></iframe>
+  </div>
+
+  <main id="top" class="g-main page" data-gallery>
+    <div class="g-main__inner wrap">
+      <header class="g-intro">
+        <h1 class="t-h1">Components</h1>
+        <p class="t-h4 g-intro__text">The code version of the Figma Components page. Each component is shown in every state, with ideal and awkward content. Use the width buttons to preview 375, 640 and 1280 (the page's media queries follow the width of the browser, so these open the gallery in a frame). Internal tool: not linked from the site and not indexed.</p>
+        <p class="t-small"><a class="link" href={figmaUrl("51:10920")} target="_blank" rel="noopener">Components page in Figma<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <nav aria-label="Gallery sections">
+          <ul class="g-jump t-small">
+            {sections.map(sec => <li><a class="link" href={`#${sec.id}`}>{sec.title}</a></li>)}
+            <li><a class="link" href="#code-only">Code only</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      {sections.map(sec => (
+        <section class="g-section" id={sec.id} aria-labelledby={`${sec.id}-heading`}>
+          <h2 class="t-h2" id={`${sec.id}-heading`}>{sec.title}</h2>
+          <p class="t-small"><a class="link" href={figmaUrl(sec.nodeId)} target="_blank" rel="noopener">Open in Figma<span class="sr-only"> ({sec.title} section, opens in a new tab)</span></a></p>
+          {sec.entries.map(entry => (
+            <Entry entry={entry} id={`${sec.id}-${entry.key}`}><Demo entry={entry} /></Entry>
+          ))}
+        </section>
+      ))}
+
+      <section class="g-section" id="code-only" aria-labelledby="code-only-heading">
+        <h2 class="t-h2" id="code-only-heading">Code only (no Figma component)</h2>
+        <p class="t-small g-note">Code components with no component of their own on the Figma Components page.</p>
+        {codeOnlyEntries.map(entry => (
+          <Entry entry={entry} id={`code-${entry.key}`}><Demo entry={entry} /></Entry>
+        ))}
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  /* Width toolbar. Media queries follow the viewport, so a chosen width shows
+     the gallery in an iframe of exactly that width. "Full width" shows the page
+     itself. The choice is kept in the URL (?w=375). */
+  const toolbar = document.querySelector<HTMLElement>("[data-toolbar]")!;
+  const frameWrap = document.querySelector<HTMLElement>("[data-frame-wrap]")!;
+  const iframe = frameWrap.querySelector("iframe")!;
+  const main = document.querySelector<HTMLElement>("[data-gallery]")!;
+  const buttons = [...toolbar.querySelectorAll<HTMLButtonElement>("button[data-width]")];
+
+  const choose = (w: string, remember: boolean) => {
+    if (!buttons.some(b => b.dataset.width === w)) w = "full";
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.width === w)));
+    const framed = w !== "full";
+    frameWrap.hidden = !framed;
+    main.hidden = framed;
+    if (framed) {
+      iframe.style.width = `${w}px`;
+      iframe.title = `Component gallery preview at ${w}px wide`;
+      if (!iframe.getAttribute("src")) iframe.setAttribute("src", iframe.dataset.src!);
+    }
+    if (remember) {
+      const url = new URL(location.href);
+      if (framed) url.searchParams.set("w", w); else url.searchParams.delete("w");
+      history.replaceState({}, "", url);
+    }
+  };
+
+  if (!new URLSearchParams(location.search).has("frame")) {
+    buttons.forEach(b => b.addEventListener("click", () => choose(b.dataset.width!, true)));
+    choose(new URLSearchParams(location.search).get("w") ?? "full", false);
+  }
+</script>

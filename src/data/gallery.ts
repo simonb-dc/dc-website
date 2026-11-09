@@ -1,0 +1,241 @@
+/* Structure and sample data for the hidden component gallery (/components/).
+   The gallery mirrors the Figma "Components" page of DC-Website
+   (jflBE0QjXmZldgiO0i8i8t, page node 51:10920): the same sections, the same
+   component names (leading dots included) and the same order.
+   This is gallery-only data. It is not site content and is not part of the
+   CMS shape in types.ts. */
+import type { AccordionItem, Image, Leader, Person, Project, TeamMember } from "./types";
+
+export const FIGMA_FILE = "jflBE0QjXmZldgiO0i8i8t";
+/** Link to a node of the DC-Website Figma file */
+export const figmaUrl = (nodeId: string) =>
+  `https://www.figma.com/design/${FIGMA_FILE}/DC-Website?node-id=${nodeId.replace(":", "-")}`;
+
+export interface GalleryState {
+  /** The Figma variant name, shown as the label */
+  name: string;
+  nodeId: string;
+}
+
+export interface GalleryEntry {
+  /** Used by the page to pick the demo */
+  key: string;
+  /** Exact Figma name, leading dot included */
+  figmaName: string;
+  nodeId: string;
+  /** Files in src/components/ that this entry renders (directly or inside another). Each gets a data-gallery-component marker. */
+  components: string[];
+  states?: GalleryState[];
+  /** Shown under the title */
+  note?: string;
+  /** No code counterpart of its own: the demo is the closest rendering, or a "Not built in code" note */
+  notBuilt?: boolean;
+}
+
+export interface GallerySection {
+  id: string;
+  title: string;
+  nodeId: string;
+  entries: GalleryEntry[];
+}
+
+const e = (key: string, figmaName: string, nodeId: string, components: string[], rest: Partial<GalleryEntry> = {}): GalleryEntry =>
+  ({ key, figmaName, nodeId, components, ...rest });
+const s = (name: string, nodeId: string): GalleryState => ({ name, nodeId });
+
+export const sections: GallerySection[] = [
+  {
+    id: "global", title: "Global", nodeId: "51:10921",
+    entries: [
+      e("nav", "Nav", "1:1469", ["Nav", "Logo"], {
+        states: [s("Breakpoint=Mobile", "1:1470"), s("Breakpoint=Tablet", "1:1478"), s("Breakpoint=Desktop", "1:1492")],
+        note: "Breakpoint variants are shown with the width toolbar at the top. Below 640px the links collapse into the Menu button.",
+      }),
+      e("footer", "Footer", "1:2168", ["Footer", "Logo"]),
+      e("mobileMenu", ".Mobile Menu", "1:2262", ["MobileMenu", "Logo"], {
+        note: "Shown open inside a contained box. On a real page it is fixed and covers the screen.",
+      }),
+      e("mobileMenuButtons", "Mobile Menu Buttons", "1:2249", [], {
+        states: [s("State=Menu", "1:2250"), s("State=Close", "1:2254")], notBuilt: true,
+        note: "No component of its own: the .menu-btn style, written out in Nav (Menu) and MobileMenu (Close). Shown as the same markup.",
+      }),
+      e("menuLinks", ".Menu Links", "1:2270", [], {
+        states: [s("Property 1=default", "1:2271"), s("Property 1=hover", "1:2274")], notBuilt: true,
+        note: "No component of its own: the .menu__link style used inside MobileMenu. Shown as the same markup.",
+      }),
+      e("cta", "CTA", "1:2760", [], {
+        states: [s("State=Default", "1:2761"), s("State=Hover", "1:2765")], notBuilt: true,
+        note: "No component of its own: the .cta class (Nav, MobileMenu, ContactForm). Shown as the same markup.",
+      }),
+      e("link", "Link", "1:2612", [], {
+        states: [s("Default", "1:2613"), s("Hover", "1:2616")], notBuilt: true,
+        note: "No component of its own: the .link class with .t-body (Nav, Footer, Profile).",
+      }),
+      e("linkBold", "Link Bold", "1:2619", [], {
+        states: [s("Default", "1:2620"), s("Hover", "1:2623")], notBuilt: true,
+        note: "No component of its own: the .link class with .t-body-sub (Footer).",
+      }),
+      e("tags", ".Tags", "1:2423", ["TagList"]),
+      e("arrows", ".Arrows", "1:2418", ["Carousel"], {
+        states: [s("Direction=Left", "1:2419"), s("Direction=Right", "1:2421")],
+        note: "The arrows are part of Carousel: Left and Right sit side by side at the right of the caption. Carousel is shown as the closest rendering.",
+      }),
+      e("iconMenu", ".Icon Menu", "1:2260", [], { notBuilt: true, note: "Not built in code as a component: an inline SVG inside Nav's Menu button. Shown as the same SVG." }),
+      e("iconClose", ".Icon Close", "1:2258", [], { notBuilt: true, note: "Not built in code as a component: an inline SVG inside MobileMenu's Close button. Shown as the same SVG." }),
+      e("tag", ".Tag", "78:10978", ["TagList", "WorkFilter"], {
+        states: [s("State=Default", "78:10972"), s("State=Hover", "78:10974"), s("State=Selected", "78:10976")],
+        note: "Default and Hover are links (TagList). Selected is the pressed button in the Work filter (aria-pressed).",
+      }),
+      e("filter", "Filter", "78:10979", ["WorkFilter", "ImageGrid", "ImageAndText", "TagList"], {
+        note: "Live: the buttons filter the small grid under them (the gallery scopes each filter to its own demo).",
+      }),
+    ],
+  },
+  {
+    id: "page-blocks", title: "Page blocks", nodeId: "51:10922",
+    entries: [
+      e("hero", "Hero", "1:1385", ["Hero"]),
+      e("header", "Header", "1:2785", ["Header"], {
+        states: [
+          s("Image=True, Text Size=Facts, Alignment=Center", "1:2786"), s("Image=True, Text Size=Facts, Alignment=Left", "1:2792"),
+          s("Image=False, Text Size=Facts, Alignment=Center", "1:2798"), s("Image=False, Text Size=Facts, Alignment=Left", "1:2803"),
+        ],
+      }),
+      e("textLockup", "Text Lockup", "1:3081", ["TextLockup", "TagList"], {
+        states: [s("Mega Center", "1:3082"), s("Mega Left", "1:3087"), s("H1 Center", "1:3092"), s("H1 Left", "1:3098")],
+      }),
+      e("textColumn", "Text Column", "1:3051", ["TextColumn"]),
+      e("facts", "Facts", "1:1948", ["Facts"]),
+      e("quote", "Quote", "1:3136", ["Quote"]),
+      e("about", "About", "1:2128", ["Profile"], {
+        states: [s("Responsive=Desktop", "1:2129"), s("Responsive=Tablet", "1:2143"), s("Responsive=Mobile", "1:2157")],
+        note: "Mapped to Profile (a leader's profile page). Responsive variants are shown with the width toolbar.",
+      }),
+      e("accordion", "Accordion", "1:2236", ["Accordion"], { note: "Figma has three closed rows and no open variant. Click a row to open it (one open at a time)." }),
+      e("accordionImage", "Accordion + Image", "1:2965", ["AccordionImage", "Accordion"]),
+      e("contact", "Contact", "1:2626", ["Contact", "ContactForm", "TeamSelector"]),
+      e("offices", "Offices", "1:2984", ["Offices"]),
+    ],
+  },
+  {
+    id: "people", title: "People", nodeId: "51:10923",
+    entries: [
+      e("teamSection", "Team Section", "1:2043", ["TeamSelector"], {
+        states: [s("Location=NZ", "1:2044"), s("Location=AU", "1:2065"), s("Location=SG", "1:2086"), s("Location=HK", "1:2107")],
+        note: "Mapped to TeamSelector (office tabs and contact card).",
+      }),
+      e("staffGrid", "Staff Grid", "1:2004", ["StaffGrid"]),
+      e("teamMember", ".Team Member", "1:2948", ["TeamMember"], {
+        states: [s("Open=false", "1:2949")],
+        note: "Figma only has Open=false. Open=true is shown too, as built in code (not in Figma).",
+      }),
+      e("teamMemberHeader", ".Team Member / Header", "1:2954", ["TeamMember"], {
+        states: [s("State=Default", "1:2955"), s("State=Hover", "1:2960")],
+      }),
+    ],
+  },
+  {
+    id: "work", title: "Work", nodeId: "51:10924",
+    entries: [
+      e("workFeature", "Work Feature", "1:3031", ["WorkFeature", "ImageAndText"]),
+      e("related", "Related", "1:2038", ["Related", "ImageAndText"]),
+      e("relatedCaseStudies", "Related Case Studies", "1:3154", ["Related", "GridOneByTwo", "ImageAndText"], {
+        note: "No separate code component: the code Related block is used for both Figma components. Here it sits in one half of Grid 1x2, as on case study pages (Figma frame is 1452 wide, 24px gap).",
+      }),
+    ],
+  },
+  {
+    id: "media", title: "Media", nodeId: "51:10925",
+    entries: [
+      e("image1x1", "Image 1x1", "1:2416", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, note: "No component of its own. Closest rendering: the square image of Case Study Image / Double." }),
+      e("image3x5", "Image 3x5", "1:2412", [], { notBuilt: true, note: "Not built in code: no 3:5 image exists. (ImageAndText's wide image is 5:3, landscape.)" }),
+      e("image16x9", "Image 16x9", "1:2414", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, note: "No component of its own. Closest rendering: the 16:9 image of Case Study Image / Single." }),
+      e("caseStudyImageSingle", "Case Study Image / Single", "1:3120", ["CaseStudyImageSingle", "CaseStudyImage", "CaseStudyCaption"], {
+        note: "Figma has one variant. The code `inset` option is shown as well.",
+      }),
+      e("caseStudyImageDouble", "Case Study Image / Double", "1:3125", ["CaseStudyImageDouble", "CaseStudyImage", "CaseStudyCaption"]),
+      e("grid1x2", "Grid 1x2", "1:3149", ["GridOneByTwo", "TextColumn"]),
+      e("grid1x3", "Grid 1x3", "1:3145", ["GridOneByThree", "TextColumn"]),
+      e("imageGrid", "Image Grid", "1:1958", ["ImageGrid", "ImageAndText"]),
+      e("imageAndText", "Image and Text", "1:2738", ["ImageAndText", "TagList"], {
+        states: [s("Image Ratio=1:1", "1:2739"), s("Image Ratio=3:5", "1:2749")],
+        note: "Image Ratio=3:5 has no matching code: the code `wide` card is 5:3 (landscape) from 640px. It is shown for that variant; confirm with Simon.",
+      }),
+    ],
+  },
+  {
+    id: "services", title: "Services", nodeId: "51:10926",
+    entries: [
+      e("serviceDesign", "Design", "1:1451", ["WhatWeDo"], { states: [s("state=default", "1:1452"), s("state=hover", "1:1454")], note: "Mapped to a word in WhatWeDo (Home). Hover shows the pill." }),
+      e("serviceEngineer", "Engineer", "1:1457", ["WhatWeDo"], { states: [s("state=default", "1:1458"), s("state=hover", "1:1460")] }),
+      e("serviceActivate", "Activate", "1:1463", ["WhatWeDo"], { states: [s("state=default", "1:1464"), s("state=hover", "1:1466")] }),
+      e("servicesButton", ".Services Button", "1:1448", ["WhatWeDo"], { note: "The pill inside WhatWeDo (no component of its own). It is shown in all three service colours, forced visible." }),
+    ],
+  },
+];
+
+/** Code components with no Figma component of their own that are not listed under a Figma entry above */
+export const codeOnly: { key: string; name: string; components: string[]; note: string }[] = [
+  { key: "section", name: "Section", components: ["Section"], note: "The wrapper every block sits in. Mirrors the Section component in the DC Design System library, not the DC-Website components page." },
+  { key: "serviceSection", name: "ServiceSection (with Carousel)", components: ["ServiceSection", "Carousel", "TagList"], note: "One capability on the Services page, with its tag group and carousel. No Figma component in the Components page." },
+  { key: "widerTeam", name: "WiderTeam", components: ["WiderTeam", "TeamMember"], note: "The list of .Team Member rows on the About page. The code comment calls it Figma \"Wider Team\", but the Components page has no such component." },
+];
+
+/** Every component file this page claims to render (used for a quick sanity check) */
+export const allGalleryComponents = [...new Set([...sections.flatMap(x => x.entries.flatMap(en => en.components)), ...codeOnly.flatMap(c => c.components)])];
+
+/* ---------- Awkward-content samples ---------- */
+
+export const longWord = "Pneumonoultramicroscopicsilicovolcanoconiosis-Supercalifragilisticexpialidocious";
+export const longTitle = "An extraordinarily long project title that keeps going and going so that it has to wrap over many lines";
+export const longText = "This is a very long piece of supporting text. It keeps going well past the length anyone would choose on purpose, so that we can see how the component copes when an editor pastes a whole paragraph into a field that was designed for a short line. " + longWord + ".";
+export const missingImage = (alt: string) => ({ src: "", alt, width: 1400, height: 840 });
+export const noImage: Image & { alt: string } = { src: "", alt: "Missing image" };
+
+export const allTagSlugs = ["brand-strategy", "graphic-design", "ux-design", "digital-design", "web-development", "saas", "content-creation", "motion-design"];
+
+export const awkwardProject = (tags: string[]): Project => ({
+  slug: "awkward",
+  title: longTitle,
+  subtitle: longText,
+  tags,
+  image: missingImage("Project image (missing)"),
+  href: "/work/",
+});
+
+export const awkwardLeaders: Leader[] = [
+  { slug: "a", name: longWord, role: longTitle, bio: [longText], profileImage: { src: "", alt: "Portrait (missing)" } },
+  { slug: "b", name: "Al", role: "CEO", bio: [], profileImage: { src: "", alt: "Portrait (missing)" } },
+  { slug: "c", name: "Alexandria Montgomery-Featherstonehaugh", role: "Senior Principal Associate Creative Technology Director", bio: [longText], profileImage: { src: "", alt: "Portrait (missing)" } },
+];
+
+export const awkwardLeader: Leader = {
+  slug: "awkward", name: longWord, role: longTitle,
+  bio: [longText, longText], linkedin: "https://www.linkedin.com/",
+  profileImage: { src: "", alt: "Portrait (missing)" },
+};
+
+export const awkwardTeam: Person[] = [
+  { id: "NZ", label: "New Zealand", name: longWord, role: [longTitle, "New Zealand and the rest of the Pacific region"] },
+  { id: "AU", label: "Australia", name: "Al", role: ["GM"] },
+  { id: "SG", label: "Singapore and South East Asia region", name: "Andrew Martin", role: ["General Manager Singapore"] },
+  { id: "HK", label: "Hong Kong", name: "Jonathan Tillick", role: ["Group Digital Director/Partner"] },
+];
+
+export const awkwardAccordion: AccordionItem[] = [
+  { title: longTitle, body: longText },
+  { title: longWord, body: longText },
+];
+
+export const awkwardMember: TeamMember = { name: longWord, role: longTitle, location: "AUS", bio: longText };
+export const awkwardMembers: TeamMember[] = [
+  awkwardMember,
+  { name: "Al", role: "CEO", location: "NZ" },
+  { name: "Alexandria Montgomery-Featherstonehaugh", role: "Senior Principal Associate Creative Technology Director", location: "SG" },
+];
+
+export const awkwardFacts = [
+  { value: "1,234,567,890+", label: longTitle, text: longText, link: { label: "A very long link label that goes on →", href: "/about-us/" } },
+  { value: "1", label: "Short", text: "Short.", },
+  { value: longWord, label: longWord, text: longWord },
+];

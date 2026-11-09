@@ -9,12 +9,14 @@ interface Props {
   title: string;
   intro: string;
   offices: Office[];
+  /** Prepended to every id, so the component can appear more than once on a page (component gallery). Empty on real pages. */
+  idPrefix?: string;
 }
-const { title, intro, offices } = Astro.props;
+const { title, intro, offices, idPrefix = "" } = Astro.props;
 ---
-<Section width="full" rhythm="feature" id="studios" aria-labelledby="studios-title" class="offices">
+<Section width="full" rhythm="feature" id={`${idPrefix}studios`} aria-labelledby={`${idPrefix}studios-title`} class="offices">
   <div class="offices__lockup">
-    <h2 class="t-h2" id="studios-title">{title}</h2>
+    <h2 class="t-h2" id={`${idPrefix}studios-title`}>{title}</h2>
     <p class="offices__intro t-h3">{intro}</p>
   </div>
   <ul class="offices__grid">

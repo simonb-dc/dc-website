@@ -9,12 +9,14 @@ interface Props {
   eyebrow: HomeContent["whatWeDo"]["eyebrow"];
   items: HomeContent["whatWeDo"]["items"];
   text: HomeContent["whatWeDo"]["text"];
+  /** Prepended to every id, so the component can appear more than once on a page (component gallery). Empty on real pages. */
+  idPrefix?: string;
 }
-const { eyebrow, items, text } = Astro.props;
+const { eyebrow, items, text, idPrefix = "" } = Astro.props;
 ---
-<Section width="large" rhythm="statement" class="what-we-do" aria-labelledby="what-we-do-title">
+<Section width="large" rhythm="statement" class="what-we-do" aria-labelledby={`${idPrefix}what-we-do-title`}>
   <div class="what-we-do__header">
-    <p class="what-we-do__eyebrow t-large-body-sub" id="what-we-do-title">{eyebrow}</p>
+    <p class="what-we-do__eyebrow t-large-body-sub" id={`${idPrefix}what-we-do-title`}>{eyebrow}</p>
     <ul class="what-we-do__list">
       {items.map(item => (
         <li class="what-we-do__item t-giga"><a class="what-we-do__link" href={item.href}><span class="what-we-do__word">{item.label}</span><span class={`what-we-do__pill what-we-do__pill--${item.key} t-body`} aria-hidden="true">See services →</span></a></li>

@@ -44,11 +44,13 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Carousel arrow hover.** Not in Figma. Code fills the circle on hover; confirm or supply the design.
 - [ ] **Team Member open state.** Figma has no Open=true variant. Code keeps the name underline when a row is open; confirm.
 - [ ] **Engineer pill contrast.** White on the Engineer pink is about 3.5:1, below the 4.5:1 minimum. Built as designed; needs a brand decision (a darker pink or a different text colour).
+- [ ] **Component gallery mapping (`/components/`).** Please confirm: Figma "About" is the leader Profile block; "Team Section" is TeamSelector; "Related" and "Related Case Studies" both use the one code Related block; Figma "Design / Engineer / Activate" and ".Services Button" are the What we do words and pill; "Image and Text" ratio 3:5 versus the code's 5:3 `wide` card; there are no code counterparts for "Image 3x5", ".Icon Menu" / ".Icon Close" as components; "Wider Team", "ServiceSection" and "Section" have no entry on the Figma Components page.
 
 ## Before launch
 
-- [ ] Remove `<meta name="robots" content="noindex, nofollow">` from every page (currently `src/layouts/BaseLayout.astro`, which every page including Home uses). It stops the preview site appearing in search results, so it must stay until launch.
-- [ ] Replace `public/robots.txt` with one that allows crawling and points to the sitemap. It also stops the preview site appearing in search results, so it must stay until launch.
+- [ ] Remove the development-only `<meta name="robots" content="noindex, nofollow">` from every page (currently `src/layouts/BaseLayout.astro`, which every page including Home uses). It stops the preview site appearing in search results, so it must stay until launch. Keep the second tag next to it (the `noindex` prop): the hidden component gallery at `/components/` stays noindex after launch.
+- [ ] Replace `public/robots.txt` with one that allows crawling and points to the sitemap. It also stops the preview site appearing in search results, so it must stay until launch. Keep `Disallow: /components/` in the new file.
+- [ ] When a sitemap is added, make sure it excludes `/components/` (the hidden component gallery; it is also blocked by `robots.txt`, the noindex tag and the `X-Robots-Tag` header in `vercel.json`).
 - [ ] Connect the contact form to a form service.
 - [ ] Move GitHub and Vercel to Dave Clark accounts, on paid plans or Cloudflare.
 - [ ] Redirect the current site's 8 service pages and their ~32 sub-pages to the matching section of the Services page.
