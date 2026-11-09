@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-/* Load every lazy image, wait for each one to be decoded, and wait for fonts,
+/* Load every lazy image, wait for each one to be decoded, wait for fonts, reveal every section (scroll through, back to top, wait for motion to finish),
    so full-page measurements and screenshots see the finished page. Images use
    decoding="async", so "loaded" alone is not enough: Chrome can paint them a
    moment later and two consecutive screenshots then differ. */
@@ -11,5 +11,19 @@ export async function settle(page: Page) {
       img.complete ? null : new Promise(done => { img.onload = img.onerror = done; })));
     await Promise.all([...document.images].map(img => img.decode().catch(() => {})));
     await document.fonts.ready;
+    /* Scroll through the page so every section has revealed (motion is on in
+       tests), then return to the top. */
+    const step = Math.max(window.innerHeight - 100, 200);
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }
+    window.scrollTo(0, 0);
+    /* Wait for every transition and animation to reach its resting state. */
+    for (let i = 0; i < 20; i++) {
+      const running = document.getAnimations().filter(a => a.playState === "running");
+      if (!running.length) break;
+      await Promise.all(running.map(a => a.finished.catch(() => {})));
+    }
   });
 }

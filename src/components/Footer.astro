@@ -49,9 +49,16 @@ import Logo from "./Logo.astro";
   try { const saved = localStorage.getItem("dc-theme"); if (saved) root.dataset.theme = saved; } catch {}
   label();
   toggle.addEventListener("click", () => {
-    root.dataset.theme = isDark() ? "light" : "dark";
-    try { localStorage.setItem("dc-theme", root.dataset.theme); } catch {}
-    label();
+    const next = isDark() ? "light" : "dark";
+    const apply = () => {
+      root.dataset.theme = next;
+      try { localStorage.setItem("dc-theme", next); } catch {}
+      label();
+    };
+    /* Cross-fade where supported (timing set in site.css); instant otherwise. */
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && "startViewTransition" in document) (document as any).startViewTransition(apply);
+    else apply();
   });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
 </script>

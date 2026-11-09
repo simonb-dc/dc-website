@@ -38,6 +38,28 @@ const first = slides[0];
 </div>
 
 <script>
+  /* Reads "cubic-bezier(x1, y1, x2, y2)" (or the keyword ease-out) and returns
+     an easing function t -> eased t, solved with Newton's method. */
+  function parseBezier(value: string): (t: number) => number {
+    const m = value.match(/cubic-bezier\(([^)]+)\)/);
+    const [x1, y1, x2, y2] = m ? m[1].split(",").map(Number) : [0, 0, 0.58, 1];
+    const a = (p1: number, p2: number) => 1 - 3 * p2 + 3 * p1;
+    const b = (p1: number, p2: number) => 3 * p2 - 6 * p1;
+    const at = (t: number, p1: number, p2: number) => ((a(p1, p2) * t + b(p1, p2)) * t + 3 * p1) * t;
+    const slope = (t: number, p1: number, p2: number) => 3 * a(p1, p2) * t * t + 2 * b(p1, p2) * t + 3 * p1;
+    return (x: number) => {
+      if (x <= 0 || x >= 1) return Math.min(Math.max(x, 0), 1);
+      let t = x;
+      for (let i = 0; i < 8; i++) {
+        const err = at(t, x1, x2) - x;
+        const d = slope(t, x1, x2);
+        if (Math.abs(err) < 1e-5 || d === 0) break;
+        t -= err / d;
+      }
+      return at(t, y1, y2);
+    };
+  }
+
   /* Each carousel keeps its own state. Swipe works natively (CSS scroll snap);
      arrows wrap around (5 → 1, 1 → 5). The caption text comes from each
      slide's data-slide-client and data-slide-outline attributes. */
@@ -52,9 +74,41 @@ const first = slides[0];
       client.textContent = slides[index].dataset.slideClient ?? "";
       outline.textContent = slides[index].dataset.slideOutline ?? "";
     };
+    /* Arrows and keys glide over --motion-duration-medium with the --motion-ease-out
+       curve, both read from the CSS tokens. Scroll snap is paused while gliding.
+       Swipe stays native. A 0ms duration (reduced motion) jumps. */
+    let frame = 0;
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      track.style.scrollSnapType = "";
+      track.style.scrollBehavior = "";
+    };
+    const glide = (to: number) => {
+      stop();
+      const css = getComputedStyle(document.documentElement);
+      const raw = css.getPropertyValue("--motion-duration-medium").trim();
+      const ms = raw.endsWith("ms") ? parseFloat(raw) : parseFloat(raw) * 1000;
+      const from = track.scrollLeft;
+      if (!(ms > 0) || from === to) { track.scrollTo({ left: to, behavior: "auto" }); return; }
+      /* Same curve as --motion-ease-out, parsed from the token. */
+      const ease = parseBezier(css.getPropertyValue("--motion-ease-out"));
+      track.style.scrollSnapType = "none";
+      track.style.scrollBehavior = "auto";
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min((now - start) / ms, 1);
+        track.scrollLeft = from + (to - from) * ease(t);
+        if (t < 1) frame = requestAnimationFrame(step);
+        else { track.scrollLeft = to; stop(); }
+      };
+      frame = requestAnimationFrame(step);
+    };
+    /* A touch, wheel or drag by the visitor takes over from a running glide. */
+    ["pointerdown", "wheel", "touchstart"].forEach(n =>
+      track.addEventListener(n, stop, { passive: true }));
     const show = (i: number) => {
       index = (i + slides.length) % slides.length;
-      track.scrollTo({ left: track.clientWidth * index });
+      glide(track.clientWidth * index);
       update();
     };
     el.querySelectorAll<HTMLButtonElement>(".arrow").forEach(b =>

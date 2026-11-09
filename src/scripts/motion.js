@@ -1,0 +1,29 @@
+/* Section reveal. Inlined in <head> by BaseLayout so it runs before first paint.
+   Adds .motion-ready to <html> (which hides sections below the fold) and
+   .is-in to each [data-section] as it scrolls into view. It must never leave
+   content hidden: any failure, or a stalled start, removes .motion-ready. */
+(function () {
+  var root = document.documentElement;
+  try {
+    if (!("IntersectionObserver" in window) || !root.classList) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (root.getAttribute("data-motion") === "off") return;
+    root.classList.add("motion-ready");
+    var started = false;
+    var safety = setTimeout(function () { if (!started) root.classList.remove("motion-ready"); }, 3000);
+    document.addEventListener("DOMContentLoaded", function () {
+      try {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          });
+        });
+        document.querySelectorAll("main [data-section]").forEach(function (el) { io.observe(el); });
+        started = true;
+        clearTimeout(safety);
+      } catch (err) { root.classList.remove("motion-ready"); }
+    });
+  } catch (err) { root.classList.remove("motion-ready"); }
+})();

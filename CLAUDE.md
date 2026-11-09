@@ -38,7 +38,7 @@ or added yet. Do not add one unless asked.
 
 ## Files
 - `src/styles/tokens.css` — design tokens generated from the DC Design System Figma library. The only place values live. Never edit by hand.
-- `src/styles/site.css` — component and page styles. Uses tokens only. Imported once, in `BaseLayout.astro`. Its top `:root` block also holds the `--motion-*` tokens (durations and easing), a temporary home until they are added to the Figma library.
+- `src/styles/site.css` — component and page styles. Uses tokens only. Imported once, in `BaseLayout.astro`. Its MOTION block holds the scroll-reveal, accordion and theme cross-fade styles; the `--motion-*` tokens themselves are in `tokens.css`.
 - `src/data/services.json` — the three service sections and their carousel slides.
 - `src/data/work.json` — the Work page: header, the four featured projects and the twelve grid projects (images in `public/assets/img/work/`).
 - `src/data/offices.json` — the Contact page's "Our studios" lockup and the five office cards (address lines, optional email; images in `public/assets/img/offices/`).
@@ -48,6 +48,7 @@ or added yet. Do not add one unless asked.
 - `src/data/tags.ts` — `resolveTags` (slugs to tags in file order, fails the build on an unknown slug), `tagHref` (`/work/?tag=<slug>`) and `tagsForGroup`.
 - `src/data/team.json` — the people in "Who you'll hear from", one per office.
 - `src/data/types.ts` — the shape of that content. This is the shape a CMS will supply later.
+- `src/scripts/motion.js` — the section scroll-reveal script, inlined in `<head>` by `BaseLayout` (sets `motion-ready` on `<html>`; off for reduced motion, no JS, or `data-motion="off"`, which the gallery uses).
 - `src/layouts/BaseLayout.astro` — the `<html>`/`<head>` shared by every page (fonts, CSS, noindex tag, default theme).
 - `src/pages/services/index.astro` — the Services page. Puts the components together and passes in the data.
 - `src/pages/work/index.astro` — the Work page (Header, Work Feature, Image Grid).
@@ -92,7 +93,7 @@ or added yet. Do not add one unless asked.
   Inter is self-hosted with the pinned `@fontsource/inter` package (weights 400 and 500), imported in
   `BaseLayout.astro`. The component gallery's own chrome also loads `@fontsource-variable/inter` (gallery page only). Do not load fonts from Google Fonts: the file can change between test runs and break the screenshot check.
 - Every Figma component state and interaction must exist in code (hover, focus, open/close, selected).
-- Use the `--motion-*` tokens for every duration and easing. Never hard-code a duration or easing (an instant `0s` step for `visibility` is fine).
+- Use the `--motion-*` tokens (in `tokens.css`) for every duration and easing. Never hard-code a duration or easing (an instant `0s` step for `visibility` is fine).
 - Text styles: use the `.t-*` classes in `src/styles/site.css`, which mirror the Figma text styles.
 - Dark mode is the default for now (see Decisions in `docs/open-items.md`). Light mode must keep working.
 - Maximum content width 1512px.

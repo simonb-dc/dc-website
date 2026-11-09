@@ -22,7 +22,7 @@ Content to confirm or supply.
 - [ ] Home feature image: Figma annotation says "Animated with DC event photos". Confirm whether it should animate.
 - [ ] Home Facts links: Figma gives no destinations. Assumed "Meet the team" to /about-us/#leadership, "Get in touch" to /contact/, "About us" to /about-us/.
 - [ ] Footer "Ideas" link destination (no page yet).
-- [ ] **Motion tokens in the Figma library.** Add fast 150ms, medium 300ms, slow 600ms and ease-out (and Figma's exact ease-out curve). They live in `site.css` for now and move into `tokens.css` on the next regenerate.
+- [x] **Motion tokens in the Figma library.** Added to the library (Motion collection) and now in `tokens.css`.
 
 ## Decisions
 
@@ -45,6 +45,12 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Team Member open state.** Figma has no Open=true variant. Code keeps the name underline when a row is open; confirm.
 - [ ] **Engineer pill contrast.** White on the Engineer pink is about 3.5:1, below the 4.5:1 minimum. Built as designed; needs a brand decision (a darker pink or a different text colour).
 - [ ] **Component gallery mapping (`/components/`).** Please confirm: Figma "About" is the leader Profile block; "Team Section" is TeamSelector; "Related" and "Related Case Studies" both use the one code Related block; Figma "Design / Engineer / Activate" and ".Services Button" are the What we do words and pill; "Image and Text" ratio 3:5 versus the code's 5:3 `wide` card; there are no code counterparts for "Image 3x5", ".Icon Menu" / ".Icon Close" as components; "Wider Team", "ServiceSection" and "Section" have no entry on the Figma Components page.
+- [ ] **Motion: Home hero sequence.** Hero cards are the third step (title, intro, then photo cards). Simon asked for headline + intro. Confirm.
+- [ ] **Motion: colour hovers.** Existing tag, arrow, office email and Wider Team hovers animate colour at 150ms. Keep, or move to opacity-only?
+- [ ] **Motion: accordion.** Content fades in, height opens instantly, closing is instant. Confirm.
+- [ ] **Motion: carousel.** Arrows and arrow keys now take 300ms; swipe speed follows the finger and the browser.
+- [ ] **Motion: theme cross-fade.** Uses the View Transitions API; Firefox before 144 and older Safari switch instantly.
+- [ ] **Motion: no Figma spec.** Figma has no prototype or motion spec to compare against. Review the motion on the Vercel preview.
 
 ## Before launch
 
