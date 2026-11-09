@@ -54,7 +54,7 @@ const rule = rules[entry.key];
       </div>
     </dl>
   </div>
-  <div class="g-row__states">
+  <div class="g-row__states" tabindex="0" role="region" aria-label={`${entry.figmaName}: states (scrolls sideways)`}>
     <div class="g-row__strip"><slot /></div>
   </div>
 </article>

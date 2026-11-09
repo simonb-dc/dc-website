@@ -90,7 +90,7 @@ or added yet. Do not add one unless asked.
 - Known token quirk: `--space-2xs` and `--space-3xs` are inverted in size. Keep as exported until Simon decides.
 - Typeface: Matter. Inter is a temporary stand-in until the Matter web licence is confirmed.
   Inter is self-hosted with the pinned `@fontsource/inter` package (weights 400 and 500), imported in
-  `BaseLayout.astro`. Do not load fonts from Google Fonts: the file can change between test runs and break the screenshot check.
+  `BaseLayout.astro`. The component gallery's own chrome also loads `@fontsource-variable/inter` (gallery page only). Do not load fonts from Google Fonts: the file can change between test runs and break the screenshot check.
 - Every Figma component state and interaction must exist in code (hover, focus, open/close, selected).
 - Use the `--motion-*` tokens for every duration and easing. Never hard-code a duration or easing (an instant `0s` step for `visibility` is fine).
 - Text styles: use the `.t-*` classes in `src/styles/site.css`, which mirror the Figma text styles.

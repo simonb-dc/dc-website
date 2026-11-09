@@ -60,7 +60,6 @@
   --gallery-index-width:240px;
   --gallery-meta-width:280px;
   --gallery-state-width:400px;
-  --gallery-duration:150ms;
 
   min-height:100dvh;
   background:var(--gallery-bg);
@@ -84,9 +83,9 @@
 
 /* Links and controls: accent marks interaction (hover, focus, selected) */
 .g-link{color:var(--gallery-text-secondary);text-decoration:underline;text-decoration-color:var(--gallery-border);text-underline-offset:3px;
-  transition:color var(--gallery-duration) ease,text-decoration-color var(--gallery-duration) ease}
+  transition:color var(--motion-duration-fast) var(--motion-ease-out),text-decoration-color var(--motion-duration-fast) var(--motion-ease-out)}
 .g-link:hover{color:var(--gallery-accent);text-decoration-color:currentColor}
-.g :is(.g-link,.g-seg__btn,.g-index a):focus-visible{outline:2px solid var(--gallery-accent);outline-offset:2px;border-radius:var(--gallery-radius-sm)}
+.g :is(.g-link,.g-seg__btn,.g-index a,.g-skip,.g-row__states):focus-visible{outline:2px solid var(--gallery-accent);outline-offset:2px;border-radius:var(--gallery-radius-sm)}
 
 /* Status dots: green = built (passing), grey ring = not built */
 .g-dot{flex:none;display:inline-block;width:8px;height:8px;border-radius:999px}
@@ -103,11 +102,16 @@
 .g-bar__count{display:inline-flex;align-items:center;gap:var(--gallery-space-2);color:var(--gallery-text-tertiary);font-size:var(--gallery-text-xs)}
 .g-bar__figma{font-size:var(--gallery-text-xs)}
 
+/* Skip link: shown on keyboard focus */
+.g-skip{position:absolute;left:var(--gallery-space-4);top:-100px;z-index:60;padding:var(--gallery-space-2) var(--gallery-space-3);
+  background:var(--gallery-panel);color:var(--gallery-text-primary);border:1px solid var(--gallery-border);border-radius:var(--gallery-radius)}
+.g-skip:focus-visible{top:var(--gallery-space-2)}
+
 /* Segmented width switch */
 .g-seg{display:inline-flex;padding:2px;gap:2px;border:1px solid var(--gallery-border);border-radius:var(--gallery-radius-lg);background:var(--gallery-surface)}
 .g-seg__btn{min-width:44px;min-height:28px;padding:0 var(--gallery-space-3);border-radius:var(--gallery-radius);
   font-family:inherit;font-feature-settings:inherit;font-size:var(--gallery-text-sm);font-weight:var(--gallery-weight-medium);
-  color:var(--gallery-text-tertiary);transition:color var(--gallery-duration) ease,background-color var(--gallery-duration) ease}
+  color:var(--gallery-text-tertiary);transition:color var(--motion-duration-fast) var(--motion-ease-out),background-color var(--motion-duration-fast) var(--motion-ease-out)}
 .g-seg__btn:hover{color:var(--gallery-text-primary);background:var(--gallery-hover)}
 .g-seg__btn[aria-pressed="true"]{color:var(--gallery-text-primary);background:var(--gallery-hover);box-shadow:inset 0 -2px 0 var(--gallery-accent)}
 
@@ -125,7 +129,7 @@
 .g-index__heading a{color:inherit}
 .g-index__heading a:hover{color:var(--gallery-text-primary)}
 .g-index__link{display:flex;align-items:center;gap:var(--gallery-space-3);min-height:28px;padding:0 var(--gallery-space-2);border-radius:var(--gallery-radius);
-  color:var(--gallery-text-secondary);font-weight:var(--gallery-weight-medium);transition:background-color var(--gallery-duration) ease,color var(--gallery-duration) ease}
+  color:var(--gallery-text-secondary);font-weight:var(--gallery-weight-medium);transition:background-color var(--motion-duration-fast) var(--motion-ease-out),color var(--motion-duration-fast) var(--motion-ease-out)}
 .g-index__link:hover{background:var(--gallery-hover);color:var(--gallery-text-primary)}
 .g-index__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
@@ -174,7 +178,7 @@
 .g-links{display:flex;flex-wrap:wrap;gap:var(--gallery-space-1) var(--gallery-space-3)}
 
 /* The states: one strip, side by side, scrolling sideways when they don't fit */
-.g-row__states{position:relative;min-width:0;container-type:inline-size;overflow-x:auto;padding:0 0 var(--gallery-space-6);
+.g-row__states{position:relative;outline-offset:-2px;min-width:0;container-type:inline-size;overflow-x:auto;padding:0 0 var(--gallery-space-6);
   scrollbar-width:thin;scrollbar-color:var(--gallery-border) transparent}
 .g-row__strip{display:flex;gap:var(--gallery-space-5);align-items:flex-start;width:max-content;min-width:100%}
 .g-panel{display:flex;flex-direction:column;gap:var(--gallery-space-3);padding-inline:var(--gallery-space-4)}
@@ -195,13 +199,14 @@
 .g-state__caption{flex-basis:100%;color:var(--gallery-text-tertiary)}
 .g-chip{padding:0 var(--gallery-space-2);border:1px solid var(--gallery-border);border-radius:999px;color:var(--gallery-text-tertiary);background:var(--gallery-surface)}
 
-/* Meta beside the states from 1280; it stays in view while the states scroll */
+/* Meta beside the states from 1280 for rows of small samples; it stays in view
+   while the states scroll. Rows with wide blocks keep the meta above, so a
+   block gets the stage's full width. */
 @media (min-width:1280px){
-  :root:not([data-frame]) .g-row{display:grid;grid-template-columns:var(--gallery-meta-width) minmax(0,1fr)}
-  :root:not([data-frame]) .g-row__meta{position:sticky;top:var(--gallery-bar-height);align-self:start;padding:var(--gallery-space-5) var(--gallery-space-5) var(--gallery-space-6) var(--gallery-space-4)}
-  :root:not([data-frame]) .g-row__states{padding:var(--gallery-space-5) 0 var(--gallery-space-6)}
-  :root:not([data-frame]) .g-row .g-panel:first-child{padding-left:0}
-  :root:not([data-frame]) .g-row .g-panel:has(> .g-states--wide) :is(.g-panel__label,.g-state__label){padding-inline:0}
+  :root:not([data-frame]) .g-row:not(:has(.g-states--wide)){display:grid;grid-template-columns:var(--gallery-meta-width) minmax(0,1fr)}
+  :root:not([data-frame]) .g-row:not(:has(.g-states--wide)) .g-row__meta{position:sticky;top:var(--gallery-bar-height);align-self:start;padding:var(--gallery-space-5) var(--gallery-space-5) var(--gallery-space-6) var(--gallery-space-4)}
+  :root:not([data-frame]) .g-row:not(:has(.g-states--wide)) .g-row__states{padding:var(--gallery-space-5) 0 var(--gallery-space-6)}
+  :root:not([data-frame]) .g-row:not(:has(.g-states--wide)) .g-panel:first-child{padding-left:0}
 }
 /* In the width preview the meta always sits above the states, so a block
    gets the frame's full width: what the media queries see is what it has. */
@@ -227,6 +232,3 @@
 .g-menu-box .menu{position:absolute;opacity:1;visibility:visible;transition:none}
 .g-mark{display:contents}
 
-@media (prefers-reduced-motion:reduce){
-  .g{--gallery-duration:0s}
-}
