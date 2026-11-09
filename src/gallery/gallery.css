@@ -146,11 +146,14 @@
 /* Inside the width preview frame: no bar, no index */
 [data-frame] .g-bar,[data-frame] .g-index{display:none}
 [data-frame] .g-layout{display:block}
+/* While a width is chosen, the outer index is hidden so the frame gets the whole window */
+.g-layout[data-framed]{display:block}
+.g-layout[data-framed] .g-index{display:none}
 
 /* ---------- Width preview frame ---------- */
-.g-frame:not([hidden]){overflow-x:auto;padding:var(--gallery-space-4)}
+.g-frame:not([hidden]){overflow-x:auto;padding:var(--gallery-space-4) 0}
 .g-frame__iframe{box-sizing:content-box;display:block;margin-inline:auto;max-width:none;height:calc(100dvh - var(--gallery-bar-height) - var(--gallery-space-6));
-  border:1px solid var(--gallery-border);border-radius:var(--gallery-radius-lg);background:var(--gallery-bg)}
+  border:0;box-shadow:0 0 0 1px var(--gallery-border);border-radius:var(--gallery-radius-lg);background:var(--gallery-bg)}
 
 /* ---------- Intro and sections ---------- */
 .g-main{display:flex;flex-direction:column}

@@ -103,6 +103,22 @@ test("the width buttons set the iframe width", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Fit to window" })).toHaveAttribute("aria-pressed", "true");
 });
 
+test("a 1280 preview fits a 1280 window: the index is hidden while a width is chosen", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/components/");
+  await expect(page.locator("[data-gallery-index]")).toBeVisible();
+  await page.getByRole("button", { name: "1280 px wide", exact: true }).click();
+  await expect(page.locator("[data-gallery-index]")).toBeHidden();
+  const fit = await page.evaluate(() => {
+    const wrap = document.querySelector<HTMLElement>("[data-frame-wrap]")!;
+    return { page: document.documentElement.scrollWidth, window: document.documentElement.clientWidth, wrap: wrap.scrollWidth - wrap.clientWidth };
+  });
+  expect(fit.page).toBe(fit.window);
+  expect(fit.wrap).toBe(0);
+  await page.getByRole("button", { name: "Fit to window" }).click();
+  await expect(page.locator("[data-gallery-index]")).toBeVisible();
+});
+
 test("the index lists every component row once, with a status", async ({ page }) => {
   await page.goto("/components/");
   const rows = await page.$$eval("[data-gallery-entry]", els => els.map(el => el.id));

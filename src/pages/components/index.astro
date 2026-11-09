@@ -63,7 +63,7 @@ const builtCount = all.filter(isBuilt).length;
       <a class="g-link g-bar__figma" href={figmaUrl("51:10920")} target="_blank" rel="noopener">Figma Components page<span class="sr-only"> (opens in a new tab)</span></a>
     </header>
 
-    <div class="g-layout">
+    <div class="g-layout" data-layout>
       <nav class="g-index g-chrome" aria-label="Components" data-gallery-index>
         <ul class="g-legend">
           <li><span class="g-dot g-dot--built" aria-hidden="true"></span>Built in code</li>
@@ -71,11 +71,11 @@ const builtCount = all.filter(isBuilt).length;
         </ul>
         {groups.map(g => (
           <div class="g-index__group">
-            <p class="g-index__heading"><a href={`#${g.id}`} data-index-link>{g.title}</a></p>
+            <p class="g-index__heading"><a href={`#${g.id}`}>{g.title}</a></p>
             <ul class="g-index__list">
               {g.entries.map(en => (
                 <li>
-                  <a class="g-index__link" href={`#${g.rowId(en)}`} data-index-link>
+                  <a class="g-index__link" href={`#${g.rowId(en)}`}>
                     <span class:list={["g-dot", isBuilt(en) ? "g-dot--built" : "g-dot--unbuilt"]} aria-hidden="true"></span>
                     <span class="g-index__name">{en.figmaName}</span>
                     <span class="sr-only">{isBuilt(en) ? " (built in code)" : " (not built as a component)"}</span>
@@ -119,12 +119,13 @@ const builtCount = all.filter(isBuilt).length;
 
 <script>
   /* Width switch. Media queries follow the viewport, so a chosen width shows
-     the gallery in an iframe of exactly that width. "Fit" shows the page
-     itself. The choice is kept in the URL (?w=640). */
+     the gallery in an iframe of exactly that width, with the index hidden.
+     "Fit" shows the page itself. The choice is kept in the URL (?w=640). */
   const toolbar = document.querySelector<HTMLElement>("[data-toolbar]")!;
   const frameWrap = document.querySelector<HTMLElement>("[data-frame-wrap]")!;
   const iframe = frameWrap.querySelector("iframe")!;
   const main = document.querySelector<HTMLElement>("[data-gallery]")!;
+  const layout = document.querySelector<HTMLElement>("[data-layout]")!;
   const buttons = [...toolbar.querySelectorAll<HTMLButtonElement>("button[data-width]")];
 
   const choose = (w: string, remember: boolean) => {
@@ -133,6 +134,9 @@ const builtCount = all.filter(isBuilt).length;
     const framed = w !== "fit";
     frameWrap.hidden = !framed;
     main.hidden = framed;
+    /* The index is hidden while a width is chosen, so the frame gets the
+       whole window (a 1280 preview fits a 1280 window) */
+    layout.toggleAttribute("data-framed", framed);
     if (framed) {
       iframe.style.width = `${w}px`;
       iframe.title = `Component gallery preview at ${w}px wide`;
@@ -168,15 +172,6 @@ const builtCount = all.filter(isBuilt).length;
   iframe.addEventListener("load", showTheme);
   window.addEventListener("load", showTheme);
   showTheme();
-
-  /* While a width is chosen, the index scrolls the framed gallery. */
-  document.querySelectorAll<HTMLAnchorElement>("[data-index-link]").forEach(a => a.addEventListener("click", e => {
-    if (frameWrap.hidden) return;
-    const target = iframe.contentDocument?.getElementById(a.hash.slice(1));
-    if (!target) return;
-    e.preventDefault();
-    target.scrollIntoView({ block: "start" });
-  }));
 
   /* The Mobile Menu in the gallery is a static picture: stop the Menu and
      Close buttons from reaching MobileMenu's script (capture phase, so it never
