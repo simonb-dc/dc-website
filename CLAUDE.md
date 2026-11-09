@@ -53,7 +53,7 @@ or added yet. Do not add one unless asked.
 - `src/pages/work/index.astro` — the Work page (Header, Work Feature, Image Grid).
 - `src/pages/work/[slug].astro` — one case study page per entry in `case-studies.json`; renders the blocks in order, then Contact.
 - `src/pages/contact/index.astro` — the Contact page: Contact (form and team) as the page `<h1>` block, then Offices.
-- `src/pages/components/index.astro`, `src/data/gallery.ts` (sections, Figma names and node ids, sample content) and `src/gallery/` (Entry, Panel, State, Demo) — the hidden component gallery (see Component gallery).
+- `src/pages/components/index.astro`, `src/data/gallery.ts` (sections, Figma names and node ids, sample content) and `src/gallery/` (Entry, Panel, State, Demo, Mark and the gallery-only `gallery.css`) — the hidden component gallery (see Component gallery).
 - `src/pages/index.astro` — the Home page (`/`): Hero, What we do, Facts, feature image, Contact.
 - `src/components/` — one file per part of the page, each with its own behaviour script where needed:
   - `Section.astro` — the wrapper every page block sits in (width and rhythm). See Layout rules.

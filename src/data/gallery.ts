@@ -43,6 +43,13 @@ const e = (key: string, figmaName: string, nodeId: string, components: string[],
   ({ key, figmaName, nodeId, components, ...rest });
 const s = (name: string, nodeId: string): GalleryState => ({ name, nodeId });
 
+const TOOLBAR = "Responsive variants are shown with the width toolbar at the top.";
+/** Desktop / Tablet / Mobile variants (Quote has no Tablet) */
+const resp = (d: string, t: string, m: string, noTablet = false, prop = "Responsive"): GalleryState[] =>
+  noTablet
+    ? [s(`${prop}=Desktop`, d), s(`${prop}=Mobile`, t)]
+    : [s(`${prop}=Desktop`, d), s(`${prop}=Tablet`, t), s(`${prop}=Mobile`, m)];
+
 export const sections: GallerySection[] = [
   {
     id: "global", title: "Global", nodeId: "51:10921",
@@ -53,7 +60,7 @@ export const sections: GallerySection[] = [
       }),
       e("footer", "Footer", "1:2168", ["Footer", "Logo"]),
       e("mobileMenu", ".Mobile Menu", "1:2262", ["MobileMenu", "Logo"], {
-        note: "Shown open inside a contained box. On a real page it is fixed and covers the screen.",
+        note: "Shown open inside a contained box, as a static picture: in the gallery the Menu and Close buttons do nothing and it is not a dialog. On a real page it is fixed and covers the screen.",
       }),
       e("mobileMenuButtons", "Mobile Menu Buttons", "1:2249", [], {
         states: [s("State=Menu", "1:2250"), s("State=Close", "1:2254")], notBuilt: true,
@@ -68,11 +75,11 @@ export const sections: GallerySection[] = [
         note: "No component of its own: the .cta class (Nav, MobileMenu, ContactForm). Shown as the same markup.",
       }),
       e("link", "Link", "1:2612", [], {
-        states: [s("Default", "1:2613"), s("Hover", "1:2616")], notBuilt: true,
+        states: [s("State=Default", "1:2613"), s("State=Hover", "1:2616")], notBuilt: true,
         note: "No component of its own: the .link class with .t-body (Nav, Footer, Profile).",
       }),
       e("linkBold", "Link Bold", "1:2619", [], {
-        states: [s("Default", "1:2620"), s("Hover", "1:2623")], notBuilt: true,
+        states: [s("State=Default", "1:2620"), s("State=Hover", "1:2623")], notBuilt: true,
         note: "No component of its own: the .link class with .t-body-sub (Footer).",
       }),
       e("tags", ".Tags", "1:2423", ["TagList"]),
@@ -102,19 +109,19 @@ export const sections: GallerySection[] = [
         ],
       }),
       e("textLockup", "Text Lockup", "1:3081", ["TextLockup", "TagList"], {
-        states: [s("Mega Center", "1:3082"), s("Mega Left", "1:3087"), s("H1 Center", "1:3092"), s("H1 Left", "1:3098")],
+        states: [s("Text Size=Mega, Alignment=Center", "1:3082"), s("Text Size=Mega, Alignment=Left", "1:3087"), s("Text Size=H1, Alignment=Center", "1:3092"), s("Text Size=H1, Alignment=Left", "1:3098")],
       }),
       e("textColumn", "Text Column", "1:3051", ["TextColumn"]),
       e("facts", "Facts", "1:1948", ["Facts"]),
-      e("quote", "Quote", "1:3136", ["Quote"]),
+      e("quote", "Quote", "1:3136", ["Quote"], { states: resp("1:3137", "1:3141", "", true), note: TOOLBAR }),
       e("about", "About", "1:2128", ["Profile"], {
         states: [s("Responsive=Desktop", "1:2129"), s("Responsive=Tablet", "1:2143"), s("Responsive=Mobile", "1:2157")],
         note: "Mapped to Profile (a leader's profile page). Responsive variants are shown with the width toolbar.",
       }),
       e("accordion", "Accordion", "1:2236", ["Accordion"], { note: "Figma has three closed rows and no open variant. Click a row to open it (one open at a time)." }),
       e("accordionImage", "Accordion + Image", "1:2965", ["AccordionImage", "Accordion"]),
-      e("contact", "Contact", "1:2626", ["Contact", "ContactForm", "TeamSelector"]),
-      e("offices", "Offices", "1:2984", ["Offices"]),
+      e("contact", "Contact", "1:2626", ["Contact", "ContactForm", "TeamSelector"], { states: resp("1:2627", "1:2664", "1:2701"), note: TOOLBAR }),
+      e("offices", "Offices", "1:2984", ["Offices"], { states: resp("1:2985", "1:3001", "1:3016"), note: TOOLBAR }),
     ],
   },
   {
@@ -124,7 +131,7 @@ export const sections: GallerySection[] = [
         states: [s("Location=NZ", "1:2044"), s("Location=AU", "1:2065"), s("Location=SG", "1:2086"), s("Location=HK", "1:2107")],
         note: "Mapped to TeamSelector (office tabs and contact card).",
       }),
-      e("staffGrid", "Staff Grid", "1:2004", ["StaffGrid"]),
+      e("staffGrid", "Staff Grid", "1:2004", ["StaffGrid"], { states: resp("1:2005", "1:2016", "1:2027"), note: TOOLBAR }),
       e("teamMember", ".Team Member", "1:2948", ["TeamMember"], {
         states: [s("Open=false", "1:2949")],
         note: "Figma only has Open=false. Open=true is shown too, as built in code (not in Figma).",
@@ -137,7 +144,7 @@ export const sections: GallerySection[] = [
   {
     id: "work", title: "Work", nodeId: "51:10924",
     entries: [
-      e("workFeature", "Work Feature", "1:3031", ["WorkFeature", "ImageAndText"]),
+      e("workFeature", "Work Feature", "1:3031", ["WorkFeature", "ImageAndText"], { states: resp("1:3032", "1:3039", "1:3046", false, "Breakpoint"), note: TOOLBAR }),
       e("related", "Related", "1:2038", ["Related", "ImageAndText"]),
       e("relatedCaseStudies", "Related Case Studies", "1:3154", ["Related", "GridOneByTwo", "ImageAndText"], {
         note: "No separate code component: the code Related block is used for both Figma components. Here it sits in one half of Grid 1x2, as on case study pages (Figma frame is 1452 wide, 24px gap).",
@@ -156,7 +163,7 @@ export const sections: GallerySection[] = [
       e("caseStudyImageDouble", "Case Study Image / Double", "1:3125", ["CaseStudyImageDouble", "CaseStudyImage", "CaseStudyCaption"]),
       e("grid1x2", "Grid 1x2", "1:3149", ["GridOneByTwo", "TextColumn"]),
       e("grid1x3", "Grid 1x3", "1:3145", ["GridOneByThree", "TextColumn"]),
-      e("imageGrid", "Image Grid", "1:1958", ["ImageGrid", "ImageAndText"]),
+      e("imageGrid", "Image Grid", "1:1958", ["ImageGrid", "ImageAndText"], { states: resp("1:1959", "1:1974", "1:1989"), note: TOOLBAR }),
       e("imageAndText", "Image and Text", "1:2738", ["ImageAndText", "TagList"], {
         states: [s("Image Ratio=1:1", "1:2739"), s("Image Ratio=3:5", "1:2749")],
         note: "Image Ratio=3:5 has no matching code: the code `wide` card is 5:3 (landscape) from 640px. It is shown for that variant; confirm with Simon.",

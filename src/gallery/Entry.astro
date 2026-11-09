@@ -23,7 +23,7 @@ const { entry, id } = Astro.props;
     <p class="g-code t-small">
       <span class="g-code__label">Code:</span>
       {entry.components.length
-        ? entry.components.map(name => <code data-gallery-component={name}>{name}.astro</code>)
+        ? entry.components.map(name => <code>{name}.astro</code>)
         : <span>none of its own</span>}
       {entry.notBuilt && <span class="g-badge">Not built as a component</span>}
     </p>

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { pages } from "./pages";
 import { settle } from "./helpers";
 
@@ -13,13 +13,33 @@ import { settle } from "./helpers";
    noindex, nothing links to it, it loads without console errors and the width
    toolbar works. */
 
-test("every component in src/components is in the gallery", async ({ page }) => {
-  const files = readdirSync("src/components").filter(f => f.endsWith(".astro")).map(f => f.replace(/\.astro$/, ""));
+test("every component in src/components is rendered in the gallery", async ({ page }) => {
+  /* The demos wrap each component they render in a data-gallery-component
+     marker (src/gallery/Mark.astro). A component with no marker of its own
+     passes only if a component that imports it (directly or further up) is
+     marked: that is how Logo, ContactForm and CaseStudyCaption are shown. */
+  const dir = "src/components";
+  const files = readdirSync(dir).filter(f => f.endsWith(".astro")).map(f => f.replace(/\.astro$/, ""));
   expect(files.length).toBeGreaterThan(0);
+  const importedBy: Record<string, string[]> = Object.fromEntries(files.map(f => [f, []]));
+  for (const f of files) {
+    for (const m of readFileSync(`${dir}/${f}.astro`, "utf8").matchAll(/import \w+ from "\.\/(\w+)\.astro"/g)) importedBy[m[1]]?.push(f);
+  }
   await page.goto("/components/");
-  const marked = await page.$$eval("[data-gallery-component]", els => els.map(el => el.getAttribute("data-gallery-component")));
-  const missing = files.filter(f => !marked.includes(f)).map(f => `src/components/${f}.astro`);
-  expect(missing, `Not in the gallery: add them to src/data/gallery.ts and src/gallery/Demo.astro. Missing: ${missing.join(", ")}`).toEqual([]);
+  const marked = new Set(await page.$$eval("[data-gallery-component]", els => els.map(el => el.getAttribute("data-gallery-component")!)));
+  const rendered = (name: string, seen = new Set<string>()): boolean => {
+    if (marked.has(name)) return true;
+    seen.add(name);
+    return importedBy[name].some(parent => !seen.has(parent) && rendered(parent, seen));
+  };
+  const missing = files.filter(f => !rendered(f)).map(f => `src/components/${f}.astro`);
+  expect(missing, `Not rendered in the gallery: add them to src/data/gallery.ts and src/gallery/Demo.astro. Missing: ${missing.join(", ")}`).toEqual([]);
+});
+
+test("the Mobile Menu in the gallery is a static picture, not a dialog", async ({ page }) => {
+  await page.goto("/components/");
+  await expect(page.locator(".g-menu-box .menu")).not.toHaveAttribute("role", "dialog");
+  await expect(page.locator(".g-menu-box .menu")).not.toHaveAttribute("aria-modal", /.*/);
 });
 
 test("the gallery is noindex", async ({ page }) => {
@@ -67,7 +87,7 @@ test("the width buttons set the iframe width", async ({ page }) => {
   const frame = page.locator("iframe");
   await expect(frame).toBeHidden();
   for (const w of [375, 640, 1280]) {
-    const button = page.getByRole("button", { name: String(w), exact: true });
+    const button = page.getByRole("button", { name: `${w} px wide`, exact: true });
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "true");
     await expect(frame).toBeVisible();
