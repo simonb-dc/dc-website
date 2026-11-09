@@ -7,11 +7,13 @@ import type { Leader } from "../data/types";
 
 interface Props {
   person: Leader;
+  /** Prepended to every id, so the component can appear more than once on a page (component gallery). Empty on real pages. */
+  idPrefix?: string;
 }
-const { person } = Astro.props;
+const { person, idPrefix = "" } = Astro.props;
 const { name, role, bio, linkedin, profileImage, supportingImage } = person;
 ---
-<Section width="medium" rhythm="standard" id="profile" aria-labelledby="profile-name" class="profile">
+<Section width="medium" rhythm="standard" id={`${idPrefix}profile`} aria-labelledby={`${idPrefix}profile-name`} class="profile" data-profile>
   <a class="link t-body profile__back" href="/about-us/#leadership">← Back</a>
   <div class="profile__top">
     <img class="profile__img" src={profileImage.src} alt={profileImage.alt} width="1200" height="1200">
@@ -19,7 +21,7 @@ const { name, role, bio, linkedin, profileImage, supportingImage } = person;
       <img class="profile__support" src={supportingImage.src} alt={supportingImage.alt} width="400" height="400" loading="lazy">
     )}
     <div class="profile__title">
-      <h1 class="t-h3" id="profile-name">{name}</h1>
+      <h1 class="t-h3" id={`${idPrefix}profile-name`}>{name}</h1>
       <p class="t-h3 profile__role">{role}</p>
     </div>
   </div>

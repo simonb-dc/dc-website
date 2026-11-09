@@ -10,12 +10,14 @@ interface Props {
   title: string;
   people: Member[];
   placeholderBio: string;
+  /** Prepended to every id, so the component can appear more than once on a page (component gallery). Empty on real pages. */
+  idPrefix?: string;
 }
-const { title, people, placeholderBio } = Astro.props;
+const { title, people, placeholderBio, idPrefix = "" } = Astro.props;
 ---
-<Section width="full" rhythm="feature" aria-labelledby="wider-team-title" class="wider">
-  <h2 class="t-h2" id="wider-team-title">{title}</h2>
+<Section width="full" rhythm="feature" aria-labelledby={`${idPrefix}wider-team-title`} class="wider">
+  <h2 class="t-h2" id={`${idPrefix}wider-team-title`}>{title}</h2>
   <div class="wider__list">
-    {people.map(p => <TeamMember person={p} group="wider-team" placeholderBio={placeholderBio} />)}
+    {people.map(p => <TeamMember person={p} group={`${idPrefix}wider-team`} placeholderBio={placeholderBio} />)}
   </div>
 </Section>

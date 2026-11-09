@@ -1,0 +1,17 @@
+---
+/* "Ideal content" or "Awkward content" for one component. */
+interface Props {
+  label: "Ideal content" | "Awkward content";
+  /** Say why there is nothing to show */
+  none?: string;
+  /** Lay the states out one under another (wide blocks) */
+  stack?: boolean;
+}
+const { label, none, stack = false } = Astro.props;
+---
+<section class="g-panel" aria-label={label}>
+  <h4 class="g-panel__label t-body-sub">{label}</h4>
+  {none
+    ? <p class="g-note t-small">{none}</p>
+    : <div class:list={["g-states", { "g-states--stack": stack }]}><slot /></div>}
+</section>

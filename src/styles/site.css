@@ -84,7 +84,9 @@ main > .section:last-child{padding-bottom:0}
   opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
 .link:hover::after,.link:focus-visible::after,
 .staff__link:hover .staff__name::after,.staff__link:focus-visible .staff__name::after,
-.image-text__link:hover .image-text__name::after,.image-text__link:focus-visible .image-text__name::after{opacity:1}
+.image-text__link:hover .image-text__name::after,.image-text__link:focus-visible .image-text__name::after,
+/* .is-hover forces a hover state for the component gallery (/components/): on the element or on any ancestor */
+.is-hover .link::after,.link.is-hover::after,.is-hover .staff__name::after,.is-hover .image-text__name::after{opacity:1}
 
 /* ============================================================
    NAV
@@ -106,7 +108,8 @@ main > .section:last-child{padding-bottom:0}
 .cta__label{position:relative;display:inline-block}
 .cta__label::after{content:"";position:absolute;left:0;right:0;top:calc(100% + var(--space-6xs));height:1px;background:var(--color-icon-inverse);
   opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
-.cta:hover .cta__label::after,.cta:focus-visible .cta__label::after{opacity:1}
+.cta:hover .cta__label::after,.cta:focus-visible .cta__label::after,
+.is-hover .cta__label::after,.cta.is-hover .cta__label::after{opacity:1}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;height:45px;padding:0 20px;border-radius:300px;background:var(--color-text-primary);color:var(--color-text-inverse)}
 @media (min-width:640px){
   .nav__links{display:flex}
@@ -125,7 +128,8 @@ main > .section:last-child{padding-bottom:0}
 .menu__link{position:relative;display:inline-block}
 .menu__link::after{content:"";position:absolute;left:0;right:0;top:calc(100% + var(--space-4xs));height:var(--base-1);background:var(--color-text-primary);
   opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
-.menu__link:hover::after,.menu__link:focus-visible::after{opacity:1}
+.menu__link:hover::after,.menu__link:focus-visible::after,
+.is-hover .menu__link::after,.menu__link.is-hover::after{opacity:1}
 
 /* ============================================================
    HEADER
@@ -159,7 +163,7 @@ main > .section:last-child{padding-bottom:0}
 .tag{display:inline-block;border:1px solid var(--color-border-default);border-radius:999px;padding:var(--space-4xs) var(--space-xs);
   background:transparent;color:var(--color-text-primary);text-decoration:none;white-space:nowrap;cursor:pointer;
   transition:border-color var(--motion-duration-fast) var(--motion-ease-out),background-color var(--motion-duration-fast) var(--motion-ease-out),color var(--motion-duration-fast) var(--motion-ease-out)}
-.tag:hover{border-color:var(--color-text-primary)}
+.tag:hover,.is-hover .tag,.tag.is-hover{border-color:var(--color-text-primary)}
 .tag:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
 .tag[aria-pressed="true"]{background:var(--color-text-primary);border-color:var(--color-text-primary);color:var(--color-text-inverse)}
 
@@ -186,7 +190,7 @@ main > .section:last-child{padding-bottom:0}
 .carousel__arrows{display:flex;gap:var(--space-4xs);flex-shrink:0}
 .arrow{width:40px;height:40px;border-radius:999px;border:1px solid var(--color-icon-primary);
   display:inline-flex;align-items:center;justify-content:center;transition:background var(--motion-duration-fast) var(--motion-ease-out),color var(--motion-duration-fast) var(--motion-ease-out)}
-.arrow:hover,.arrow:focus-visible{background:var(--color-text-primary);color:var(--color-text-inverse)}
+.arrow:hover,.arrow:focus-visible,.is-hover .arrow,.arrow.is-hover{background:var(--color-text-primary);color:var(--color-text-inverse)}
 .arrow svg{width:16px;height:16px}
 @media (prefers-reduced-motion:reduce){
   .carousel__track{scroll-behavior:auto}
@@ -333,7 +337,7 @@ legend{padding:0;margin-bottom:16px}
 .office__city{margin:0;color:var(--color-text-primary)}
 .office__address{display:flex;flex-direction:column;font-style:normal;color:var(--color-text-secondary)}
 .office__email{align-self:flex-start;color:var(--color-text-secondary);text-decoration:underline;transition:color var(--motion-duration-fast) var(--motion-ease-out)}
-.office__email:hover,.office__email:focus-visible{color:var(--color-text-primary)}
+.office__email:hover,.office__email:focus-visible,.is-hover .office__email,.office__email.is-hover{color:var(--color-text-primary)}
 @media (max-width:639.98px){
   .office__text .t-large-body,.office__text .t-large-body-sub{font-size:var(--type-body);font-weight:400;line-height:1.2}
 }
@@ -349,7 +353,7 @@ legend{padding:0;margin-bottom:16px}
    The left offset never exceeds the space beside the content column
    (100cqw is the section's width inside its margins), so the photo is never
    clipped at the screen edge, e.g. between 640 and 704px wide. */
-#profile{container-type:inline-size}
+#profile,[data-profile]{container-type:inline-size}
 .profile{gap:0}
 .profile__top{position:relative;display:flex;flex-direction:column;margin-top:var(--space-sm)}
 .profile__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
@@ -381,7 +385,7 @@ legend{padding:0;margin-bottom:16px}
 .wider__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--base-112)),1fr));column-gap:var(--space-sm);align-items:start}
 .member__header{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:var(--space-4xs) var(--space-xs);padding-block:var(--space-xs);
   border-top:1px solid var(--color-border-default);transition:border-color var(--motion-duration-fast) var(--motion-ease-out)}
-.member__header:hover,.member__header:focus-visible{border-top-color:var(--color-icon-primary)}
+.member__header:hover,.member__header:focus-visible,.is-hover .member__header,.member__header.is-hover{border-top-color:var(--color-icon-primary)}
 .member__header::-webkit-details-marker{display:none}
 .member__name{flex:1 1 0;min-width:1px}
 .member__meta{flex:1 1 0;min-width:var(--base-32);display:flex;gap:var(--base-6);color:var(--color-text-secondary)}
@@ -548,7 +552,8 @@ legend{padding:0;margin-bottom:16px}
 .what-we-do__pill--design{background:var(--color-service-design);color:var(--color-service-on-design)}
 .what-we-do__pill--engineer{background:var(--color-service-engineer);color:var(--color-service-on-engineer)}
 .what-we-do__pill--activate{background:var(--color-service-activate);color:var(--color-service-on-activate)}
-.what-we-do__link:hover .what-we-do__pill,.what-we-do__link:focus-visible .what-we-do__pill{opacity:1}
+.what-we-do__link:hover .what-we-do__pill,.what-we-do__link:focus-visible .what-we-do__pill,
+.is-hover .what-we-do__pill,.what-we-do__link.is-hover .what-we-do__pill{opacity:1}
 .what-we-do__text{margin:0;color:var(--color-text-secondary)}
 
 /* Feature image: full-width picture below the facts */

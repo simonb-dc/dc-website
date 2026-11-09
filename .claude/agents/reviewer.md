@@ -34,6 +34,12 @@ Check the change against:
    ticked. You do not edit the file: list anything missing or unticked under Must fix.
 7. **Component states.** Every Figma component state and interaction must exist in code
    (hover, focus, open/close, selected), using `--motion-*` tokens.
+8. **Component gallery.** Every new or changed component must appear in the gallery
+   (`/components/`), with its exact Figma name, "Open in Figma" link, every Figma state and
+   ideal and awkward content.
+9. **Side by side.** Every pull request that changes how something looks includes images of
+   the Figma frame and the built result side by side at 375, 640 and 1280px. List any
+   missing under Must fix.
 
 Run `npm run build`, `npm run check` and `npm run test` and include the results.
 

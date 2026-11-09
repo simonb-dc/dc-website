@@ -14,10 +14,12 @@ interface Props {
   team: Person[];
   /** true on the Contact page, where this is the first block */
   first?: boolean;
+  /** Prepended to every id, so the component can appear more than once on a page (component gallery). Empty on real pages. */
+  idPrefix?: string;
 }
-const { team, first = false } = Astro.props;
+const { team, first = false, idPrefix = "" } = Astro.props;
 ---
-<Section width="full" rhythm="feature" id="contact" aria-label="Contact" class={first ? "contact contact--first" : "contact"}>
-  <ContactForm headingLevel={first ? "h1" : "h2"} />
-  <TeamSelector team={team} />
+<Section width="full" rhythm="feature" id={`${idPrefix}contact`} aria-label="Contact" class={first ? "contact contact--first" : "contact"}>
+  <ContactForm headingLevel={first ? "h1" : "h2"} idPrefix={idPrefix} />
+  <TeamSelector team={team} idPrefix={idPrefix} />
 </Section>

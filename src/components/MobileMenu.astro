@@ -4,10 +4,12 @@ import { navLinks, type NavPage } from "./navLinks";
 
 interface Props {
   current?: NavPage;
+  /** Shown as a plain picture inside another element (component gallery): no dialog role. Never set on real pages. */
+  contained?: boolean;
 }
-const { current } = Astro.props;
+const { current, contained = false } = Astro.props;
 ---
-<div class="menu" id="menu" data-open="false" role="dialog" aria-modal="true" aria-label="Menu">
+<div class="menu" id="menu" data-open="false" role={contained ? "group" : "dialog"} aria-modal={contained ? undefined : "true"} aria-label="Menu">
   <div class="menu__top">
     <a href="#top" class="logo" aria-label="Dave Clark home"><Logo /></a>
     <button class="menu-btn t-body" type="button" data-menu-close>

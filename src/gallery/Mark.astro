@@ -1,0 +1,9 @@
+---
+/* Wraps one rendered component in the gallery with a data-gallery-component
+   marker (display: contents, so it does not change layout). tests/gallery.spec.ts
+   reads these markers to check that every component in src/components/ is
+   really rendered on the page. */
+interface Props { c: string }
+const { c } = Astro.props;
+---
+<div class="g-mark" data-gallery-component={c}><slot /></div>

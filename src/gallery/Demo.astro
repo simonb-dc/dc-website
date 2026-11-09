@@ -1,0 +1,461 @@
+---
+/* The demos for one gallery entry: "Ideal content" (the real site content
+   where it exists) and "Awkward content" (see the samples in data/gallery.ts).
+   Instances that carry ids get a unique idPrefix so the page stays valid. */
+import Accordion from "../components/Accordion.astro";
+import AccordionImage from "../components/AccordionImage.astro";
+import Carousel from "../components/Carousel.astro";
+import CaseStudyImage from "../components/CaseStudyImage.astro";
+import CaseStudyImageDouble from "../components/CaseStudyImageDouble.astro";
+import CaseStudyImageSingle from "../components/CaseStudyImageSingle.astro";
+import Contact from "../components/Contact.astro";
+import Facts from "../components/Facts.astro";
+import Footer from "../components/Footer.astro";
+import GridOneByThree from "../components/GridOneByThree.astro";
+import GridOneByTwo from "../components/GridOneByTwo.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import ImageAndText from "../components/ImageAndText.astro";
+import ImageGrid from "../components/ImageGrid.astro";
+import MobileMenu from "../components/MobileMenu.astro";
+import Nav from "../components/Nav.astro";
+import Offices from "../components/Offices.astro";
+import Profile from "../components/Profile.astro";
+import Quote from "../components/Quote.astro";
+import Related from "../components/Related.astro";
+import Section from "../components/Section.astro";
+import ServiceSection from "../components/ServiceSection.astro";
+import StaffGrid from "../components/StaffGrid.astro";
+import TagList from "../components/TagList.astro";
+import TeamMember from "../components/TeamMember.astro";
+import TeamSelector from "../components/TeamSelector.astro";
+import TextColumn from "../components/TextColumn.astro";
+import TextLockup from "../components/TextLockup.astro";
+import WhatWeDo from "../components/WhatWeDo.astro";
+import WiderTeam from "../components/WiderTeam.astro";
+import WorkFeature from "../components/WorkFeature.astro";
+import WorkFilter from "../components/WorkFilter.astro";
+import Mark from "./Mark.astro";
+import Panel from "./Panel.astro";
+import State from "./State.astro";
+import * as G from "../data/gallery";
+import { tags as allTags } from "../data/tags";
+import type { AboutContent, CaptionedImage, CaseStudy, GridColumn, HomeContent, Leader, OfficesContent, Person, Service, TeamMember as Member, WorkContent } from "../data/types";
+import aboutData from "../data/about.json";
+import caseStudiesData from "../data/case-studies.json";
+import homeData from "../data/home.json";
+import leadershipData from "../data/leadership.json";
+import officesData from "../data/offices.json";
+import servicesData from "../data/services.json";
+import teamData from "../data/team.json";
+import widerTeamData from "../data/wider-team.json";
+import workData from "../data/work.json";
+
+interface Props { entry: G.GalleryEntry }
+const { entry } = Astro.props;
+const k = entry.key;
+const px = (n: string) => `g-${k}-${n}-`;
+
+const about: AboutContent = aboutData;
+const leadership: Leader[] = leadershipData;
+const wider = widerTeamData as Member[];
+const team: Person[] = teamData;
+const work: WorkContent = workData;
+const offices: OfficesContent = officesData;
+const services: Service[] = servicesData;
+const home = homeData as unknown as HomeContent;
+const caseStudies = caseStudiesData as unknown as CaseStudy[];
+const blocks = caseStudies.flatMap(c => c.blocks);
+const firstSingle = blocks.find(b => b.type === "image-single");
+const firstDouble = blocks.find(b => b.type === "image-double");
+const firstQuote = blocks.find(b => b.type === "quote");
+const related = blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related");
+const single = (firstSingle as { image: CaptionedImage }).image;
+const double = (firstDouble as { images: [CaptionedImage, CaptionedImage] }).images;
+const relatedProjects = work.featured.slice(0, 2);
+const lockupLines = ["Creative intelligence.", "Technical conviction."];
+const awk = G.awkwardProject;
+const awkImg = (title?: string, caption?: string): CaptionedImage => ({ src: "", alt: "Missing image", width: 1340, height: 754, title, caption });
+const aboutAwkHeader = { eyebrow: G.longWord, title: [G.longTitle, G.longWord], intro: G.longText };
+const placeholderBio = about.placeholderBio;
+const svc = { serviceDesign: 0, serviceEngineer: 1, serviceActivate: 2 } as Record<string, number>;
+const menuIcon = `<path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.5"/>`;
+const closeIcon = `<path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5"/>`;
+const arrowL = `<path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+const arrowR = `<path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+const longTags = [{ slug: "long", label: G.longWord, group: "design" as const }];
+const unbuilt = "Not built in code: nothing to show.";
+const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
+---
+{k === "nav" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Current width"><Mark c="Nav"><Nav /></Mark></State></Panel>
+  <Panel label="Awkward content" none="Nothing to vary: the links and the logo are fixed in code." />
+</>)}
+
+{k === "footer" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Footer"><Footer /></Mark></State></Panel>
+  <Panel label="Awkward content" none="Nothing to vary: the footer text is fixed in code." />
+</>)}
+
+{k === "mobileMenu" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Open (forced)"><div class="g-menu-box"><Mark c="MobileMenu"><MobileMenu contained /></Mark></div></State></Panel>
+  <Panel label="Awkward content" none="Nothing to vary: the links come from navLinks.ts." />
+</>)}
+
+{k === "mobileMenuButtons" && (<>
+  <Panel label="Ideal content">
+    <State entry={entry} name="State=Menu"><button class="menu-btn g-show t-body" type="button">Menu<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" set:html={menuIcon} /></button></State>
+    <State entry={entry} name="State=Close"><button class="menu-btn g-show t-body" type="button">Close<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" set:html={closeIcon} /></button></State>
+  </Panel>
+  <Panel label="Awkward content" none="Nothing to vary: the labels are fixed." />
+</>)}
+
+{k === "menuLinks" && (<>
+  <Panel label="Ideal content">
+    <State entry={entry} name="Property 1=default"><a class="menu__link t-mega" href="/services/">Services</a></State>
+    <State entry={entry} name="Property 1=hover" hover><a class="menu__link t-mega" href="/services/">Services</a></State>
+  </Panel>
+  <Panel label="Awkward content">
+    <State entry={entry} name="Property 1=default"><a class="menu__link t-mega" href="/services/">{G.longWord}</a></State>
+    <State entry={entry} name="Property 1=hover" hover><a class="menu__link t-mega" href="/services/">{G.longTitle}</a></State>
+  </Panel>
+</>)}
+
+{k === "cta" && (<>
+  <Panel label="Ideal content">
+    <State entry={entry} name="State=Default"><a class="cta t-body" href="/contact/"><span class="cta__label">Get in touch →</span></a></State>
+    <State entry={entry} name="State=Hover" hover><a class="cta t-body" href="/contact/"><span class="cta__label">Get in touch →</span></a></State>
+  </Panel>
+  <Panel label="Awkward content">
+    <State entry={entry} name="State=Default"><a class="cta t-body" href="/contact/"><span class="cta__label">{G.longTitle} →</span></a></State>
+    <State entry={entry} name="State=Hover" hover><a class="cta t-body" href="/contact/"><span class="cta__label">{G.longWord}</span></a></State>
+  </Panel>
+</>)}
+
+{(k === "link" || k === "linkBold") && (<>
+  <Panel label="Ideal content">
+    <State entry={entry} name="State=Default"><a class={linkClass} href="/about-us/">About</a></State>
+    <State entry={entry} name="State=Hover" hover><a class={linkClass} href="/about-us/">About</a></State>
+  </Panel>
+  <Panel label="Awkward content">
+    <State entry={entry} name="State=Default"><a class={linkClass} href="/about-us/">{G.longTitle}</a></State>
+    <State entry={entry} name="State=Hover" hover><a class={linkClass} href="/about-us/">{G.longWord}</a></State>
+  </Panel>
+</>)}
+
+{k === "tags" && (<>
+  <Panel label="Ideal content"><State entry={entry} name="3 tags"><Mark c="TagList"><TagList slugs={["ux-design", "digital-design", "saas"]} /></Mark></State></Panel>
+  <Panel label="Awkward content">
+    <State entry={entry} name="0 tags"><Mark c="TagList"><TagList slugs={[]} /></Mark></State>
+    <State entry={entry} name="1 tag"><Mark c="TagList"><TagList slugs={["ux-design"]} /></Mark></State>
+    <State entry={entry} name="8 tags"><Mark c="TagList"><TagList slugs={G.allTagSlugs} /></Mark></State>
+    <State entry={entry} name="1 tag, very long label"><Mark c="TagList"><TagList tags={longTags} /></Mark></State>
+  </Panel>
+</>)}
+
+{k === "arrows" && (<>
+  <Panel label="Ideal content" stack>
+    <State entry={entry} name="Direction=Left"><button class="arrow" type="button" aria-label="Previous (gallery sample)"><svg viewBox="0 0 16 16" aria-hidden="true" set:html={arrowL} /></button></State>
+    <State entry={entry} name="Direction=Right"><button class="arrow" type="button" aria-label="Next (gallery sample)"><svg viewBox="0 0 16 16" aria-hidden="true" set:html={arrowR} /></button></State>
+    <State entry={entry} name="Hover (code only, no Figma state)" caption="Direction=Left"><button class="arrow" type="button" aria-label="Previous (gallery sample)"><svg viewBox="0 0 16 16" aria-hidden="true" set:html={arrowL} /></button></State>
+    <State entry={entry} name="Hover (code only, no Figma state)" hover caption="Direction=Left"><button class="arrow" type="button" aria-label="Previous (gallery sample)"><svg viewBox="0 0 16 16" aria-hidden="true" set:html={arrowL} /></button></State>
+    <State entry={entry} name="Hover (code only, no Figma state)" hover caption="Direction=Right"><button class="arrow" type="button" aria-label="Next (gallery sample)"><svg viewBox="0 0 16 16" aria-hidden="true" set:html={arrowR} /></button></State>
+    <State entry={entry} name="Carousel" caption="Live: arrows, arrow keys, swipe"><div class="g-narrow"><Mark c="Carousel"><Carousel label="Gallery carousel (ideal)" slides={services[0].slides} /></Mark></div></State>
+  </Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="Carousel" caption="2 slides, no image / empty image src, long text"><div class="g-narrow"><Mark c="Carousel"><Carousel label="Gallery carousel (awkward)" slides={[{ client: G.longWord, outline: G.longText }, { client: G.longTitle, outline: G.longWord, image: { src: "", alt: "Missing image" } }]} /></Mark></div></State>
+    <State entry={entry} name="Carousel" caption="1 slide"><div class="g-narrow"><Mark c="Carousel"><Carousel label="Gallery carousel (one slide)" slides={[{ client: "Only slide", outline: "Arrows wrap to the same slide" }]} /></Mark></div></State>
+  </Panel>
+</>)}
+
+{(k === "iconMenu" || k === "iconClose") && (<>
+  <Panel label="Ideal content"><State entry={entry} name="Default"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" set:html={k === "iconMenu" ? menuIcon : closeIcon} /></State></Panel>
+  <Panel label="Awkward content" none="Nothing to vary: an icon." />
+</>)}
+
+{k === "tag" && (<>
+  <Panel label="Ideal content">
+    <State entry={entry} name="State=Default"><Mark c="TagList"><TagList slugs={["ux-design"]} /></Mark></State>
+    <State entry={entry} name="State=Hover" hover><Mark c="TagList"><TagList slugs={["ux-design"]} /></Mark></State>
+    <State entry={entry} name="State=Selected"><ul class="tags t-small"><li><button type="button" class="tag t-small" aria-pressed="true">UX Design</button></li></ul></State>
+  </Panel>
+  <Panel label="Awkward content">
+    <State entry={entry} name="State=Default"><Mark c="TagList"><TagList tags={longTags} /></Mark></State>
+    <State entry={entry} name="State=Hover" hover><Mark c="TagList"><TagList tags={longTags} /></Mark></State>
+    <State entry={entry} name="State=Selected"><ul class="tags t-small">{allTags.map(t => <li><button type="button" class="tag t-small" aria-pressed="true">{t.label}</button></li>)}</ul></State>
+  </Panel>
+</>)}
+
+{k === "filter" && (<>
+  <Panel label="Ideal content" stack>
+    <State entry={entry} name="Live" caption="Filters the grid below it">
+      <div data-filter-scope><Mark c="WorkFilter"><WorkFilter idPrefix={px("i")} /></Mark><Mark c="ImageGrid"><ImageGrid projects={work.projects.slice(0, 8)} featured={work.featured} /></Mark></div>
+    </State>
+  </Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="Live" caption="Two awkward cards: choose a tag to see the empty state">
+      <div data-filter-scope><Mark c="WorkFilter"><WorkFilter idPrefix={px("a")} /></Mark><Mark c="ImageGrid"><ImageGrid projects={[awk([]), awk(["saas"])]} /></Mark></div>
+    </State>
+  </Panel>
+</>)}
+
+{k === "hero" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Hero"><Hero {...home.hero} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="Default" caption="Long text, missing photos and logos">
+      <Mark c="Hero"><Hero title={`${G.longTitle} ${G.longWord}`} intro={G.longText} cards={home.hero.cards.map(c => ({ image: { src: "", alt: "Missing photo", width: 406, height: 720 }, logo: { src: "", alt: c.logo.alt } }))} /></Mark>
+    </State>
+  </Panel>
+</>)}
+
+{k === "header" && (<>
+  <Panel label="Ideal content" stack>
+    <State entry={entry} name="Image=True, Text Size=Facts, Alignment=Center"><Mark c="Header"><Header {...about.header} /></Mark></State>
+    <State entry={entry} name="Image=True, Text Size=Facts, Alignment=Left"><Mark c="Header"><Header {...about.header} align="left" /></Mark></State>
+    <State entry={entry} name="Image=False, Text Size=Facts, Alignment=Center"><Mark c="Header"><Header {...about.header} image={undefined} /></Mark></State>
+    <State entry={entry} name="Image=False, Text Size=Facts, Alignment=Left"><Mark c="Header"><Header {...about.header} image={undefined} align="left" /></Mark></State>
+  </Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="Image=False, Text Size=Facts, Alignment=Center" caption="Long text, image omitted"><Mark c="Header"><Header {...aboutAwkHeader} /></Mark></State>
+    <State entry={entry} name="Image=True, Text Size=Facts, Alignment=Left" caption="Image with empty src"><Mark c="Header"><Header {...aboutAwkHeader} align="left" image={{ src: "", alt: "Missing image", width: 2000, height: 1111 }} /></Mark></State>
+    <State entry={entry} name="Image=False, Text Size=Facts, Alignment=Center" caption="No eyebrow, one short line"><Mark c="Header"><Header title={["Hi"]} intro="Short." /></Mark></State>
+  </Panel>
+</>)}
+
+{k === "textLockup" && (<>
+  <Panel label="Ideal content" stack>
+    <State entry={entry} name="Text Size=Mega, Alignment=Center"><Mark c="TextLockup"><TextLockup eyebrow="Eyebrow" lines={lockupLines} /></Mark></State>
+    <State entry={entry} name="Text Size=Mega, Alignment=Left"><Mark c="TextLockup"><TextLockup eyebrow="Eyebrow" lines={lockupLines} align="left" /></Mark></State>
+    <State entry={entry} name="Text Size=H1, Alignment=Center"><Mark c="TextLockup"><TextLockup eyebrow="Eyebrow" lines={lockupLines} size="h1" /></Mark></State>
+    <State entry={entry} name="Text Size=H1, Alignment=Left"><Mark c="TextLockup"><TextLockup eyebrow="Eyebrow" lines={lockupLines} size="h1" align="left" /></Mark></State>
+    <State entry={entry} name="Text Size=Mega, Alignment=Center" caption="With tags (case study)"><Mark c="TextLockup"><TextLockup lines={lockupLines} tags={["brand-strategy", "ux-design", "saas"]} /></Mark></State>
+  </Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="Text Size=Mega, Alignment=Center" caption="Long unbroken word, 0 tags"><Mark c="TextLockup"><TextLockup eyebrow={G.longTitle} lines={[G.longWord, G.longTitle]} /></Mark></State>
+    <State entry={entry} name="Text Size=H1, Alignment=Left" caption="1 tag"><Mark c="TextLockup"><TextLockup lines={[G.longTitle]} size="h1" align="left" tags={["saas"]} /></Mark></State>
+    <State entry={entry} name="Text Size=Mega, Alignment=Left" caption="All 8 tags, no eyebrow"><Mark c="TextLockup"><TextLockup lines={["Short."]} align="left" tags={G.allTagSlugs} /></Mark></State>
+  </Panel>
+</>)}
+
+{k === "textColumn" && (<>
+  <Panel label="Ideal content"><State entry={entry} name="Default"><Mark c="TextColumn"><TextColumn paragraphs={about.columns[0]} sectionTitle="Our role" /></Mark></State></Panel>
+  <Panel label="Awkward content">
+    <State entry={entry} name="Default" caption="Three long paragraphs, long title"><Mark c="TextColumn"><TextColumn sectionTitle={G.longTitle} paragraphs={[{ title: G.longWord, text: G.longText }, { title: G.longTitle, text: G.longText }, { title: "", text: G.longWord }]} /></Mark></State>
+    <State entry={entry} name="Default" caption="No paragraphs, no title"><Mark c="TextColumn"><TextColumn paragraphs={[]} /></Mark></State>
+  </Panel>
+</>)}
+
+{k === "facts" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Facts"><Facts facts={about.facts} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long numbers, labels and text, unbroken word"><Mark c="Facts"><Facts facts={G.awkwardFacts} /></Mark></State></Panel>
+</>)}
+
+{k === "quote" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Quote"><Quote {...(firstQuote as { text: string; name: string; role: string })} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Default"><Mark c="Quote"><Quote text={`“${G.longText} ${G.longText}”`} name={G.longWord} role={G.longTitle} /></Mark></State></Panel>
+</>)}
+
+{k === "about" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Current width"><Mark c="Profile"><Profile person={leadership[0]} idPrefix={px("i")} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="Current width" caption="Long name, role and bio, missing photo"><Mark c="Profile"><Profile person={G.awkwardLeader} idPrefix={px("a")} /></Mark></State>
+    <State entry={entry} name="Current width" caption="Empty bio, no LinkedIn, no supporting image"><Mark c="Profile"><Profile person={G.awkwardLeaders[1]} idPrefix={px("b")} /></Mark></State>
+  </Panel>
+</>)}
+
+{k === "accordion" && (<>
+  <Panel label="Ideal content"><State entry={entry} name="Default (all closed)"><Mark c="Accordion"><Accordion items={about.life.items} group={px("i")} /></Mark></State></Panel>
+  <Panel label="Awkward content">
+    <State entry={entry} name="Default (all closed)" caption="Long titles and bodies"><Mark c="Accordion"><Accordion items={G.awkwardAccordion} group={px("a")} /></Mark></State>
+    <State entry={entry} name="Default (all closed)" caption="One item"><Mark c="Accordion"><Accordion items={[{ title: "Only one", body: "Short." }]} group={px("b")} /></Mark></State>
+  </Panel>
+</>)}
+
+{k === "accordionImage" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="AccordionImage"><AccordionImage {...about.life} idPrefix={px("i")} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long text, image with empty src"><Mark c="AccordionImage"><AccordionImage title={G.longTitle} image={G.noImage} items={G.awkwardAccordion} idPrefix={px("a")} /></Mark></State></Panel>
+</>)}
+
+{k === "contact" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Contact"><Contact team={team} idPrefix={px("i")} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long names, roles and tab labels, no portraits"><Mark c="Contact"><Contact team={G.awkwardTeam} idPrefix={px("a")} /></Mark></State></Panel>
+</>)}
+
+{k === "offices" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Offices"><Offices {...offices} idPrefix={px("i")} /></Mark></State><State entry={entry} name="Hover (code only, no Figma state)" caption="Email line, which no studio has yet (forced)" hover><Mark c="Offices"><Offices {...offices} offices={offices.offices.slice(0, 1).map(o => ({ ...o, email: "hello@example.com" }))} idPrefix={px("h")} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="Default" caption="2 offices: long text with email and missing image; short, no email">
+      <Mark c="Offices"><Offices title={G.longTitle} intro={G.longText} idPrefix={px("a")} offices={[
+        { id: "x", city: G.longWord, address: [G.longText, G.longWord, "Line three", "Line four"], email: `${G.longWord}@example.com`, image: G.noImage },
+        { id: "y", city: "Hi", address: ["1 Street"], image: G.noImage },
+      ]} /></Mark>
+    </State>
+  </Panel>
+</>)}
+
+{k === "teamSection" && (<>
+  <Panel label="Ideal content">
+    {["NZ", "AU", "SG", "HK"].map(id => <State entry={entry} name={`Location=${id}`}><Mark c="TeamSelector"><TeamSelector team={team} selected={id} idPrefix={px(`i${id}`)} /></Mark></State>)}
+  </Panel>
+  <Panel label="Awkward content">
+    <State entry={entry} name="Location=NZ" caption="Long name and role"><Mark c="TeamSelector"><TeamSelector team={G.awkwardTeam} selected="NZ" idPrefix={px("aNZ")} /></Mark></State>
+    <State entry={entry} name="Location=SG" caption="Long tab label"><Mark c="TeamSelector"><TeamSelector team={G.awkwardTeam} selected="SG" idPrefix={px("aSG")} /></Mark></State>
+  </Panel>
+</>)}
+
+{k === "staffGrid" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Current width"><Mark c="StaffGrid"><StaffGrid title={about.leadershipTitle} people={leadership} idPrefix={px("i")} /></Mark></State><State entry={entry} name="Hover (code only, no Figma state)" caption="Name underline, forced on every card" hover><Mark c="StaffGrid"><StaffGrid title={about.leadershipTitle} people={leadership.slice(0, 4)} idPrefix={px("h")} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Current width" caption="Long and short names and roles, no portraits"><Mark c="StaffGrid"><StaffGrid title={G.longTitle} people={G.awkwardLeaders} idPrefix={px("a")} /></Mark></State></Panel>
+</>)}
+
+{k === "teamMember" && (<>
+  <Panel label="Ideal content">
+    <State entry={entry} name="Open=false"><Mark c="TeamMember"><TeamMember person={wider[0]} group={px("i1")} placeholderBio={placeholderBio} /></Mark></State>
+    <State entry={entry} name="Open=true" caption="Code only, not in Figma"><Mark c="TeamMember"><TeamMember person={wider[0]} group={px("i2")} placeholderBio={placeholderBio} open /></Mark></State>
+  </Panel>
+  <Panel label="Awkward content">
+    <State entry={entry} name="Open=false" caption="Long name and role"><Mark c="TeamMember"><TeamMember person={G.awkwardMember} group={px("a1")} placeholderBio={placeholderBio} /></Mark></State>
+    <State entry={entry} name="Open=true" caption="Code only. Long bio, no photo"><Mark c="TeamMember"><TeamMember person={G.awkwardMember} group={px("a2")} placeholderBio={placeholderBio} open /></Mark></State>
+  </Panel>
+</>)}
+
+{k === "teamMemberHeader" && (<>
+  <Panel label="Ideal content">
+    <State entry={entry} name="State=Default"><Mark c="TeamMember"><TeamMember person={wider[1]} group={px("i1")} placeholderBio={placeholderBio} /></Mark></State>
+    <State entry={entry} name="State=Hover" hover><Mark c="TeamMember"><TeamMember person={wider[1]} group={px("i2")} placeholderBio={placeholderBio} /></Mark></State>
+  </Panel>
+  <Panel label="Awkward content">
+    <State entry={entry} name="State=Default"><Mark c="TeamMember"><TeamMember person={G.awkwardMember} group={px("a1")} placeholderBio={placeholderBio} /></Mark></State>
+    <State entry={entry} name="State=Hover" hover><Mark c="TeamMember"><TeamMember person={G.awkwardMembers[2]} group={px("a2")} placeholderBio={placeholderBio} /></Mark></State>
+  </Panel>
+</>)}
+
+{k === "workFeature" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="WorkFeature"><WorkFeature projects={work.featured} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Missing images, long text; tags: 0, 1, 8 (cards show 3), 3"><Mark c="WorkFeature"><WorkFeature projects={[awk([]), awk(["saas"]), awk(G.allTagSlugs), awk(["ux-design", "saas", "motion-design"])]} /></Mark></State></Panel>
+</>)}
+
+{k === "related" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Section"><Section width="full" rhythm="standard"><Mark c="Related"><Related title={related?.title ?? "Related"} projects={relatedProjects} /></Mark></Section></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long title, missing images, 0 and 8 tags"><Mark c="Section"><Section width="full" rhythm="standard"><Mark c="Related"><Related title={G.longTitle} projects={[awk([]), awk(G.allTagSlugs)]} /></Mark></Section></Mark></State></Panel>
+</>)}
+
+{k === "relatedCaseStudies" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="GridOneByTwo"><GridOneByTwo empty1><Fragment slot="column-2"><Mark c="Related"><Related title={related?.title ?? "Related"} projects={relatedProjects} /></Mark></Fragment></GridOneByTwo></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long title, missing images, 1 and 8 tags"><Mark c="GridOneByTwo"><GridOneByTwo empty1><Fragment slot="column-2"><Mark c="Related"><Related title={G.longWord} projects={[awk(["saas"]), awk(G.allTagSlugs)]} /></Mark></Fragment></GridOneByTwo></Mark></State></Panel>
+</>)}
+
+{k === "image1x1" && (<>
+  <Panel label="Ideal content"><State entry={entry} name="Default"><div class="g-narrow"><Mark c="CaseStudyImage"><CaseStudyImage image={double[0]} ratio="square" /></Mark></div></State></Panel>
+  <Panel label="Awkward content"><State entry={entry} name="Default" caption="Missing image, long caption"><div class="g-narrow"><Mark c="CaseStudyImage"><CaseStudyImage image={awkImg(G.longTitle, G.longText)} ratio="square" /></Mark></div></State></Panel>
+</>)}
+
+{k === "image3x5" && (<>
+  <Panel label="Ideal content" none={unbuilt} />
+  <Panel label="Awkward content" none={unbuilt} />
+</>)}
+
+{k === "image16x9" && (<>
+  <Panel label="Ideal content"><State entry={entry} name="Default"><div class="g-narrow"><Mark c="CaseStudyImage"><CaseStudyImage image={single} ratio="wide" /></Mark></div></State></Panel>
+  <Panel label="Awkward content"><State entry={entry} name="Default" caption="Missing image, long caption"><div class="g-narrow"><Mark c="CaseStudyImage"><CaseStudyImage image={awkImg(G.longWord, G.longText)} ratio="wide" /></Mark></div></State></Panel>
+</>)}
+
+{k === "caseStudyImageSingle" && (<>
+  <Panel label="Ideal content" stack>
+    <State entry={entry} name="Default"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={single} /></Mark></State>
+    <State entry={entry} name="Default" caption="inset (code option)"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={single} inset /></Mark></State>
+  </Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="Default" caption="Missing image, long caption"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={awkImg(G.longTitle, G.longText)} /></Mark></State>
+    <State entry={entry} name="Default" caption="inset, missing image, no caption"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={awkImg()} inset /></Mark></State>
+  </Panel>
+</>)}
+
+{k === "caseStudyImageDouble" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="CaseStudyImageDouble"><CaseStudyImageDouble images={double} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Both images missing; long caption on one, none on the other"><Mark c="CaseStudyImageDouble"><CaseStudyImageDouble images={[awkImg(G.longTitle, G.longText), awkImg()]} /></Mark></State></Panel>
+</>)}
+
+{k === "grid1x2" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="GridOneByTwo"><GridOneByTwo><TextColumn slot="column-1" paragraphs={about.columns[0]} sectionTitle="Our role" /><TextColumn slot="column-2" paragraphs={about.columns[1]} /></GridOneByTwo></Mark></State></Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="Default" caption="Long text in both columns"><Mark c="GridOneByTwo"><GridOneByTwo><TextColumn slot="column-1" paragraphs={[{ title: G.longWord, text: G.longText }]} sectionTitle={G.longTitle} /><TextColumn slot="column-2" paragraphs={[{ title: G.longTitle, text: G.longWord }]} /></GridOneByTwo></Mark></State>
+    <State entry={entry} name="Default" caption="First column empty (empty1)"><Mark c="GridOneByTwo"><GridOneByTwo empty1><TextColumn slot="column-2" paragraphs={about.columns[0]} /></GridOneByTwo></Mark></State>
+  </Panel>
+</>)}
+
+{k === "grid1x3" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="GridOneByThree"><GridOneByThree><TextColumn slot="column-1" paragraphs={about.columns[0]} /><TextColumn slot="column-2" paragraphs={about.columns[1]} /><TextColumn slot="column-3" paragraphs={about.columns[2]} /></GridOneByThree></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Very long text in one column, a short one in another, one empty"><Mark c="GridOneByThree"><GridOneByThree><TextColumn slot="column-1" paragraphs={[{ title: G.longWord, text: `${G.longText} ${G.longText}` }]} /><TextColumn slot="column-2" paragraphs={[{ title: "Short", text: "Short." }]} /><TextColumn slot="column-3" paragraphs={[]} /></GridOneByThree></Mark></State></Panel>
+</>)}
+
+{k === "imageGrid" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="ImageGrid"><ImageGrid projects={work.projects} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="Default" caption="5 awkward cards (fewest: 0 and 1 tag, most: 8, shows 3)"><Mark c="ImageGrid"><ImageGrid projects={[awk([]), awk(["saas"]), awk(G.allTagSlugs), awk(["ux-design"]), awk(["brand-strategy", "motion-design"])]} /></Mark></State>
+    <State entry={entry} name="Default" caption="Single card"><Mark c="ImageGrid"><ImageGrid projects={[awk(["saas"])]} /></Mark></State>
+  </Panel>
+</>)}
+
+{k === "imageAndText" && (<>
+  <Panel label="Ideal content">
+    <State entry={entry} name="Image Ratio=1:1"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={work.featured[1]} /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=3:5" caption="code `wide` (5:3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={work.featured[0]} wide /></Mark></div></State>
+    <State entry={entry} name="Hover (code only, no Figma state)" caption="Title underline on a linked card" hover><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={{ ...work.featured[1], href: "/work/" }} /></Mark></div></State>
+  </Panel>
+  <Panel label="Awkward content">
+    <State entry={entry} name="Image Ratio=1:1" caption="0 tags, missing image"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk([])} /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=1:1" caption="1 tag"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(["saas"])} /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=1:1" caption="8 tags (card shows 3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=3:5" caption="code `wide`, 8 tags"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} wide /></Mark></div></State>
+  </Panel>
+</>)}
+
+{(k === "serviceDesign" || k === "serviceEngineer" || k === "serviceActivate") && (() => {
+  const item = home.whatWeDo.items[svc[k]];
+  const awkItem = { ...item, label: G.longWord };
+  return (<>
+    <Panel label="Ideal content" stack>
+      <State entry={entry} name="state=default"><Mark c="WhatWeDo"><WhatWeDo eyebrow={home.whatWeDo.eyebrow} items={[item]} text={home.whatWeDo.text} idPrefix={px("i1")} /></Mark></State>
+      <State entry={entry} name="state=hover" hover><Mark c="WhatWeDo"><WhatWeDo eyebrow={home.whatWeDo.eyebrow} items={[item]} text={home.whatWeDo.text} idPrefix={px("i2")} /></Mark></State>
+    </Panel>
+    <Panel label="Awkward content" stack>
+      <State entry={entry} name="state=default" caption="Long unbroken word, long text"><Mark c="WhatWeDo"><WhatWeDo eyebrow={G.longTitle} items={[awkItem]} text={G.longText} idPrefix={px("a1")} /></Mark></State>
+      <State entry={entry} name="state=hover" hover caption="Long unbroken word, long text"><Mark c="WhatWeDo"><WhatWeDo eyebrow={G.longTitle} items={[awkItem]} text={G.longText} idPrefix={px("a2")} /></Mark></State>
+    </Panel>
+  </>);
+})()}
+
+{k === "servicesButton" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Hover (forced)" hover><Mark c="WhatWeDo"><WhatWeDo {...home.whatWeDo} idPrefix={px("i")} /></Mark></State></Panel>
+  <Panel label="Awkward content" none="Nothing to vary: the pill text is fixed in code." />
+</>)}
+
+{k === "section" && (<>
+  <Panel label="Ideal content" stack>
+    {(["full", "large", "medium", "small"] as const).map(w => (
+      <State entry={entry} name={`width=${w}`} caption="rhythm=standard"><Mark c="Section"><Section width={w} rhythm="standard"><div class="ph t-small">Content, width {w}</div></Section></Mark></State>
+    ))}
+    {(["compact", "standard", "feature", "statement"] as const).map(r => (
+      <State entry={entry} name={`rhythm=${r}`} caption="width=medium"><Mark c="Section"><Section width="medium" rhythm={r}><div class="ph t-small">Content, rhythm {r}</div></Section></Mark></State>
+    ))}
+  </Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="width=small" caption="Long unbroken word and long text"><Mark c="Section"><Section width="small" rhythm="standard"><div class="ph t-small">{G.longWord} {G.longText}</div></Section></Mark></State>
+    <State entry={entry} name="width=full" caption="No content"><Mark c="Section"><Section width="full" rhythm="compact" /></Mark></State>
+  </Panel>
+</>)}
+
+{k === "serviceSection" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="design"><Mark c="Section"><Section width="full" rhythm="standard" class="services"><Mark c="ServiceSection"><ServiceSection service={services[0]} idPrefix={px("i")} /></Mark></Section></Mark></State></Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="engineer" caption="Long title and overview, slides without images (the tag group has 4 tags)">
+      <Mark c="Section"><Section width="full" rhythm="standard" class="services"><Mark c="ServiceSection"><ServiceSection idPrefix={px("a")} service={{ id: "engineer", title: G.longWord, overview: G.longText, slides: [{ client: G.longTitle, outline: G.longText }, { client: "Second", outline: "Empty image", image: { src: "", alt: "Missing image" } }] }} /></Mark></Section></Mark>
+    </State>
+  </Panel>
+</>)}
+
+{k === "widerTeam" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="WiderTeam"><WiderTeam title={about.widerTeamTitle} people={wider.slice(0, 8)} placeholderBio={placeholderBio} idPrefix={px("i")} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long and short names and roles"><Mark c="WiderTeam"><WiderTeam title={G.longTitle} people={G.awkwardMembers} placeholderBio={placeholderBio} idPrefix={px("a")} /></Mark></State></Panel>
+</>)}
