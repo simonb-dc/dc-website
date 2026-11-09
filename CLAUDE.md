@@ -22,6 +22,7 @@ speed and accessibility matter as much as working code.
 A static Astro site (no UI framework; behaviour is plain JavaScript in `<script>` tags
 inside the components). Astro builds every page to plain HTML at build time, and Vercel
 deploys the `dist/` folder. Pages: Home (`/`), Services (`/services/`), About us (`/about-us/`), Work (`/work/`), Contact (`/contact/`), one profile page per leader (`/<slug>/`) and one case study page per entry in `case-studies.json` (`/work/<slug>/`).
+There is also a hidden component gallery at `/components/` (see Component gallery below).
 Content lives in JSON files shaped for a headless CMS; the CMS itself has not been chosen
 or added yet. Do not add one unless asked.
 
@@ -52,6 +53,7 @@ or added yet. Do not add one unless asked.
 - `src/pages/work/index.astro` — the Work page (Header, Work Feature, Image Grid).
 - `src/pages/work/[slug].astro` — one case study page per entry in `case-studies.json`; renders the blocks in order, then Contact.
 - `src/pages/contact/index.astro` — the Contact page: Contact (form and team) as the page `<h1>` block, then Offices.
+- `src/pages/components/index.astro` and `src/data/gallery.ts` — the hidden component gallery (see Component gallery).
 - `src/pages/index.astro` — the Home page (`/`): Hero, What we do, Facts, feature image, Contact.
 - `src/components/` — one file per part of the page, each with its own behaviour script where needed:
   - `Section.astro` — the wrapper every page block sits in (width and rhythm). See Layout rules.
@@ -189,6 +191,16 @@ Values are Desktop / Tablet / Mobile.
   to the branch so the new images show up in the pull request for review, and re-runs the Checks.
   Merging approves them.
 - New pages must be added to `tests/pages.ts` so both tests cover them.
+- Gallery test (`tests/gallery.spec.ts`): fails if a component in `src/components/` is missing from the gallery.
+
+## Component gallery
+`/components/` is the code version of the Components page in the Figma design file, for Simon to compare
+components with the design. It is hidden: not linked from the Nav or Footer, always noindex, disallowed in
+`robots.txt`, and must be excluded from any sitemap. It follows the Figma page's sections and order, labels
+each component with its exact Figma name and an "Open in Figma" link, shows every Figma state side by side
+(hover and selected forced with a class such as `.is-hover`), shows ideal and awkward content, and has
+375 / 640 / 1280 width buttons.
+- **Every new or changed component must appear in the gallery.**
 
 ## Images
 - WebP, resized for their largest display size at 2x. Carousel images 1000px wide, header 2000px wide, portraits 400px.
@@ -213,6 +225,8 @@ To keep costs down, work is split between the main session and three helpers in 
 ## Working rules
 - Never commit straight to `main`. Make a branch, open a pull request, and describe what changed and why in plain English.
 - Keep each pull request to one change or one closely related set of changes.
+- Every new or changed component must appear in the gallery (`/components/`).
+- Every pull request that changes how something looks includes images of the Figma frame and the built result side by side at 375, 640 and 1280px.
 - Before opening a pull request, have `reviewer` check the work, run `npm run build` and `npm run check`, then check the page at 1280, 640 and 375px wide, and that there are no console errors.
 - Things that were workarounds in Figma Sites (60 accordion variables, variant-per-slide carousels,
   query-string anchor scripts) must not be copied into code. Use the simple native approach instead.
