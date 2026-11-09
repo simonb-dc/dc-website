@@ -50,6 +50,7 @@ Not yet decided by Simon. Do not settle these in code.
 
 - [ ] Remove the development-only `<meta name="robots" content="noindex, nofollow">` from every page (currently `src/layouts/BaseLayout.astro`, which every page including Home uses). It stops the preview site appearing in search results, so it must stay until launch. Keep the second tag next to it (the `noindex` prop): the hidden component gallery at `/components/` stays noindex after launch.
 - [ ] Replace `public/robots.txt` with one that allows crawling and points to the sitemap. It also stops the preview site appearing in search results, so it must stay until launch.
+- [ ] **Component gallery style.** The gallery (`/components/`) uses a page-scoped Linear style: its own `--gallery-*` properties in `src/gallery/gallery.css`, not tokens. This is an exception to the tokens-only rule. Revisit before launch (keep, or move to tokens). The components inside it still use the real tokens.
 - [ ] When a sitemap is added, make sure it excludes `/components/` (the hidden component gallery; it is kept out of search by the noindex tag and the `X-Robots-Tag` header in `vercel.json`, so do not block it in `robots.txt`: crawlers must be able to read the noindex).
 - [ ] Connect the contact form to a form service.
 - [ ] Move GitHub and Vercel to Dave Clark accounts, on paid plans or Cloudflare.

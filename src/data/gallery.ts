@@ -188,6 +188,59 @@ export const codeOnly: { key: string; name: string; components: string[]; note: 
   { key: "widerTeam", name: "WiderTeam", components: ["WiderTeam", "TeamMember"], note: "The list of .Team Member rows on the About page. The code comment calls it Figma \"Wider Team\", but the Components page has no such component." },
 ];
 
+/** Built in code: the entry has a code component of its own. Shown as the
+    green status dot in the gallery index; "not built" entries get a grey one. */
+export const isBuilt = (en: GalleryEntry) => !en.notBuilt && en.components.length > 0;
+
+/** The layout rule printed beside each component in the gallery. Copied from
+    the Layout rules in CLAUDE.md (a summary of the Layout rules page in the DC
+    Design System library), only where CLAUDE.md names the component. Entries
+    with no rule there show "No rule in CLAUDE.md". */
+export const rules: Record<string, string> = {
+  nav: "Page order: Nav, Sections, Contact, Footer. Nav links in Body. Below 640 the Mobile Menu overlay takes over.",
+  footer: "Feature rhythm: the Footer's own top padding is --space-xl (96 / 64 / 48). Legal text in Small Body.",
+  mobileMenu: "Overlay below 640. Links in a Display style (Giga or Mega).",
+  menuLinks: "Display style (Giga or Mega): mobile menu links.",
+  cta: "Buttons in Body. Pill button padding --base-3 top and bottom, --base-4 sides.",
+  link: "Body: nav and paragraph links.",
+  tags: "Tags in Small Body, --space-4xs (8) between them. Pills fully rounded (999).",
+  tag: "Small Body. Pills are fully rounded (999).",
+  arrows: "Round buttons are fully rounded (999).",
+  filter: "Tags and small items: --space-4xs (8) apart.",
+  hero: "Section rhythm feature (--space-xl: 96 / 64 / 48). Home headline in a Display style; intro in H3. Hero text and image --space-lg apart.",
+  header: "Section rhythm standard (--space-lg: 64 / 48 / 32). Title in H1; eyebrow and intro in H4.",
+  textLockup: "Section rhythm statement (--space-2xl: 128 / 96 / 64). Statement in a Display style; eyebrow in H4.",
+  facts: "Section rhythm standard (--space-lg). Numbers in Facts; descriptions in Body.",
+  quote: "Quote in H2 (section title); attribution in Body Subheader.",
+  about: "Section width medium (profiles: 800 / 590 / 590), rhythm standard. Name in H3; bio in Small Body.",
+  accordion: "Accordion titles in H4.",
+  accordionImage: "Section width large (Life at Dave Clark: 1000 / 740 / 740), rhythm standard. Title in H2.",
+  contact: "Section rhythm feature (--space-xl). Title in H1. Form fields two-up: 2 / 2 / 1 columns.",
+  offices: "Location grid: 3 / 2 / 1 columns. \"Our studios\" in H2; office subtitle in H3.",
+  teamSection: "Card text in Large Body and Large Body Subheader.",
+  staffGrid: "Section rhythm feature (--space-xl). Card grid: 4 / 3 / 2 columns. Title in H2.",
+  teamMember: "List rows in Body Subheader. Bio in Small Body.",
+  teamMemberHeader: "List rows in Body Subheader.",
+  workFeature: "Card text in Large Body and Large Body Subheader. Images --layout-corner-radius (10 / 6 / 4).",
+  related: "Card text in Large Body and Large Body Subheader. Images --layout-corner-radius (10 / 6 / 4).",
+  relatedCaseStudies: "Sits in Grid 1x2: two-up, 2 / 2 / 1 columns.",
+  image1x1: "Images --layout-corner-radius (10 / 6 / 4); placeholders --color-surface-subtle. Captions in Small Body.",
+  image16x9: "Images --layout-corner-radius (10 / 6 / 4); placeholders --color-surface-subtle. Captions in Small Body.",
+  caseStudyImageSingle: "Section rhythm feature (--space-xl: 96 / 64 / 48). Captions in Small Body.",
+  caseStudyImageDouble: "Section width large (image pairs: 1000 / 740 / 740), rhythm compact (--space-md: 48 / 32 / 24).",
+  grid1x2: "Section rhythm standard (--space-lg). Two-up: 2 / 2 / 1 columns.",
+  grid1x3: "Section rhythm standard (--space-lg). Text columns: 3 / 3 / 1 (columns wrap below 192).",
+  imageGrid: "Section rhythm feature (--space-xl). Card grid: 4 / 3 / 2 columns.",
+  imageAndText: "Card title and details in Large Body / Large Body Subheader; tags in Small Body. Image --layout-corner-radius.",
+  serviceDesign: "Service names in a Display style (Giga or Mega).",
+  serviceEngineer: "Service names in a Display style (Giga or Mega).",
+  serviceActivate: "Service names in a Display style (Giga or Mega).",
+  servicesButton: "Pills are fully rounded (999).",
+  section: "Width caps the content: full 1512, large 1000 / 740 / 740, medium 800 / 590 / 590, small 600 / 440 / 440. Rhythm sets equal top and bottom padding. The last section above the Footer has no bottom padding.",
+  serviceSection: "Service names in a Display style (Giga or Mega).",
+  widerTeam: "List: 2 / 1 / 1 columns (column min 448). Rows in Body Subheader.",
+};
+
 /** Every component file this page claims to render (used for a quick sanity check) */
 export const allGalleryComponents = [...new Set([...sections.flatMap(x => x.entries.flatMap(en => en.components)), ...codeOnly.flatMap(c => c.components)])];
 

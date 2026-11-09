@@ -3,78 +3,127 @@
    (DC-Website, page node 51:10920). An internal tool for comparing components
    with Figma. Not linked from anywhere, always noindex (see BaseLayout).
    Structure and sample data: src/data/gallery.ts. Demos: src/gallery/Demo.astro.
-   Not in tests/pages.ts on purpose (see tests/gallery.spec.ts). */
+   Not in tests/pages.ts on purpose (see tests/gallery.spec.ts).
+
+   The gallery's own chrome uses a page-scoped Linear style (--gallery-*
+   properties in src/gallery/gallery.css), an exception to the tokens-only
+   rule noted in docs/open-items.md. The components themselves are rendered
+   with the site's real tokens, on neutral plates. */
+import "@fontsource-variable/inter/wght.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../gallery/gallery.css";
 import Entry from "../../gallery/Entry.astro";
 import Demo from "../../gallery/Demo.astro";
-import { sections, codeOnly, figmaUrl, type GalleryEntry } from "../../data/gallery";
+import { sections, codeOnly, figmaUrl, isBuilt, type GalleryEntry } from "../../data/gallery";
 
-const widths = ["Full width", "375", "640", "1280"];
+const widths = [
+  { value: "fit", label: "Fit", sr: " to window" },
+  { value: "1280", label: "1280", sr: " px wide" },
+  { value: "640", label: "640", sr: " px wide" },
+  { value: "320", label: "320", sr: " px wide" },
+];
 const codeOnlyEntries: GalleryEntry[] = codeOnly.map(c => ({
-  key: c.key, figmaName: c.name, nodeId: "51:10920", components: c.components, note: c.note, notBuilt: true,
+  key: c.key, figmaName: c.name, nodeId: "51:10920", components: c.components, note: c.note, notBuilt: false,
 }));
+const groups = [
+  ...sections.map(sec => ({ id: sec.id, title: sec.title, nodeId: sec.nodeId, entries: sec.entries, rowId: (en: GalleryEntry) => `${sec.id}-${en.key}` })),
+  { id: "code-only", title: "Code only", nodeId: undefined, entries: codeOnlyEntries, rowId: (en: GalleryEntry) => `code-${en.key}` },
+];
+const all = groups.flatMap(g => g.entries);
+const builtCount = all.filter(isBuilt).length;
 ---
 <BaseLayout title="Component gallery — Dave Clark" description="Internal gallery of every component, for comparing with Figma." noindex>
   <script is:inline>
-    /* Inside the width preview iframe (?frame=1) the toolbar is hidden */
+    /* Inside the width preview iframe (?frame=1) the toolbar and index are hidden */
     if (new URLSearchParams(location.search).has("frame")) document.documentElement.setAttribute("data-frame", "");
+    /* Dark on this page only. The Footer's theme switch may apply a saved
+       light choice: put dark back, and keep the switch's label in step. */
+    (function () {
+      var root = document.documentElement;
+      var dark = function () { if (root.dataset.theme !== "dark") root.dataset.theme = "dark"; };
+      dark();
+      new MutationObserver(dark).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+      document.addEventListener("DOMContentLoaded", function () {
+        dark();
+        document.querySelectorAll("[data-theme-toggle]").forEach(function (b) { b.textContent = "Switch to light mode"; });
+      });
+    })();
   </script>
 
-  <div class="g-toolbar page" data-toolbar>
-    <div class="g-toolbar__inner wrap">
-      <p class="t-body-sub g-toolbar__title">Component gallery</p>
-      <div class="g-toolbar__buttons" role="group" aria-label="Preview width">
+  <div class="g" data-gallery-root>
+    <header class="g-bar g-chrome" data-toolbar>
+      <div class="g-bar__brand">
+        <p class="g-bar__title">Component gallery</p>
+        <p class="g-bar__count"><span class="g-dot g-dot--built" aria-hidden="true"></span>{builtCount} of {all.length} built</p>
+      </div>
+      <div class="g-seg" role="group" aria-label="Preview width">
         {widths.map((w, i) => (
-          <button type="button" class="tag t-small" data-width={i === 0 ? "full" : w} aria-pressed={i === 0 ? "true" : "false"}>{w}{i > 0 && <span class="sr-only"> px wide</span>}</button>
+          <button type="button" class="g-seg__btn" data-width={w.value} aria-pressed={i === 0 ? "true" : "false"}>
+            {w.label}<span class="sr-only">{w.sr}</span>
+          </button>
         ))}
+      </div>
+      <a class="g-link g-bar__figma" href={figmaUrl("51:10920")} target="_blank" rel="noopener">Figma Components page<span class="sr-only"> (opens in a new tab)</span></a>
+    </header>
+
+    <div class="g-layout">
+      <nav class="g-index g-chrome" aria-label="Components" data-gallery-index>
+        <ul class="g-legend">
+          <li><span class="g-dot g-dot--built" aria-hidden="true"></span>Built in code</li>
+          <li><span class="g-dot g-dot--unbuilt" aria-hidden="true"></span>Not built as a component</li>
+        </ul>
+        {groups.map(g => (
+          <div class="g-index__group">
+            <p class="g-index__heading"><a href={`#${g.id}`} data-index-link>{g.title}</a></p>
+            <ul class="g-index__list">
+              {g.entries.map(en => (
+                <li>
+                  <a class="g-index__link" href={`#${g.rowId(en)}`} data-index-link>
+                    <span class:list={["g-dot", isBuilt(en) ? "g-dot--built" : "g-dot--unbuilt"]} aria-hidden="true"></span>
+                    <span class="g-index__name">{en.figmaName}</span>
+                    <span class="sr-only">{isBuilt(en) ? " (built in code)" : " (not built as a component)"}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <div class="g-stage">
+        <div class="g-frame" data-frame-wrap hidden>
+          <iframe class="g-frame__iframe" title="Component gallery preview" data-src="/components/?frame=1"></iframe>
+        </div>
+
+        <main id="top" class="g-main" data-gallery>
+          <header class="g-intro g-chrome">
+            <h1 class="g-intro__title">Components</h1>
+            <p class="g-intro__text">The code version of the Figma Components page. One row per component: its layout rule beside its states, with ideal and awkward content (long text, missing images, fewest and most tags). Each component is drawn with the site's own tokens on a neutral plate. Use the width switch to preview 1280, 640 and 320: the page's media queries follow the width of the browser, so these open the gallery in a frame of that width. Internal tool: not linked from the site and not indexed.</p>
+          </header>
+
+          {groups.map(g => (
+            <section class="g-section" id={g.id} aria-labelledby={`${g.id}-heading`}>
+              <header class="g-section__head g-chrome">
+                <h2 class="g-section__title" id={`${g.id}-heading`}>{g.nodeId ? g.title : "Code only (no Figma component)"}</h2>
+                {g.nodeId
+                  ? <a class="g-link" href={figmaUrl(g.nodeId)} target="_blank" rel="noopener">Open in Figma<span class="sr-only"> ({g.title} section, opens in a new tab)</span></a>
+                  : <p class="g-section__note">Code components with no component of their own on the Figma Components page.</p>}
+              </header>
+              {g.entries.map(entry => (
+                <Entry entry={entry} id={g.rowId(entry)}><Demo entry={entry} /></Entry>
+              ))}
+            </section>
+          ))}
+        </main>
       </div>
     </div>
   </div>
-
-  <div class="g-frame" data-frame-wrap hidden>
-    <iframe class="g-frame__iframe" title="Component gallery preview" data-src="/components/?frame=1"></iframe>
-  </div>
-
-  <main id="top" class="g-main page" data-gallery>
-    <div class="g-main__inner wrap">
-      <header class="g-intro">
-        <h1 class="t-h1">Components</h1>
-        <p class="t-h4 g-intro__text">The code version of the Figma Components page. Each component is shown in every state, with ideal and awkward content. Use the width buttons to preview 375, 640 and 1280 (the page's media queries follow the width of the browser, so these open the gallery in a frame). Internal tool: not linked from the site and not indexed.</p>
-        <p class="t-small"><a class="link" href={figmaUrl("51:10920")} target="_blank" rel="noopener">Components page in Figma<span class="sr-only"> (opens in a new tab)</span></a></p>
-        <nav aria-label="Gallery sections">
-          <ul class="g-jump t-small">
-            {sections.map(sec => <li><a class="link" href={`#${sec.id}`}>{sec.title}</a></li>)}
-            <li><a class="link" href="#code-only">Code only</a></li>
-          </ul>
-        </nav>
-      </header>
-
-      {sections.map(sec => (
-        <section class="g-section" id={sec.id} aria-labelledby={`${sec.id}-heading`}>
-          <h2 class="t-h2" id={`${sec.id}-heading`}>{sec.title}</h2>
-          <p class="t-small"><a class="link" href={figmaUrl(sec.nodeId)} target="_blank" rel="noopener">Open in Figma<span class="sr-only"> ({sec.title} section, opens in a new tab)</span></a></p>
-          {sec.entries.map(entry => (
-            <Entry entry={entry} id={`${sec.id}-${entry.key}`}><Demo entry={entry} /></Entry>
-          ))}
-        </section>
-      ))}
-
-      <section class="g-section" id="code-only" aria-labelledby="code-only-heading">
-        <h2 class="t-h2" id="code-only-heading">Code only (no Figma component)</h2>
-        <p class="t-small g-note">Code components with no component of their own on the Figma Components page.</p>
-        {codeOnlyEntries.map(entry => (
-          <Entry entry={entry} id={`code-${entry.key}`}><Demo entry={entry} /></Entry>
-        ))}
-      </section>
-    </div>
-  </main>
 </BaseLayout>
 
 <script>
-  /* Width toolbar. Media queries follow the viewport, so a chosen width shows
-     the gallery in an iframe of exactly that width. "Full width" shows the page
-     itself. The choice is kept in the URL (?w=375). */
+  /* Width switch. Media queries follow the viewport, so a chosen width shows
+     the gallery in an iframe of exactly that width. "Fit" shows the page
+     itself. The choice is kept in the URL (?w=640). */
   const toolbar = document.querySelector<HTMLElement>("[data-toolbar]")!;
   const frameWrap = document.querySelector<HTMLElement>("[data-frame-wrap]")!;
   const iframe = frameWrap.querySelector("iframe")!;
@@ -82,9 +131,9 @@ const codeOnlyEntries: GalleryEntry[] = codeOnly.map(c => ({
   const buttons = [...toolbar.querySelectorAll<HTMLButtonElement>("button[data-width]")];
 
   const choose = (w: string, remember: boolean) => {
-    if (!buttons.some(b => b.dataset.width === w)) w = "full";
+    if (!buttons.some(b => b.dataset.width === w)) w = "fit";
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.width === w)));
-    const framed = w !== "full";
+    const framed = w !== "fit";
     frameWrap.hidden = !framed;
     main.hidden = framed;
     if (framed) {
@@ -99,11 +148,21 @@ const codeOnlyEntries: GalleryEntry[] = codeOnly.map(c => ({
     }
   };
 
+  /* While a width is chosen, the index scrolls the framed gallery. */
+  document.querySelectorAll<HTMLAnchorElement>("[data-index-link]").forEach(a => a.addEventListener("click", e => {
+    if (frameWrap.hidden) return;
+    const target = iframe.contentDocument?.getElementById(a.hash.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ block: "start" });
+  }));
+
   /* The Mobile Menu in the gallery is a static picture: stop the Menu and
      Close buttons from reaching MobileMenu's script (capture phase, so it never
-     opens, closes or moves focus to a hidden button). */
+     opens, closes or moves focus to a hidden button). The Footer's theme
+     switch is a picture too: this page stays dark. */
   document.addEventListener("click", e => {
-    if ((e.target as Element).closest("[data-menu-open], .g-menu-box [data-menu-close]")) {
+    if ((e.target as Element).closest("[data-menu-open], .g-menu-box [data-menu-close], [data-theme-toggle]")) {
       e.preventDefault();
       e.stopImmediatePropagation();
     }
@@ -111,6 +170,6 @@ const codeOnlyEntries: GalleryEntry[] = codeOnly.map(c => ({
 
   if (!new URLSearchParams(location.search).has("frame")) {
     buttons.forEach(b => b.addEventListener("click", () => choose(b.dataset.width!, true)));
-    choose(new URLSearchParams(location.search).get("w") ?? "full", false);
+    choose(new URLSearchParams(location.search).get("w") ?? "fit", false);
   }
 </script>

@@ -1,17 +1,19 @@
 ---
-/* "Ideal content" or "Awkward content" for one component. */
+/* "Ideal content" or "Awkward content" for one component: a labelled group
+   of states, laid out side by side in the row's strip. */
 interface Props {
   label: "Ideal content" | "Awkward content";
   /** Say why there is nothing to show */
   none?: string;
-  /** Lay the states out one under another (wide blocks) */
+  /** Wide blocks: each state takes the full width of the strip (scroll sideways
+     to the next) instead of being squeezed beside the others */
   stack?: boolean;
 }
 const { label, none, stack = false } = Astro.props;
 ---
 <section class="g-panel" aria-label={label}>
-  <h4 class="g-panel__label t-body-sub">{label}</h4>
+  <h4 class="g-panel__label g-chrome">{label}</h4>
   {none
-    ? <p class="g-note t-small">{none}</p>
-    : <div class:list={["g-states", { "g-states--stack": stack }]}><slot /></div>}
+    ? <p class="g-panel__none g-chrome">{none}</p>
+    : <div class:list={["g-states", { "g-states--wide": stack }]}><slot /></div>}
 </section>

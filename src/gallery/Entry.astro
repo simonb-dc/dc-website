@@ -1,33 +1,60 @@
 ---
-/* One component in the gallery: its exact Figma name, an "Open in Figma" link,
-   the code files it uses (each one a data-gallery-component marker, which
-   tests/gallery.spec.ts checks against src/components/), and the demos. */
-import { figmaUrl, type GalleryEntry } from "../data/gallery";
+/* One component in the gallery, as one row: the meta column (status, exact
+   Figma name, the layout rule, notes, code files, Figma links) beside the
+   states. The demos inside use data-gallery-component markers, which
+   tests/gallery.spec.ts checks against src/components/. */
+import { figmaUrl, isBuilt, rules, type GalleryEntry } from "../data/gallery";
 
 interface Props {
   entry: GalleryEntry;
-  /** Heading id */
+  /** Row id (the index links to it) */
   id: string;
 }
 const { entry, id } = Astro.props;
+const built = isBuilt(entry);
+const rule = rules[entry.key];
 ---
-<article class="g-entry" aria-labelledby={id} data-gallery-entry={entry.key}>
-  <header class="g-entry__head">
-    <h3 class="t-h3" id={id}>{entry.figmaName}</h3>
-    <ul class="g-links t-small">
-      <li><a class="link" href={figmaUrl(entry.nodeId)} target="_blank" rel="noopener">Open in Figma<span class="sr-only"> ({entry.figmaName}, opens in a new tab)</span></a></li>
-      {entry.states?.map(st => (
-        <li><a class="link" href={figmaUrl(st.nodeId)} target="_blank" rel="noopener">{st.name}<span class="sr-only"> in Figma (opens in a new tab)</span></a></li>
-      ))}
-    </ul>
-    <p class="g-code t-small">
-      <span class="g-code__label">Code:</span>
-      {entry.components.length
-        ? entry.components.map(name => <code>{name}.astro</code>)
-        : <span>none of its own</span>}
-      {entry.notBuilt && <span class="g-badge">Not built as a component</span>}
-    </p>
-    {entry.note && <p class="g-note t-small">{entry.note}</p>}
-  </header>
-  <slot />
+<article class="g-row" id={id} aria-labelledby={`${id}-name`} data-gallery-entry={entry.key}>
+  <div class="g-row__meta g-chrome">
+    <div class="g-row__title">
+      <span class:list={["g-dot", built ? "g-dot--built" : "g-dot--unbuilt"]} aria-hidden="true"></span>
+      <h3 class="g-row__name" id={`${id}-name`}>{entry.figmaName}</h3>
+    </div>
+    <p class="g-row__status">{built ? "Built in code" : "Not built as a component"}</p>
+
+    <dl class="g-props">
+      <div class="g-prop">
+        <dt>Rule</dt>
+        <dd class:list={{ "g-muted": !rule }}>{rule ?? "No rule in CLAUDE.md"}</dd>
+      </div>
+      {entry.note && (
+        <div class="g-prop">
+          <dt>Note</dt>
+          <dd>{entry.note}</dd>
+        </div>
+      )}
+      <div class="g-prop">
+        <dt>Code</dt>
+        <dd class="g-files">
+          {entry.components.length
+            ? entry.components.map(name => <code class="g-file">{name}.astro</code>)
+            : <span class="g-muted">None of its own</span>}
+        </dd>
+      </div>
+      <div class="g-prop">
+        <dt>Figma</dt>
+        <dd>
+          <ul class="g-links">
+            <li><a class="g-link" href={figmaUrl(entry.nodeId)} target="_blank" rel="noopener">Open in Figma<span class="sr-only"> ({entry.figmaName}, opens in a new tab)</span></a></li>
+            {entry.states?.map(st => (
+              <li><a class="g-link" href={figmaUrl(st.nodeId)} target="_blank" rel="noopener">{st.name}<span class="sr-only"> in Figma (opens in a new tab)</span></a></li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    </dl>
+  </div>
+  <div class="g-row__states">
+    <div class="g-row__strip"><slot /></div>
+  </div>
 </article>
