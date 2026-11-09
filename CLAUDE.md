@@ -53,7 +53,7 @@ or added yet. Do not add one unless asked.
 - `src/pages/work/index.astro` — the Work page (Header, Work Feature, Image Grid).
 - `src/pages/work/[slug].astro` — one case study page per entry in `case-studies.json`; renders the blocks in order, then Contact.
 - `src/pages/contact/index.astro` — the Contact page: Contact (form and team) as the page `<h1>` block, then Offices.
-- `src/pages/components/index.astro` and `src/data/gallery.ts` — the hidden component gallery (see Component gallery).
+- `src/pages/components/index.astro`, `src/data/gallery.ts` (sections, Figma names and node ids, sample content) and `src/gallery/` (Entry, Panel, State, Demo) — the hidden component gallery (see Component gallery).
 - `src/pages/index.astro` — the Home page (`/`): Hero, What we do, Facts, feature image, Contact.
 - `src/components/` — one file per part of the page, each with its own behaviour script where needed:
   - `Section.astro` — the wrapper every page block sits in (width and rhythm). See Layout rules.
@@ -80,7 +80,7 @@ or added yet. Do not add one unless asked.
 - `.claude/agents/` — the `builder`, `researcher` and `reviewer` helpers (see How the work is split).
 - `.github/workflows/` — the pull request checks and the screenshot-update workflow.
 - `astro.config.mjs` — Astro settings (static output).
-- `vercel.json` — tells Vercel to build with Astro and serve `dist/`.
+- `vercel.json` — tells Vercel to build with Astro and serve `dist/`, and sends a noindex header for `/components/`.
 
 ## Design rules
 - Breakpoints: mobile from 320px (base), tablet from 640px, desktop from 1280px. Mobile first. Do not add breakpoints.
@@ -195,8 +195,8 @@ Values are Desktop / Tablet / Mobile.
 
 ## Component gallery
 `/components/` is the code version of the Components page in the Figma design file, for Simon to compare
-components with the design. It is hidden: not linked from the Nav or Footer, always noindex, disallowed in
-`robots.txt`, and must be excluded from any sitemap. It follows the Figma page's sections and order, labels
+components with the design. It is hidden: not linked from the Nav or Footer, always noindex (meta tag via
+`BaseLayout`'s `noindex` prop, plus an `X-Robots-Tag` header), and must be excluded from any sitemap. It follows the Figma page's sections and order, labels
 each component with its exact Figma name and an "Open in Figma" link, shows every Figma state side by side
 (hover and selected forced with a class such as `.is-hover`), shows ideal and awkward content, and has
 375 / 640 / 1280 width buttons.
