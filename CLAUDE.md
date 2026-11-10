@@ -202,7 +202,7 @@ components with the design. It is hidden: not linked from the Nav or Footer, alw
 `BaseLayout`'s `noindex` prop, plus an `X-Robots-Tag` header), and must be excluded from any sitemap. It follows the Figma page's sections and order, labels
 each component with its exact Figma name and an "Open in Figma" link, shows every Figma state side by side
 (hover and selected forced with a class such as `.is-hover`), shows ideal and awkward content, and has
-a 1280 / 640 / 320 width switch. One row per component with its layout rule beside it, and a sticky index with a status dot per component.
+a 1280 / 640 / 320 width switch. One row per component with its layout rule above its states, and a sticky index with a status dot per component.
 Its chrome uses a page-scoped Linear style (`--gallery-*` properties in `src/gallery/gallery.css`, an exception to the tokens-only rule; see `docs/open-items.md`);
 the components themselves are drawn with the real tokens on neutral plates. The chrome is always dark; the components follow the site's
 light/dark theme, set with the Light / Dark switch in the gallery bar.
