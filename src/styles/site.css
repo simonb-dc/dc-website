@@ -103,11 +103,13 @@ main > .section:last-child{padding-bottom:0}
   border-radius:999px;background:var(--color-text-primary);color:var(--color-text-inverse);
 }
 /* CTA hover: a 1px underline under the label fades in */
-.cta__label{position:relative;display:inline-block}
+.cta__label{position:relative;display:inline-block;transition:translate var(--motion-duration-fast) var(--motion-ease-out)}
 .cta__label::after{content:"";position:absolute;left:0;right:0;top:calc(100% + var(--space-6xs));height:1px;background:var(--color-icon-inverse);
   opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
 .cta:hover .cta__label::after,.cta:focus-visible .cta__label::after,
 .is-hover .cta__label::after,.cta.is-hover .cta__label::after{opacity:1}
+/* CTA hover: the label lifts 2px */
+.cta:hover .cta__label,.cta:focus-visible .cta__label,.cta.is-hover .cta__label{translate:0 -2px}
 /* Menu / Close pill (Figma "Mobile Menu Buttons"): 12/16 padding, 4 gap */
 .menu-btn{display:inline-flex;align-items:center;gap:var(--space-5xs);padding:var(--base-3) var(--base-4);border-radius:999px;background:var(--color-text-primary);color:var(--color-text-inverse)}
 /* The switch's own padding gives the 16px gap to Menu (Figma) */
@@ -284,8 +286,10 @@ legend{padding:0;margin-bottom:16px}
 /* ============================================================
    FOOTER
    ============================================================ */
-.footer{padding-top:var(--space-xl);padding-bottom:var(--space-xs)}
-.footer__inner{border-top:1px solid var(--color-border-default);padding-top:var(--space-xs);display:flex;flex-direction:column;gap:var(--space-3xl)}
+.footer{padding-top:var(--space-xl);padding-bottom:var(--space-xs);overflow-x:clip}
+.footer__inner{position:relative;padding-top:var(--space-xs);display:flex;flex-direction:column;gap:var(--space-3xl)}
+/* Footer rule runs the full viewport width, past the content max width */
+.footer__inner::before{content:"";position:absolute;top:0;height:1px;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--color-border-default)}
 .footer__top{display:flex;flex-wrap:wrap;gap:var(--space-md) var(--screen-gutter);padding-top:var(--space-3xs)}
 .footer__top > *{flex:1 1 var(--base-80)}
 .footer__links{display:flex;gap:var(--space-xs)}
@@ -583,7 +587,7 @@ legend{padding:0;margin-bottom:16px}
 .what-we-do__link{color:var(--color-text-primary);text-decoration:none}
 .what-we-do__word{display:inline-block}
 /* Services pill (Figma 1:1454, 1:1460, 1:1466): centred over the word, shown on hover and keyboard focus */
-.what-we-do__pill{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;pointer-events:none;opacity:0;
+.what-we-do__pill{position:absolute;left:50%;top:61%;translate:-50% -50%;white-space:nowrap;pointer-events:none;opacity:0;
   padding:var(--c-button-services-spacing-vertical) var(--c-button-services-spacing-horizontal);border-radius:999px;
   font-size:var(--c-button-services-type);
   transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
