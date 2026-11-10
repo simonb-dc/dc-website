@@ -213,7 +213,7 @@ light/dark theme, set with the Light / Dark switch in the gallery bar.
 - WebP, resized for their largest display size at 2x. Carousel images 1000px wide, header 2000px wide, portraits 400px.
 - Content photos get `data-fade` and a grey frame (`.fade-frame`). Logos, SVGs, script-swapped images and priority (above-the-fold, `fetchpriority="high"`) images don't.
 - Every informative image needs meaningful alt text. Decorative images get `alt=""`.
-- Videos (Home hero cards and feature band): MP4 in `public/video/`, copied as supplied, never re-encoded. Each has a `poster` still (WebP in `public/assets/img/home/`), `autoplay muted loop playsinline preload="metadata"`, `width`/`height` and `aria-hidden="true"` (decorative). No `data-fade`. Playwright's Chromium cannot play H.264, so tests and screenshots show the poster.
+- Videos (Home hero cards and feature band): MP4 in `public/video/`, copied as supplied, never re-encoded. Each has a `poster` still (WebP in `public/assets/img/home/`), `autoplay muted loop playsinline preload="metadata"`, `width`/`height` and `aria-hidden="true"` (decorative). No `data-fade`. `settle()` reloads every video without autoplay, so tests and screenshots see the poster.
 - Never reference temporary Figma asset URLs in code. Download assets into `public/assets/img/`.
 
 ## Accessibility (a release requirement, not a clean-up task)

@@ -6,8 +6,9 @@
    .is-loaded straight away if already complete (no fade), otherwise on load
    (after decode, at most 300ms) or error, so a broken image still shows its alt text.
    Looping videos (`video[autoplay]`) are paused while reduced motion is on
-   (checked whenever one tries to play, and live if the setting changes); the
-   poster still shows. This runs before the reduced-motion early return below.
+   (checked whenever one tries to play, and live if the setting changes). A
+   video stopped before it starts shows its poster; one stopped mid-play holds
+   its current frame. This runs before the reduced-motion early return below.
    Note: Sections added to the page later (after setup) must be observed too,
    or they stay hidden. */
 (function () {
@@ -28,7 +29,6 @@
         });
       };
       if (rm.addEventListener) rm.addEventListener("change", onRm);
-      else if (rm.addListener) rm.addListener(onRm);
     }
     if (!("IntersectionObserver" in window) || !root.classList) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

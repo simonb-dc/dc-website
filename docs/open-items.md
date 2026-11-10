@@ -15,11 +15,13 @@ Content to confirm or supply.
 - [ ] Supply three of the four team portraits (still placeholders).
 - [ ] Supply the coat of arms (still a placeholder).
 - [ ] Studio email addresses (Contact page).
-- [ ] Larger original photos for the case study and office cards, (the Home hero and feature photos are now videos).
+- [ ] Larger original photos for the case study and office cards.
+- [ ] Higher-resolution Home videos. The hero videos are 720px wide but show at up to 488px (2x needs about 976px); the feature video is 1280px wide but shows at up to 1512px, so it is upscaled even on a standard screen.
 - [ ] Real copy for placeholders: About page "Lorem"/"Dolar" text, Life at Dave Clark descriptions, case study text, "Subtitle" on QT Hotels and Octagon (Work page).
 - [ ] Wider Team photos and bios (53 people).
-- [ ] Review all Claude-written alt text, (the Home hero and feature videos are decorative, with no alt text).
-- [x] Home feature image: Figma annotation says "Animated with DC event photos". Now a looping video (`/video/wide-purple.mp4`); confirm it is the right content.
+- [ ] Review all Claude-written alt text. (The Home hero and feature videos are decorative, with no alt text.)
+- [x] Home feature image: Figma annotation says "Animated with DC event photos". Now a looping video (`/video/wide-purple.mp4`).
+- [ ] Confirm the four Home videos are the right content for each slot (Kia, Tencent, ANZ cards and the feature band).
 - [ ] Home Facts links: Figma gives no destinations. Assumed "Meet the team" to /about-us/#leadership, "Get in touch" to /contact/, "About us" to /about-us/.
 - [ ] Footer "Ideas" link destination (no page yet).
 - [x] **Motion tokens in the Figma library.** Added to the library (Motion collection) and now in `tokens.css`.
@@ -54,6 +56,10 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Video cache.** `/video/` has the same one-day cache as images; a replaced file with the same name may show the old one for a day.
 - [ ] **Video posters.** Posters are the first frame of each video; confirm or supply stills.
 - [ ] **Mobile crop.** Portrait 2:3 hero videos are cropped to the 4:3 mobile cards, losing about half their height; confirm or supply landscape cuts. The 16:9 band video is similarly cropped to 2.23:1.
+- [ ] **Video download size.** `autoplay` overrides `preload="metadata"`, so every visitor downloads all four videos (about 3.9 MB) on load, including the off-screen feature video, mobile visitors and visitors with reduced motion on. Keep, or load the feature video only as it nears the screen and skip downloads with reduced motion on?
+- [ ] **Video fast start.** All four MP4s keep their index at the end of the file, so playback starts only once more of the file has arrived. `ffmpeg -c copy -movflags +faststart` would move it to the front without re-encoding, but it changes the files, which were to be used as supplied. Allow it?
+- [ ] **Videos with JavaScript off.** The reduced-motion pause needs JavaScript; with it off the videos autoplay even with reduced motion on.
+- [ ] **Home hero first card priority.** The Kia poster is likely the Largest Contentful Paint image but is no longer fetched with high priority (the photo used `fetchpriority="high"`). A preload could be added.
 - [ ] **Home tablet offset.** Figma tablet shows the middle hero card offset by 64px; code uses `--space-lg` (48 at tablet). Pre-existing, not changed here.
 - [ ] **Motion: Home hero sequence.** Hero cards are the third step (title, intro, then photo cards). Simon asked for headline + intro. Confirm.
 - [ ] **Motion: colour hovers.** Existing tag, arrow, office email and Wider Team hovers animate colour at 150ms. Keep, or move to opacity-only?

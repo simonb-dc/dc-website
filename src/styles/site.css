@@ -578,7 +578,7 @@ legend{padding:0;margin-bottom:16px}
   .motion-ready main [data-motion="stagger"] .hero__intro{transition-delay:var(--motion-duration-fast)}
   .motion-ready main [data-motion="stagger"] .hero__cards{transition-delay:var(--motion-duration-medium)}
   /* Content photos (img[data-fade]) fade in once loaded (opacity only). Each
-     sits in a frame (.fade-frame, the hero card or the carousel slide) with
+     sits in a frame (.fade-frame or the carousel slide) with
      the grey placeholder behind, so the grey shows only until the photo
      arrives and does not fade. The frame drops its grey one fade later (an
      instant 0s step after the delay), so no grey fringe shows at the rounded
