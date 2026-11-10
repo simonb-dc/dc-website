@@ -49,8 +49,8 @@ import Logo from "./Logo.astro";
   try { const saved = localStorage.getItem("dc-theme"); if (saved) root.dataset.theme = saved; } catch {}
   label();
   toggle.addEventListener("click", () => {
-    const next = isDark() ? "light" : "dark";
     const apply = () => {
+      const next = isDark() ? "light" : "dark";
       root.dataset.theme = next;
       try { localStorage.setItem("dc-theme", next); } catch {}
       label();

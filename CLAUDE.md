@@ -8,7 +8,7 @@ It is client-facing and represents a premium design agency, so visual quality,
 speed and accessibility matter as much as working code.
 
 - Design tokens and text styles source of truth: Figma library `Cqgnv95u1nRFuvZmxSLy0S`
-  (DC Design System): variable collections Primitaves, Tokens and Responsive, and its 12 text styles.
+  (DC Design System): variable collections Primitaves, Motion, Tokens and Responsive, and its 12 text styles.
   Design tokens come from the DC Design System Figma library. To update, re-read the library and regenerate tokens.css. Never edit token values by hand.
 - Visual source of truth: Figma design file `jflBE0QjXmZldgiO0i8i8t` (DC-Website).
   The Figma connector is available for reading this file (page structure, frames,
@@ -191,6 +191,8 @@ Values are Desktop / Tablet / Mobile.
   `update screenshots` label to the pull request: a workflow re-takes the screenshots, commits them
   to the branch so the new images show up in the pull request for review, and re-runs the Checks.
   Merging approves them.
+- Motion test (`tests/motion.spec.ts`): reveal on scroll, content visible with JS off, no motion with reduced motion, print shows everything, and the gallery opt-out.
+  `settle()` in `tests/helpers.ts` scrolls through the page first, so screenshots and layout tests see the resting state with motion on.
 - New pages must be added to `tests/pages.ts` so both tests cover them.
 - Gallery test (`tests/gallery.spec.ts`): fails if a component in `src/components/` is missing from the gallery.
 

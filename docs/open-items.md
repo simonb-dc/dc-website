@@ -50,6 +50,7 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Motion: accordion.** Content fades in, height opens instantly, closing is instant. Confirm.
 - [ ] **Motion: carousel.** Arrows and arrow keys now take 300ms; swipe speed follows the finger and the browser.
 - [ ] **Motion: theme cross-fade.** Uses the View Transitions API; Firefox before 144 and older Safari switch instantly.
+- [ ] **Motion: Largest Contentful Paint.** The Home hero headline and cards stay hidden until the reveal runs, which may delay Largest Contentful Paint by up to about 300ms (estimated). Confirm this is acceptable.
 - [ ] **Motion: no Figma spec.** Figma has no prototype or motion spec to compare against. Review the motion on the Vercel preview.
 
 ## Before launch

@@ -31,3 +31,16 @@ test("a section below the fold starts hidden and shows after scrolling", async (
   await last.scrollIntoViewIfNeeded();
   await expect(content).toHaveCSS("opacity", "1");
 });
+
+test("print shows sections below the fold", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.goto("/services/");
+  await page.emulateMedia({ media: "print" });
+  const content = page.locator("main [data-section]").last().locator("> .section__content");
+  await expect(content).toHaveCSS("opacity", "1");
+});
+
+test("the component gallery does not arm motion", async ({ page }) => {
+  await page.goto("/components/");
+  await expect(page.locator("html")).not.toHaveClass(/motion-ready/);
+});

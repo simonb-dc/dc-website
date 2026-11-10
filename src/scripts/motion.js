@@ -1,7 +1,9 @@
 /* Section reveal. Inlined in <head> by BaseLayout so it runs before first paint.
    Adds .motion-ready to <html> (which hides sections below the fold) and
-   .is-in to each [data-section] as it scrolls into view. It must never leave
-   content hidden: any failure, or a stalled start, removes .motion-ready. */
+   .is-in to each `main [data-section]` as it scrolls into view. It must never
+   leave content hidden: any failure, or a stalled start, removes .motion-ready.
+   Note: Sections added to the page later (after setup) must be observed too,
+   or they stay hidden. */
 (function () {
   var root = document.documentElement;
   try {
@@ -11,7 +13,7 @@
     root.classList.add("motion-ready");
     var started = false;
     var safety = setTimeout(function () { if (!started) root.classList.remove("motion-ready"); }, 3000);
-    document.addEventListener("DOMContentLoaded", function () {
+    var setup = function () {
       try {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
@@ -21,9 +23,16 @@
           });
         });
         document.querySelectorAll("main [data-section]").forEach(function (el) { io.observe(el); });
+        /* Keyboard focus inside a still-hidden section reveals it at once. */
+        document.addEventListener("focusin", function (e) {
+          var s = e.target && e.target.closest && e.target.closest("main [data-section]");
+          if (s) { s.classList.add("is-in"); io.unobserve(s); }
+        }, true);
         started = true;
         clearTimeout(safety);
       } catch (err) { root.classList.remove("motion-ready"); }
-    });
+    };
+    if (document.readyState !== "loading") setup();
+    else document.addEventListener("DOMContentLoaded", setup);
   } catch (err) { root.classList.remove("motion-ready"); }
 })();
