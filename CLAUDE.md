@@ -193,7 +193,7 @@ Values are Desktop / Tablet / Mobile.
   Merging approves them.
 - Motion test (`tests/motion.spec.ts`): reveal on scroll, content visible with JS off, no motion with reduced motion, print shows everything, and the gallery opt-out.
   `settle()` in `tests/helpers.ts` scrolls through the page first, so screenshots and layout tests see the resting state with motion on. It also waits for every image fade to finish and fails, listing the image sources, if one never loads in.
-  The motion test also covers images: a held lazy photo is hidden then fades in, a photo that fails (404) still shows, and photos show with JS off. Home videos: paused with reduced motion, and carry the autoplay, muted, loop, playsinline, preload and aria-hidden attributes plus a poster. `settle()` also pauses videos and rewinds them to the start.
+  The motion test also covers images: a held lazy photo is hidden then fades in, a photo that fails (404) still shows, and photos show with JS off. Home videos: paused with reduced motion, and carry the autoplay, muted, loop, playsinline, preload and aria-hidden attributes plus a poster. `settle()` also reloads every video without autoplay and waits for its poster, so screenshots show the poster.
 - New pages must be added to `tests/pages.ts` so both tests cover them.
 - Gallery test (`tests/gallery.spec.ts`): fails if a component in `src/components/` is missing from the gallery.
 
