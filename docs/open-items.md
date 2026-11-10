@@ -23,6 +23,8 @@ Content to confirm or supply.
 - [ ] Home Facts links: Figma gives no destinations. Assumed "Meet the team" to /about-us/#leadership, "Get in touch" to /contact/, "About us" to /about-us/.
 - [ ] Footer "Ideas" link destination (no page yet).
 - [x] **Motion tokens in the Figma library.** Added to the library (Motion collection) and now in `tokens.css`.
+- [ ] **Motion section on the Layout rules page (Figma library).** Add a Motion section to the Layout rules page in the DC Design System library, describing what moves, when and with which token (section entrance, hero sequence, hovers, carousel, accordion, theme cross-fade). Code follows `src/styles/site.css` (MOTION block) and `src/scripts/motion.js` until then.
+- [ ] **Prototype interactions in the Figma design file.** Add the motion as prototype interactions in the DC-Website file, so the built motion can be compared with the design.
 
 ## Decisions
 
