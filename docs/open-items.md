@@ -44,6 +44,7 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Carousel implementation.** How carousels should work is undecided. Ask before changing how the existing carousels work.
 - [ ] **`--space-2xs` and `--space-3xs` token quirk.** They are inverted in size. Kept as exported until Simon decides.
 - [ ] **Matter web licence.** Inter is a temporary stand-in until the licence is confirmed.
+  - When Matter lands, re-check the Home "What we do" hover pills: `.what-we-do__pill` sits at `top: 61%` (in `src/styles/site.css`) to centre on the x-height of the Giga type. That offset was tuned by eye to Inter's x-height and will likely need adjusting for Matter.
 - [ ] Design for an opened Wider Team row (in Figma).
 - [ ] Which CMS to use.
 - [ ] **Logo link to Home.** The Nav and Mobile Menu logo links to `#top` on every page, so nothing links to `/` now that Home exists. Should the logo link to `/`?
