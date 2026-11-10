@@ -89,3 +89,44 @@ test("a photo that fails to load still shows", async ({ page }) => {
   await expect(img).toHaveClass(/is-loaded/);
   await expect(img).toHaveCSS("opacity", "1");
 });
+
+test.describe("Home videos: reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("every video is paused", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForTimeout(500);
+    const playing = await page.locator("main video")
+      .evaluateAll(els => els.filter(v => !(v as HTMLVideoElement).paused).length);
+    expect(playing).toBe(0);
+  });
+  test("the feature video stays paused when scrolled into view", async ({ page }) => {
+    await page.goto("/");
+    const feature = page.locator("main video.home-feature");
+    await feature.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    expect(await feature.evaluate(v => (v as HTMLVideoElement).paused)).toBe(true);
+  });
+});
+
+test("Home videos follow the reduced motion setting live", async ({ page }) => {
+  const paused = () => page.locator("main .hero__photo")
+    .evaluateAll(els => els.map(v => (v as HTMLVideoElement).paused));
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect.poll(paused).toEqual([false, false, false]);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(paused).toEqual([true, true, true]);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect.poll(paused).toEqual([false, false, false]);
+});
+
+test("Home videos are decorative, muted, looping and have a poster", async ({ page }) => {
+  await page.goto("/");
+  const videos = page.locator("main video");
+  expect(await videos.count()).toBe(4);
+  for (const attr of ["autoplay", "muted", "loop", "playsinline", "poster"]) {
+    await expect(page.locator(`main video:not([${attr}])`)).toHaveCount(0);
+  }
+  await expect(page.locator('main video:not([preload="metadata"])')).toHaveCount(0);
+  await expect(page.locator('main video:not([aria-hidden="true"])')).toHaveCount(0);
+});

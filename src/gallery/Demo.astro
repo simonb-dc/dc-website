@@ -202,8 +202,8 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 {k === "hero" && (<>
   <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Hero"><Hero {...home.hero} /></Mark></State></Panel>
   <Panel label="Awkward content" stack>
-    <State entry={entry} name="Default" caption="Long text, missing photos and logos">
-      <Mark c="Hero"><Hero title={`${G.longTitle} ${G.longWord}`} intro={G.longText} cards={home.hero.cards.map(c => ({ image: { src: "", alt: "Missing photo", width: 406, height: 720 }, logo: { src: "", alt: c.logo.alt } }))} /></Mark>
+    <State entry={entry} name="Default" caption="Long text, missing videos and logos">
+      <Mark c="Hero"><Hero title={`${G.longTitle} ${G.longWord}`} intro={G.longText} cards={home.hero.cards.map(c => ({ video: { src: "", poster: "", width: 720, height: 1080 }, logo: { src: "", alt: c.logo.alt } }))} /></Mark>
     </State>
   </Panel>
 </>)}

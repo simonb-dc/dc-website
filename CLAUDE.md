@@ -42,13 +42,13 @@ or added yet. Do not add one unless asked.
 - `src/data/services.json` — the three service sections and their carousel slides.
 - `src/data/work.json` — the Work page: header, the four featured projects and the twelve grid projects (images in `public/assets/img/work/`).
 - `src/data/offices.json` — the Contact page's "Our studios" lockup and the five office cards (address lines, optional email; images in `public/assets/img/offices/`).
-- `src/data/home.json` — the Home page: hero text and three photo cards (images and logo tiles in `public/assets/img/home/`), "What we do" words, facts and the feature image.
+- `src/data/home.json` — the Home page: hero text and three looping video cards and the wide feature video (MP4s in `public/video/`, poster stills and logo tiles in `public/assets/img/home/`), "What we do" words and facts.
 - `src/data/case-studies.json` — the case study pages (`/work/<slug>/`): each is an ordered list of content blocks (text lockup, single and double images, quote, grid 1x2). Related cards name projects in `work.json` by slug. Images in `public/assets/img/case-studies/<slug>/`.
 - `src/data/tags.json` — the eight official service tags (slug, label, group), in the order they show everywhere. Projects and case study lockups store tag slugs; each Services section shows the group whose id matches it.
 - `src/data/tags.ts` — `resolveTags` (slugs to tags in file order, fails the build on an unknown slug), `tagHref` (`/work/?tag=<slug>`) and `tagsForGroup`.
 - `src/data/team.json` — the people in "Who you'll hear from", one per office.
 - `src/data/types.ts` — the shape of that content. This is the shape a CMS will supply later.
-- `src/scripts/motion.js` — the section scroll-reveal and image fade-in script (content photos marked `data-fade` fade in once loaded; logos and script-swapped images are not marked), inlined in `<head>` by `BaseLayout` (sets `motion-ready` on `<html>`; off for reduced motion, no JS, or `data-motion="off"`, which the gallery uses).
+- `src/scripts/motion.js` — the section scroll-reveal and image fade-in script (content photos marked `data-fade` fade in once loaded; logos and script-swapped images are not marked), also pauses `video[autoplay]` while reduced motion is on (and follows the setting live), inlined in `<head>` by `BaseLayout` (sets `motion-ready` on `<html>`; off for reduced motion, no JS, or `data-motion="off"`, which the gallery uses).
 - `src/layouts/BaseLayout.astro` — the `<html>`/`<head>` shared by every page (fonts, CSS, noindex tag, default theme).
 - `src/pages/services/index.astro` — the Services page. Puts the components together and passes in the data.
 - `src/pages/work/index.astro` — the Work page (Header, Work Feature, Image Grid).
@@ -76,7 +76,7 @@ or added yet. Do not add one unless asked.
   - `CaseStudyImageSingle.astro`, `CaseStudyImageDouble.astro` (with `CaseStudyImage.astro` and `CaseStudyCaption.astro`), `Quote.astro`, `GridOneByTwo.astro` and `Related.astro` — the case study page blocks. `TextLockup.astro` also takes optional tags there.
   - `Footer.astro` — footer links, coat of arms and acknowledgement.
   - `Logo.astro` — the Dave Clark wordmark SVG, used by Nav, MobileMenu and Footer.
-- `public/` — copied to the site unchanged: `assets/img/` (images, WebP) and `robots.txt`.
+- `public/` — copied to the site unchanged: `assets/img/` (images, WebP), `video/` (Home MP4s, copied as supplied, never re-encoded) and `robots.txt`.
 - `tests/` — Playwright layout and screenshot tests (see Layout rules → Automatic checks). `npm run test`.
 - `.claude/agents/` — the `builder`, `researcher` and `reviewer` helpers (see How the work is split).
 - `.github/workflows/` — the pull request checks and the screenshot-update workflow.
@@ -195,7 +195,7 @@ Values are Desktop / Tablet / Mobile.
   Merging approves them.
 - Motion test (`tests/motion.spec.ts`): reveal on scroll, content visible with JS off, no motion with reduced motion, print shows everything, and the gallery opt-out.
   `settle()` in `tests/helpers.ts` scrolls through the page first, so screenshots and layout tests see the resting state with motion on. It also waits for every image fade to finish and fails, listing the image sources, if one never loads in.
-  The motion test also covers images: a held lazy photo is hidden then fades in, a photo that fails (404) still shows, and photos show with JS off.
+  The motion test also covers images: a held lazy photo is hidden then fades in, a photo that fails (404) still shows, and photos show with JS off. Home videos: paused with reduced motion, and carry the autoplay, muted, loop, playsinline, preload and aria-hidden attributes plus a poster. `settle()` also reloads every video without autoplay and waits for its poster, so screenshots show the poster.
 - New pages must be added to `tests/pages.ts` so both tests cover them.
 - Gallery test (`tests/gallery.spec.ts`): fails if a component in `src/components/` is missing from the gallery.
 
@@ -215,6 +215,7 @@ light/dark theme, set with the Light / Dark switch in the gallery bar.
 - WebP, resized for their largest display size at 2x. Carousel images 1000px wide, header 2000px wide, portraits 400px.
 - Content photos get `data-fade` and a grey frame (`.fade-frame`). Logos, SVGs, script-swapped images and priority (above-the-fold, `fetchpriority="high"`) images don't.
 - Every informative image needs meaningful alt text. Decorative images get `alt=""`.
+- Videos (Home hero cards and feature band): MP4 in `public/video/`, copied as supplied, never re-encoded. Each has a `poster` still (WebP in `public/assets/img/home/`), `autoplay muted loop playsinline preload="metadata"`, `width`/`height` and `aria-hidden="true"` (decorative). No `data-fade`. `settle()` reloads every video without autoplay, so tests and screenshots see the poster.
 - Never reference temporary Figma asset URLs in code. Download assets into `public/assets/img/`.
 
 ## Accessibility (a release requirement, not a clean-up task)
