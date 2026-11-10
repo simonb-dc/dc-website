@@ -130,3 +130,36 @@ test("Home videos are decorative, muted, looping and have a poster", async ({ pa
   await expect(page.locator('main video:not([preload="metadata"])')).toHaveCount(0);
   await expect(page.locator('main video:not([aria-hidden="true"])')).toHaveCount(0);
 });
+
+/* Page header photos (Header on About/Services, Profile on leader pages):
+   grey frame from first paint at the photo's final size, then a fast
+   opacity-only fade. */
+for (const { path, photo } of [
+  { path: "/about-us/", photo: "**/assets/img/about/studio-about.webp" },
+  { path: "/andy-brown/", photo: "**/assets/img/leadership/andy-brown.webp" },
+]) {
+  test(`${path} header photo: grey frame holds its size, then the photo fades in fast`, async ({ page }) => {
+    let held!: import("@playwright/test").Route;
+    const requested = new Promise<void>(resolve => {
+      page.route(photo, route => { held = route; resolve(); });
+    });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await requested;
+    const img = page.locator('main img[data-fade="fast"]').first();
+    const frame = img.locator("xpath=..");
+    await expect(img).toHaveCSS("opacity", "0");
+    await expect(frame).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(img).toHaveCSS("transition-property", "opacity");
+    await expect(img).toHaveCSS("transition-duration", "0.15s");
+    /* Layout box (offset*), which the section's reveal transform does not move */
+    const box = (el: Element) => { const e = el as HTMLElement; return [e.offsetLeft, e.offsetTop, e.offsetWidth, e.offsetHeight]; };
+    const before = await frame.evaluate(box);
+    await held.continue();
+    await expect(img).toHaveClass(/is-loaded/);
+    await expect(img).toHaveCSS("opacity", "1");
+    expect(await frame.evaluate(box)).toEqual(before);
+    const [, , w, h] = before;
+    expect((await img.evaluate(box)).slice(2)).toEqual([w, h]);
+  });
+}

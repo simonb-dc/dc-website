@@ -16,7 +16,7 @@ const { name, role, bio, linkedin, profileImage, supportingImage } = person;
 <Section width="medium" rhythm="standard" id={`${idPrefix}profile`} aria-labelledby={`${idPrefix}profile-name`} class="profile" data-profile>
   <a class="link t-body profile__back" href="/about-us/#leadership">← Back</a>
   <div class="profile__top">
-    <img class="profile__img" fetchpriority="high" src={profileImage.src} alt={profileImage.alt} width="1200" height="1200">
+    <div class="profile__img fade-frame"><img data-fade="fast" fetchpriority="high" src={profileImage.src} alt={profileImage.alt} width="1200" height="1200"></div>
     {supportingImage && (
       <div class="profile__support fade-frame"><img data-fade src={supportingImage.src} alt={supportingImage.alt} width="400" height="400" loading="lazy"></div>
     )}
