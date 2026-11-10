@@ -36,7 +36,7 @@ const builtCount = all.filter(isBuilt).length;
   <script is:inline>
     /* Inside the width preview iframe (?frame=1) the toolbar and index are hidden */
     if (new URLSearchParams(location.search).has("frame")) document.documentElement.setAttribute("data-frame", "");
-    /* Components follow the site's theme (the same saved choice the Footer
+    /* Components follow the site's theme (the same saved choice the Nav
        switch uses), applied before the page paints. The gallery's own frame
        is always dark: its colours are --gallery-* values, not theme tokens. */
     try { var saved = localStorage.getItem("dc-theme"); if (saved) document.documentElement.dataset.theme = saved; } catch (e) {}
@@ -150,8 +150,8 @@ const builtCount = all.filter(isBuilt).length;
   };
 
   /* Theme switch: sets the site theme for the components (saved the same way
-     as the Footer's switch, so the rest of the site follows it too). The
-     framed preview is kept in step, and so is the Footer specimen's label. */
+     as the Nav's switch, so the rest of the site follows it too). The
+     framed preview is kept in step, and so are the Nav specimens' labels. */
   const root = document.documentElement;
   const themeButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-theme-value]")];
   const currentTheme = () => root.dataset.theme === "light" ? "light" : "dark";
@@ -160,7 +160,7 @@ const builtCount = all.filter(isBuilt).length;
     themeButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeValue === t)));
     const label = t === "dark" ? "Switch to light mode" : "Switch to dark mode";
     const docs = [document, iframe.contentDocument].filter((d): d is Document => !!d);
-    docs.forEach(d => d.querySelectorAll("[data-theme-toggle]").forEach(b => { b.textContent = label; }));
+    docs.forEach(d => d.querySelectorAll("[data-theme-toggle]").forEach(b => b.setAttribute("aria-label", label)));
     const inner = iframe.contentDocument?.documentElement;
     if (inner && inner.dataset.theme !== t) inner.dataset.theme = t;
   };
@@ -175,7 +175,7 @@ const builtCount = all.filter(isBuilt).length;
 
   /* The Mobile Menu in the gallery is a static picture: stop the Menu and
      Close buttons from reaching MobileMenu's script (capture phase, so it never
-     opens, closes or moves focus to a hidden button). The Footer's theme
+     opens, closes or moves focus to a hidden button). The Nav's theme
      switch is a picture too: use the theme switch in the gallery bar. */
   document.addEventListener("click", e => {
     if ((e.target as Element).closest("[data-menu-open], .g-menu-box [data-menu-close], [data-theme-toggle]")) {

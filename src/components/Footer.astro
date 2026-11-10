@@ -21,7 +21,7 @@ import Logo from "./Logo.astro";
     </div>
     <div class="footer__bottom">
       <div>
-        <div class="coat" role="img" aria-label="New Zealand coat of arms"></div>
+        <span class="coat" role="img" aria-label="New Zealand coat of arms"></span>
         <p class="muted t-small">Proud <a href="https://www.dia.govt.nz/">Department of Internal Affairs</a> Supplier</p>
       </div>
       <div class="right">
@@ -29,36 +29,9 @@ import Logo from "./Logo.astro";
         <div class="legal muted t-small">
           <span>©2026 Dave Clark</span>
           <a href="#">Privacy policy</a>
-          <button class="theme-toggle t-small" type="button" data-theme-toggle>Switch to dark mode</button>
         </div>
       </div>
     </div>
   </div>
 </footer>
 
-<script>
-  /* Theme switch. Dark is the default for now (set on <html> in BaseLayout);
-     the choice is remembered in localStorage. This button will move to the
-     top nav once the theme decision is made. */
-  const root = document.documentElement;
-  const toggle = document.querySelector("[data-theme-toggle]") as HTMLButtonElement;
-  const isDark = () => root.dataset.theme
-    ? root.dataset.theme === "dark"
-    : matchMedia("(prefers-color-scheme: dark)").matches;
-  const label = () => { toggle.textContent = isDark() ? "Switch to light mode" : "Switch to dark mode"; };
-  try { const saved = localStorage.getItem("dc-theme"); if (saved) root.dataset.theme = saved; } catch {}
-  label();
-  toggle.addEventListener("click", () => {
-    const apply = () => {
-      const next = isDark() ? "light" : "dark";
-      root.dataset.theme = next;
-      try { localStorage.setItem("dc-theme", next); } catch {}
-      label();
-    };
-    /* Cross-fade where supported (timing set in site.css); instant otherwise. */
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce && "startViewTransition" in document) (document as any).startViewTransition(apply);
-    else apply();
-  });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
-</script>

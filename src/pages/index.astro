@@ -28,14 +28,14 @@ const home: HomeContent = {
 const team: Person[] = teamData;
 ---
 <BaseLayout title="Dave Clark" description={home.hero.intro}>
-  <Nav />
-  <MobileMenu />
+  <Nav current="home" />
+  <MobileMenu current="home" />
 
   <main id="top">
     <Hero {...home.hero} />
     <WhatWeDo {...home.whatWeDo} />
     <Facts facts={home.facts} />
-    <Section width="full" rhythm="feature">
+    <Section width="full" rhythm="feature" flush="top">
       <video class="home-feature" src={home.feature.src} poster={home.feature.poster} width={home.feature.width} height={home.feature.height} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
     </Section>
     <Contact team={team} />

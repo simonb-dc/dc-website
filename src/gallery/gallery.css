@@ -224,7 +224,7 @@
 /* The nav is not sticky and the menu is not fixed */
 .g-plate .nav{position:static}
 .menu-btn.g-show,.g-menu-box .menu-btn{display:inline-flex}
-.g-menu-box{position:relative;height:calc(var(--base-144) + var(--base-32));overflow:hidden}
-.g-menu-box .menu{position:absolute;opacity:1;visibility:visible;transition:none}
+.g-menu-box{position:relative;overflow:hidden}
+.g-menu-box .menu{position:relative;inset:auto;opacity:1;visibility:visible;transition:none}
 .g-mark{display:contents}
 

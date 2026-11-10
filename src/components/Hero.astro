@@ -1,8 +1,8 @@
 ---
 /* Figma "Hero": Home headline, intro and three photo cards (looping videos, decorative). Each card has the
    client's logo tile sitting flush in its bottom-left corner (the card's
-   radius clips it). One Feature section, so the padding below the cards
-   comes from the Section. */
+   radius clips it). One Feature section, flush at the bottom: as in Figma,
+   What we do's own padding is the space below the cards. */
 import Section from "./Section.astro";
 import type { HomeContent } from "../data/types";
 
@@ -13,7 +13,7 @@ interface Props {
 }
 const { title, intro, cards } = Astro.props;
 ---
-<Section width="full" rhythm="feature" class="hero" data-motion="stagger">
+<Section width="full" rhythm="feature" flush="bottom" class="hero" data-motion="stagger">
   <div class="hero__text">
     <h1 class="hero__title t-mega">{title}</h1>
     <p class="hero__intro t-h3">{intro}</p>
