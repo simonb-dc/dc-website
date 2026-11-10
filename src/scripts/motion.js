@@ -5,11 +5,31 @@
    Content photos (`main img[data-fade]`) also fade in once loaded: they get
    .is-loaded straight away if already complete (no fade), otherwise on load
    (after decode, at most 300ms) or error, so a broken image still shows its alt text.
+   Looping videos (`video[autoplay]`) are paused while reduced motion is on
+   (checked whenever one tries to play, and live if the setting changes); the
+   poster still shows. This runs before the reduced-motion early return below.
    Note: Sections added to the page later (after setup) must be observed too,
    or they stay hidden. */
 (function () {
   var root = document.documentElement;
   try {
+    /* Reduced motion: stop autoplaying videos. Capture-phase `play` catches
+       autoplay whenever it fires, including before this script has run to the end. */
+    if (window.matchMedia) {
+      var rm = matchMedia("(prefers-reduced-motion: reduce)");
+      var vids = function () { return document.querySelectorAll("video[autoplay]"); };
+      document.addEventListener("play", function (e) {
+        if (rm.matches && e.target && e.target.tagName === "VIDEO" && e.target.hasAttribute("autoplay")) e.target.pause();
+      }, true);
+      var onRm = function () {
+        vids().forEach(function (v) {
+          if (rm.matches) v.pause();
+          else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        });
+      };
+      if (rm.addEventListener) rm.addEventListener("change", onRm);
+      else if (rm.addListener) rm.addListener(onRm);
+    }
     if (!("IntersectionObserver" in window) || !root.classList) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (root.getAttribute("data-motion") === "off") return;

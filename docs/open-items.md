@@ -15,11 +15,11 @@ Content to confirm or supply.
 - [ ] Supply three of the four team portraits (still placeholders).
 - [ ] Supply the coat of arms (still a placeholder).
 - [ ] Studio email addresses (Contact page).
-- [ ] Larger original photos for the case study and office cards, the three Home hero photos (Figma copies are 406×720, about 1x) and the Home feature image (Figma source 2040×1134, upscaled to 2432 wide).
+- [ ] Larger original photos for the case study and office cards, (the Home hero and feature photos are now videos).
 - [ ] Real copy for placeholders: About page "Lorem"/"Dolar" text, Life at Dave Clark descriptions, case study text, "Subtitle" on QT Hotels and Octagon (Work page).
 - [ ] Wider Team photos and bios (53 people).
-- [ ] Review all Claude-written alt text, including the three Home hero photos and the Home feature image (the lavender "26" panel).
-- [ ] Home feature image: Figma annotation says "Animated with DC event photos". Confirm whether it should animate.
+- [ ] Review all Claude-written alt text, (the Home hero and feature videos are decorative, with no alt text).
+- [x] Home feature image: Figma annotation says "Animated with DC event photos". Now a looping video (`/video/wide-purple.mp4`); confirm it is the right content.
 - [ ] Home Facts links: Figma gives no destinations. Assumed "Meet the team" to /about-us/#leadership, "Get in touch" to /contact/, "About us" to /about-us/.
 - [ ] Footer "Ideas" link destination (no page yet).
 - [x] **Motion tokens in the Figma library.** Added to the library (Motion collection) and now in `tokens.css`.
@@ -50,6 +50,11 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Team Member open state.** Figma has no Open=true variant. Code keeps the name underline when a row is open; confirm.
 - [ ] **Engineer pill contrast.** White on the Engineer pink is about 3.5:1, below the 4.5:1 minimum. Built as designed; needs a brand decision (a darker pink or a different text colour).
 - [ ] **Component gallery mapping (`/components/`).** Please confirm: Figma "About" is the leader Profile block; "Team Section" is TeamSelector; "Related" and "Related Case Studies" both use the one code Related block; Figma "Design / Engineer / Activate" and ".Services Button" are the What we do words and pill; "Image and Text" ratio 3:5 versus the code's 5:3 `wide` card; there are no code counterparts for "Image 3x5", ".Icon Menu" / ".Icon Close" as components; "Wider Team", "ServiceSection" and "Section" have no entry on the Figma Components page.
+- [ ] **Pause control (WCAG 2.2.2).** The Home videos loop for longer than 5 seconds, so AA needs a visible pause control. Figma has none. Reduced motion stops them, but a pause button needs a design.
+- [ ] **Video cache.** `/video/` has the same one-day cache as images; a replaced file with the same name may show the old one for a day.
+- [ ] **Video posters.** Posters are the first frame of each video; confirm or supply stills.
+- [ ] **Mobile crop.** Portrait 2:3 hero videos are cropped to the 4:3 mobile cards, losing about half their height; confirm or supply landscape cuts. The 16:9 band video is similarly cropped to 2.23:1.
+- [ ] **Home tablet offset.** Figma tablet shows the middle hero card offset by 64px; code uses `--space-lg` (48 at tablet). Pre-existing, not changed here.
 - [ ] **Motion: Home hero sequence.** Hero cards are the third step (title, intro, then photo cards). Simon asked for headline + intro. Confirm.
 - [ ] **Motion: colour hovers.** Existing tag, arrow, office email and Wider Team hovers animate colour at 150ms. Keep, or move to opacity-only?
 - [ ] **Motion: accordion.** Content fades in, height opens instantly, closing is instant. Confirm.

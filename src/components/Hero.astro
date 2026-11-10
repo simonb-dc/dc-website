@@ -1,5 +1,5 @@
 ---
-/* Figma "Hero": Home headline, intro and three photo cards. Each card has the
+/* Figma "Hero": Home headline, intro and three photo cards (looping videos, decorative). Each card has the
    client's logo tile sitting flush in its bottom-left corner (the card's
    radius clips it). One Feature section, so the padding below the cards
    comes from the Section. */
@@ -19,18 +19,21 @@ const { title, intro, cards } = Astro.props;
     <p class="hero__intro t-h3">{intro}</p>
   </div>
   <ul class="hero__cards">
-    {cards.map((card, i) => (
+    {cards.map((card) => (
       <li class="hero__card">
-        <img
+        <video
           class="hero__photo"
-          src={card.image.src}
-          alt={card.image.alt}
-          width={card.image.width}
-          height={card.image.height}
-          loading="eager"
-          fetchpriority={i === 0 ? "high" : undefined}
-          decoding="async"
-        />
+          src={card.video.src}
+          poster={card.video.poster}
+          width={card.video.width}
+          height={card.video.height}
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+        ></video>
         <img class="hero__logo" src={card.logo.src} alt={card.logo.alt} width="96" height="96" />
       </li>
     ))}

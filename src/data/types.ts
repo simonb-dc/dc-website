@@ -9,7 +9,7 @@
    - wider-team.json: everyone in "Our wider team" on the About page
    - work.json: the Work page header, the four featured projects and the image grid of projects
    - offices.json: the Contact page's "Our studios" lockup and office cards
-   - home.json: the Home page hero cards, "What we do" words, facts and feature image
+   - home.json: the Home page hero cards (looping videos), "What we do" words, facts and feature video
    - case-studies.json: one case study page per entry (/work/<slug>/), as an ordered list of content blocks
 
    A slide or person without an `image` shows a grey placeholder. */
@@ -221,13 +221,23 @@ export interface OfficesContent {
 /** The three services; picks each What we do pill's colour tokens */
 export type ServiceKey = "design" | "engineer" | "activate";
 
+/** A decorative looping video (MP4, H.264, muted) with a still `poster`. Not re-encoded by the site. */
+export interface Video {
+  /** Under /video/ */
+  src: string;
+  /** Still image shown before playback, or when playback is stopped */
+  poster: string;
+  width: number;
+  height: number;
+}
+
 export interface HomeContent {
   hero: {
     title: string;
     intro: string;
     /** Three photo cards, each with a client logo tile in the bottom-left corner */
     cards: {
-      image: Image & { alt: string; width: number; height: number };
+      video: Video;
       logo: { src: string; alt: string };
     }[];
   };
@@ -238,5 +248,5 @@ export interface HomeContent {
     text: string;
   };
   facts: Fact[];
-  feature: Image & { alt: string; width: number; height: number };
+  feature: Video;
 }

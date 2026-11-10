@@ -552,8 +552,8 @@ legend{padding:0;margin-bottom:16px}
 .is-hover .what-we-do__pill,.what-we-do__link.is-hover .what-we-do__pill{opacity:1}
 .what-we-do__text{margin:0;color:var(--color-text-secondary)}
 
-/* Feature image: full-width picture below the facts */
-.home-feature{display:block;width:100%;height:auto;aspect-ratio:1472/661;object-fit:cover;border-radius:var(--layout-corner-radius)}
+/* Feature video: full-width looping video below the facts */
+.home-feature{display:block;width:100%;height:auto;aspect-ratio:1472/661;object-fit:cover;border-radius:var(--layout-corner-radius);background:var(--color-surface-subtle)}
 
 /* ============================================================
    MOTION
