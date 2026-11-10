@@ -19,6 +19,13 @@ export async function settle(page: Page) {
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     }
     window.scrollTo(0, 0);
+    /* Content photos fade in once loaded (is-loaded); wait for that, then
+       for the fade, so every image rests at opacity 1. */
+    for (let i = 0; i < 50; i++) {
+      const pending = [...document.querySelectorAll("main img[data-fade]")].filter(img => !img.classList.contains("is-loaded"));
+      if (!pending.length || !document.documentElement.classList.contains("motion-ready")) break;
+      await new Promise(r => setTimeout(r, 50));
+    }
     /* Wait for every transition and animation to reach its resting state. */
     for (let i = 0; i < 20; i++) {
       const running = document.getAnimations().filter(a => a.playState === "running");

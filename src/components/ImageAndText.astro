@@ -30,7 +30,7 @@ const Main = href ? "a" : "div";
   <Main class:list={["image-text__main", { "image-text__link": href }]} href={href}>
     <img
       class:list={["image-text__img", { "image-text__img--wide": wide }]}
-      src={image.src} alt={image.alt} width={image.width} height={image.height}
+      data-fade src={image.src} alt={image.alt} width={image.width} height={image.height}
       loading={priority ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined}
     >
     <div class="image-text__head">

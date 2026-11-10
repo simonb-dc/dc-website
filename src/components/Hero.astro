@@ -23,11 +23,12 @@ const { title, intro, cards } = Astro.props;
       <li class="hero__card">
         <img
           class="hero__photo"
+          data-fade
           src={card.image.src}
           alt={card.image.alt}
           width={card.image.width}
           height={card.image.height}
-          loading={i === 0 ? "eager" : "lazy"}
+          loading="eager"
           fetchpriority={i === 0 ? "high" : undefined}
           decoding="async"
         />

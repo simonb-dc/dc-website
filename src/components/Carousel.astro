@@ -20,7 +20,7 @@ const first = slides[0];
         data-slide-outline={slide.outline}
       >
         {slide.image
-          ? <img src={slide.image.src} alt={slide.image.alt} width="1000" height="600" loading={i ? "lazy" : undefined}>
+          ? <img data-fade src={slide.image.src} alt={slide.image.alt} width="1000" height="600" loading={i ? "lazy" : undefined}>
           : `${slide.client} image`}
       </div>
     ))}
@@ -41,7 +41,18 @@ const first = slides[0];
   /* Each carousel keeps its own state. Swipe works natively (CSS scroll snap);
      arrows wrap around (5 → 1, 1 → 5). The caption text comes from each
      slide's data-slide-client and data-slide-outline attributes. */
+  /* One shared observer: when a carousel is within about a screen of the
+     viewport its slides stop being lazy, so the next slide is ready before an
+     arrow is pressed. */
+  const warm = "IntersectionObserver" in window
+    ? new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.querySelectorAll<HTMLImageElement>("img[loading=lazy]").forEach(img => { img.loading = "eager"; });
+        warm?.unobserve(e.target);
+      }), { rootMargin: "100% 0px" })
+    : null;
   document.querySelectorAll<HTMLElement>(".carousel").forEach(el => {
+    warm?.observe(el);
     const track = el.querySelector(".carousel__track") as HTMLElement;
     const slides = [...track.children] as HTMLElement[];
     const client = el.querySelector(".carousel__caption [data-client]") as HTMLElement;

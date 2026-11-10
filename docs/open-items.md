@@ -30,6 +30,8 @@ Content to confirm or supply.
 
 Not yet decided by Simon. Do not settle these in code.
 
+- [ ] **Image fade-in duration.** Content photos fade in over 300ms (`--motion-duration-medium`) once loaded. Confirm, or change to 600ms to match the section reveal.
+- [ ] **Image cache.** `vercel.json` caches `/assets/img/` for one day (`max-age=86400`, `stale-while-revalidate=604800`). A replaced image file with the same name may show the old one for up to a day. Confirm.
 - [ ] **Theme switch and default theme.** A light/dark switch will go in the top nav. The default theme is undecided; dark is the default for now.
 - [ ] **Carousel implementation.** How carousels should work is undecided. Ask before changing how the existing carousels work.
 - [ ] **`--space-2xs` and `--space-3xs` token quirk.** They are inverted in size. Kept as exported until Simon decides.
@@ -57,6 +59,7 @@ Not yet decided by Simon. Do not settle these in code.
 
 ## Before launch
 
+- [ ] **Responsive image sizes (`srcset`).** Mobile downloads the same 1000px images as desktop. A later improvement: `srcset` / Astro image pipeline.
 - [ ] Remove the development-only `<meta name="robots" content="noindex, nofollow">` from every page (currently `src/layouts/BaseLayout.astro`, which every page including Home uses). It stops the preview site appearing in search results, so it must stay until launch. Keep the second tag next to it (the `noindex` prop): the hidden component gallery at `/components/` stays noindex after launch.
 - [ ] Replace `public/robots.txt` with one that allows crawling and points to the sitemap. It also stops the preview site appearing in search results, so it must stay until launch.
 - [ ] **Component gallery style.** The gallery (`/components/`) uses a page-scoped Linear style: its own `--gallery-*` properties in `src/gallery/gallery.css`, not tokens. This is an exception to the tokens-only rule. Revisit before launch (keep, or move to tokens). Only the gallery frame is forced dark; the components inside it use the real tokens and follow the site's light/dark theme (Light / Dark switch in the gallery bar).

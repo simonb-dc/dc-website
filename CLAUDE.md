@@ -48,7 +48,7 @@ or added yet. Do not add one unless asked.
 - `src/data/tags.ts` — `resolveTags` (slugs to tags in file order, fails the build on an unknown slug), `tagHref` (`/work/?tag=<slug>`) and `tagsForGroup`.
 - `src/data/team.json` — the people in "Who you'll hear from", one per office.
 - `src/data/types.ts` — the shape of that content. This is the shape a CMS will supply later.
-- `src/scripts/motion.js` — the section scroll-reveal script, inlined in `<head>` by `BaseLayout` (sets `motion-ready` on `<html>`; off for reduced motion, no JS, or `data-motion="off"`, which the gallery uses).
+- `src/scripts/motion.js` — the section scroll-reveal and image fade-in script (content photos marked `data-fade` fade in once loaded; logos and script-swapped images are not marked), inlined in `<head>` by `BaseLayout` (sets `motion-ready` on `<html>`; off for reduced motion, no JS, or `data-motion="off"`, which the gallery uses).
 - `src/layouts/BaseLayout.astro` — the `<html>`/`<head>` shared by every page (fonts, CSS, noindex tag, default theme).
 - `src/pages/services/index.astro` — the Services page. Puts the components together and passes in the data.
 - `src/pages/work/index.astro` — the Work page (Header, Work Feature, Image Grid).

@@ -14,7 +14,7 @@ const { image, ratio, priority = false } = Astro.props;
 <figure class="cs-figure">
   <img
     class:list={["cs-figure__img", `cs-figure__img--${ratio}`]}
-    src={image.src} alt={image.alt} width={image.width} height={image.height}
+    data-fade src={image.src} alt={image.alt} width={image.width} height={image.height}
     loading={priority ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined}
   >
   <CaseStudyCaption title={image.title} caption={image.caption} />

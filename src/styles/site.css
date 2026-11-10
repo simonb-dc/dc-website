@@ -176,7 +176,7 @@ main > .section:last-child{padding-bottom:0}
 .carousel__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
   border-radius:var(--layout-corner-radius);scrollbar-width:none;overscroll-behavior-x:contain}
 .carousel__track::-webkit-scrollbar{display:none}
-.carousel__slide{flex:0 0 100%;overflow:hidden;scroll-snap-align:start;aspect-ratio:496/305;border-radius:var(--layout-corner-radius)}
+.carousel__slide{background:var(--color-surface-subtle);flex:0 0 100%;overflow:hidden;scroll-snap-align:start;aspect-ratio:496/305;border-radius:var(--layout-corner-radius)}
 .carousel__slide img{display:block;width:100%;height:100%;object-fit:cover}
 .carousel__meta{display:flex;gap:var(--space-sm);align-items:flex-start}
 .carousel__caption{flex:1;display:flex;flex-direction:column;gap:var(--space-4xs);min-width:0}
@@ -575,6 +575,13 @@ legend{padding:0;margin-bottom:16px}
   /* Hero: title, then intro, then photo cards */
   .motion-ready main [data-motion="stagger"] .hero__intro{transition-delay:var(--motion-duration-fast)}
   .motion-ready main [data-motion="stagger"] .hero__cards{transition-delay:var(--motion-duration-medium)}
+  /* Content photos fade in once loaded (opacity only). The grey placeholder
+     sits on the frame behind (hero card, carousel slide), so it shows only
+     until the photo arrives. Photos are opaque, so it never shows at rest. */
+  .motion-ready main img[data-fade]{
+    transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
+  .motion-ready main img[data-fade]:not(.is-loaded){opacity:0}
+  .motion-ready main img[data-fade].fade-skip{transition:none}
 }
 
 /* Accordion and Wider Team rows: the body fades in and rises when a row opens.
