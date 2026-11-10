@@ -27,7 +27,7 @@ const { title, intro, cards } = Astro.props;
           alt={card.image.alt}
           width={card.image.width}
           height={card.image.height}
-          loading={i === 0 ? "eager" : "lazy"}
+          loading="eager"
           fetchpriority={i === 0 ? "high" : undefined}
           decoding="async"
         />

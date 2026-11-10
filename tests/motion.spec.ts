@@ -13,6 +13,16 @@ test.describe("JavaScript off", () => {
   });
 });
 
+test.describe("JavaScript off: images", () => {
+  test.use({ javaScriptEnabled: false });
+  test("every photo is visible", async ({ page }) => {
+    await page.goto("/work/");
+    const hidden = await page.locator("main img[data-fade]")
+      .evaluateAll(els => els.filter(el => getComputedStyle(el).opacity !== "1").length);
+    expect(hidden).toBe(0);
+  });
+});
+
 test.describe("Reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("motion is not armed", async ({ page }) => {
@@ -43,4 +53,39 @@ test("print shows sections below the fold", async ({ page }) => {
 test("the component gallery does not arm motion", async ({ page }) => {
   await page.goto("/components/");
   await expect(page.locator("html")).not.toHaveClass(/motion-ready/);
+});
+
+const lazyPhoto = "main img[data-fade][loading=lazy][src*='/assets/img/work/anz-gomoney']";
+
+/* Opens /work/ with the request for one lazy photo held back, scrolls it near
+   the viewport so the browser asks for it, and returns the held request. */
+async function holdLazyPhoto(page: import("@playwright/test").Page) {
+  let heldRoute!: import("@playwright/test").Route;
+  const requested = new Promise<void>(resolve => {
+    page.route("**/assets/img/work/anz-gomoney*", route => { heldRoute = route; resolve(); });
+  });
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.goto("/work/");
+  await expect(page.locator("html")).toHaveClass(/motion-ready/);
+  const img = page.locator(lazyPhoto).first();
+  await img.evaluate(el => el.scrollIntoView({ block: "center" }));
+  await requested;
+  return { img, route: () => heldRoute };
+}
+
+test("a lazy photo is hidden while loading, then fades in to opacity 1", async ({ page }) => {
+  const { img, route } = await holdLazyPhoto(page);
+  await expect(img).toHaveCSS("opacity", "0");
+  await expect(img).not.toHaveClass(/is-loaded/);
+  await route().continue();
+  await expect(img).toHaveClass(/is-loaded/);
+  await expect(img).toHaveCSS("opacity", "1");
+});
+
+test("a photo that fails to load still shows", async ({ page }) => {
+  const { img, route } = await holdLazyPhoto(page);
+  await expect(img).toHaveCSS("opacity", "0");
+  await route().fulfill({ status: 404, body: "" });
+  await expect(img).toHaveClass(/is-loaded/);
+  await expect(img).toHaveCSS("opacity", "1");
 });

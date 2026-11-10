@@ -176,7 +176,7 @@ main > .section:last-child{padding-bottom:0}
 .carousel__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
   border-radius:var(--layout-corner-radius);scrollbar-width:none;overscroll-behavior-x:contain}
 .carousel__track::-webkit-scrollbar{display:none}
-.carousel__slide{flex:0 0 100%;overflow:hidden;scroll-snap-align:start;aspect-ratio:496/305;border-radius:var(--layout-corner-radius)}
+.carousel__slide{background:var(--color-surface-subtle);flex:0 0 100%;overflow:hidden;scroll-snap-align:start;aspect-ratio:496/305;border-radius:var(--layout-corner-radius)}
 .carousel__slide img{display:block;width:100%;height:100%;object-fit:cover}
 .carousel__meta{display:flex;gap:var(--space-sm);align-items:flex-start}
 .carousel__caption{flex:1;display:flex;flex-direction:column;gap:var(--space-4xs);min-width:0}
@@ -351,7 +351,8 @@ legend{padding:0;margin-bottom:16px}
 .profile{gap:0}
 .profile__top{position:relative;display:flex;flex-direction:column;margin-top:var(--space-sm)}
 .profile__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
-.profile__support{display:none;position:absolute;object-fit:cover;border-radius:var(--layout-corner-radius)}
+.profile__support{display:none;position:absolute;border-radius:var(--layout-corner-radius)}
+.profile__support img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .profile__title{display:flex;flex-direction:column;gap:var(--space-5xs);margin-top:calc(var(--space-3xs) + var(--space-md));overflow-wrap:anywhere}
 .profile__role{color:var(--color-text-secondary)}
 .profile__text{margin-top:var(--space-md)}
@@ -390,6 +391,7 @@ legend{padding:0;margin-bottom:16px}
 .member[open] .member__name{text-decoration:underline;text-underline-offset:.2em}
 .member__body{display:flex;gap:var(--base-6);padding-bottom:var(--space-sm)}
 .member__img{flex-shrink:0;width:var(--base-56);height:var(--base-56);max-width:40%;object-fit:cover;border-radius:var(--layout-corner-radius)}
+.member__img > img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .member__bio{flex:1;min-width:0;max-width:var(--base-144)}
 
 /* Accordion + Image and Accordion */
@@ -575,6 +577,20 @@ legend{padding:0;margin-bottom:16px}
   /* Hero: title, then intro, then photo cards */
   .motion-ready main [data-motion="stagger"] .hero__intro{transition-delay:var(--motion-duration-fast)}
   .motion-ready main [data-motion="stagger"] .hero__cards{transition-delay:var(--motion-duration-medium)}
+  /* Content photos (img[data-fade]) fade in once loaded (opacity only). Each
+     sits in a frame (.fade-frame, the hero card or the carousel slide) with
+     the grey placeholder behind, so the grey shows only until the photo
+     arrives and does not fade. The frame drops its grey one fade later (an
+     instant 0s step after the delay), so no grey fringe shows at the rounded
+     corners at rest. */
+  .fade-frame{border-radius:var(--layout-corner-radius)}
+  .motion-ready .fade-frame{transition:background-color 0s var(--motion-duration-medium)}
+  .motion-ready .fade-frame:has(> .fade-skip){transition:none}
+  .motion-ready .fade-frame:has(> img[data-fade]:not(.is-loaded)){background-color:var(--color-surface-subtle)}
+  .motion-ready main img[data-fade]{
+    transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
+  .motion-ready main img[data-fade]:not(.is-loaded){opacity:0}
+  .motion-ready main img[data-fade].fade-skip{transition:none}
 }
 
 /* Accordion and Wider Team rows: the body fades in and rises when a row opens.

@@ -20,7 +20,7 @@ const { title, people, idPrefix = "" } = Astro.props;
       <li class="staff__person">
         <a class="staff__link" href={`/${p.slug}/`}>
           {p.image
-            ? <img class="staff__img" src={p.image.src} alt="" width="400" height="400" loading="lazy">
+            ? <div class="fade-frame"><img class="staff__img" data-fade src={p.image.src} alt="" width="400" height="400" loading="lazy"></div>
             : <div class="staff__img ph" aria-hidden="true"></div>}
           <div class="staff__text">
             <p class="t-large-body"><span class="staff__name">{p.name}</span></p>

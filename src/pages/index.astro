@@ -36,7 +36,7 @@ const team: Person[] = teamData;
     <WhatWeDo {...home.whatWeDo} />
     <Facts facts={home.facts} />
     <Section width="full" rhythm="feature">
-      <img class="home-feature" src={home.feature.src} alt={home.feature.alt} width={home.feature.width} height={home.feature.height} loading="lazy" decoding="async" />
+      <div class="fade-frame"><img class="home-feature" data-fade src={home.feature.src} alt={home.feature.alt} width={home.feature.width} height={home.feature.height} loading="lazy" decoding="async" /></div>
     </Section>
     <Contact team={team} />
   </main>
