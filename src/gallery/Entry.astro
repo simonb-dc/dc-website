@@ -1,8 +1,9 @@
 ---
-/* One component in the gallery, as one row: the meta column (status, exact
-   Figma name, the layout rule, notes, code files, Figma links) beside the
-   states. The demos inside use data-gallery-component markers, which
-   tests/gallery.spec.ts checks against src/components/. */
+/* One component in the gallery, as one row: the meta block (status, exact
+   Figma name, the layout rule, notes, code files, Figma links) above the
+   states, each drawn at the full width of the row. The demos inside use
+   data-gallery-component markers, which tests/gallery.spec.ts checks against
+   src/components/. */
 import { figmaUrl, isBuilt, rules, type GalleryEntry } from "../data/gallery";
 
 interface Props {

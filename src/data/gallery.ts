@@ -194,7 +194,7 @@ export const codeOnly: { key: string; name: string; components: string[]; note: 
     green status dot in the gallery index; "not built" entries get a grey one. */
 export const isBuilt = (en: GalleryEntry) => !en.notBuilt && en.components.length > 0;
 
-/** The layout rule printed beside each component in the gallery. Copied from
+/** The layout rule printed above each component's states in the gallery. Copied from
     the Layout rules in CLAUDE.md (a summary of the Layout rules page in the DC
     Design System library), where a rule there names the component or plainly
     covers it (for example "round buttons" for the carousel arrows). Entries

@@ -59,8 +59,6 @@
   --gallery-radius-lg:8px;
   --gallery-bar-height:52px;
   --gallery-index-width:240px;
-  --gallery-meta-width:280px;
-  --gallery-state-width:400px;
 
   min-height:100dvh;
   background:var(--gallery-bg);
@@ -167,6 +165,9 @@
 [data-frame] .g-section{scroll-margin-top:0}
 
 /* ---------- One row per component ---------- */
+/* The meta always sits above the states, so every specimen gets the full
+   width of the frame (or of the stage at Fit): what the media queries see is
+   what it has. */
 .g-row{display:flex;flex-direction:column;border-top:1px solid var(--gallery-border-subtle);scroll-margin-top:var(--gallery-bar-height)}
 [data-frame] .g-row{scroll-margin-top:0}
 .g-row__meta{display:flex;flex-direction:column;gap:var(--gallery-space-3);padding:var(--gallery-space-5) var(--gallery-space-4) var(--gallery-space-4)}
@@ -182,39 +183,26 @@
   border:1px solid var(--gallery-border);border-radius:var(--gallery-radius-sm);background:var(--gallery-surface);color:var(--gallery-text-secondary)}
 .g-links{display:flex;flex-wrap:wrap;gap:var(--gallery-space-1) var(--gallery-space-3)}
 
-/* The states: one strip, side by side, scrolling sideways when they don't fit */
+/* The states: one strip, one full-width state after another, scrolling sideways */
 .g-row__states{position:relative;outline-offset:-2px;min-width:0;container-type:inline-size;overflow-x:auto;padding:0 0 var(--gallery-space-6);
   scrollbar-width:thin;scrollbar-color:var(--gallery-border) transparent}
 .g-row__strip{display:flex;gap:var(--gallery-space-5);align-items:flex-start;width:max-content;min-width:100%}
-.g-panel{display:flex;flex-direction:column;gap:var(--gallery-space-3);padding-inline:var(--gallery-space-4)}
-.g-panel + .g-panel{border-left:1px solid var(--gallery-border-subtle)}
-/* Wide panels run edge to edge, so a block at 320 gets all 320px */
-.g-panel:has(> .g-states--wide){padding-inline:0;border-left:0}
-.g-panel:has(> .g-states--wide) :is(.g-panel__label,.g-state__label){padding-inline:var(--gallery-space-4)}
+.g-panel{display:flex;flex-direction:column;gap:var(--gallery-space-3)}
+/* Panels run edge to edge, so a specimen at 320 gets all 320px; only the labels are inset */
+.g-panel :is(.g-panel__label,.g-state__label){padding-inline:var(--gallery-space-4)}
 .g-panel__label{font-size:var(--gallery-text-xs);font-weight:var(--gallery-weight-medium);color:var(--gallery-text-tertiary)}
-.g-panel__none{width:min(100cqi,var(--gallery-state-width));box-sizing:border-box;padding:var(--gallery-space-4);
+.g-panel__none{width:calc(100cqi - 2 * var(--gallery-space-4));margin-inline:var(--gallery-space-4);box-sizing:border-box;padding:var(--gallery-space-4);
   border:1px dashed var(--gallery-border);border-radius:var(--gallery-radius-lg);color:var(--gallery-text-tertiary)}
-.g-states{display:flex;gap:var(--gallery-space-4);align-items:flex-start}
-.g-state{margin:0;flex:none;width:min(100cqi,var(--gallery-state-width));display:flex;flex-direction:column;gap:var(--gallery-space-2)}
-/* Wide blocks take the strip's full width each, so they are not squeezed */
-.g-states--wide{gap:var(--gallery-space-5)}
-.g-states--wide .g-state{width:100cqi}
+/* Every state takes the strip's full width (100cqi: the frame's width when a
+   width is chosen, the stage's width at Fit), so every plate is exactly the
+   width the width switch sets. Rows of small samples keep the plate's own
+   padding inside that width. Further states are a sideways scroll away. */
+.g-states{display:flex;gap:var(--gallery-space-5);align-items:flex-start}
+.g-state{margin:0;flex:none;width:100cqi;display:flex;flex-direction:column;gap:var(--gallery-space-2)}
 .g-state__label{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gallery-space-1) var(--gallery-space-3);font-size:var(--gallery-text-xs)}
 .g-state__name{color:var(--gallery-text-secondary);font-weight:var(--gallery-weight-medium)}
 .g-state__caption{flex-basis:100%;color:var(--gallery-text-tertiary)}
 .g-chip{padding:0 var(--gallery-space-2);border:1px solid var(--gallery-border);border-radius:999px;color:var(--gallery-text-tertiary);background:var(--gallery-surface)}
-
-/* Meta beside the states from 1280 for rows of small samples; it stays in view
-   while the states scroll. Rows with wide blocks keep the meta above, so a
-   block gets the stage's full width. */
-@media (min-width:1280px){
-  :root:not([data-frame]) .g-row:not(:has(.g-states--wide)){display:grid;grid-template-columns:var(--gallery-meta-width) minmax(0,1fr)}
-  :root:not([data-frame]) .g-row:not(:has(.g-states--wide)) .g-row__meta{position:sticky;top:var(--gallery-bar-height);align-self:start;padding:var(--gallery-space-5) var(--gallery-space-5) var(--gallery-space-6) var(--gallery-space-4)}
-  :root:not([data-frame]) .g-row:not(:has(.g-states--wide)) .g-row__states{padding:var(--gallery-space-5) 0 var(--gallery-space-6)}
-  :root:not([data-frame]) .g-row:not(:has(.g-states--wide)) .g-panel:first-child{padding-left:0}
-}
-/* In the width preview the meta always sits above the states, so a block
-   gets the frame's full width: what the media queries see is what it has. */
 
 /* ---------- The plate: the site, unchanged ---------- */
 /* Plates follow the site theme (data-theme on <html>), like any site page */
