@@ -30,12 +30,10 @@
       };
       if (rm.addEventListener) rm.addEventListener("change", onRm);
     }
-    if (!("IntersectionObserver" in window) || !root.classList) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (root.getAttribute("data-motion") === "off") return;
-    root.classList.add("motion-ready");
-    var started = false;
-    /* Capturing listener added now, so no image load/error is missed. */
+    if (!root.classList) return;
+    /* Capturing listener added now, so no image load/error is missed. It runs
+       whatever the motion setting, so a header photo's grey frame (shown with
+       JS on, see site.css) always drops once the photo is in. */
     var show = function (img) { img.classList.add("is-loaded"); };
     var onDone = function (e) {
       var img = e.target;
@@ -48,6 +46,21 @@
     };
     document.addEventListener("load", onDone, true);
     document.addEventListener("error", onDone, true);
+    var markComplete = function () {
+      document.querySelectorAll("main img[data-fade]").forEach(function (img) {
+        if (img.complete) img.classList.add("is-loaded", "fade-skip");
+      });
+    };
+    var still = !("IntersectionObserver" in window) ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      root.getAttribute("data-motion") === "off";
+    if (still) {
+      if (document.readyState !== "loading") markComplete();
+      else document.addEventListener("DOMContentLoaded", markComplete);
+      return;
+    }
+    root.classList.add("motion-ready");
+    var started = false;
     var safety = setTimeout(function () { if (!started) root.classList.remove("motion-ready"); }, 3000);
     var setup = function () {
       try {
@@ -65,9 +78,7 @@
           if (s) { s.classList.add("is-in"); io.unobserve(s); }
         }, true);
         /* Images already loaded (or broken) before setup show at once, no fade. */
-        document.querySelectorAll("main img[data-fade]").forEach(function (img) {
-          if (img.complete) { img.classList.add("is-loaded", "fade-skip"); }
-        });
+        markComplete();
         started = true;
         clearTimeout(safety);
       } catch (err) { root.classList.remove("motion-ready"); }

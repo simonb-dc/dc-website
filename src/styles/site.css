@@ -633,11 +633,15 @@ legend{padding:0;margin-bottom:16px}
     transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
   .motion-ready main img[data-fade]:not(.is-loaded){opacity:0}
   .motion-ready main img[data-fade].fade-skip{transition:none}
-  /* Page header photos (Header, Profile: data-fade="fast"). The grey shows from
-     first paint whatever the motion setting, so the frame is never empty while
-     the photo loads; the photo fades in over the fast duration and the grey
-     drops one fade later. */
-  .fade-frame:has(> img[data-fade="fast"]:not(.is-loaded)){background-color:var(--color-surface-subtle)}
+  /* Page header photos (Header, Profile: data-fade="fast"). With JS on, the grey
+     shows from first paint whatever the motion setting, so the frame is never
+     empty while the photo loads, and drops once it is in (motion.js marks it
+     .is-loaded in every case). With motion on, the photo fades in over the fast
+     duration and the grey drops one fade later. With JS off nothing would
+     remove the grey, so it is not shown. */
+  @media (scripting:enabled){
+    .fade-frame:has(> img[data-fade="fast"]:not(.is-loaded)){background-color:var(--color-surface-subtle)}
+  }
   .motion-ready .fade-frame:has(> img[data-fade="fast"]){transition-delay:var(--motion-duration-fast)}
   .motion-ready main img[data-fade="fast"]{transition-duration:var(--motion-duration-fast)}
 }

@@ -33,7 +33,7 @@ Content to confirm or supply.
 Not yet decided by Simon. Do not settle these in code.
 
 - [ ] **Responsive image sizes (`srcset`).** Mobile downloads the same 1000px images as desktop. Not urgent; a later improvement: `srcset` / Astro image pipeline.
-- [ ] **Image fade-in duration.** Content photos fade in over 300ms (`--motion-duration-medium`) once loaded. Confirm, or change to 600ms to match the section reveal.
+- [ ] **Image fade-in duration.** Content photos fade in over 300ms (`--motion-duration-medium`) once loaded. Confirm, or change to 600ms to match the section reveal. Page header photos (Header, Profile portrait) fade over 150ms (`--motion-duration-fast`), as Simon asked.
 - [x] **Image cache.** `vercel.json` caches `/assets/img/` for one day (`max-age=86400`, `stale-while-revalidate=604800`). A replaced image file with the same name may show the old one for up to a day. Confirm.
 - [ ] **Theme switch and default theme.** The light/dark switch is now in the top nav (next to "Get in touch" from 640, next to "Menu" on mobile). Its look is a minor call by Claude, from the hidden two-dot indicator in the Figma Nav: filled dot = theme in use (light left, dark right). Please confirm or supply a design; the 10px dots and 6px gap have no token. The default theme is undecided; dark is the default for now.
 - [ ] **Home spacing below the hero.** The hero Section is `flush` at the bottom, so What we do sits 128 / 96 / 64 below the cards (its statement padding). Figma has 160 / 160 / 80 (`--space-3xl`, unbound on tablet), which no Section rhythm gives. Keep, or add a rhythm to the Layout rules?
