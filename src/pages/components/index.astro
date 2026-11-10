@@ -36,7 +36,7 @@ const builtCount = all.filter(isBuilt).length;
   <script is:inline>
     /* Inside the width preview iframe (?frame=1) the toolbar and index are hidden */
     if (new URLSearchParams(location.search).has("frame")) document.documentElement.setAttribute("data-frame", "");
-    /* Components follow the site's theme (the same saved choice the Footer
+    /* Components follow the site's theme (the same saved choice the Nav
        switch uses), applied before the page paints. The gallery's own frame
        is always dark: its colours are --gallery-* values, not theme tokens. */
     try { var saved = localStorage.getItem("dc-theme"); if (saved) document.documentElement.dataset.theme = saved; } catch (e) {}
