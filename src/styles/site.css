@@ -159,13 +159,15 @@ main > .section:last-child{padding-bottom:0}
 .header__titles{display:flex;flex-direction:column;gap:var(--space-3xs);align-items:center}
 .header__eyebrow{color:var(--color-text-body)}
 .header__title{max-width:var(--layout-content-width-sm)}
-.header__image{display:block;object-fit:cover;height:auto;width:100%;max-width:var(--layout-content-width-lg);aspect-ratio:280/256;border-radius:var(--layout-corner-radius)}
+/* The frame holds the photo's size (and its grey placeholder, see MOTION); the photo fills it */
+.header__media{display:block;width:100%;max-width:var(--layout-content-width-lg);aspect-ratio:280/256;border-radius:var(--layout-corner-radius)}
+.header__image{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .header__intro{max-width:var(--layout-content-width-md);color:var(--color-text-secondary)}
 
 /* Line breaks in a Header title apply from 640 (Figma); mobile wraps naturally */
 .header__br{display:none}
-@media (min-width:640px){.header__image{aspect-ratio:592/384}.header__br{display:inline}}
-@media (min-width:1280px){.header__image{aspect-ratio:1000/448}}
+@media (min-width:640px){.header__media{aspect-ratio:592/384}.header__br{display:inline}}
+@media (min-width:1280px){.header__media{aspect-ratio:1000/448}}
 
 /* Image placeholder — stands in for Figma assets in this preview */
 .ph{background:var(--color-surface-subtle);display:flex;align-items:flex-end;padding:var(--space-xs);
@@ -389,7 +391,8 @@ legend{padding:0;margin-bottom:16px}
 #profile,[data-profile]{container-type:inline-size}
 .profile{gap:0}
 .profile__top{position:relative;display:flex;flex-direction:column;margin-top:var(--space-sm)}
-.profile__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
+.profile__img{display:block;width:100%;aspect-ratio:1;border-radius:var(--layout-corner-radius)}
+.profile__img img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .profile__support{display:none;position:absolute;border-radius:var(--layout-corner-radius)}
 .profile__support img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .profile__title{display:flex;flex-direction:column;gap:var(--space-5xs);margin-top:calc(var(--space-3xs) + var(--space-md));overflow-wrap:anywhere}
@@ -630,6 +633,17 @@ legend{padding:0;margin-bottom:16px}
     transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
   .motion-ready main img[data-fade]:not(.is-loaded){opacity:0}
   .motion-ready main img[data-fade].fade-skip{transition:none}
+  /* Page header photos (Header, Profile: data-fade="fast"). With JS on, the grey
+     shows from first paint whatever the motion setting, so the frame is never
+     empty while the photo loads, and drops once it is in (motion.js marks it
+     .is-loaded in every case). With motion on, the photo fades in over the fast
+     duration and the grey drops one fade later. With JS off nothing would
+     remove the grey, so it is not shown. */
+  @media (scripting:enabled){
+    .fade-frame:has(> img[data-fade="fast"]:not(.is-loaded)){background-color:var(--color-surface-subtle)}
+  }
+  .motion-ready .fade-frame:has(> img[data-fade="fast"]){transition-delay:var(--motion-duration-fast)}
+  .motion-ready main img[data-fade="fast"]{transition-duration:var(--motion-duration-fast)}
 }
 
 /* Accordion and Wider Team rows: the body fades in and rises when a row opens.
