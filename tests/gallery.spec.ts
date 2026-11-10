@@ -162,3 +162,69 @@ test("light mode renders the components with the light tokens; the gallery frame
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
+
+/* Every specimen (plate) in a row, measured inside the width preview frame.
+   Rows of small samples used to cap each specimen at 400px, so only the wide
+   rows near the top followed the width switch. */
+const plateWidths = (row: import("@playwright/test").Locator) =>
+  row.locator(".g-plate").evaluateAll(els => els.map(el => Math.round(el.getBoundingClientRect().width)));
+
+test("at 640, specimens below Nav and in the last rows are exactly 640 wide", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/components/");
+  await page.getByRole("button", { name: "640 px wide", exact: true }).click();
+  const frame = page.frameLocator("iframe");
+  const ids = ["global-menuLinks", "page-blocks-offices", "global-footer"];
+  // and the last row on the page, whichever it is
+  ids.push(await frame.locator("[data-gallery-entry]").last().getAttribute("id") as string);
+  for (const id of ids) {
+    const widths = await plateWidths(frame.locator(`#${id}`));
+    expect(widths.length, `${id} has specimens`).toBeGreaterThan(0);
+    expect(widths, `${id} specimens`).toEqual(widths.map(() => 640));
+  }
+});
+
+for (const w of [1280, 640, 320]) {
+  test(`at ${w}, every specimen in every row is exactly ${w} wide, with no sideways page scroll`, async ({ page }) => {
+    await page.setViewportSize({ width: 1400, height: 900 });
+    await page.goto(`/components/?w=${w}`);
+    const frame = page.frameLocator("iframe");
+    await expect(frame.locator("[data-gallery-entry]").last()).toBeAttached();
+    const wrong = await frame.locator(".g-plate").evaluateAll((els, w) => els
+      .map(el => ({ row: el.closest("[data-gallery-entry]")!.id, width: Math.round(el.getBoundingClientRect().width) }))
+      .filter(p => p.width !== w), w);
+    expect(wrong).toEqual([]);
+    expect(await frame.locator("html").evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+  });
+}
+
+test("at Fit, every specimen uses the full width of the stage", async ({ page }) => {
+  for (const width of [1440, 900, 375]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/components/");
+    const stage = await page.locator(".g-stage").evaluate(el => Math.round(el.getBoundingClientRect().width));
+    // Below 1280 the stage is the whole window; from 1280 the index sits beside it
+    if (width < 1280) expect(stage).toBe(width);
+    const wrong = await page.locator(".g-plate").evaluateAll((els, stage) => els
+      .map(el => ({ row: el.closest("[data-gallery-entry]")!.id, width: Math.round(el.getBoundingClientRect().width) }))
+      .filter(p => p.width !== stage), stage);
+    expect(wrong, `at ${width}`).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  }
+});
+
+test("awkward content scrolls sideways inside its specimen; it is not clipped", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/components/?w=320");
+  const frame = page.frameLocator("iframe");
+  await expect(frame.locator("[data-gallery-entry]").last()).toBeAttached();
+  const plates = await frame.locator(".g-plate").evaluateAll(els => els.map(el => ({
+    overflow: getComputedStyle(el).overflowX, wider: el.scrollWidth > el.clientWidth,
+  })));
+  // Every specimen is its own sideways scroller, and some awkward content does need it at 320
+  expect(plates.every(p => p.overflow === "auto")).toBe(true);
+  expect(plates.some(p => p.wider)).toBe(true);
+  // Each row's strip of states also scrolls sideways, inside the row
+  const strips = await frame.locator(".g-row__states").evaluateAll(els => els.map(el => getComputedStyle(el).overflowX));
+  expect(strips.every(o => o === "auto")).toBe(true);
+});

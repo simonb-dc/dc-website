@@ -5,8 +5,9 @@ interface Props {
   label: "Ideal content" | "Awkward content";
   /** Say why there is nothing to show */
   none?: string;
-  /** Wide blocks: each state takes the full width of the strip (scroll sideways
-     to the next) instead of being squeezed beside the others */
+  /** Wide blocks (Sections): they bring their own screen margin, so their
+     plates get no extra padding. Every state, wide or not, takes the full
+     width of the strip (scroll sideways to the next). */
   stack?: boolean;
 }
 const { label, none, stack = false } = Astro.props;
