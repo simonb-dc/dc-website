@@ -52,9 +52,48 @@ const first = slides[0];
       client.textContent = slides[index].dataset.slideClient ?? "";
       outline.textContent = slides[index].dataset.slideOutline ?? "";
     };
+    /* Arrows and keys glide over --motion-duration-medium. The easing is the
+       --motion-ease-out token, applied by the browser to a throwaway Web
+       Animation whose progress drives scrollLeft; no easing values live in JS.
+       Scroll snap is paused while gliding. Swipe stays native. A 0ms duration
+       (reduced motion) jumps. */
+    let frame = 0;
+    let timer: Animation | null = null;
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      timer?.cancel();
+      timer = null;
+      track.style.scrollSnapType = "";
+      track.style.scrollBehavior = "";
+    };
+    const glide = (to: number) => {
+      stop();
+      const css = getComputedStyle(document.documentElement);
+      const raw = css.getPropertyValue("--motion-duration-medium").trim();
+      const ms = raw.endsWith("ms") ? parseFloat(raw) : parseFloat(raw) * 1000;
+      const from = track.scrollLeft;
+      if (!(ms > 0) || from === to) { track.scrollTo({ left: to, behavior: "auto" }); return; }
+      const a = document.documentElement.animate([{}, {}], {
+        duration: ms,
+        easing: css.getPropertyValue("--motion-ease-out").trim(),
+      });
+      timer = a;
+      track.style.scrollSnapType = "none";
+      track.style.scrollBehavior = "auto";
+      const step = () => {
+        const p = a.effect?.getComputedTiming().progress;
+        if (p == null || p >= 1) { track.scrollLeft = to; stop(); return; }
+        track.scrollLeft = from + (to - from) * Number(p);
+        frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+    /* A touch, wheel or drag by the visitor takes over from a running glide. */
+    ["pointerdown", "wheel", "touchstart"].forEach(n =>
+      track.addEventListener(n, stop, { passive: true }));
     const show = (i: number) => {
       index = (i + slides.length) % slides.length;
-      track.scrollTo({ left: track.clientWidth * index });
+      glide(track.clientWidth * index);
       update();
     };
     el.querySelectorAll<HTMLButtonElement>(".arrow").forEach(b =>

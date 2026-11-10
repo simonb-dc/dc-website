@@ -10,14 +10,8 @@
 }
 @media (min-width:640px){:root{--nav-height:77px}}
 @media (min-width:1280px){:root{--nav-height:93px}}
-/* Motion: temporary home until these are added to the DC Design System library
-   (see docs/open-items.md). Use these for every duration and easing. */
-:root{
-  --motion-duration-fast:150ms;   /* hovers */
-  --motion-duration-medium:300ms; /* team tabs, mobile menu open/close */
-  --motion-duration-slow:600ms;   /* team card change */
-  --motion-ease-out:ease-out;
-}
+/* Motion tokens (--motion-*) live in tokens.css. Reduced motion zeroes the
+   durations here, because it is behaviour rather than a token value. */
 @media (prefers-reduced-motion:reduce){
   :root{--motion-duration-fast:0ms;--motion-duration-medium:0ms;--motion-duration-slow:0ms}
 }
@@ -558,3 +552,38 @@ legend{padding:0;margin-bottom:16px}
 
 /* Feature image: full-width picture below the facts */
 .home-feature{display:block;width:100%;height:auto;aspect-ratio:1472/661;object-fit:cover;border-radius:var(--layout-corner-radius)}
+
+/* ============================================================
+   MOTION
+   Transform and opacity only. Durations and easing come from the --motion-*
+   tokens. The script in BaseLayout adds .motion-ready to <html> (never when
+   reduced motion is on, JS is off or data-motion="off"), so without it
+   every section is simply visible.
+   ============================================================ */
+/* Screen only, so sections below the fold are never hidden when printing. */
+@media screen{
+  .motion-ready main [data-section]:not([data-motion="stagger"]) > .section__content,
+  .motion-ready main [data-motion="stagger"] .hero__title,
+  .motion-ready main [data-motion="stagger"] .hero__intro,
+  .motion-ready main [data-motion="stagger"] .hero__cards{
+    transition:opacity var(--motion-duration-slow) var(--motion-ease-out),transform var(--motion-duration-slow) var(--motion-ease-out)}
+  .motion-ready main [data-section]:not(.is-in):not([data-motion="stagger"]) > .section__content,
+  .motion-ready main [data-motion="stagger"]:not(.is-in) .hero__title,
+  .motion-ready main [data-motion="stagger"]:not(.is-in) .hero__intro,
+  .motion-ready main [data-motion="stagger"]:not(.is-in) .hero__cards{
+    opacity:0;transform:translateY(var(--base-3))}
+  /* Hero: title, then intro, then photo cards */
+  .motion-ready main [data-motion="stagger"] .hero__intro{transition-delay:var(--motion-duration-fast)}
+  .motion-ready main [data-motion="stagger"] .hero__cards{transition-delay:var(--motion-duration-medium)}
+}
+
+/* Accordion and Wider Team rows: the body fades in and rises when a row opens.
+   The height opens instantly (animating it would break transform/opacity only). */
+@keyframes body-in{from{opacity:0;transform:translateY(var(--base-3))}to{opacity:1;transform:none}}
+:root:not([data-motion="off"]) .accordion__item[open] .accordion__body,
+:root:not([data-motion="off"]) .member[open] .member__body{
+  animation:body-in var(--motion-duration-medium) var(--motion-ease-out)}
+
+/* Light / dark switch: cross-fade of the whole page (View Transitions API). */
+::view-transition-old(root),::view-transition-new(root){
+  animation-duration:var(--motion-duration-medium);animation-timing-function:var(--motion-ease-out)}

@@ -1,6 +1,6 @@
 /* DC Website — design tokens
    Generated from the DC Design System Figma library (file Cqgnv95u1nRFuvZmxSLy0S),
-   collections Primitaves, Tokens (Light/Dark) and Responsive (Desktop/Tablet/Mobile).
+   collections Primitaves, Motion, Tokens (Light/Dark) and Responsive (Desktop/Tablet/Mobile).
    Names are the code names set on each Figma variable.
    Mobile-first: base = Mobile (320), overrides at 640px (Tablet) and 1280px (Desktop).
    Light is the base theme; Dark applies on :root[data-theme="dark"].
@@ -57,6 +57,12 @@
   --accent-navy: #121C4D;
   --accent-pink: #FF3A6F;
   --accent-blue: #0061FE;
+
+  /* Motion */
+  --motion-duration-fast: 150ms;
+  --motion-duration-medium: 300ms;
+  --motion-duration-slow: 600ms;
+  --motion-ease-out: cubic-bezier(0, 0, 0.58, 1);
 
   /* Responsive tokens — Mobile (base) */
   --space-none: var(--base-none);

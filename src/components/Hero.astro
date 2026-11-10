@@ -13,7 +13,7 @@ interface Props {
 }
 const { title, intro, cards } = Astro.props;
 ---
-<Section width="full" rhythm="feature" class="hero">
+<Section width="full" rhythm="feature" class="hero" data-motion="stagger">
   <div class="hero__text">
     <h1 class="hero__title t-mega">{title}</h1>
     <p class="hero__intro t-h3">{intro}</p>

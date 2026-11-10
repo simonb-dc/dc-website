@@ -6,17 +6,20 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "../styles/tokens.css";
 import "../styles/site.css";
+import motionScript from "../scripts/motion.js?raw";
 
 interface Props {
   title: string;
   description: string;
   /** Always noindex, even after launch (internal pages such as /components/). */
   noindex?: boolean;
+  /** Turns the scroll-reveal motion off (the component gallery, so specimens always show their resting state). */
+  motionOff?: boolean;
 }
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, motionOff = false } = Astro.props;
 ---
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-motion={motionOff ? "off" : undefined}>
 <head>
 <meta charset="utf-8">
 <!-- Development only: stops search engines indexing the preview site. Remove at launch. -->
@@ -25,6 +28,7 @@ const { title, description, noindex = false } = Astro.props;
      Keep this tag when the development-only tag above is removed at launch. -->
 {noindex && <meta name="robots" content="noindex, nofollow">}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script is:inline set:html={motionScript}></script>
 <title>{title}</title>
 <meta name="description" content={description}>
 </head>
