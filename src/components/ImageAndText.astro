@@ -28,11 +28,13 @@ const Main = href ? "a" : "div";
 ---
 <div class:list={["image-text", className]} data-tags={tags.join(" ")}>
   <Main class:list={["image-text__main", { "image-text__link": href }]} href={href}>
-    <img
-      class:list={["image-text__img", { "image-text__img--wide": wide }]}
-      data-fade src={image.src} alt={image.alt} width={image.width} height={image.height}
-      loading={priority ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined}
-    >
+    <div class="fade-frame">
+      <img
+        class:list={["image-text__img", { "image-text__img--wide": wide }]}
+        data-fade={priority ? undefined : ""} src={image.src} alt={image.alt} width={image.width} height={image.height}
+        loading={priority ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined}
+      >
+    </div>
     <div class="image-text__head">
       <Heading class="image-text__title t-large-body"><span class="image-text__name">{title}</span></Heading>
       <p class="image-text__subtitle t-large-body-sub">{subtitle}</p>

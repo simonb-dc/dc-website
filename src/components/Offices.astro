@@ -22,7 +22,7 @@ const { title, intro, offices, idPrefix = "" } = Astro.props;
   <ul class="offices__grid">
     {offices.map(o => (
       <li class="office">
-        <img class="office__img" data-fade src={o.image.src} alt={o.image.alt} width="1000" height="600" loading="lazy" decoding="async">
+        <div class="fade-frame"><img class="office__img" data-fade src={o.image.src} alt={o.image.alt} width="1000" height="600" loading="lazy" decoding="async"></div>
         <div class="office__text">
           <h3 class="office__city t-large-body">{o.city}</h3>
           <address class="office__address t-large-body-sub">

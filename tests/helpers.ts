@@ -26,6 +26,9 @@ export async function settle(page: Page) {
       if (!pending.length || !document.documentElement.classList.contains("motion-ready")) break;
       await new Promise(r => setTimeout(r, 50));
     }
+    const stuck = [...document.querySelectorAll<HTMLImageElement>("main img[data-fade]")]
+      .filter(img => !img.classList.contains("is-loaded") && document.documentElement.classList.contains("motion-ready"));
+    if (stuck.length) throw new Error("Images still not faded in: " + stuck.map(i => i.getAttribute("src")).join(", "));
     /* Wait for every transition and animation to reach its resting state. */
     for (let i = 0; i < 20; i++) {
       const running = document.getAnimations().filter(a => a.playState === "running");

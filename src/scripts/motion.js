@@ -4,7 +4,7 @@
    leave content hidden: any failure, or a stalled start, removes .motion-ready.
    Content photos (`main img[data-fade]`) also fade in once loaded: they get
    .is-loaded straight away if already complete (no fade), otherwise on load
-   (after decode) or error, so a broken image still shows its alt text.
+   (after decode, at most 300ms) or error, so a broken image still shows its alt text.
    Note: Sections added to the page later (after setup) must be observed too,
    or they stay hidden. */
 (function () {
@@ -20,8 +20,11 @@
     var onDone = function (e) {
       var img = e.target;
       if (!img || img.tagName !== "IMG" || !img.hasAttribute("data-fade")) return;
-      if (e.type === "load" && img.decode) img.decode().then(function () { show(img); }, function () { show(img); });
-      else show(img);
+      if (e.type === "load" && img.decode) {
+        /* 300 is a safety timeout in ms (never wait longer for decode), not a motion duration. */
+        var done = function () { show(img); };
+        Promise.race([img.decode(), new Promise(function (r) { setTimeout(r, 300); })]).then(done, done);
+      } else show(img);
     };
     document.addEventListener("load", onDone, true);
     document.addEventListener("error", onDone, true);

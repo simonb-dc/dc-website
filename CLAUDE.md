@@ -38,7 +38,7 @@ or added yet. Do not add one unless asked.
 
 ## Files
 - `src/styles/tokens.css` — design tokens generated from the DC Design System Figma library. The only place values live. Never edit by hand.
-- `src/styles/site.css` — component and page styles. Uses tokens only. Imported once, in `BaseLayout.astro`. Its MOTION block holds the scroll-reveal, accordion and theme cross-fade styles; the `--motion-*` tokens themselves are in `tokens.css`.
+- `src/styles/site.css` — component and page styles. Uses tokens only. Imported once, in `BaseLayout.astro`. Its MOTION block holds the scroll-reveal, image fade-in (`img[data-fade]` inside a `.fade-frame` with a grey placeholder), accordion and theme cross-fade styles; the `--motion-*` tokens themselves are in `tokens.css`.
 - `src/data/services.json` — the three service sections and their carousel slides.
 - `src/data/work.json` — the Work page: header, the four featured projects and the twelve grid projects (images in `public/assets/img/work/`).
 - `src/data/offices.json` — the Contact page's "Our studios" lockup and the five office cards (address lines, optional email; images in `public/assets/img/offices/`).
@@ -192,7 +192,8 @@ Values are Desktop / Tablet / Mobile.
   to the branch so the new images show up in the pull request for review, and re-runs the Checks.
   Merging approves them.
 - Motion test (`tests/motion.spec.ts`): reveal on scroll, content visible with JS off, no motion with reduced motion, print shows everything, and the gallery opt-out.
-  `settle()` in `tests/helpers.ts` scrolls through the page first, so screenshots and layout tests see the resting state with motion on.
+  `settle()` in `tests/helpers.ts` scrolls through the page first, so screenshots and layout tests see the resting state with motion on. It also waits for every image fade to finish and fails, listing the image sources, if one never loads in.
+  The motion test also covers images: a held lazy photo is hidden then fades in, a photo that fails (404) still shows, and photos show with JS off.
 - New pages must be added to `tests/pages.ts` so both tests cover them.
 - Gallery test (`tests/gallery.spec.ts`): fails if a component in `src/components/` is missing from the gallery.
 
@@ -210,6 +211,7 @@ light/dark theme, set with the Light / Dark switch in the gallery bar.
 
 ## Images
 - WebP, resized for their largest display size at 2x. Carousel images 1000px wide, header 2000px wide, portraits 400px.
+- Content photos get `data-fade` and a grey frame (`.fade-frame`). Logos, SVGs, script-swapped images and priority (above-the-fold, `fetchpriority="high"`) images don't.
 - Every informative image needs meaningful alt text. Decorative images get `alt=""`.
 - Never reference temporary Figma asset URLs in code. Download assets into `public/assets/img/`.
 

@@ -28,7 +28,7 @@ const places = { NZ: "New Zealand", AUS: "Australia", SG: "Singapore" };
   </summary>
   <div class="member__body">
     {person.image
-      ? <img class="member__img" data-fade src={person.image.src} alt={person.image.alt ?? `Portrait of ${person.name}`} width="400" height="400" loading="lazy">
+      ? <div class="member__img fade-frame"><img data-fade src={person.image.src} alt={person.image.alt ?? `Portrait of ${person.name}`} width="400" height="400" loading="lazy"></div>
       : <div class="member__img ph" role="img" aria-label={`Portrait of ${person.name} (placeholder)`}></div>}
     <p class="member__bio t-small">{person.bio ?? placeholderBio}</p>
   </div>
