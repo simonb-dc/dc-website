@@ -11,6 +11,14 @@ export async function settle(page: Page) {
       img.complete ? null : new Promise(done => { img.onload = img.onerror = done; })));
     await Promise.all([...document.images].map(img => img.decode().catch(() => {})));
     await document.fonts.ready;
+    /* Videos: reload without autoplay so each shows its poster, then wait for
+       the posters, so screenshots don't depend on how far a video has played. */
+    const videos = [...document.querySelectorAll("video")];
+    videos.forEach(v => { v.removeAttribute("autoplay"); v.pause(); v.load(); });
+    await Promise.all(videos.filter(v => v.poster).map(v => {
+      const img = new Image(); img.src = v.poster;
+      return img.decode().catch(() => {});
+    }));
     /* Scroll through the page so every section has revealed (motion is on in
        tests), then return to the top. */
     const step = Math.max(window.innerHeight - 100, 200);

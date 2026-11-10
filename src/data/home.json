@@ -4,15 +4,15 @@
     "intro": "We bring creative intelligence and technical conviction to organisations with something significant to build.",
     "cards": [
       {
-        "image": { "src": "/assets/img/home/kia.webp", "alt": "A champagne concept car parked in front of a stone-clad wall.", "width": 406, "height": 720 },
+        "video": { "src": "/video/video_e9f82615.mp4", "poster": "/assets/img/home/kia-poster.webp", "width": 720, "height": 1080 },
         "logo": { "src": "/assets/img/home/kia.svg", "alt": "Kia" }
       },
       {
-        "image": { "src": "/assets/img/home/tencent.webp", "alt": "A woman in sunglasses and an orange top, cut out against a red and grey collage.", "width": 406, "height": 720 },
+        "video": { "src": "/video/video_6a63b2c7.mp4", "poster": "/assets/img/home/tencent-poster.webp", "width": 720, "height": 1080 },
         "logo": { "src": "/assets/img/home/tencent.svg", "alt": "Tencent" }
       },
       {
-        "image": { "src": "/assets/img/home/anz.webp", "alt": "A popcorn box with blue and white stripes and a pair of 3D glasses, on a pale blue background.", "width": 406, "height": 720 },
+        "video": { "src": "/video/video_89c4e95d.mp4", "poster": "/assets/img/home/anz-poster.webp", "width": 720, "height": 1080 },
         "logo": { "src": "/assets/img/home/anz.svg", "alt": "ANZ" }
       }
     ]
@@ -31,10 +31,5 @@
     { "value": "5", "label": "Offices", "text": "Find us in Auckland, Wellington, Sydney, Melbourne and Singapore. A diverse set of locations that attracts the best talent.", "link": { "label": "Get in touch →", "href": "/contact/" } },
     { "value": "25", "label": "Years in business", "text": "Long enough to know what really matters. Curious enough to keep evolving with the times.", "link": { "label": "About us →", "href": "/about-us/" } }
   ],
-  "feature": {
-    "src": "/assets/img/home/dinz.webp",
-    "alt": "A lavender panel of Dave Clark event photos around a large \"26\" graphic.",
-    "width": 2432,
-    "height": 1093
-  }
+  "feature": { "src": "/video/wide-purple.mp4", "poster": "/assets/img/home/feature-poster.webp", "width": 1280, "height": 720 }
 }

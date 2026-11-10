@@ -552,8 +552,8 @@ legend{padding:0;margin-bottom:16px}
 .is-hover .what-we-do__pill,.what-we-do__link.is-hover .what-we-do__pill{opacity:1}
 .what-we-do__text{margin:0;color:var(--color-text-secondary)}
 
-/* Feature image: full-width picture below the facts */
-.home-feature{display:block;width:100%;height:auto;aspect-ratio:1472/661;object-fit:cover;border-radius:var(--layout-corner-radius)}
+/* Feature video: full-width looping video below the facts */
+.home-feature{display:block;width:100%;height:auto;aspect-ratio:1472/661;object-fit:cover;border-radius:var(--layout-corner-radius);background:var(--color-surface-subtle)}
 
 /* ============================================================
    MOTION
@@ -578,7 +578,7 @@ legend{padding:0;margin-bottom:16px}
   .motion-ready main [data-motion="stagger"] .hero__intro{transition-delay:var(--motion-duration-fast)}
   .motion-ready main [data-motion="stagger"] .hero__cards{transition-delay:var(--motion-duration-medium)}
   /* Content photos (img[data-fade]) fade in once loaded (opacity only). Each
-     sits in a frame (.fade-frame, the hero card or the carousel slide) with
+     sits in a frame (.fade-frame or the carousel slide) with
      the grey placeholder behind, so the grey shows only until the photo
      arrives and does not fade. The frame drops its grey one fade later (an
      instant 0s step after the delay), so no grey fringe shows at the rounded
