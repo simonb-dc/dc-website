@@ -165,6 +165,9 @@
 [data-frame] .g-section{scroll-margin-top:0}
 
 /* ---------- One row per component ---------- */
+/* The meta always sits above the states, so every specimen gets the full
+   width of the frame (or of the stage at Fit): what the media queries see is
+   what it has. */
 .g-row{display:flex;flex-direction:column;border-top:1px solid var(--gallery-border-subtle);scroll-margin-top:var(--gallery-bar-height)}
 [data-frame] .g-row{scroll-margin-top:0}
 .g-row__meta{display:flex;flex-direction:column;gap:var(--gallery-space-3);padding:var(--gallery-space-5) var(--gallery-space-4) var(--gallery-space-4)}
@@ -180,7 +183,7 @@
   border:1px solid var(--gallery-border);border-radius:var(--gallery-radius-sm);background:var(--gallery-surface);color:var(--gallery-text-secondary)}
 .g-links{display:flex;flex-wrap:wrap;gap:var(--gallery-space-1) var(--gallery-space-3)}
 
-/* The states: one strip, side by side, scrolling sideways when they don't fit */
+/* The states: one strip, one full-width state after another, scrolling sideways */
 .g-row__states{position:relative;outline-offset:-2px;min-width:0;container-type:inline-size;overflow-x:auto;padding:0 0 var(--gallery-space-6);
   scrollbar-width:thin;scrollbar-color:var(--gallery-border) transparent}
 .g-row__strip{display:flex;gap:var(--gallery-space-5);align-items:flex-start;width:max-content;min-width:100%}
@@ -191,19 +194,15 @@
 .g-panel__none{width:calc(100cqi - 2 * var(--gallery-space-4));margin-inline:var(--gallery-space-4);box-sizing:border-box;padding:var(--gallery-space-4);
   border:1px dashed var(--gallery-border);border-radius:var(--gallery-radius-lg);color:var(--gallery-text-tertiary)}
 /* Every state takes the strip's full width (100cqi: the frame's width when a
-   width is chosen, the stage's width at Fit), so every specimen is drawn at
-   exactly the width the width switch sets. Further states are a sideways
-   scroll away. */
+   width is chosen, the stage's width at Fit), so every plate is exactly the
+   width the width switch sets. Rows of small samples keep the plate's own
+   padding inside that width. Further states are a sideways scroll away. */
 .g-states{display:flex;gap:var(--gallery-space-5);align-items:flex-start}
 .g-state{margin:0;flex:none;width:100cqi;display:flex;flex-direction:column;gap:var(--gallery-space-2)}
 .g-state__label{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gallery-space-1) var(--gallery-space-3);font-size:var(--gallery-text-xs)}
 .g-state__name{color:var(--gallery-text-secondary);font-weight:var(--gallery-weight-medium)}
 .g-state__caption{flex-basis:100%;color:var(--gallery-text-tertiary)}
 .g-chip{padding:0 var(--gallery-space-2);border:1px solid var(--gallery-border);border-radius:999px;color:var(--gallery-text-tertiary);background:var(--gallery-surface)}
-
-/* The meta always sits above the states, so every specimen gets the full
-   width of the frame (or of the stage at Fit): what the media queries see is
-   what it has. */
 
 /* ---------- The plate: the site, unchanged ---------- */
 /* Plates follow the site theme (data-theme on <html>), like any site page */
