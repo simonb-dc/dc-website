@@ -64,6 +64,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .section--standard{--section-rhythm:var(--space-lg)}
 .section--feature{--section-rhythm:var(--space-xl)}
 .section--statement{--section-rhythm:var(--space-2xl)}
+/* flush: no padding on that side, where the design butts two blocks together
+   (Home: hero cards to What we do, Facts to the feature image) */
+.section--flush-top{padding-top:0}
+.section--flush-bottom{padding-bottom:0}
 /* The section directly above the Footer has no bottom padding */
 main > .section:last-child{padding-bottom:0}
 .section__content{width:100%;margin-inline:auto;display:flex;flex-direction:column;gap:var(--space-md)}
@@ -104,20 +108,35 @@ main > .section:last-child{padding-bottom:0}
   opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
 .cta:hover .cta__label::after,.cta:focus-visible .cta__label::after,
 .is-hover .cta__label::after,.cta.is-hover .cta__label::after{opacity:1}
-.menu-btn{display:inline-flex;align-items:center;gap:8px;height:45px;padding:0 20px;border-radius:300px;background:var(--color-text-primary);color:var(--color-text-inverse)}
+/* Menu / Close pill (Figma "Mobile Menu Buttons"): 12/16 padding, 4 gap */
+.menu-btn{display:inline-flex;align-items:center;gap:var(--base-1);padding:var(--base-3) var(--base-4);border-radius:999px;background:var(--color-text-primary);color:var(--color-text-inverse)}
+.nav__mobile{display:flex;align-items:center;gap:var(--space-4xs)}
 @media (min-width:640px){
   .nav__links{display:flex}
-  .menu-btn{display:none}
+  .nav__mobile{display:none}
 }
+/* Theme switch (the Figma Nav's two-dot indicator, 10px dots 6px apart):
+   the filled dot is the theme in use, light on the left, dark on the right.
+   Padding makes the tap target 58x42. The 10px dots and 6px gap are unbound
+   values in Figma (no token; noted in docs/open-items.md). */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:var(--base-4);border-radius:999px;background:transparent;cursor:pointer}
+/* In the desktop bar the padding overlaps the gaps, so the dots sit the nav's own gap from their neighbours */
+.nav__links .theme-toggle{margin-inline:calc(-1 * var(--base-4))}
+.theme-toggle__dot{width:10px;height:10px;border-radius:999px;border:1px solid var(--color-text-primary);background:transparent;
+  transition:background-color var(--motion-duration-fast) var(--motion-ease-out)}
+:root:not([data-theme="dark"]) .theme-toggle__dot--light,
+:root[data-theme="dark"] .theme-toggle__dot--dark{background:var(--color-text-primary)}
+.theme-toggle:hover .theme-toggle__dot,.theme-toggle.is-hover .theme-toggle__dot{background:var(--color-text-primary)}
+.theme-toggle:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
 
 /* Mobile menu */
-.menu{position:fixed;inset:0;z-index:40;background:var(--color-surface-page);display:flex;flex-direction:column;
+.menu{position:fixed;inset:0;z-index:40;background:var(--color-surface-page);display:flex;flex-direction:column;overflow-y:auto;
   padding:calc(env(safe-area-inset-top,0px) + var(--space-xs)) var(--screen-margin) calc(env(safe-area-inset-bottom,0px) + var(--space-lg));
   opacity:0;visibility:hidden;transition:opacity var(--motion-duration-medium) var(--motion-ease-out),visibility 0s linear var(--motion-duration-medium)}
 .menu[data-open="true"]{opacity:1;visibility:visible;transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
 .menu__top{display:flex;justify-content:space-between;align-items:center}
-.menu ul{list-style:none;margin:var(--space-3xl) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--space-xs)}
-.menu .cta{margin-top:auto;align-self:flex-start}
+/* Links (Figma /menu): Mega, centred, --space-lg apart, --space-5xl + --space-lg below the top bar */
+.menu ul{list-style:none;margin:var(--space-5xl) 0 0;padding:var(--space-lg) 0;display:flex;flex-direction:column;align-items:center;gap:var(--space-lg);text-align:center}
 /* Menu Links (Figma 1:2270): a 4px bar under the link fades in */
 .menu__link{position:relative;display:inline-block}
 .menu__link::after{content:"";position:absolute;left:0;right:0;top:calc(100% + var(--space-4xs));height:var(--base-1);background:var(--color-text-primary);
@@ -135,7 +154,9 @@ main > .section:last-child{padding-bottom:0}
 .header__image{display:block;object-fit:cover;height:auto;width:100%;max-width:var(--layout-content-width-lg);aspect-ratio:280/256;border-radius:var(--layout-corner-radius)}
 .header__intro{max-width:var(--layout-content-width-md);color:var(--color-text-secondary)}
 
-@media (min-width:640px){.header__image{aspect-ratio:592/384}}
+/* Line breaks in a Header title apply from 640 (Figma); mobile wraps naturally */
+.header__br{display:none}
+@media (min-width:640px){.header__image{aspect-ratio:592/384}.header__br{display:inline}}
 @media (min-width:1280px){.header__image{aspect-ratio:1000/448}}
 
 /* Image placeholder — stands in for Figma assets in this preview */
@@ -161,8 +182,8 @@ main > .section:last-child{padding-bottom:0}
 .tag:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
 .tag[aria-pressed="true"]{background:var(--color-text-primary);border-color:var(--color-text-primary);color:var(--color-text-inverse)}
 
-/* Work filter (Figma "Filter"): All plus the eight tags, wrapping, left aligned */
-.work-filter__row{display:flex;flex-wrap:wrap;gap:var(--space-4xs)}
+/* Work filter (Figma "Filter" 79:10998): All plus the eight tags, wrapping, centred */
+.work-filter__row{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-4xs)}
 .image-grid__empty{color:var(--color-text-secondary)}
 @media (min-width:640px){
   .service{grid-template-columns:1fr 1fr;gap:var(--space-lg)}
@@ -262,11 +283,14 @@ legend{padding:0;margin-bottom:16px}
 .footer__bottom{display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:flex-end}
 .footer__bottom > *{flex:1 1 280px;display:flex;flex-direction:column;gap:var(--space-sm)}
 .footer__bottom .right{gap:var(--space-md)}
-.coat{width:58px;height:55px;border:1px dashed var(--color-border-default);border-radius:4px}
+/* NZ coat of arms (Figma Footer 1:2186): one-colour SVG used as a mask so it
+   takes --color-text-primary in light and dark mode */
+.coat{display:block;width:58px;height:55px;background:var(--color-text-primary);
+  -webkit-mask:url(/assets/img/coat-of-arms.svg) center/contain no-repeat;mask:url(/assets/img/coat-of-arms.svg) center/contain no-repeat}
+@media (forced-colors:active){.coat{background:CanvasText}}
 .muted{color:var(--color-text-body)}
 .muted a{text-decoration:underline}
 .legal{display:flex;gap:var(--space-xs);flex-wrap:wrap;align-items:center}
-.theme-toggle{color:var(--color-text-body);text-decoration:underline}
 
 /* ============================================================
    ABOUT PAGE
@@ -286,7 +310,13 @@ legend{padding:0;margin-bottom:16px}
 
 /* Facts */
 .facts{margin:0}
-.fact{display:flex;gap:var(--base-5);border-top:1px solid var(--color-border-default);padding:var(--base-5) 0 var(--base-10)}
+/* Row padding from Figma Facts (1:1284 / 1:1328 / 1:1373): 12/24, 16/32, 20/40.
+   The numbers are trimmed to cap height, as in Figma, so rows are not
+   taller than the design (browsers without text-box ignore it). */
+.fact{display:flex;gap:var(--base-5);border-top:1px solid var(--color-border-default);padding:var(--base-3) 0 var(--base-6)}
+.fact__value{text-box:trim-both cap alphabetic}
+@media (min-width:640px){.fact{padding:var(--base-4) 0 var(--base-8)}}
+@media (min-width:1280px){.fact{padding:var(--base-5) 0 var(--base-10)}}
 .fact__value,.fact__text{flex:1 1 0;min-width:0;margin:0}
 .fact__text{display:flex;flex-direction:column}
 .fact__body{color:var(--color-text-secondary)}
@@ -470,10 +500,10 @@ legend{padding:0;margin-bottom:16px}
 .cs-caption{display:flex;flex-direction:column;gap:var(--space-5xs)}
 .cs-caption__text{color:var(--color-text-secondary)}
 
-/* Case Study Image / Single, inset: the small content width on tablet only
-   (desktop is capped by the Section's large width; mobile has no inset) */
-@media (min-width:640px) and (max-width:1279px){
-  .cs-single--inset{width:100%;max-width:var(--layout-content-width-sm);margin-inline:auto}
+/* Case Study Image / Single, inset: --space-lg in from each side of the
+   content (Figma 1088 of 1216 on desktop, 496 of 592 on tablet); no inset on mobile */
+@media (min-width:640px){
+  .cs-single--inset{padding-inline:var(--space-lg)}
 }
 
 /* Case Study Image / Double: stacked on mobile (--space-xl apart, Figma 48),

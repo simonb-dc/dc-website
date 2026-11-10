@@ -58,8 +58,8 @@ or added yet. Do not add one unless asked.
 - `src/pages/index.astro` — the Home page (`/`): Hero, What we do, Facts, feature image, Contact.
 - `src/components/` — one file per part of the page, each with its own behaviour script where needed:
   - `Section.astro` — the wrapper every page block sits in (width and rhythm). See Layout rules.
-  - `Nav.astro` — top bar with logo, links and the mobile "Menu" button.
-  - `MobileMenu.astro` — full-screen mobile menu (open, close, Escape, focus return).
+  - `Nav.astro` — top bar with logo, links, the light/dark theme switch and the mobile "Menu" button.
+  - `MobileMenu.astro` — full-screen mobile menu: Home, About, Work, Services, Contact (open, close, Escape, focus return).
   - `Hero.astro` — Home headline, intro and three photo cards with client logo tiles.
   - `WhatWeDo.astro` — Home "What we do": Design, Engineer, Activate words linking to the Services sections.
   - `Header.astro` — "What we do" title, studio photo and intro.
@@ -74,7 +74,7 @@ or added yet. Do not add one unless asked.
   - `WorkFilter.astro` — the "All" plus eight tags filter under the Work header (filters in place, updates `?tag=`).
   - `TagList.astro` — a list of tags as links to the filtered Work page, used by cards, text lockups and Services.
   - `CaseStudyImageSingle.astro`, `CaseStudyImageDouble.astro` (with `CaseStudyImage.astro` and `CaseStudyCaption.astro`), `Quote.astro`, `GridOneByTwo.astro` and `Related.astro` — the case study page blocks. `TextLockup.astro` also takes optional tags there.
-  - `Footer.astro` — footer links, acknowledgement and the light/dark theme switch.
+  - `Footer.astro` — footer links, coat of arms and acknowledgement.
   - `Logo.astro` — the Dave Clark wordmark SVG, used by Nav, MobileMenu and Footer.
 - `public/` — copied to the site unchanged: `assets/img/` (images, WebP) and `robots.txt`.
 - `tests/` — Playwright layout and screenshot tests (see Layout rules → Automatic checks). `npm run test`.
@@ -136,6 +136,8 @@ Values are Desktop / Tablet / Mobile.
 - Exception: the section directly above the Footer has **no bottom padding**. The Footer's
   own top padding (`--space-xl`) gives the space, so the gap to the footer line is the same on every page.
   `Section.astro` does this automatically for the last section in `<main>`.
+- Exception: `<Section flush="top|bottom">` removes the padding on one side, where the design butts two
+  blocks together (Home: below the hero and above the feature image). The layout test allows for it. Use sparingly.
 
 **Spacing inside a section**
 - Section title and its content: `--space-md` (48 / 32 / 24). This is the Section's built-in gap.

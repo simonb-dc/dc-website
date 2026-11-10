@@ -15,6 +15,9 @@
        statement = --space-2xl  (128 / 96 / 64)
    - The last section in <main> (the one directly above the Footer) has no
      bottom padding; the Footer's own top padding provides the space.
+   - `flush` ("top" or "bottom") removes the padding on that side, where the
+     design butts two blocks together (Home: hero to What we do, Facts to the
+     feature image). Use sparingly; the layout test allows for it.
    - Inside, the content is a column with --space-md between children
      (the "section title and its content" gap).
 
@@ -28,12 +31,14 @@ export type SectionRhythm = "compact" | "standard" | "feature" | "statement";
 interface Props extends Omit<HTMLAttributes<"section">, "class"> {
   width?: SectionWidth;
   rhythm?: SectionRhythm;
+  /** No padding on this side (see the comment above) */
+  flush?: "top" | "bottom";
   /** Extra classes for the content box (the element that holds the slot) */
   class?: string;
 }
-const { width = "full", rhythm = "standard", class: className, ...attrs } = Astro.props;
+const { width = "full", rhythm = "standard", flush, class: className, ...attrs } = Astro.props;
 ---
-<section class={`section section--${rhythm}`} data-section data-width={width} data-rhythm={rhythm} {...attrs}>
+<section class:list={["section", `section--${rhythm}`, flush && `section--flush-${flush}`]} data-section data-width={width} data-rhythm={rhythm} data-flush={flush} {...attrs}>
   <div class:list={["section__content", `section__content--${width}`, className]}>
     <slot />
   </div>

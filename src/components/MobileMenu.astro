@@ -1,6 +1,6 @@
 ---
 import Logo from "./Logo.astro";
-import { navLinks, type NavPage } from "./navLinks";
+import { menuLinks, type NavPage } from "./navLinks";
 
 interface Props {
   current?: NavPage;
@@ -18,11 +18,10 @@ const { current, contained = false } = Astro.props;
     </button>
   </div>
   <ul>
-    {navLinks.map(l => (
+    {menuLinks.map(l => (
       <li><a class="menu__link t-mega" href={l.href} aria-current={l.id === current ? "page" : undefined}>{l.label}</a></li>
     ))}
   </ul>
-  <a class="cta t-body" href="/contact/" aria-current={current === "contact" ? "page" : undefined} data-menu-close><span class="cta__label">Get in touch →</span></a>
 </div>
 
 <script>

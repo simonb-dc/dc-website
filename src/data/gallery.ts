@@ -56,11 +56,9 @@ export const sections: GallerySection[] = [
     entries: [
       e("nav", "Nav", "1:1469", ["Nav", "Logo"], {
         states: [s("Breakpoint=Mobile", "1:1470"), s("Breakpoint=Tablet", "1:1478"), s("Breakpoint=Desktop", "1:1492")],
-        note: "Breakpoint variants are shown with the width switch at the top. Below 640px the links collapse into the Menu button.",
+        note: "Breakpoint variants are shown with the width switch at the top. Below 640px the links collapse into the Menu button. The two dots are the light/dark switch (Figma's hidden Nav indicator; filled dot = theme in use). It does nothing here: use the Light / Dark switch in the gallery bar.",
       }),
-      e("footer", "Footer", "1:2168", ["Footer", "Logo"], {
-        note: "The theme switch does nothing here: use the Light / Dark switch in the gallery bar.",
-      }),
+      e("footer", "Footer", "1:2168", ["Footer", "Logo"]),
       e("mobileMenu", ".Mobile Menu", "1:2262", ["MobileMenu", "Logo"], {
         note: "Shown open inside a contained box, as a static picture: in the gallery the Menu and Close buttons do nothing and it is not a dialog. On a real page it is fixed and covers the screen.",
       }),
@@ -185,7 +183,7 @@ export const sections: GallerySection[] = [
 
 /** Code components with no Figma component of their own that are not listed under a Figma entry above */
 export const codeOnly: { key: string; name: string; components: string[]; note: string }[] = [
-  { key: "section", name: "Section", components: ["Section"], note: "The wrapper every block sits in. Mirrors the Section component in the DC Design System library, not the DC-Website components page." },
+  { key: "section", name: "Section", components: ["Section"], note: "The wrapper every block sits in. Mirrors the Section component in the DC Design System library, not the DC-Website components page. The optional flush prop (top or bottom) removes the padding on one side; Home uses it below the hero and above the feature image." },
   { key: "serviceSection", name: "ServiceSection (with Carousel)", components: ["ServiceSection", "Carousel", "TagList"], note: "One capability on the Services page, with its tag group and carousel. No Figma component in the Components page." },
   { key: "widerTeam", name: "WiderTeam", components: ["WiderTeam", "TeamMember"], note: "The list of .Team Member rows on the About page. The code comment calls it Figma \"Wider Team\", but the Components page has no such component." },
 ];

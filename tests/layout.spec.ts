@@ -49,6 +49,7 @@ for (const { name, path } of pages) {
               label: el.id || el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") || el.className,
               width: el.getAttribute("data-width")!,
               rhythm: el.getAttribute("data-rhythm")!,
+              flush: el.getAttribute("data-flush"),
               left: r.left, right: r.right, top: r.top, bottom: r.bottom,
               padTop: px(s.paddingTop), padBottom: px(s.paddingBottom),
               padLeft: px(s.paddingLeft), padRight: px(s.paddingRight),
@@ -86,9 +87,10 @@ for (const { name, path } of pages) {
         expect.soft(Math.abs(gapLeft - gapRight), `${at}: content centred (${gapLeft} left, ${gapRight} right)`).toBeLessThan(1);
         expect.soft(s.scrollWidth, `${at}: nothing overflows the section`).toBeLessThanOrEqual(s.clientWidth);
 
-        // Rhythm: equal top and bottom padding, none at the bottom above the Footer
-        expect.soft(s.padTop, `${at}: top padding`).toBe(padding[s.rhythm][frame]);
-        expect.soft(s.padBottom, `${at}: bottom padding`).toBe(last ? 0 : padding[s.rhythm][frame]);
+        // Rhythm: equal top and bottom padding, none at the bottom above the Footer,
+        // and none on a side the Section marks as flush (data-flush)
+        expect.soft(s.padTop, `${at}: top padding`).toBe(s.flush === "top" ? 0 : padding[s.rhythm][frame]);
+        expect.soft(s.padBottom, `${at}: bottom padding`).toBe(last || s.flush === "bottom" ? 0 : padding[s.rhythm][frame]);
 
         // Sections stack with no gap between them
         if (!last) expect.soft(Math.round(m.sections[i + 1].top - s.bottom), `${at}: no gap to the next section`).toBe(0);

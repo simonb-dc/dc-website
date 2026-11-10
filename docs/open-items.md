@@ -13,7 +13,7 @@ Content to confirm or supply.
 - [ ] Forsyth Barr's description may be borrowed from another slide: confirm it.
 - [ ] Supply real content for slides 2 to 5 (still placeholders).
 - [ ] Supply three of the four team portraits (still placeholders).
-- [ ] Supply the coat of arms (still a placeholder).
+- [x] Supply the coat of arms. Exported from the Figma Footer (1:2186) to `public/assets/img/coat-of-arms.svg`; follows the light/dark theme.
 - [ ] Studio email addresses (Contact page).
 - [ ] Larger original photos for the case study and office cards, the three Home hero photos (Figma copies are 406×720, about 1x) and the Home feature image (Figma source 2040×1134, upscaled to 2432 wide).
 - [ ] Real copy for placeholders: About page "Lorem"/"Dolar" text, Life at Dave Clark descriptions, case study text, "Subtitle" on QT Hotels and Octagon (Work page).
@@ -33,7 +33,9 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Responsive image sizes (`srcset`).** Mobile downloads the same 1000px images as desktop. Not urgent; a later improvement: `srcset` / Astro image pipeline.
 - [ ] **Image fade-in duration.** Content photos fade in over 300ms (`--motion-duration-medium`) once loaded. Confirm, or change to 600ms to match the section reveal.
 - [x] **Image cache.** `vercel.json` caches `/assets/img/` for one day (`max-age=86400`, `stale-while-revalidate=604800`). A replaced image file with the same name may show the old one for up to a day. Confirm.
-- [ ] **Theme switch and default theme.** A light/dark switch will go in the top nav. The default theme is undecided; dark is the default for now.
+- [ ] **Theme switch and default theme.** The light/dark switch is now in the top nav (next to "Get in touch" from 640, next to "Menu" on mobile). Its look is a minor call by Claude, from the hidden two-dot indicator in the Figma Nav: filled dot = theme in use (light left, dark right). Please confirm or supply a design; the 10px dots and 6px gap have no token. The default theme is undecided; dark is the default for now.
+- [ ] **Home spacing below the hero.** The hero Section is `flush` at the bottom, so What we do sits 128 / 96 / 64 below the cards (its statement padding). Figma has 160 / 160 / 80 (`--space-3xl`, unbound on tablet), which no Section rhythm gives. Keep, or add a rhythm to the Layout rules?
+- [ ] **Services heading break on tablet.** Figma keeps the line break after "building" on tablet (640) as well as desktop; the build follows Figma. Mobile wraps naturally.
 - [ ] **Carousel implementation.** How carousels should work is undecided. Ask before changing how the existing carousels work.
 - [ ] **`--space-2xs` and `--space-3xs` token quirk.** They are inverted in size. Kept as exported until Simon decides.
 - [ ] **Matter web licence.** Inter is a temporary stand-in until the licence is confirmed.
