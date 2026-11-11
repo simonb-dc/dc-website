@@ -233,6 +233,11 @@ To keep costs down, work is split between the main session and three helpers in 
 - **`reviewer` checks before every pull request** (Opus, high effort, read-only). It checks the finished work
   against Figma and this file. Fix what it finds, or note it in the pull request, before opening one.
 
+## Model workflow
+- Sonnet is the main model and does the coding.
+- Consult the Opus advisor before locking a plan, after the same error happens twice, and before saying a task is done.
+- Do not use Haiku helpers unless I ask for them.
+
 ## Working rules
 - Never commit straight to `main`. Make a branch, open a pull request, and describe what changed and why in plain English.
 - Keep each pull request to one change or one closely related set of changes.
