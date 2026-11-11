@@ -11,7 +11,7 @@ const { current, contained = false } = Astro.props;
 ---
 <div class="menu" id="menu" data-open="false" role={contained ? "group" : "dialog"} aria-modal={contained ? undefined : "true"} aria-label="Menu">
   <div class="menu__top">
-    <a href="#top" class="logo" aria-label="Dave Clark home"><Logo /></a>
+    <a href="/" class="logo" aria-label="Dave Clark home"><Logo /></a>
     <button class="menu-btn t-body" type="button" data-menu-close>
       Close
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5"/></svg>
