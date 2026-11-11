@@ -24,7 +24,6 @@ Content to confirm or supply.
 - [ ] Confirm the four Home videos are the right content for each slot (Kia, Tencent, ANZ cards and the feature band).
 - [ ] Home Facts links: Figma gives no destinations. Assumed "Meet the team" to /about-us/#leadership, "Get in touch" to /contact/, "About us" to /about-us/.
 - [ ] Footer "Ideas" link destination (no page yet).
-- [ ] Home "What we do" pill position was tuned on Inter (stand-in). Figma puts the pill centre 0.3623em below the top of the word's glyphs (Matter); re-measure when Matter is licensed, as its glyph top differs slightly. The pill is `top:41.5%` in `site.css`.
 - [x] **Motion tokens in the Figma library.** Added to the library (Motion collection) and now in `tokens.css`.
 - [ ] **Motion section on the Layout rules page (Figma library).** Add a Motion section to the Layout rules page in the DC Design System library, describing what moves, when and with which token (section entrance, hero sequence, hovers, carousel, accordion, theme cross-fade). Code follows `src/styles/site.css` (MOTION block) and `src/scripts/motion.js` until then.
 - [ ] **Prototype interactions in the Figma design file.** Add the motion as prototype interactions in the DC-Website file, so the built motion can be compared with the design.
@@ -45,7 +44,7 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Carousel implementation.** How carousels should work is undecided. Ask before changing how the existing carousels work.
 - [ ] **`--space-2xs` and `--space-3xs` token quirk.** They are inverted in size. Kept as exported until Simon decides.
 - [ ] **Matter web licence.** Inter is a temporary stand-in until the licence is confirmed.
-  - When Matter lands, re-check the Home "What we do" hover pills: `.what-we-do__pill` sits at `top: 54%` (in `src/styles/site.css`) to centre on the lowercase (x-height) of the Giga type. That offset was measured for the Inter stand-in (its x-height centre is 53–54% of the line at 375, 640 and 1280) and must be re-checked for Matter. Figma's hover state (1:1454) draws the pill at 50%, so update Figma to match once settled.
+  - When Matter lands, re-check the Home "What we do" hover pills: `.what-we-do__pill` is `top: 41.5%` (in `src/styles/site.css`), tuned on the Inter stand-in so the pill centre sits 0.3623em below the top of the glyphs, which is the offset Figma draws (frames 1:1454, 1:1460, 1:1466, from node data). Matter's glyph top differs slightly, so re-measure at 375, 640 and 1280.
 - [ ] Design for an opened Wider Team row (in Figma).
 - [ ] Which CMS to use.
 - [x] **Logo link to Home.** Done: the Nav, Mobile Menu and Footer logos all link to `/`.
