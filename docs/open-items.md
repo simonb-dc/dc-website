@@ -44,15 +44,16 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Carousel implementation.** How carousels should work is undecided. Ask before changing how the existing carousels work.
 - [ ] **`--space-2xs` and `--space-3xs` token quirk.** They are inverted in size. Kept as exported until Simon decides.
 - [ ] **Matter web licence.** Inter is a temporary stand-in until the licence is confirmed.
-  - When Matter lands, re-check the Home "What we do" hover pills: `.what-we-do__pill` sits at `top: 61%` (in `src/styles/site.css`) to centre on the x-height of the Giga type. That offset was tuned by eye to Inter's x-height and will likely need adjusting for Matter.
+  - When Matter lands, re-check the Home "What we do" hover pills: `.what-we-do__pill` sits at `top: 54%` (in `src/styles/site.css`) to centre on the lowercase (x-height) of the Giga type. That offset was measured for the Inter stand-in (its x-height centre is 53–54% of the line at 375, 640 and 1280) and must be re-checked for Matter. Figma's hover state (1:1454) draws the pill at 50%, so update Figma to match once settled.
 - [ ] Design for an opened Wider Team row (in Figma).
 - [ ] Which CMS to use.
 - [ ] **Logo link to Home.** The Nav and Mobile Menu logo links to `#top` on every page, so nothing links to `/` now that Home exists. Should the logo link to `/`?
 - [ ] **Section rhythm for 160px.** Figma's "What we do" block uses `--space-3xl` (160 / 128 / 80) as padding, which is not a Section rhythm, so code uses statement (`--space-2xl`, 128 / 96 / 64). Add a rhythm, or keep statement?
 - [ ] **Home logo tile size.** Figma tiles are 92 / 92 / 60px, which has no token; code uses `--base-24` / `--base-24` / `--base-16` (96 / 96 / 64).
-- [ ] **Kia logo tile in dark mode.** Figma colours it `--color-surface-subtle` (#404040 in dark mode); the exported SVG keeps it #D9D9D9 so the black Kia mark stays readable. Confirm.
+- [ ] **Kia logo tile in dark mode.** Figma colours it `--color-surface-subtle` (#404040 in dark mode); the exported SVG keeps it #D9D9D9 so the black Kia mark stays readable. Confirm. The mark is now black in code (approved by Simon); Figma Home still shows it white, so update Figma to match.
 - [ ] **Work filter empty state.** Figma has no design for "no projects match". Code shows "No projects match this tag yet." in Body, secondary colour (it can't appear today: every tag has projects). Confirm the copy and design.
 - [ ] **Work filter spacing.** Figma's Filter is a fixed 96px frame, so wrapped rows overflow into Work Feature on tablet and mobile. Code uses even `--space-md` padding above and below the pills (compact Section). Confirm, or give the gap below.
+- [ ] **Full-width footer line (parked).** Idea: run the footer's top rule edge to edge across the window instead of stopping at the page margins (Figma Footer 1:1294 stops at the margins). Parked by Simon; not built. If wanted later: draw it with `.footer__inner::before` spanning `calc(50% - 50vw)` each side, with `overflow-x: clip` on `.footer`, and update Figma.
 - [ ] **Temp form embed for testing.** The Figma Home page has an orange Figma Sites test placeholder between the feature image and Contact. It is skipped in code. Decide whether a form embed belongs there.
 - [ ] **Carousel arrow hover.** Not in Figma. Code fills the circle on hover; confirm or supply the design.
 - [ ] **Team Member open state.** Figma has no Open=true variant. Code keeps the name underline when a row is open; confirm.
