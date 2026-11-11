@@ -78,7 +78,8 @@ or added yet. Do not add one unless asked.
   - `Logo.astro` — the Dave Clark wordmark SVG, used by Nav, MobileMenu and Footer.
 - `public/` — copied to the site unchanged: `assets/img/` (images, WebP), `video/` (Home MP4s, copied as supplied, never re-encoded) and `robots.txt`.
 - `tests/` — Playwright layout and screenshot tests (see Layout rules → Automatic checks). `npm run test`.
-- `.claude/agents/` — the `builder`, `researcher` and `reviewer` helpers (see How the work is split).
+- `.claude/agents/` — the `researcher` and `reviewer` helpers (see How the work is split).
+- `.claude/settings.json` — sets the main model (Sonnet) and the advisor (Opus) for every session.
 - `.github/workflows/` — the pull request checks and the screenshot-update workflow.
 - `astro.config.mjs` — Astro settings (static output).
 - `vercel.json` — tells Vercel to build with Astro and serve `dist/`, and sends a noindex header for `/components/`.
@@ -224,14 +225,16 @@ light/dark theme, set with the Light / Dark switch in the gallery bar.
 - Check colour contrast in both light and dark modes.
 
 ## How the work is split
-To keep costs down, work is split between the main session and three helpers in `.claude/agents/`:
-- **Main session plans.** It agrees the plan with Simon, hands out the work and opens the pull request.
-- **`researcher` searches** (Haiku, low effort, read-only). Use it to find files, look things up and read Figma,
-  instead of searching in the main session.
-- **`builder` builds** (Sonnet, medium effort). It implements an approved plan following this file,
-  and flags anything unclear instead of deciding.
+To keep costs down, each model does only the job it is best at:
+- **Main session (Sonnet) plans and codes.** It agrees the plan with Simon, makes the changes and opens the pull request.
+  Set in `.claude/settings.json`.
+- **Advisor (Opus) gives a second opinion.** Consult it before locking a plan, after the same error happens twice,
+  and before saying a task is done.
+- **`researcher` searches** (Haiku, low effort, read-only). Use it for bigger lookups across many files or Figma.
+  For a quick search of one or two files, search directly instead: starting a helper costs more.
 - **`reviewer` checks before every pull request** (Opus, high effort, read-only). It checks the finished work
   against Figma and this file. Fix what it finds, or note it in the pull request, before opening one.
+- Don't start a helper unless it saves work. Keep each session to one task, so the advisor has less to read.
 
 ## Working rules
 - Never commit straight to `main`. Make a branch, open a pull request, and describe what changed and why in plain English.
