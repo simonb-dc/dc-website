@@ -585,8 +585,9 @@ legend{padding:0;margin-bottom:16px}
 .what-we-do__item{position:relative;height:1em}
 .what-we-do__link{color:var(--color-text-primary);text-decoration:none}
 .what-we-do__word{display:inline-block}
-/* Services pill (Figma 1:1454, 1:1460, 1:1466): centred over the word, shown on hover and keyboard focus */
-.what-we-do__pill{position:absolute;left:50%;top:54%;translate:-50% -50%;white-space:nowrap;pointer-events:none;opacity:0;
+/* Services pill (Figma 1:1454, 1:1460, 1:1466): centred over the word, shown on hover and keyboard focus.
+   top:41.5% puts the pill centre 0.3623em below the top of the glyphs, the offset Figma draws (measured on Inter). */
+.what-we-do__pill{position:absolute;left:50%;top:41.5%;translate:-50% -50%;white-space:nowrap;pointer-events:none;opacity:0;
   padding:var(--c-button-services-spacing-vertical) var(--c-button-services-spacing-horizontal);border-radius:999px;
   font-size:var(--c-button-services-type);
   transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
