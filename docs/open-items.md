@@ -47,7 +47,7 @@ Not yet decided by Simon. Do not settle these in code.
   - When Matter lands, re-check the Home "What we do" hover pills: `.what-we-do__pill` sits at `top: 54%` (in `src/styles/site.css`) to centre on the lowercase (x-height) of the Giga type. That offset was measured for the Inter stand-in (its x-height centre is 53–54% of the line at 375, 640 and 1280) and must be re-checked for Matter. Figma's hover state (1:1454) draws the pill at 50%, so update Figma to match once settled.
 - [ ] Design for an opened Wider Team row (in Figma).
 - [ ] Which CMS to use.
-- [ ] **Logo link to Home.** The Nav and Mobile Menu logo links to `#top` on every page, so nothing links to `/` now that Home exists. Should the logo link to `/`?
+- [x] **Logo link to Home.** Done: the Nav, Mobile Menu and Footer logos all link to `/`.
 - [ ] **Section rhythm for 160px.** Figma's "What we do" block uses `--space-3xl` (160 / 128 / 80) as padding, which is not a Section rhythm, so code uses statement (`--space-2xl`, 128 / 96 / 64). Add a rhythm, or keep statement?
 - [ ] **Home logo tile size.** Figma tiles are 92 / 92 / 60px, which has no token; code uses `--base-24` / `--base-24` / `--base-16` (96 / 96 / 64).
 - [ ] **Kia logo tile in dark mode.** Figma colours it `--color-surface-subtle` (#404040 in dark mode); the exported SVG keeps it #D9D9D9 so the black Kia mark stays readable. Confirm. The mark is now black in code (approved by Simon); Figma Home still shows it white, so update Figma to match.
