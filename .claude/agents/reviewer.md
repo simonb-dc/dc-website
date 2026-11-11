@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Read-only review of finished work against the Figma design and CLAUDE.md. Use before every pull request, after the builder has finished.
+description: Read-only review of finished work against the Figma design and CLAUDE.md. Use before every pull request, once the work is finished.
 model: opus
 effort: high
 tools: Read, Grep, Glob, Bash, mcp__Figma__create_session, mcp__Figma__get_metadata, mcp__Figma__get_screenshot, mcp__Figma__get_design_context, mcp__Figma__get_variable_defs, mcp__Figma__search_design_system, mcp__Figma__get_libraries
