@@ -134,9 +134,10 @@ Values are Desktop / Tablet / Mobile.
   | feature   | `--space-xl`  | 96 / 64 / 48   | major blocks: Hero, Staff Grid, Image Grid, single case study images, Contact, Footer |
   | statement | `--space-2xl` | 128 / 96 / 64  | Text Lockup statements |
 
-- Exception: the section directly above the Footer has **no bottom padding**. The Footer's
-  own top padding (`--space-xl`) gives the space, so the gap to the footer line is the same on every page.
-  `Section.astro` does this automatically for the last section in `<main>`.
+- The last section above the Footer keeps its rhythm padding (Figma "Page template"). The Footer's own
+  top padding (`--space-xl`) adds to it, so the gap to the footer line is the section's bottom padding plus the Footer's.
+- Exception: Home "What we do" uses `--space-3xl` (160 / 128 / 80) as its padding, set directly with `--section-rhythm`
+  in `site.css` because no Section rhythm covers it (see `docs/open-items.md`).
 - Exception: `<Section flush="top|bottom">` removes the padding on one side, where the design butts two
   blocks together (Home: below the hero and above the feature image). The layout test allows for it. Use sparingly.
 
