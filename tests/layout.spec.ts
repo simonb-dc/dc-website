@@ -21,7 +21,7 @@ const padding: Record<string, Record<Frame, number>> = {
 };
 const footerTop = padding.feature;
 // Home "What we do" uses Spacing/3xl directly (no Section rhythm covers it)
-const whatWeDo: Record<Frame, number> = { desktop: 160, tablet: 128, mobile: 80 };
+const whatWeDo: Record<Frame, number> = { desktop: 160, tablet: 160, mobile: 80 };
 
 for (const { name, path } of pages) {
   for (const { width, frame } of widths) {
