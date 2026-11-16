@@ -234,7 +234,7 @@ export const rules: Record<string, string> = {
   serviceDesign: "Service names in a Display style (Giga or Mega).",
   serviceEngineer: "Service names in a Display style (Giga or Mega).",
   serviceActivate: "Service names in a Display style (Giga or Mega).",
-  section: "Width caps the content: full 1512, large 1000 / 740 / 740, medium 800 / 590 / 590, small 600 / 440 / 440. Rhythm sets equal top and bottom padding. The last section above the Footer has no bottom padding.",
+  section: "Width caps the content: full 1512, large 1000 / 740 / 740, medium 800 / 590 / 590, small 600 / 440 / 440. Rhythm sets equal top and bottom padding. The last section above the Footer keeps its bottom padding; the Footer's top padding adds to it.",
   serviceSection: "Service names in a Display style (Giga or Mega).",
   widerTeam: "List: 2 / 1 / 1 columns (column min 448). Rows in Body Subheader.",
 };

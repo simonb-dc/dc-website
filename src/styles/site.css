@@ -68,8 +68,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    (Home: hero cards to What we do, Facts to the feature image) */
 .section--flush-top{padding-top:0}
 .section--flush-bottom{padding-bottom:0}
-/* The section directly above the Footer has no bottom padding */
-main > .section:last-child{padding-bottom:0}
 .section__content{width:100%;margin-inline:auto;display:flex;flex-direction:column;gap:var(--space-md)}
 .section__content--full{max-width:var(--layout-max-width)}
 .section__content--large{max-width:var(--layout-content-width-lg)}
@@ -578,6 +576,7 @@ legend{padding:0;margin-bottom:16px}
 }
 
 /* What we do: eyebrow, three display words (links), closing statement */
+.section[data-spacing="3xl"]{--section-rhythm:var(--space-3xl)} /* Figma 160 / 160 / 80: no Section rhythm covers it, so the token is used directly */
 .what-we-do{gap:var(--space-lg);align-items:stretch;text-align:center}
 .what-we-do__header{display:flex;flex-direction:column;gap:var(--space-xs)}
 .what-we-do__eyebrow{margin:0;color:var(--color-text-body)}
