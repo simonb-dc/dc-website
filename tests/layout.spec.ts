@@ -53,6 +53,7 @@ for (const { name, path } of pages) {
               rhythm: el.getAttribute("data-rhythm")!,
               flush: el.getAttribute("data-flush"),
               whatWeDo: el.getAttribute("data-spacing") === "3xl",
+              padBottomMd: el.getAttribute("data-pad-bottom") === "md",
               left: r.left, right: r.right, top: r.top, bottom: r.bottom,
               padTop: px(s.paddingTop), padBottom: px(s.paddingBottom),
               padLeft: px(s.paddingLeft), padRight: px(s.paddingRight),
@@ -90,12 +91,13 @@ for (const { name, path } of pages) {
         expect.soft(Math.abs(gapLeft - gapRight), `${at}: content centred (${gapLeft} left, ${gapRight} right)`).toBeLessThan(1);
         expect.soft(s.scrollWidth, `${at}: nothing overflows the section`).toBeLessThanOrEqual(s.clientWidth);
 
-        // Rhythm: equal top and bottom padding (the last section keeps its bottom
-        // padding; the Footer's top padding adds to it), and none on a side the
+        // Rhythm: equal top and bottom padding (a last section keeps its bottom
+        // padding unless Figma has none: Contact is flush at the bottom), and none on a side the
         // Section marks as flush (data-flush)
         const pad = s.whatWeDo ? whatWeDo[frame] : padding[s.rhythm][frame];
         expect.soft(s.padTop, `${at}: top padding`).toBe(s.flush === "top" ? 0 : pad);
-        expect.soft(s.padBottom, `${at}: bottom padding`).toBe(s.flush === "bottom" ? 0 : pad);
+        const padBottom = s.flush === "bottom" ? 0 : s.padBottomMd ? padding.compact[frame] : pad; // Offices: Figma 48 / 32 / 24
+        expect.soft(s.padBottom, `${at}: bottom padding`).toBe(padBottom);
 
         // Sections stack with no gap between them
         if (!last) expect.soft(Math.round(m.sections[i + 1].top - s.bottom), `${at}: no gap to the next section`).toBe(0);

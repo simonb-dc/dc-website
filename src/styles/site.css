@@ -68,6 +68,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    (Home: hero cards to What we do, Facts to the feature image) */
 .section--flush-top{padding-top:0}
 .section--flush-bottom{padding-bottom:0}
+/* Offices (last block on Contact): Figma pads 48 / 32 / 24 below, not its Feature rhythm */
+.section[data-pad-bottom="md"]{padding-bottom:var(--space-md)}
 .section__content{width:100%;margin-inline:auto;display:flex;flex-direction:column;gap:var(--space-md)}
 .section__content--full{max-width:var(--layout-max-width)}
 .section__content--large{max-width:var(--layout-content-width-lg)}

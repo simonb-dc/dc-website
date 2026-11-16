@@ -1,7 +1,7 @@
 ---
 /* Figma "Contact": the enquiry form and "Who you'll hear from", in one
    Feature section. Usually the last block on a page, directly above the
-   Footer, so its bottom padding adds to the Footer's top padding (as in Figma).
+   Footer, so, as in Figma, it has no bottom padding of its own there (`flush="bottom"`): the Footer's top padding gives the gap. On the Contact page it is first and keeps its padding.
    On the Contact page it is the first block (`first`): the title becomes the
    page <h1>, and the divider line and extra space above the form are dropped
    so the section uses the normal Feature padding. */
@@ -19,7 +19,7 @@ interface Props {
 }
 const { team, first = false, idPrefix = "" } = Astro.props;
 ---
-<Section width="full" rhythm="feature" id={`${idPrefix}contact`} aria-label="Contact" class={first ? "contact contact--first" : "contact"}>
+<Section width="full" rhythm="feature" flush={first ? undefined : "bottom"} id={`${idPrefix}contact`} aria-label="Contact" class={first ? "contact contact--first" : "contact"}>
   <ContactForm headingLevel={first ? "h1" : "h2"} idPrefix={idPrefix} />
   <TeamSelector team={team} idPrefix={idPrefix} />
 </Section>
