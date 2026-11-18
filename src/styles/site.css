@@ -365,22 +365,23 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .staff__link:focus-visible{outline-offset:var(--space-5xs);border-radius:var(--layout-corner-radius)}
 
 /* Offices (Figma "Offices"): lockup and Location grid, 1 / 2 / 3 columns.
-   Tablet and desktop set the card text in Large Body (city, email) and
-   Large Body Subheader (address); the mobile variant uses Body for all three. */
+   City, address and email sit --space-4xs apart in every variant. City and email are
+   Large Body at every size; the address is Large Body Subheader on tablet and desktop
+   and Body (Regular) on mobile. */
 .offices{gap:var(--space-lg)}
 .offices__lockup{display:flex;flex-direction:column;gap:var(--space-sm);width:100%;max-width:var(--layout-content-width-sm);margin-inline:auto;text-align:center}
 .offices__intro{margin:0;color:var(--color-text-secondary)}
 .offices__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-md) var(--space-xs)}
 .office{display:flex;flex-direction:column;gap:var(--space-xs)}
 .office__img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;background:var(--color-surface-subtle);border-radius:var(--layout-corner-radius)}
-.office__text{display:flex;flex-direction:column;gap:var(--space-3xs);overflow-wrap:anywhere}
+.office__text{display:flex;flex-direction:column;gap:var(--space-4xs);overflow-wrap:anywhere}
 .office__head{display:flex;flex-direction:column;gap:var(--space-4xs)}
 .office__city{margin:0;color:var(--color-text-primary)}
 .office__address{display:flex;flex-direction:column;font-style:normal;color:var(--color-text-secondary)}
 .office__email{align-self:flex-start;color:var(--color-text-secondary);text-decoration:underline;transition:color var(--motion-duration-fast) var(--motion-ease-out)}
 .office__email:hover,.office__email:focus-visible,.is-hover .office__email,.office__email.is-hover{color:var(--color-text-primary)}
 @media (max-width:639.98px){
-  .office__text .t-large-body,.office__text .t-large-body-sub{font-size:var(--type-body);font-weight:400;line-height:1.2}
+  .office__text .office__address{font-size:var(--type-body);font-weight:400;line-height:1.2}
 }
 @media (min-width:640px){.offices__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1280px){.offices__grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--space-sm)}}
