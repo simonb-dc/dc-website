@@ -272,7 +272,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .team__tab[aria-selected="true"]{color:var(--color-text-primary)}
 .team__tab[aria-selected="true"]::before{width:11px;margin-right:0;opacity:1}
 .card{width:100%;max-width:var(--c-contact-card-size);background:var(--color-surface-page);border-radius:var(--layout-corner-radius);padding:var(--space-xs);
-  box-shadow:0 4px 20px var(--color-shadow-default);display:flex;gap:var(--space-xs)}
+  box-shadow:0 4px 40px var(--color-shadow-default);display:flex;gap:var(--space-xs)}
 .card__text{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:var(--c-contact-avatar-size)}
 .card__text p:last-child{color:var(--color-text-secondary)}
 /* Mobile Team Section variant sets the card in Body Subheader + Body;
@@ -348,15 +348,18 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 @media (min-width:640px) and (max-width:1279.98px){.grid-1x3__col{flex-basis:100%}}
 
 /* Staff Grid */
+/* Figma binds a different step per breakpoint variant for the title-to-grid gap (Mobile xl / Tablet lg / Desktop md),
+   each resolving to a constant 48px */
+.staff{gap:var(--space-xl)}
+@media (min-width:640px){.staff{gap:var(--space-lg)}}
+@media (min-width:1280px){.staff{gap:var(--space-md)}}
 .staff__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md) var(--space-xs)}
 .staff__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
 .staff__text{display:flex;flex-direction:column;gap:var(--space-5xs);overflow-wrap:anywhere}
-/* Mobile Staff Grid variant sets the role in Body; tablet and desktop use Large Body Subheader */
-.staff__role{color:var(--color-text-secondary);font-size:var(--type-body);font-weight:400;line-height:1.2;letter-spacing:-.02em}
+/* Figma "Secondary" is Large Body (regular) in secondary colour at every breakpoint; name and role sit 4px apart (Spacing/5xs) */
+.staff__role{color:var(--color-text-secondary);font-size:var(--type-large-body);font-weight:400;line-height:1.1;letter-spacing:-.02em}
 @media (min-width:640px){
   .staff__grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--space-sm)}
-  .staff__text{gap:var(--space-4xs)}
-  .staff__role{font-size:var(--type-large-body);font-weight:500;line-height:1.1}
 }
 @media (min-width:1280px){.staff__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* The link wraps portrait and text so the card looks the same as before */
@@ -397,20 +400,20 @@ legend{padding:0;margin-bottom:var(--space-sm)}
    clipped at the screen edge, e.g. between 640 and 704px wide. */
 #profile,[data-profile]{container-type:inline-size}
 .profile{gap:0}
-.profile__top{position:relative;display:flex;flex-direction:column;margin-top:var(--space-sm)}
+.profile__top{position:relative;display:flex;flex-direction:column;margin-top:var(--space-lg)} /* Figma: Back link to portrait is Mobile lg / Tablet md / Desktop sm, a constant 32px */
 .profile__img{display:block;width:100%;aspect-ratio:1;border-radius:var(--layout-corner-radius)}
 .profile__img img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .profile__support{display:none;position:absolute;border-radius:var(--layout-corner-radius)}
 .profile__support img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.profile__title{display:flex;flex-direction:column;gap:var(--space-5xs);margin-top:calc(var(--space-3xs) + var(--space-md));overflow-wrap:anywhere}
+.profile__title{display:flex;flex-direction:column;gap:var(--space-5xs);margin-top:calc(var(--space-sm) + var(--space-xl));overflow-wrap:anywhere}
 .profile__role{color:var(--color-text-secondary)}
-.profile__text{margin-top:var(--space-md)}
+.profile__text{margin-top:var(--space-xl)}
 .profile__bio{display:flex;flex-direction:column;gap:var(--space-md);color:var(--color-text-body)}
 .profile__para{margin:0}
 .profile__back{align-self:flex-start}
 .profile__linkedin{align-self:flex-start;color:var(--color-text-primary)}
 @media (min-width:640px){
-  .profile__top{display:grid;grid-template-columns:var(--space-8xl) minmax(0,1fr);column-gap:var(--screen-gutter);align-items:start}
+  .profile__top{display:grid;grid-template-columns:var(--space-8xl) minmax(0,1fr);column-gap:var(--screen-gutter);align-items:start;margin-top:var(--space-md)}
   .profile__img{width:var(--space-8xl)}
   .profile__title{margin-top:0}
   .profile__support{display:block;width:var(--space-3xl);height:var(--space-3xl);left:calc(-1 * min(var(--space-md), (100cqw - 100%) / 2));bottom:0}
@@ -418,7 +421,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
   .profile__bio{grid-column:2;gap:var(--space-sm)}
 }
 @media (min-width:1280px){
-  .profile__top{grid-template-columns:var(--space-9xl) minmax(0,1fr)}
+  .profile__top{grid-template-columns:var(--space-9xl) minmax(0,1fr);margin-top:var(--space-sm)}
   .profile__img{width:var(--space-9xl)}
   .profile__support{width:var(--space-4xl);height:var(--space-4xl);left:calc(-1 * min(var(--space-md), (100cqw - 100%) / 2));bottom:calc(-1 * var(--space-md))}
   .profile__bio{gap:var(--space-xs)}
@@ -438,7 +441,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
    (about 2.6:1). Full secondary colour is used instead; raised in the PR. */
 .member__loc{flex-shrink:0;text-decoration:none;white-space:nowrap}
 .member[open] .member__name{text-decoration:underline;text-underline-offset:.2em}
-.member__body{display:flex;gap:var(--base-6);padding-bottom:var(--space-sm)}
+.member__body{display:flex;gap:var(--base-6);margin-top:var(--space-4xs);padding-bottom:var(--space-sm)}
 .member__img{flex-shrink:0;width:var(--base-56);height:var(--base-56);max-width:40%;object-fit:cover;border-radius:var(--layout-corner-radius)}
 .member__img > img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .member__bio{flex:1;min-width:0;max-width:var(--base-144)}
