@@ -92,6 +92,7 @@
   --layout-content-width-lg: 740px;
   --layout-max-width: 1512px;
   --layout-corner-radius: 4px;
+  --layout-corner-radius-full: 999px;
   --screen-breakpoint: 320;
   --screen-columns: 1;
   --screen-margin: var(--base-5);
