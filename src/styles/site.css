@@ -579,8 +579,13 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 @media (min-width:640px){
   .hero__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--screen-gutter);align-items:start}
   .hero__card{width:auto;aspect-ratio:486/728}
-  .hero__card:nth-child(2){align-self:auto;margin-top:var(--space-lg)}
+  .hero__card:nth-child(2){align-self:auto;margin-top:var(--space-xl)}
   .hero__logo{width:var(--base-24);height:var(--base-24)}
+}
+@media (min-width:1280px){
+  /* Figma binds a different step per variant: Tablet gutter / xl, Desktop xs / lg (20 / 64 and 24 / 64px) */
+  .hero__cards{column-gap:var(--space-xs)}
+  .hero__card:nth-child(2){margin-top:var(--space-lg)}
 }
 
 /* What we do: eyebrow, three display words (links), closing statement */
