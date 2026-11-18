@@ -23,7 +23,7 @@ const { eyebrow, lines, tags, size = "mega", align = "center", width = "medium",
 const Heading = level;
 const hasTags = !!tags?.length;
 ---
-<Section width={width} rhythm="statement" class:list={["lockup", { "lockup--left": align === "left", "lockup--tagged": hasTags }]}>
+<Section width={width} rhythm="statement" class:list={["lockup", { "lockup--left": align === "left", "lockup--tagged": hasTags, "lockup--h1": size === "h1" }]}>
   {eyebrow && <p class="lockup__eyebrow t-h4">{eyebrow}</p>}
   <Heading class:list={["lockup__lines", `t-${size}`]}>
     {lines.map((line, i) => <span class:list={["lockup__line", { "lockup__line--sub": i > 0 }]}>{line}</span>)}
