@@ -78,6 +78,24 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Motion: Largest Contentful Paint.** The Home hero headline and cards stay hidden until the reveal runs, which may delay Largest Contentful Paint by up to about 300ms (estimated). Confirm this is acceptable.
 - [ ] **Motion: no Figma spec.** Figma has no prototype or motion spec to compare against. Review the motion on the Vercel preview.
 
+## Figma match: questions for Simon
+
+Found while matching the code to Figma. Nothing below was changed in code; each needs a decision (or a Figma fix).
+
+- [ ] **Section rhythm vs Figma padding.** Figma uses constant or asymmetric paddings that the Section rhythms (pinned by the layout test) don't give: Quote 96 on mobile (and 64 top / 96 bottom on the case study page); Image Grid 96 at every size; Staff Grid 96 and Profile 64 at every size; Work Feature 0 (code 48); Contact page title 128 top (code 96); Home feature video to Contact 96 (code 192, because `flush` covers one side only).
+- [ ] **Offices "Email" row.** Figma shows an Email row on all five cards; `offices.json` has no emails. Supply them or drop the row in Figma. Also: should the empty form status line reserve space?
+- [ ] **Leadership.** Figma shows a LinkedIn link on all 8 profiles; the JSON has a URL for 3. Supply the other 5. The portrait overhang is 56px in Figma (not a token); code uses `--space-md` (48).
+- [ ] **Case study Grid 1x2 gap.** Figma's second Grid 1x2 uses gap `xl` (96); the first uses `lg` (64). Code uses `lg` for both.
+- [ ] **Case Study Image / Single ratio.** Figma 5:3, code 16:9.
+- [ ] **Tag pill height.** Figma cards and lockups draw tags 22px tall (5xs/2xs); code keeps 4xs/xs (32px). `.Tags` is being rebuilt from `.Tag` in Figma; revisit after.
+- [ ] **Facts row heights.** Figma rows are 117px (Home) and about 152px (About); code is 131px on both. Facts numbers have no text style in Figma.
+- [ ] **Nav.** The Figma Icon Group + Menu frame is 96px wide and overflows; the theme-switch dot gap is 6px in code vs 4px bound; logo widths 90/110/141 in Figma vs 100/112/141 in code.
+- [ ] **Quote.** Mobile is left-aligned in Figma, centred from 640 in code; attribution is one colour in Figma, two in code.
+- [ ] **Services.** Pill text colour is `Text/Inverse` in Figma vs `--color-service-on-*` in code; the hover pill fill is a raw hex in Figma.
+- [ ] **Related.** Figma has "Related" and "Related Case Studies" with different specs; code follows "Related".
+- [ ] **Missing Tablet/Mobile variants in Figma.** Hero, Header, Accordion + Image, Team Section, Wider Team, `.Team Member`, Related, Case Study Single/Double, Grid 1x2/1x3. Existing code behaviour kept. Text Lockup without tags has no variant (current gap kept). Accordion open state isn't drawn.
+- [ ] **Figma mistakes to fix.** Two `/contact/` frames (code follows `1:1929`); Header "Text Size = Facts" stale on About, Work; Services intro layer named with About copy; Tax Traders subtitle has a stray "Subtitle"; Work Feature card A has a raw 4px bottom padding; `Spacing/3xl` reads 128 at tablet on the Profile frame (library says 160); Offices Mobile is 480 wide with row 3 hidden and overflowing; Desktop Grid child order mismatch; mixed Base/Spacing bindings; the known inverted `Spacing/2xs`/`3xs`.
+
 ## Before launch
 
 - [ ] Remove the development-only `<meta name="robots" content="noindex, nofollow">` from every page (currently `src/layouts/BaseLayout.astro`, which every page including Home uses). It stops the preview site appearing in search results, so it must stay until launch. Keep the second tag next to it (the `noindex` prop): the hidden component gallery at `/components/` stays noindex after launch.
