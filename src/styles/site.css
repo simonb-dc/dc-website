@@ -141,16 +141,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* Mobile menu */
 .menu{position:fixed;inset:0;z-index:40;background:var(--color-surface-page);display:flex;flex-direction:column;overflow-y:auto;
-  padding:calc(env(safe-area-inset-top,0px) + var(--base-3)) var(--screen-margin) calc(env(safe-area-inset-bottom,0px) + var(--space-lg));
+  padding:calc(env(safe-area-inset-top,0px) + var(--base-3)) var(--screen-margin) env(safe-area-inset-bottom,0px);
   opacity:0;visibility:hidden;transition:opacity var(--motion-duration-medium) var(--motion-ease-out),visibility 0s linear var(--motion-duration-medium)}
 .menu[data-open="true"]{opacity:1;visibility:visible;transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
 .menu__top{display:flex;justify-content:space-between;align-items:center;padding-bottom:var(--base-3)}
 /* Links (Figma /menu): Mega, centred, --space-lg apart, --space-5xl + --space-lg below the top bar */
-.menu ul{list-style:none;margin:var(--space-5xl) 0 0;padding:var(--space-lg) 0;display:flex;flex-direction:column;align-items:center;gap:var(--space-lg);text-align:center}
+.menu ul{list-style:none;margin:var(--space-5xl) 0 0;padding:var(--space-lg) 0 var(--space-6xl);display:flex;flex-direction:column;align-items:center;gap:var(--space-lg);text-align:center}
 /* Menu Links (Figma 1:2270): a 4px bar, 8px under the link, fades in. As in
    Figma the bar and its gap are part of the link's height. */
-.menu__link{position:relative;display:inline-block;padding-bottom:calc(var(--space-4xs) + var(--base-1))}
-.menu__link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--base-1);background:var(--color-text-primary);
+.menu__link{position:relative;display:inline-block;padding-bottom:calc(var(--space-4xs) + var(--space-5xs))}
+.menu__link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--space-5xs);background:var(--color-text-primary);
   opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
 .menu__link:hover::after,.menu__link:focus-visible::after,
 .is-hover .menu__link::after,.menu__link.is-hover::after{opacity:1}
@@ -163,14 +163,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .header__eyebrow{color:var(--color-text-body)}
 .header__title{max-width:var(--layout-content-width-sm)}
 /* The frame holds the photo's size (and its grey placeholder, see MOTION); the photo fills it */
-.header__media{display:block;width:100%;max-width:var(--layout-content-width-lg);aspect-ratio:280/256;border-radius:var(--layout-corner-radius)}
+.header__media{display:block;width:100%;max-width:var(--layout-content-width-lg);height:var(--space-10xl);border-radius:var(--layout-corner-radius)}
 .header__image{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .header__intro{max-width:var(--layout-content-width-md);color:var(--color-text-secondary)}
 
 /* Line breaks in a Header title apply from 640 (Figma); mobile wraps naturally */
 .header__br{display:none}
-@media (min-width:640px){.header__media{aspect-ratio:592/384}.header__br{display:inline}}
-@media (min-width:1280px){.header__media{aspect-ratio:1000/448}}
+@media (min-width:640px){.header__br{display:inline}}
 
 /* Image placeholder — stands in for Figma assets in this preview */
 .ph{background:var(--color-surface-subtle);display:flex;align-items:flex-end;padding:var(--space-xs);
@@ -293,11 +292,11 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .footer{padding-top:var(--space-xl);padding-bottom:var(--space-xs)}
 .footer__inner{border-top:1px solid var(--color-border-default);padding-top:var(--space-xs);display:flex;flex-direction:column;gap:var(--space-3xl)}
 .footer__top{display:flex;flex-wrap:wrap;gap:var(--space-md) var(--screen-gutter);padding-top:var(--space-3xs)}
-.footer__top > *{flex:1 1 var(--base-80)}
+.footer__top > *{flex:1 1 var(--space-8xl)}
 .footer__links{display:flex;gap:var(--space-xs)}
 .footer__links ul{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-5xs)}
 .footer__bottom{display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:flex-end}
-.footer__bottom > *{flex:1 1 280px;display:flex;flex-direction:column;gap:var(--space-sm)}
+.footer__bottom > *{flex:1 1 var(--space-8xl);display:flex;flex-direction:column;gap:var(--space-sm)}
 .footer__bottom .right{gap:var(--space-md)}
 /* NZ coat of arms (Figma Footer 1:2186): one-colour SVG used as a mask so it
    takes --color-text-primary in light and dark mode */
