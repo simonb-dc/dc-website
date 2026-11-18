@@ -97,8 +97,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (min-width:1280px){.logo svg{width:141px}}
 .logo--footer svg{width:141px}
 .logo--footer{min-height:0}
-.nav__links{display:none;gap:var(--space-sm);align-items:center}
-.nav__links ul{display:flex;gap:var(--space-xs);list-style:none;margin:0;padding:0}
+.nav__links{display:none;gap:var(--space-md);align-items:center}
+.nav__links ul{display:flex;gap:var(--space-sm);list-style:none;margin:0;padding:0}
+/* Figma Nav binds a different step per breakpoint variant (Tablet: sm / md, Desktop: xs / sm); both resolve to 24 / 32 */
+@media (min-width:1280px){.nav__links{gap:var(--space-sm)}.nav__links ul{gap:var(--space-xs)}}
 .cta{display:inline-flex;align-items:center;justify-content:center;padding:var(--base-3) var(--base-4);
   border-radius:var(--layout-corner-radius-full);background:var(--color-text-primary);color:var(--color-text-inverse);
 }
@@ -445,7 +447,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .acc-img__text{flex:1 1 var(--space-8xl);min-width:var(--space-8xl);display:flex;flex-direction:column;gap:var(--space-lg)}
 .acc-img__img{flex:1 1 var(--space-8xl);min-width:var(--space-8xl);width:100%;height:auto;min-height:var(--space-8xl);aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
 .accordion__item{border-top:1px solid var(--color-border-default)}
-.accordion__header{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--space-xs);padding-block:var(--space-3xs)}
+.accordion__header{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding-block:var(--space-3xs)}
 .accordion__header::-webkit-details-marker{display:none}
 .accordion__icon{flex-shrink:0}
 .accordion__item[open] .accordion__icon-v{display:none}
@@ -504,8 +506,8 @@ legend{padding:0;margin-bottom:var(--space-sm)}
    Quote and Related.
    ============================================================ */
 /* Text Lockup with tags: lines sit together, --space-sm to the tags */
-.lockup--tagged,.lockup--h1{gap:var(--space-sm)}
-.lockup--tagged .lockup__lines,.lockup--h1 .lockup__lines{gap:0}
+.lockup--tagged{gap:var(--space-sm)}
+.lockup--tagged .lockup__lines{gap:0}
 .lockup__tags{max-width:var(--layout-content-width-md)}
 
 /* Image with caption (Single and Double share it) */
@@ -542,8 +544,10 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 }
 
 /* Quote: left-aligned on mobile, centred from 640 */
-.quote{margin:0;display:flex;flex-direction:column;gap:var(--space-md)}
-@media (min-width:640px){.quote{text-align:center}}
+.quote{margin:0;display:flex;flex-direction:column;gap:var(--space-xl)}
+/* Figma Quote: gap is 48 at every breakpoint (Mobile xl, Desktop md) */
+@media (min-width:640px){.quote{text-align:center;gap:var(--space-lg)}}
+@media (min-width:1280px){.quote{gap:var(--space-md)}}
 .quote__text{margin:0}
 .quote__text p{margin:0}
 .quote__role{color:var(--color-text-secondary)}
