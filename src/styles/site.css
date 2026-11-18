@@ -475,11 +475,12 @@ legend{padding:0;margin-bottom:var(--space-sm)}
   .image-grid .image-text__subtitle{font-size:var(--type-body);font-weight:400;line-height:1.2;letter-spacing:-.02em}
 }
 
-/* Work Feature: one column on mobile (cards are --space-md apart, the Section gap).
+/* Work Feature: one column on mobile (cards are --space-xl apart: Figma Mobile binds Spacing/xl, 48px, between all four).
    From tablet: two rows of two, staggered with the offset classes below.
    Row 1 columns are --space-lg apart (Figma: --space-sm padding on each card).
    Row 2 is inset --space-2xl each side, columns --space-lg apart. */
-.work-feature__row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-md)}
+.work-feature{gap:var(--space-xl)}
+.work-feature__row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}
 @media (min-width:640px){
   .work-feature{gap:0}
   .work-feature__row{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-lg)}
@@ -556,7 +557,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 /* Related: title, then two cards at every breakpoint */
 .related{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-md)}
 .related__title{margin:0}
-.related__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-xs);row-gap:var(--base-8)}
+.related__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-xs);row-gap:var(--space-sm)}
 
 /* ============================================================
    HOME PAGE
@@ -564,7 +565,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
    is used (96 / 96 / 64).
    ============================================================ */
 /* Hero: text, then three cards. Desktop and tablet: three columns, the middle
-   card dropped by --space-lg. Mobile: stacked, each card --space-xl short of
+   card dropped by --space-xl (tablet) / --space-lg (desktop). Mobile: stacked, each card --space-xl short of
    the full width, the middle one pushed right. */
 .hero{gap:var(--space-xl)}
 .hero__text{display:flex;flex-direction:column;align-items:center;gap:var(--space-lg);width:100%;max-width:var(--layout-content-width-md);margin-inline:auto;text-align:center}
