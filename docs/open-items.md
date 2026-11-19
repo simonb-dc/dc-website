@@ -60,7 +60,7 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Carousel arrow hover.** Not in Figma. Code fills the circle on hover; confirm or supply the design.
 - [ ] **Team Member open state.** Figma has no Open=true variant. Code keeps the name underline when a row is open; confirm.
 - [ ] **Engineer pill contrast.** White on the Engineer pink is about 3.5:1, below the 4.5:1 minimum. Built as designed; needs a brand decision (a darker pink or a different text colour).
-- [ ] **Component gallery mapping (`/components/`).** Please confirm: Figma "About" is the leader Profile block; "Team Section" is TeamSelector; "Related" and "Related Case Studies" both use the one code Related block; Figma "Design / Engineer / Activate" and ".Services Button" are the What we do words and pill; "Image and Text" ratio 3:5 versus the code's 5:3 `wide` card; there are no code counterparts for "Image 3x5", ".Icon Menu" / ".Icon Close" as components; "Wider Team", "ServiceSection" and "Section" have no entry on the Figma Components page.
+- [ ] **Component gallery mapping (`/components/`).** Please confirm: Figma "About" is the leader Profile block; "Team Section" is TeamSelector; "Related" and "Related Case Studies" both use the one code Related block; Figma "Design / Engineer / Activate" and ".Services Button" are the What we do words and pill; there are no code counterparts for "Image 3x5", ".Icon Menu" / ".Icon Close" as components; "Wider Team", "ServiceSection" and "Section" have no entry on the Figma Components page.
 - [ ] **Pause control (WCAG 2.2.2).** The Home videos loop for longer than 5 seconds, so AA needs a visible pause control. Figma has none. Reduced motion stops them, but a pause button needs a design.
 - [ ] **Video cache.** `/video/` has the same one-day cache as images; a replaced file with the same name may show the old one for a day.
 - [ ] **Video posters.** Posters are the first frame of each video; confirm or supply stills.
@@ -94,6 +94,11 @@ Found while matching the code to Figma. Nothing below was changed in code; each 
 - [ ] **Services.** Pill text colour is `Text/Inverse` in Figma vs `--color-service-on-*` in code; the hover pill fill is a raw hex in Figma.
 - [ ] **Related.** Figma has "Related" and "Related Case Studies" with different specs; code follows "Related".
 - [ ] **Missing Tablet/Mobile variants in Figma.** Hero, Header, Accordion + Image, Team Section, Wider Team, `.Team Member`, Related, Case Study Single/Double, Grid 1x2/1x3. Existing code behaviour kept. Text Lockup without tags has no variant (current gap kept). Accordion open state isn't drawn.
+- [ ] **Header photo height.** Now a fixed `--space-10xl` (256 / 384 / 448) as in Figma, instead of an aspect ratio. It matches Figma only at the frame widths (from 640 to 1279 it is always 384 tall). Keep fixed, or keep the ratio?
+- [ ] **Card text weights.** Image Grid subtitles are Large Body on mobile (was Body); wide Work Feature subtitles are weight 500 from 640. Confirm.
+- [ ] **Profile spacing.** `.profile__text` top margin is now `--space-xl` (was md); mobile title margin 64 (was 32). Confirm.
+- [ ] **Two-up min widths.** Figma binds `Spacing/8xl` (192 on mobile) for the Footer and Accordion + Image column minimum; code keeps 320 because 192 wraps two-up inside 320 to 639.
+- [ ] **Inverted `--space-2xs` / `--space-3xs`.** This branch uses them in form field padding, legend, team tabs, accordion padding and Image and Text gaps. If the inversion is fixed (see Decisions), these values shift.
 - [ ] **Figma mistakes to fix.** Two `/contact/` frames (code follows `1:1929`); Header "Text Size = Facts" stale on About, Work; Services intro layer named with About copy; Tax Traders subtitle has a stray "Subtitle"; Work Feature card A has a raw 4px bottom padding; `Spacing/3xl` reads 128 at tablet on the Profile frame (library says 160); Offices Mobile is 480 wide with row 3 hidden and overflowing; Desktop Grid child order mismatch; mixed Base/Spacing bindings; the known inverted `Spacing/2xs`/`3xs`.
 
 ## Before launch
