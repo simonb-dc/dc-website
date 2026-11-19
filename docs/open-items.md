@@ -97,10 +97,14 @@ Found while matching the code to Figma. Nothing below was changed in code; each 
   | Home Contact block | feature, flush bottom | 48 / 0 | 64 / 0 | 96 / 0 | 96 top, 0 bottom |
 
   Gaps this gives: Home video to Contact content 96 / 128 / 192 (Figma 96); Contact to Offices on the Contact page 96 / 128 / 192 (Figma 96).
+- [ ] **Case study Single crop.** The three Tax Traders Single images are 16:9 (1340x754); at 5:3 about 3% is trimmed from each side. Accept the crop, or supply 5:3 exports.
 - [ ] **Offices "Email" row.** Figma shows an Email row on all five cards; `offices.json` has no emails. Supply them or drop the row in Figma. Also: should the empty form status line reserve space?
 - [ ] **Leadership.** Figma shows a LinkedIn link on all 8 profiles; the JSON has a URL for 3. Supply the other 5. The portrait overhang is 56px in Figma (not a token); code uses `--space-md` (48).
 - [ ] **Case study Grid 1x2 gap.** Figma's second Grid 1x2 uses gap `xl` (96); the first uses `lg` (64). Code uses `lg` for both.
-- [ ] **Tag pill height.** Figma cards and lockups draw tags 22px tall (less padding); code keeps 4xs/xs (32px). `.Tags` is being rebuilt from `.Tag` in Figma; revisit after.
+- [ ] **Tag pill height.** Figma cards and lockups draw tags 22px tall (5xs / 3xs in the new names); code keeps 4xs/xs (32px). `.Tags` is being rebuilt from `.Tag` in Figma; revisit after.
+- [x] **Case Study Image / Single ratio.** Now 5:3, as in Figma.
+- [x] **Header photo height.** Confirmed by Simon: fixed `--space-10xl` (256 / 384 / 448), as in Figma.
+- [x] **Inverted `Spacing/2xs` / `3xs`.** Fixed in the library and code (see Decisions).
 - [ ] **Facts row heights.** Figma rows are 117px (Home) and about 152px (About); code is 131px on both. Facts numbers have no text style in Figma.
 - [ ] **Nav.** The Figma Icon Group + Menu frame is 96px wide and overflows; the logo widths (90 / 110 / 141) are raw px in Figma, so they are raw in code.
 - [ ] **Quote attribution.** You asked for one colour, but the Quote component in Figma (`1:3136`) still draws the name in `Text/Primary` and the role in `Text/Secondary`, both in Body Subheader; code matches the colours but sets the role in Body. Left as is until Figma shows one colour (say which). Alignment already matches: left on mobile, centred from 640 (Figma has Desktop and Mobile variants only).

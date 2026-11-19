@@ -123,7 +123,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 /* Theme switch (the Figma Nav's two-dot indicator, 10px dots 4px apart):
    the filled dot is the theme in use, light on the left, dark on the right.
-   Padding makes the tap target 58x42. The 10px dots are unbound
+   Padding makes the tap target 56x42. The 10px dots are unbound
    values in Figma (no token; noted in docs/open-items.md). */
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:var(--base-1);padding:var(--base-4);border-radius:var(--layout-corner-radius-full);background:transparent;cursor:pointer}
 /* In the desktop bar the padding overlaps the gaps, so the dots sit the nav's own gap from their neighbours */
@@ -479,9 +479,9 @@ legend{padding:0;margin-bottom:var(--space-sm)}
   .image-text--wide .image-text__subtitle{font-weight:500}
 }
 /* Image Grid: every card's image gap is --space-xs (the instances override the
-   component's 3xs; 24 / 16 / 12). Related: the Figma "Related" cards are xs too. */
+   component's 2xs; 24 / 16 / 12). Related: the Figma "Related" cards are xs too. */
 .image-grid .image-text__main,.related .image-text__main{gap:var(--space-xs)}
-/* Work Feature mobile binds --space-3xs (8) on B to D; A (square on mobile) keeps 3xs */
+/* Work Feature mobile binds --space-3xs (8) on B to D; A (square on mobile) keeps the default --space-2xs (also 8) */
 @media (max-width:639.98px){
   .work-feature .image-text:not(.image-text--wide) .image-text__main{gap:var(--space-3xs)}
 }
