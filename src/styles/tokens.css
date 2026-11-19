@@ -139,7 +139,7 @@
 
 @media (min-width: 640px) {
   :root {
-    --space-3xs: var(--base-3);
+    --space-2xs: var(--base-3);
     --space-xs: var(--base-4);
     --space-sm: var(--base-6);
     --space-md: var(--base-8);
@@ -178,8 +178,8 @@
 
 @media (min-width: 1280px) {
   :root {
-    --space-2xs: var(--base-3);
-    --space-3xs: var(--base-4);
+    --space-2xs: var(--base-4);
+    --space-3xs: var(--base-3);
     --space-xs: var(--base-6);
     --space-sm: var(--base-8);
     --space-md: var(--base-12);

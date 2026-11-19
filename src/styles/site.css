@@ -92,8 +92,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--color-surface-page)}
 .nav__inner{display:flex;align-items:center;justify-content:space-between;padding-block:var(--space-xs)}
 .logo{display:inline-flex;align-items:center;color:var(--color-text-primary)}
-.logo svg{display:block;width:100px;height:auto}
-@media (min-width:640px){.logo svg{width:112px}}
+.logo svg{display:block;width:90px;height:auto}
+@media (min-width:640px){.logo svg{width:110px}}
 @media (min-width:1280px){.logo svg{width:141px}}
 .logo--footer svg{width:141px}
 .logo--footer{min-height:0}
@@ -121,11 +121,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .nav__links{display:flex}
   .nav__mobile{display:none}
 }
-/* Theme switch (the Figma Nav's two-dot indicator, 10px dots 6px apart):
+/* Theme switch (the Figma Nav's two-dot indicator, 10px dots 4px apart):
    the filled dot is the theme in use, light on the left, dark on the right.
-   Padding makes the tap target 58x42. The 10px dots and 6px gap are unbound
+   Padding makes the tap target 58x42. The 10px dots are unbound
    values in Figma (no token; noted in docs/open-items.md). */
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:var(--base-4);border-radius:var(--layout-corner-radius-full);background:transparent;cursor:pointer}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:var(--base-1);padding:var(--base-4);border-radius:var(--layout-corner-radius-full);background:transparent;cursor:pointer}
 /* In the desktop bar the padding overlaps the gaps, so the dots sit the nav's own gap from their neighbours */
 .nav__links .theme-toggle{margin-inline:calc(-1 * var(--base-4))}
 .theme-toggle__dot{width:10px;height:10px;border-radius:var(--layout-corner-radius-full);border:1px solid var(--color-text-primary);background:transparent;
@@ -161,7 +161,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    HEADER
    ============================================================ */
 .header{align-items:center;text-align:center}
-.header__titles{display:flex;flex-direction:column;gap:var(--space-3xs);align-items:center}
+.header__titles{display:flex;flex-direction:column;gap:var(--space-2xs);align-items:center}
 .header__eyebrow{color:var(--color-text-body)}
 .header__title{max-width:var(--layout-content-width-sm)}
 /* The frame holds the photo's size (and its grey placeholder, see MOTION); the photo fills it */
@@ -237,8 +237,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* Contact (Figma 1:2626) binds a different Spacing step per breakpoint variant: the px values match the steps named here. */
 .form{width:100%;display:flex;flex-direction:column;gap:var(--space-lg);--field-pad:var(--space-xs)}
 .form__row{display:grid;grid-template-columns:1fr;gap:var(--space-xs)}
-@media (min-width:640px){.form{gap:var(--space-md);--field-pad:var(--space-3xs)}.form__row{grid-template-columns:1fr 1fr;gap:var(--space-sm)}}
-@media (min-width:1280px){.form{gap:var(--space-sm);--field-pad:var(--space-2xs)}.form__row{gap:var(--space-xs)}}
+@media (min-width:640px){.form{gap:var(--space-md);--field-pad:var(--space-2xs)}.form__row{grid-template-columns:1fr 1fr;gap:var(--space-sm)}}
+@media (min-width:1280px){.form{gap:var(--space-sm);--field-pad:var(--space-3xs)}.form__row{gap:var(--space-xs)}}
 .field{height:var(--base-16);border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius);display:flex;align-items:flex-start}
 .field input{flex:1;align-self:flex-start;height:auto}
 .field input,.details textarea{flex:1;width:100%;border:0;background:transparent;color:var(--color-text-primary);
@@ -249,7 +249,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{padding:0;margin-bottom:var(--space-sm)}
 @media (min-width:640px){legend{margin-bottom:var(--space-xs)}}
-@media (min-width:1280px){legend{margin-bottom:var(--space-3xs)}}
+@media (min-width:1280px){legend{margin-bottom:var(--space-2xs)}}
 .options{display:flex;flex-wrap:wrap;gap:var(--space-5xs)}
 .option{position:relative}
 .option input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -264,7 +264,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 
 /* Team */
 .team{display:flex;flex-direction:column;gap:var(--space-md);align-items:center;width:100%}
-.team__tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-3xs) var(--space-xs)}
+.team__tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2xs) var(--space-xs)}
 .team__tab{display:inline-flex;align-items:center;gap:var(--space-5xs);min-width:var(--base-16);color:var(--color-text-secondary);
   transition:color var(--motion-duration-medium) var(--motion-ease-out)}
 .team__tab::before{content:"";width:0;height:11px;margin-right:calc(-1 * var(--space-5xs));border-radius:50%;background:var(--color-text-primary);
@@ -293,7 +293,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
    ============================================================ */
 .footer{padding-top:var(--space-xl);padding-bottom:var(--space-xs)}
 .footer__inner{border-top:1px solid var(--color-border-default);padding-top:var(--space-xs);display:flex;flex-direction:column;gap:var(--space-3xl)}
-.footer__top{display:flex;flex-wrap:wrap;gap:var(--space-md) var(--screen-gutter);padding-top:var(--space-3xs)}
+.footer__top{display:flex;flex-wrap:wrap;gap:var(--space-md) var(--screen-gutter);padding-top:var(--space-2xs)}
 .footer__top > *{flex:1 1 var(--base-80)}
 .footer__links{display:flex;gap:var(--space-xs)}
 .footer__links ul{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-5xs)}
@@ -451,21 +451,21 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .acc-img__text{flex:1 1 var(--base-80);display:flex;flex-direction:column;gap:var(--space-lg)}
 .acc-img__img{flex:1 1 var(--base-80);min-width:0;width:100%;height:auto;min-height:var(--base-80);aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
 .accordion__item{border-top:1px solid var(--color-border-default)}
-.accordion__header{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding-block:var(--space-3xs)}
+.accordion__header{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding-block:var(--space-2xs)}
 .accordion__header::-webkit-details-marker{display:none}
 .accordion__icon{flex-shrink:0}
 .accordion__item[open] .accordion__icon-v{display:none}
-.accordion__body{color:var(--color-text-secondary);padding-bottom:var(--space-3xs)}
+.accordion__body{color:var(--color-text-secondary);padding-bottom:var(--space-2xs)}
 .member__header:focus-visible,.accordion__header:focus-visible{outline-offset:2px}
 
 /* Image and Text (Figma card): image, then title, subtitle and tags.
    Gaps are the Figma component's, per Image Ratio. 1:1 (square, the default):
-   image to text --space-3xs, title to subtitle --space-5xs. 5:3 (the wide card,
+   image to text --space-2xs, title to subtitle --space-5xs. 5:3 (the wide card,
    from tablet): image to text --space-xs, title to subtitle --space-4xs.
-   Subtitle to tags is --space-3xs in both. Image Grid, Related and Work Feature
+   Subtitle to tags is --space-2xs in both. Image Grid, Related and Work Feature
    cards override the image gap where their Figma instances do. */
-.image-text{display:flex;flex-direction:column;gap:var(--space-3xs);min-width:0}
-.image-text__main{display:flex;flex-direction:column;gap:var(--space-3xs);color:inherit;text-decoration:none}
+.image-text{display:flex;flex-direction:column;gap:var(--space-2xs);min-width:0}
+.image-text__main{display:flex;flex-direction:column;gap:var(--space-2xs);color:inherit;text-decoration:none}
 .image-text__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
 .image-text__head{display:flex;flex-direction:column;gap:var(--space-5xs)}
 .image-text__name{position:relative}
@@ -481,9 +481,9 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 /* Image Grid: every card's image gap is --space-xs (the instances override the
    component's 3xs; 24 / 16 / 12). Related: the Figma "Related" cards are xs too. */
 .image-grid .image-text__main,.related .image-text__main{gap:var(--space-xs)}
-/* Work Feature mobile binds --space-2xs (8) on B to D; A (square on mobile) keeps 3xs */
+/* Work Feature mobile binds --space-3xs (8) on B to D; A (square on mobile) keeps 3xs */
 @media (max-width:639.98px){
-  .work-feature .image-text:not(.image-text--wide) .image-text__main{gap:var(--space-2xs)}
+  .work-feature .image-text:not(.image-text--wide) .image-text__main{gap:var(--space-3xs)}
 }
 
 /* Work Feature: one column on mobile (cards are --space-xl apart: Figma Mobile binds Spacing/xl, 48px, between all four).
@@ -524,9 +524,9 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .lockup__tags{max-width:var(--layout-content-width-md)}
 
 /* Image with caption (Single and Double share it) */
-.cs-figure{margin:0;display:flex;flex-direction:column;gap:var(--space-3xs);min-width:0}
+.cs-figure{margin:0;display:flex;flex-direction:column;gap:var(--space-2xs);min-width:0}
 .cs-figure__img{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--layout-corner-radius);background:var(--color-surface-subtle)}
-.cs-figure__img--wide{aspect-ratio:16/9}
+.cs-figure__img--wide{aspect-ratio:5/3}
 .cs-figure__img--square{aspect-ratio:1}
 .cs-caption{display:flex;flex-direction:column;gap:var(--space-5xs)}
 .cs-caption__text{color:var(--color-text-secondary)}

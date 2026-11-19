@@ -156,7 +156,7 @@ export const sections: GallerySection[] = [
     entries: [
       e("image1x1", "Image 1x1", "1:2416", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, note: "No component of its own. Closest rendering: the square image of Case Study Image / Double." }),
       e("image3x5", "Image 3x5", "1:2412", [], { notBuilt: true, note: "Not built in code: no 3:5 image exists. (ImageAndText's wide image is 5:3, landscape.)" }),
-      e("image16x9", "Image 16x9", "1:2414", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, note: "No component of its own. Closest rendering: the 16:9 image of Case Study Image / Single." }),
+      e("image16x9", "Image 16x9", "1:2414", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, note: "No component of its own. Closest rendering: the 5:3 image of Case Study Image / Single." }),
       e("caseStudyImageSingle", "Case Study Image / Single", "1:3120", ["CaseStudyImageSingle", "CaseStudyImage", "CaseStudyCaption"], {
         note: "Figma has one variant. The code `inset` option is shown as well.",
       }),
