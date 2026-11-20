@@ -247,5 +247,9 @@ To keep costs down, each model does only the job it is best at:
   For carousels specifically, see Decisions in `docs/open-items.md`.
 
 ## Open items
-Everything waiting on Simon, undecided or due before launch is in `docs/open-items.md`. Do not settle its Decisions in code; ask first.
-When a PR raises something Simon needs to supply or decide, add it to `docs/open-items.md`, and tick items off when they're done.
+Things waiting on Simon live in two places:
+- `docs/open-items.md` holds content, brand, decisions and launch items (and accepted risks).
+- `docs/figma-drift-log.md` holds anything where Figma and code differ, including its "Questions for Simon (Figma match)" section.
+
+Do not settle either file's decisions in code; ask first.
+When a PR raises something Simon needs to supply or decide, add it to the right file, and tick items off (or remove matching drift rows) when they're done.
