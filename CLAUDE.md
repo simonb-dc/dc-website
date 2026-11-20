@@ -135,7 +135,7 @@ Values are Desktop / Tablet / Mobile.
 
 - The last section above the Footer keeps its rhythm padding (Figma "Page template"). The Footer's own
   top padding (`--space-xl`) adds to it, so the gap to the footer line is the section's bottom padding plus the Footer's.
-- Exception: Home "What we do" uses `--space-3xl` (160 / 128 / 80) as its padding, set directly with `--section-rhythm`
+- Exception: Home "What we do" uses `--space-3xl` (160 / 160 / 80) as its padding, set directly with `--section-rhythm`
   in `site.css` because no Section rhythm covers it (see `docs/open-items.md`).
 - Exception: `<Section flush="top|bottom">` removes the padding on one side, where the design butts two
   blocks together (Home: below the hero and above the feature image). The layout test allows for it. Use sparingly.
@@ -247,5 +247,9 @@ To keep costs down, each model does only the job it is best at:
   For carousels specifically, see Decisions in `docs/open-items.md`.
 
 ## Open items
-Everything waiting on Simon, undecided or due before launch is in `docs/open-items.md`. Do not settle its Decisions in code; ask first.
-When a PR raises something Simon needs to supply or decide, add it to `docs/open-items.md`, and tick items off when they're done.
+Things waiting on Simon live in two places:
+- `docs/open-items.md` holds content, brand, decisions and launch items (and accepted risks).
+- `docs/figma-drift-log.md` holds anything where Figma and code differ, including its "Questions for Simon (Figma match)" section.
+
+Do not settle either file's decisions in code; ask first.
+When a PR raises something Simon needs to supply or decide, add it to the right file, and tick items off (or remove matching drift rows) when they're done.

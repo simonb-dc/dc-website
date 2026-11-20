@@ -1,6 +1,6 @@
 # Figma drift log
 
-**50 logged changes: 11 not in Figma, 17 differ, 8 unsure, 14 match.** PRs #4 to #28, checked against `main` on 2026-11-16.
+**32 logged changes: 10 not in Figma, 14 differ, 8 unsure.** Four are closed as kept as built (rows 9, 30, 34, 36). Rows that match Figma are removed (row 13 stays: the library still needs a matching Section rhythm), so this is the only Figma ≠ code list. PRs #4 to #28, checked against `main` on 2026-11-16, tidied 2026-11-20 (numbers kept).
 
 How this was made: each merged PR's description and diff was read; changes that affect how the site looks or behaves were checked against the DC-Website Figma file (`jflBE0QjXmZldgiO0i8i8t`, Components page `51:10920`) and the DC Design System library. Nothing was edited in Figma or code.
 
@@ -20,16 +20,12 @@ How this was made: each merged PR's description and diff was read; changes that 
 | 6 | #14 | Carousel arrow hover: circle fills on hover and keyboard focus. | site.css `.arrow` | state | No | add state | Checked in Figma: `.Arrows` has Direction variants only. Already in open-items. |
 | 7 | #5, #14 | Wider Team row open state: name underlined while open, body fades in, two-column list leaves space beside an open row. | site.css `.member__*`, `.wider__list` | state | No | add variant | Checked in Figma: `.Team Member` has Open=false only. |
 | 8 | #18 | Accordion and Wider Team bodies fade and rise 12px over 300ms on open; height opens instantly, closing is instant. | site.css `.accordion__item[open]`, `.member[open]` | state | No | add state | Checked in Figma: Accordion shows collapsed rows only. See also motion rows below. |
-| 9 | #22 | Home hero card photos and the wide feature image are muted looping videos with a poster; paused under reduced motion; portrait videos cropped to 4:3 on mobile. No pause control. | Hero.astro; index.astro; motion.js | component | No | add variant | Checked in Figma: Hero frame has text only. Per PR/open-items: Figma note says "Animated with DC event photos". Pause control (WCAG 2.2.2) needs a design. |
+| 9 | #22 | Home hero card photos and the wide feature image are muted looping videos with a poster; paused under reduced motion; portrait videos cropped to 4:3 on mobile. No pause control. | Hero.astro; index.astro; motion.js | component | No | none (closed: no controls, by design; WCAG 2.2.2 logged as an accepted risk in open-items) | Checked in Figma: Hero frame has text only. Per PR/open-items: Figma note says "Animated with DC event photos". Closed by Simon. |
 | 10 | #21, #24 | Image loading state: grey `--color-surface-subtle` frame at final size, then opacity fade-in (300ms content photos, 150ms header and profile photos); frame drops after the fade. | site.css MOTION block (`.fade-frame`); motion.js | state | No | document behaviour | Per PR/open-items: PRs say there is no Figma loading frame. #21 header-photo exclusion was replaced by #24. |
-| 11 | #21 | Images load eagerly near the viewport, carousel slides warm up, and `/assets/img/` is cached for one day. | Hero.astro; Carousel.astro; vercel.json | behaviour | No | none | Not a design property, so Figma would not show it. Listed because loading behaviour was in scope. |
 | 12 | #6 | The last section above the Footer keeps its bottom padding; Contact is flush at the bottom and Offices has 48/32/24 below, so each page matches its Figma frame. | Section.astro; Contact.astro; Offices.astro | layout | Yes | update component | Checked in Figma: Page template keeps the rhythm; page frames vary (see open-items). |
-| 13 | #13, #23 | "What we do" block and the Hero-to-What-we-do gap use `Spacing/3xl` (160/128/80); Figma has 160/160/80. Outer and header gaps use tokens, not flat 64 and 24. | WhatWeDo.astro; Hero.astro; site.css `.what-we-do*` | layout | Yes (tablet differs) | update component | Checked in Figma: `Spacing/3xl` exists; no Section rhythm gives it. In open-items. |
+| 13 | #13, #23 | "What we do" block and the Hero-to-What-we-do gap use `Spacing/3xl` (160/160/80), the same as Figma. Outer and header gaps use tokens, not flat 64 and 24. | WhatWeDo.astro; Hero.astro; site.css `.what-we-do*` | layout | Yes (matches) | add Section rhythm | Checked in Figma: `Spacing/3xl` is 160 / 160 / 80 and `tokens.css` matches (Simon confirmed). No Section rhythm gives it, so it is set directly. |
 | 14 | #13 | Hero logo tiles are 96/96/64px; Figma has 92/92/60 (no token). | site.css `.hero__logo` | token | Yes (differs) | add token | Per PR/open-items. |
 | 15 | #13 | Hero middle card offset is `--space-lg` (48 at tablet); Figma shows 64. | site.css `.hero__cards` | layout | Yes (differs) | none | Per PR/open-items: open-items says pre-existing; code follows token. |
-| 16 | #13 | Kia logo tile stays #D9D9D9 in dark mode; Figma fills it with `--color-surface-subtle` (#404040 in dark). | public/assets/img/home/kia.svg | component | Yes (differs) | update component | Per PR/open-items. |
-| 17 | #25 | Kia logo mark recoloured from white to black (Simon approved). | public/assets/img/home/kia.svg | component | Yes (differs) | update component | Per PR/open-items: Figma Home still white. Not re-checked. |
-| 18 | #5 | Facts "Get in touch" link is underlined. | site.css `.fact__body a` | component | Yes | none | Checked in Figma: Facts links are underlined; code matches. |
 | 19 | #6 | Facts "About us" link is hidden on the About page (a page does not link to itself). | Facts.astro; about.json | behaviour | Yes (differs) | document behaviour | Per PR/open-items: Figma shows it. |
 | 20 | #23 | Facts: mobile keeps two equal columns (Figma: 104px number column); numbers trimmed to cap height; row padding bound to base tokens. | site.css `.fact`, `.fact__value` | layout | Yes (differs) | none | Per PR/open-items: no token matches 104px. |
 | 21 | #5 | Leadership order is the same at every breakpoint; Figma tablet moves Katie Tat to row 2. | StaffGrid.astro; leadership.json | layout | Yes (differs) | none | Per PR/open-items. |
@@ -41,24 +37,46 @@ How this was made: each merged PR's description and diff was read; changes that 
 | 27 | #11 | Offices: card row gap 32/24/16 (Figma 32/32/24); cards ordered 01-05 at every width; mobile text built as Body (Figma has no named style). | site.css `.offices__grid`, `.office__text`; offices.json | layout | Yes (differs) | update component | Per PR/open-items. |
 | 28 | #15 | CTA is about 43px tall (padding tokens, no fixed height); Figma CTA is 44px. | site.css `.cta` | component | Yes (differs) | none | Checked in Figma: CTA frame h=44. Tablet nav is about 1.8px short of `--nav-height`. |
 | 29 | #18 | Section entrance: content fades in and rises 12px over 600ms once on scroll. | site.css MOTION; motion.js | behaviour | Unsure | document behaviour | Checked in Figma: Motion token descriptions name "section entrance" (slow, 600ms). No prototype or Layout rules motion section found on the Components page; Layout rules page not read. |
-| 30 | #18 | Home hero sequence: title, intro (+150ms), cards (+300ms), each fade and 12px rise over 600ms. | site.css `[data-motion=stagger]`; Hero.astro | behaviour | Unsure | document behaviour | Checked in Figma: token description names "hero intro"; cards as third step not specified. Simon asked for headline and intro only. |
+| 30 | #18 | Home hero sequence: title, intro (+150ms), cards (+300ms), each fade and 12px rise over 600ms. | site.css `[data-motion=stagger]`; Hero.astro | behaviour | Unsure | none (closed: kept as built, cards as step 3, per Simon) | Checked in Figma: token description names "hero intro"; cards as third step not specified. |
 | 31 | #18 | Carousel arrows and arrow keys glide 300ms with ease-out. | Carousel.astro `glide()` | behaviour | Unsure | document behaviour | Checked in Figma: medium token names "carousel slide"; no prototype. |
 | 32 | #18 | Light/dark switch cross-fades the page over 300ms (View Transitions). | site.css `::view-transition-*` | behaviour | Unsure | document behaviour | Checked in Figma: medium token names "colour cross-fade on light/dark switch". |
 | 33 | #14 | Team tabs: selected tab turns primary with an 11px dot growing in (300ms); contact card fades in 600ms when the person changes; mobile menu fades 300ms. | site.css `.team__tab`, `.card.is-swapping`, `.menu` | state | Unsure | document behaviour | Checked in Figma: Team Section variants are Location only; transitions not specified. |
-| 34 | #23 | Case study inset image is content width minus `--space-lg` each side from 640 (1088 at 1280, 496 at 640); grows above 1280 (1384 at 1920, was capped at 1000). | CaseStudyImageSingle.astro; site.css `.cs-single--inset` | layout | Unsure | none | Per PR/open-items: matches Figma at 1280 and 640. Unsure only for widths above 1280, where Figma has no frame. Open decision. |
+| 34 | #23 | Case study inset image is content width minus `--space-lg` each side from 640 (1088 at 1280, 496 at 640); grows above 1280 (1384 at 1920, was capped at 1000). | CaseStudyImageSingle.astro; site.css `.cs-single--inset` | layout | Unsure | none (closed: kept as built, grows above 1280, per Simon) | Per PR/open-items: matches Figma at 1280 and 640. Figma has no frame above 1280. |
 | 35 | #26 | Nav, Mobile Menu and Footer logos link to `/`. | Nav.astro; MobileMenu.astro; Footer.astro | behaviour | Unsure | document behaviour | Checked in Figma: Nav logo alt is "Dave Clark Home"; Footer logo is a plain vector. No link behaviour stated. |
-| 36 | #14, #18 | Reduced motion zeroes the motion durations; hovers still animate colour at 150ms. | site.css | behaviour | Unsure | document behaviour | Per PR/open-items: open-items asks whether colour hovers should be opacity-only. |
-| 37 | #5 | Life at Dave Clark: the photo swaps to the open accordion item's image. | AccordionImage.astro | behaviour | Yes (matches) | none | Checked in Figma: Accordion + Image description says the image changes per open item. Figma has one photo and no body copy for the items. |
-| 38 | #14, #18 | Motion tokens: Duration fast 150, medium 300, slow 600ms; ease-out cubic-bezier(0,0,0.58,1). (#14 said they were not in the library; they are now.) | tokens.css | token | Yes (matches) | none | Checked in Figma: Motion collection values match. |
-| 39 | #14 | Accent colours (lime, navy, pink, blue) and Service/Design, Engineer, Activate plus On-* tokens. | tokens.css | token | Yes (matches) | none | Checked in Figma: variables exist in Primitaves and Tokens. |
-| 40 | #6 | Section widths (1512 / 1000 / 800 / 600) and rhythms (compact, standard, feature, statement). | Section.astro | layout | Yes (matches) | none | Checked in Figma: Section description matches. |
-| 41 | #14, #9 | Link hover: 1px underline 2px below the text fades in over 150ms (replaced #9's 250ms grow). | site.css `.link::after` | state | Yes (matches) | none | Checked in Figma: Link and Tag descriptions give 150ms ease-out. |
-| 42 | #14 | CTA hover: underline under the label, old 0.85 opacity hover removed. | site.css `.cta__label::after` | state | Yes (matches) | none | Checked in Figma: CTA node 1:2765. |
-| 43 | #14 | Mobile menu links: 4px bar 8px below the text on hover and focus. | site.css `.menu__link::after` | state | Yes (matches) | none | Checked in Figma: `.Menu Links` hover. |
-| 44 | #23 | Mobile menu Menu and Close pills: padding 12/16, gap 4, fully rounded; link set Home, About, Work, Services, Contact. | site.css `.menu-btn`; MobileMenu.astro | component | Yes (matches) | none | Checked in Figma: Mobile Menu Buttons match. Link list per PR. |
-| 45 | #14 | Wider Team row: top border turns `--color-icon-primary` on hover and focus. | site.css `.member__header` | state | Yes (matches) | none | Checked in Figma: `.Team Member / Header` hover. |
-| 46 | #15 | Tag states: Default outline, Hover primary outline, Selected filled; 150ms. | site.css `.tag` | state | Yes (matches) | none | Checked in Figma: `.Tag` states match. |
-| 47 | #15, #23 | Work filter: All plus eight tags, centred, even `--space-md` padding above and below, single select, updates `?tag=`. | WorkFilter.astro; site.css `.work-filter__row` | component | Yes (matches) | none | Checked in Figma: Filter is now 48px padding, centred and documents `?tag=`. The fixed 96px frame concern is resolved. |
-| 48 | #14, #25, #28 | "See services" pill on the What we do words fades in over 150ms; Design lime and navy, centred on the word. Pill offset moved from 50% (#14) to 54% (#25) to 41.5% (#28): only #28 is live. | site.css `.what-we-do__pill` | state | Yes (matches) | none | Checked in Figma: hover frame and Design colours match. 41.5% is tuned on Inter; per #28 it matches Figma's glyph offset (not re-measured). Re-check when Matter lands. White on Engineer pink is about 3.45:1 as designed. |
-| 49 | #5 | Wider Team location code in full secondary colour (earlier PR said Figma used 60% opacity). | site.css `.member__loc` | token | Yes (matches) | none | Checked in Figma: `.Team Member / Header` uses plain secondary. Staff Grid still has 60% opacity on NZ. |
-| 50 | #23 | Footer coat of arms is the real SVG in `--color-text-primary`. | Footer.astro; site.css `.coat` | component | Yes (matches) | none | Checked in Figma: Coat of Arms is in the Footer. |
+| 36 | #14, #18 | Reduced motion zeroes the motion durations; hovers still animate colour at 150ms. | site.css | behaviour | Unsure | none (closed: colour hovers kept as built, per Simon) | Per PR/open-items. |
+
+## Questions for Simon (Figma match)
+
+Found while matching the code to Figma. Nothing below was changed in code; each needs a decision (or a Figma fix).
+
+- [ ] **Section rhythm vs Figma padding.** Figma uses constant or asymmetric paddings that the Section rhythms (pinned by the layout test) don't give. Code today, measured in the built site (top / bottom px at 320 / 640 / 1280):
+
+  | Block | Rhythm | 320 | 640 | 1280 | Figma |
+  |---|---|---|---|---|---|
+  | Quote | feature | 48 / 48 | 64 / 64 | 96 / 96 | 96 on mobile; 64 top, 96 bottom on the case study frame |
+  | Image Grid | feature | 48 / 48 | 64 / 64 | 96 / 96 | 96 at every size |
+  | Staff Grid | feature | 48 / 48 | 64 / 64 | 96 / 96 | 96 at every size |
+  | Profile | standard | 32 / 32 | 48 / 48 | 64 / 64 | 64 at every size |
+  | Work Feature | compact | 24 / 24 | 32 / 32 | 48 / 48 | 0 |
+  | Contact block (Contact page) | feature | 48 / 48 | 64 / 64 | 96 / 96 | title 128 below the nav, 0 bottom |
+  | Offices (Contact page) | feature, bottom md | 48 / 24 | 64 / 32 | 96 / 48 | 96 top, 48 bottom |
+  | Home feature video | feature, flush top | 0 / 48 | 0 / 64 | 0 / 96 | none |
+  | Home Contact block | feature, flush bottom | 48 / 0 | 64 / 0 | 96 / 0 | 96 top, 0 bottom |
+
+  Gaps this gives: Home video to Contact content 96 / 128 / 192 (Figma 96); Contact to Offices on the Contact page 96 / 128 / 192 (Figma 96).
+- [ ] **Offices "Email" row.** Figma shows an Email row on all five cards; `offices.json` has no emails. Supply them or drop the row in Figma. Also: should the empty form status line reserve space?
+- [ ] **Leadership.** Figma shows a LinkedIn link on all 8 profiles; the JSON has a URL for 3. Supply the other 5. The portrait overhang is 56px in Figma (not a token); code uses `--space-md` (48).
+- [ ] **Case study Grid 1x2 gap.** Figma's second Grid 1x2 uses gap `xl` (96); the first uses `lg` (64). Code uses `lg` for both.
+- [ ] **Tag pill height.** Figma cards and lockups draw tags 22px tall (5xs / 3xs in the new names); code keeps 4xs/xs (32px). `.Tags` is being rebuilt from `.Tag` in Figma; revisit after.
+- [x] **Case Study Image / Single ratio.** Now 5:3, as in Figma.
+- [x] **Header photo height.** Confirmed by Simon: fixed `--space-10xl` (256 / 384 / 448), as in Figma.
+- [x] **Inverted `Spacing/2xs` / `3xs`.** Fixed in the library and code (see Decisions).
+- [ ] **Facts row heights.** Figma rows are 117px (Home) and about 152px (About); code is 131px on both. Facts numbers have no text style in Figma.
+- [ ] **Nav.** The Figma Icon Group + Menu frame is 96px wide and overflows; the logo widths (90 / 110 / 141) are raw px in Figma, so they are raw in code.
+- [ ] **Services.** Pill text colour is `Text/Inverse` in Figma vs `--color-service-on-*` in code; the hover pill fill is a raw hex in Figma.
+- [ ] **Related.** Figma has "Related" and "Related Case Studies" with different specs; code follows "Related".
+- [ ] **Missing Tablet/Mobile variants in Figma.** Hero, Header, Accordion + Image, Team Section, Wider Team, `.Team Member`, Related, Case Study Single/Double, Grid 1x2/1x3. Existing code behaviour kept. Text Lockup without tags has no variant (current gap kept). Accordion open state isn't drawn.
+- [ ] **Card text weights.** Image Grid subtitles are Large Body on mobile (was Body); wide Work Feature subtitles are weight 500 from 640. Confirm.
+- [ ] **Profile spacing.** `.profile__text` top margin is now `--space-xl` (was md); mobile title margin 64 (was 32). Confirm.
+- [ ] **Two-up min widths.** Figma binds `Spacing/8xl` (192 on mobile) for the Footer and Accordion + Image column minimum; code keeps 320 because 192 wraps two-up inside 320 to 639.
+- [ ] **Figma mistakes to fix.** Two `/contact/` frames (code follows `1:1929`); Header "Text Size = Facts" stale on About, Work; Services intro layer named with About copy; Tax Traders subtitle has a stray "Subtitle"; Work Feature card A has a raw 4px bottom padding; `Spacing/3xl` reads 128 at tablet on the Profile frame (1:1777) and the tablet Footer (1:1338) (library says 160); Offices Mobile is 480 wide with row 3 hidden and overflowing; Desktop Grid child order mismatch; mixed Base/Spacing bindings.
