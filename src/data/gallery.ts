@@ -156,7 +156,7 @@ export const sections: GallerySection[] = [
     entries: [
       e("image1x1", "Image 1x1", "1:2416", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, note: "No component of its own. Closest rendering: the square image of Case Study Image / Double." }),
       e("image3x5", "Image 3x5", "1:2412", [], { notBuilt: true, note: "Not built in code: no 3:5 image exists. (ImageAndText's wide image is 5:3, landscape.)" }),
-      e("image16x9", "Image 16x9", "1:2414", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, note: "No component of its own. Closest rendering: the 16:9 image of Case Study Image / Single." }),
+      e("image16x9", "Image 16x9", "1:2414", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, note: "Not built in code: no 16:9 image exists. (Case Study Image / Single is 5:3, as in Figma.)" }),
       e("caseStudyImageSingle", "Case Study Image / Single", "1:3120", ["CaseStudyImageSingle", "CaseStudyImage", "CaseStudyCaption"], {
         note: "Figma has one variant. The code `inset` option is shown as well.",
       }),
@@ -165,8 +165,8 @@ export const sections: GallerySection[] = [
       e("grid1x3", "Grid 1x3", "1:3145", ["GridOneByThree", "TextColumn"]),
       e("imageGrid", "Image Grid", "1:1958", ["ImageGrid", "ImageAndText"], { states: resp("1:1959", "1:1974", "1:1989"), note: TOOLBAR }),
       e("imageAndText", "Image and Text", "1:2738", ["ImageAndText", "TagList"], {
-        states: [s("Image Ratio=1:1", "1:2739"), s("Image Ratio=3:5", "1:2749")],
-        note: "Image Ratio=3:5 has no matching code: the code `wide` card is 5:3 (landscape) from 640px. It is shown for that variant; confirm with Simon.",
+        states: [s("Image Ratio=1:1", "1:2739"), s("Image Ratio=5:3", "1:2749")],
+        note: "Image Ratio=5:3 is the code `wide` card (landscape) from 640px.",
       }),
     ],
   },
@@ -204,9 +204,9 @@ export const rules: Record<string, string> = {
   menuLinks: "Display style (Giga or Mega): mobile menu links.",
   cta: "Buttons in Body.",
   link: "Nav in Body.",
-  tags: "Tags in Small Body, --space-4xs (8) between them. Pills fully rounded (999).",
-  tag: "Small Body. Pills are fully rounded (999).",
-  arrows: "Round buttons are fully rounded (999).",
+  tags: "Tags in Small Body, --space-4xs (8) between them. Pills use --layout-corner-radius-full.",
+  tag: "Small Body. Pills are --layout-corner-radius-full.",
+  arrows: "Round buttons are --layout-corner-radius-full.",
   filter: "Tags and small items: --space-4xs (8) apart.",
   hero: "Section rhythm feature (--space-xl: 96 / 64 / 48). Home headline in a Display style; intro in H3. Hero text and image --space-lg apart.",
   header: "Section rhythm standard (--space-lg: 64 / 48 / 32). Title in H1; eyebrow and intro in H4.",

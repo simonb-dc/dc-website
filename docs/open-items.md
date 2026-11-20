@@ -35,13 +35,13 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Responsive image sizes (`srcset`).** Mobile downloads the same 1000px images as desktop. Not urgent; a later improvement: `srcset` / Astro image pipeline.
 - [ ] **Image fade-in duration.** Content photos fade in over 300ms (`--motion-duration-medium`) once loaded. Confirm, or change to 600ms to match the section reveal. Page header photos (Header, Profile portrait) fade over 150ms (`--motion-duration-fast`), as Simon asked.
 - [x] **Image cache.** `vercel.json` caches `/assets/img/` for one day (`max-age=86400`, `stale-while-revalidate=604800`). A replaced image file with the same name may show the old one for up to a day. Confirm.
-- [ ] **Theme switch and default theme.** The light/dark switch is now in the top nav (next to "Get in touch" from 640, next to "Menu" on mobile). Its look is a minor call by Claude, from the hidden two-dot indicator in the Figma Nav: filled dot = theme in use (light left, dark right). Please confirm or supply a design; the 10px dots and 6px gap have no token. The default theme is undecided; dark is the default for now.
+- [ ] **Theme switch and default theme.** The light/dark switch is now in the top nav (next to "Get in touch" from 640, next to "Menu" on mobile). Its look is a minor call by Claude, from the hidden two-dot indicator in the Figma Nav: filled dot = theme in use (light left, dark right). Please confirm or supply a design; the 10px dots have no token (the gap is `--base-1`, 4px). The default theme is undecided; dark is the default for now.
 - [ ] **Services heading break on tablet.** Figma keeps the line break after "building" on tablet (640) as well as desktop, so the build does too; mobile wraps naturally. Your review said desktop only: should tablet wrap naturally as well?
 - [ ] **`flush` in the Figma library.** Code has a new Section option, `flush` (top or bottom), used on Home below the hero and above the feature image (Figma butts these blocks together). Please add it to the Section component and the Layout rules page in the DC Design System library, or say how these should be handled instead.
 - [ ] **Case study inset image above 1280.** The inset image is the content width less `--space-lg` each side (Figma 1088 at 1280), so at 1920 it is 1384 wide. It used to be capped at 1000. Keep, or cap it?
 - [ ] **Theme switch hover.** Hovering the switch fills both dots. Figma has no hover for the indicator: confirm or supply one.
 - [ ] **Carousel implementation.** How carousels should work is undecided. Ask before changing how the existing carousels work.
-- [ ] **`--space-2xs` and `--space-3xs` token quirk.** They are inverted in size. Kept as exported until Simon decides.
+- [x] **`--space-2xs` and `--space-3xs` token quirk.** Fixed: the Figma library swapped the names (3xs = 12 / 8 / 8, 2xs = 16 / 12 / 8); `tokens.css` regenerated and every use swapped, with no visual change.
 - [ ] **Matter web licence.** Inter is a temporary stand-in until the licence is confirmed.
   - When Matter lands, re-check the Home "What we do" hover pills: `.what-we-do__pill` is `top: 41.5%` (in `src/styles/site.css`), tuned on the Inter stand-in so the pill centre sits 0.3623em below the top of the glyphs, which is the offset Figma draws (frames 1:1454, 1:1460, 1:1466, from node data). Matter's glyph top differs slightly, so re-measure at 375, 640 and 1280.
 - [ ] Design for an opened Wider Team row (in Figma).
@@ -60,7 +60,7 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Carousel arrow hover.** Not in Figma. Code fills the circle on hover; confirm or supply the design.
 - [ ] **Team Member open state.** Figma has no Open=true variant. Code keeps the name underline when a row is open; confirm.
 - [ ] **Engineer pill contrast.** White on the Engineer pink is about 3.5:1, below the 4.5:1 minimum. Built as designed; needs a brand decision (a darker pink or a different text colour).
-- [ ] **Component gallery mapping (`/components/`).** Please confirm: Figma "About" is the leader Profile block; "Team Section" is TeamSelector; "Related" and "Related Case Studies" both use the one code Related block; Figma "Design / Engineer / Activate" and ".Services Button" are the What we do words and pill; "Image and Text" ratio 3:5 versus the code's 5:3 `wide` card; there are no code counterparts for "Image 3x5", ".Icon Menu" / ".Icon Close" as components; "Wider Team", "ServiceSection" and "Section" have no entry on the Figma Components page.
+- [ ] **Component gallery mapping (`/components/`).** Please confirm: Figma "About" is the leader Profile block; "Team Section" is TeamSelector; "Related" and "Related Case Studies" both use the one code Related block; Figma "Design / Engineer / Activate" and ".Services Button" are the What we do words and pill; there are no code counterparts for "Image 3x5", ".Icon Menu" / ".Icon Close" as components; "Wider Team", "ServiceSection" and "Section" have no entry on the Figma Components page.
 - [ ] **Pause control (WCAG 2.2.2).** The Home videos loop for longer than 5 seconds, so AA needs a visible pause control. Figma has none. Reduced motion stops them, but a pause button needs a design.
 - [ ] **Video cache.** `/video/` has the same one-day cache as images; a replaced file with the same name may show the old one for a day.
 - [ ] **Video posters.** Posters are the first frame of each video; confirm or supply stills.
@@ -77,6 +77,42 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Motion: theme cross-fade.** Uses the View Transitions API; Firefox before 144 and older Safari switch instantly.
 - [ ] **Motion: Largest Contentful Paint.** The Home hero headline and cards stay hidden until the reveal runs, which may delay Largest Contentful Paint by up to about 300ms (estimated). Confirm this is acceptable.
 - [ ] **Motion: no Figma spec.** Figma has no prototype or motion spec to compare against. Review the motion on the Vercel preview.
+
+## Figma match: questions for Simon
+
+Found while matching the code to Figma. Nothing below was changed in code; each needs a decision (or a Figma fix).
+
+- [ ] **Section rhythm vs Figma padding.** Figma uses constant or asymmetric paddings that the Section rhythms (pinned by the layout test) don't give. Code today, measured in the built site (top / bottom px at 320 / 640 / 1280):
+
+  | Block | Rhythm | 320 | 640 | 1280 | Figma |
+  |---|---|---|---|---|---|
+  | Quote | feature | 48 / 48 | 64 / 64 | 96 / 96 | 96 on mobile; 64 top, 96 bottom on the case study frame |
+  | Image Grid | feature | 48 / 48 | 64 / 64 | 96 / 96 | 96 at every size |
+  | Staff Grid | feature | 48 / 48 | 64 / 64 | 96 / 96 | 96 at every size |
+  | Profile | standard | 32 / 32 | 48 / 48 | 64 / 64 | 64 at every size |
+  | Work Feature | compact | 24 / 24 | 32 / 32 | 48 / 48 | 0 |
+  | Contact block (Contact page) | feature | 48 / 48 | 64 / 64 | 96 / 96 | title 128 below the nav, 0 bottom |
+  | Offices (Contact page) | feature, bottom md | 48 / 24 | 64 / 32 | 96 / 48 | 96 top, 48 bottom |
+  | Home feature video | feature, flush top | 0 / 48 | 0 / 64 | 0 / 96 | none |
+  | Home Contact block | feature, flush bottom | 48 / 0 | 64 / 0 | 96 / 0 | 96 top, 0 bottom |
+
+  Gaps this gives: Home video to Contact content 96 / 128 / 192 (Figma 96); Contact to Offices on the Contact page 96 / 128 / 192 (Figma 96).
+- [ ] **Offices "Email" row.** Figma shows an Email row on all five cards; `offices.json` has no emails. Supply them or drop the row in Figma. Also: should the empty form status line reserve space?
+- [ ] **Leadership.** Figma shows a LinkedIn link on all 8 profiles; the JSON has a URL for 3. Supply the other 5. The portrait overhang is 56px in Figma (not a token); code uses `--space-md` (48).
+- [ ] **Case study Grid 1x2 gap.** Figma's second Grid 1x2 uses gap `xl` (96); the first uses `lg` (64). Code uses `lg` for both.
+- [ ] **Tag pill height.** Figma cards and lockups draw tags 22px tall (5xs / 3xs in the new names); code keeps 4xs/xs (32px). `.Tags` is being rebuilt from `.Tag` in Figma; revisit after.
+- [x] **Case Study Image / Single ratio.** Now 5:3, as in Figma.
+- [x] **Header photo height.** Confirmed by Simon: fixed `--space-10xl` (256 / 384 / 448), as in Figma.
+- [x] **Inverted `Spacing/2xs` / `3xs`.** Fixed in the library and code (see Decisions).
+- [ ] **Facts row heights.** Figma rows are 117px (Home) and about 152px (About); code is 131px on both. Facts numbers have no text style in Figma.
+- [ ] **Nav.** The Figma Icon Group + Menu frame is 96px wide and overflows; the logo widths (90 / 110 / 141) are raw px in Figma, so they are raw in code.
+- [ ] **Services.** Pill text colour is `Text/Inverse` in Figma vs `--color-service-on-*` in code; the hover pill fill is a raw hex in Figma.
+- [ ] **Related.** Figma has "Related" and "Related Case Studies" with different specs; code follows "Related".
+- [ ] **Missing Tablet/Mobile variants in Figma.** Hero, Header, Accordion + Image, Team Section, Wider Team, `.Team Member`, Related, Case Study Single/Double, Grid 1x2/1x3. Existing code behaviour kept. Text Lockup without tags has no variant (current gap kept). Accordion open state isn't drawn.
+- [ ] **Card text weights.** Image Grid subtitles are Large Body on mobile (was Body); wide Work Feature subtitles are weight 500 from 640. Confirm.
+- [ ] **Profile spacing.** `.profile__text` top margin is now `--space-xl` (was md); mobile title margin 64 (was 32). Confirm.
+- [ ] **Two-up min widths.** Figma binds `Spacing/8xl` (192 on mobile) for the Footer and Accordion + Image column minimum; code keeps 320 because 192 wraps two-up inside 320 to 639.
+- [ ] **Figma mistakes to fix.** Two `/contact/` frames (code follows `1:1929`); Header "Text Size = Facts" stale on About, Work; Services intro layer named with About copy; Tax Traders subtitle has a stray "Subtitle"; Work Feature card A has a raw 4px bottom padding; `Spacing/3xl` reads 128 at tablet on the Profile frame (library says 160); Offices Mobile is 480 wide with row 3 hidden and overflowing; Desktop Grid child order mismatch; mixed Base/Spacing bindings.
 
 ## Before launch
 

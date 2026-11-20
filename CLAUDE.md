@@ -89,7 +89,6 @@ or added yet. Do not add one unless asked.
 - Use tokens for every colour, spacing value, type size and radius. Never hard-code a value that a token covers.
   If a token seems to be missing, say so in the pull request rather than adding one.
 - Spacing tokens are semantic and change per breakpoint (for example `--space-xl` is 48 / 64 / 96px).
-- Known token quirk: `--space-2xs` and `--space-3xs` are inverted in size. Keep as exported until Simon decides.
 - Typeface: Matter. Inter is a temporary stand-in until the Matter web licence is confirmed.
   Inter is self-hosted with the pinned `@fontsource/inter` package (weights 400 and 500), imported in
   `BaseLayout.astro`. The component gallery's own chrome also loads `@fontsource-variable/inter` (gallery page only). Do not load fonts from Google Fonts: the file can change between test runs and break the screenshot check.

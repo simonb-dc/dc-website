@@ -400,14 +400,14 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 {k === "imageAndText" && (<>
   <Panel label="Ideal content">
     <State entry={entry} name="Image Ratio=1:1"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={work.featured[1]} /></Mark></div></State>
-    <State entry={entry} name="Image Ratio=3:5" caption="code `wide` (5:3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={work.featured[0]} wide /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=5:3" caption="code `wide` (5:3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={work.featured[0]} wide /></Mark></div></State>
     <State entry={entry} name="Hover (code only, no Figma state)" caption="Title underline on a linked card" hover><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={{ ...work.featured[1], href: "/work/" }} /></Mark></div></State>
   </Panel>
   <Panel label="Awkward content">
     <State entry={entry} name="Image Ratio=1:1" caption="0 tags, missing image"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk([])} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=1:1" caption="1 tag"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(["saas"])} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=1:1" caption="8 tags (card shows 3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} /></Mark></div></State>
-    <State entry={entry} name="Image Ratio=3:5" caption="code `wide`, 8 tags"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} wide /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=5:3" caption="code `wide`, 8 tags"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} wide /></Mark></div></State>
   </Panel>
 </>)}
 
