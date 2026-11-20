@@ -34,7 +34,13 @@ const { title, intro, cards } = Astro.props;
           preload="metadata"
           aria-hidden="true"
         ></video>
-        <img class="hero__logo" src={card.logo.src} alt={card.logo.alt} width="96" height="96" />
+        {card.logo.themed ? (
+          <span class="hero__logo hero__logo--themed" role="img" aria-label={card.logo.alt}>
+            <span class="hero__mark" style={`--mark:url(${card.logo.src})`}></span>
+          </span>
+        ) : (
+          <img class="hero__logo" src={card.logo.src} alt={card.logo.alt} width="96" height="96" />
+        )}
       </li>
     ))}
   </ul>

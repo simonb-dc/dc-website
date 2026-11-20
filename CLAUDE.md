@@ -135,7 +135,7 @@ Values are Desktop / Tablet / Mobile.
 
 - The last section above the Footer keeps its rhythm padding (Figma "Page template"). The Footer's own
   top padding (`--space-xl`) adds to it, so the gap to the footer line is the section's bottom padding plus the Footer's.
-- Exception: Home "What we do" uses `--space-3xl` (160 / 128 / 80) as its padding, set directly with `--section-rhythm`
+- Exception: Home "What we do" uses `--space-3xl` (160 / 160 / 80) as its padding, set directly with `--section-rhythm`
   in `site.css` because no Section rhythm covers it (see `docs/open-items.md`).
 - Exception: `<Section flush="top|bottom">` removes the padding on one side, where the design butts two
   blocks together (Home: below the hero and above the feature image). The layout test allows for it. Use sparingly.

@@ -5,7 +5,7 @@
     "cards": [
       {
         "video": { "src": "/video/video_e9f82615.mp4", "poster": "/assets/img/home/kia-poster.webp", "width": 720, "height": 1080 },
-        "logo": { "src": "/assets/img/home/kia.svg", "alt": "Kia" }
+        "logo": { "src": "/assets/img/home/kia-mark.svg", "alt": "Kia", "themed": true }
       },
       {
         "video": { "src": "/video/video_6a63b2c7.mp4", "poster": "/assets/img/home/tencent-poster.webp", "width": 720, "height": 1080 },

@@ -238,7 +238,8 @@ export interface HomeContent {
     /** Three photo cards, each with a client logo tile in the bottom-left corner */
     cards: {
       video: Video;
-      logo: { src: string; alt: string };
+      /** `themed`: src is a mark-only SVG drawn on an `--color-icon-primary` tile in `--color-icon-inverse` (flips with the theme); otherwise src is a ready-made tile image */
+      logo: { src: string; alt: string; themed?: boolean };
     }[];
   };
   whatWeDo: {
