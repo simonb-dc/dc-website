@@ -1,6 +1,6 @@
 # Figma drift log
 
-**5 logged changes: 1 not in Figma, 1 differs, 3 unsure.** Three are closed as kept as built (rows 9, 34, 36). Rows that match Figma are removed (row 13 stays: the library still needs a matching Section rhythm), so this is the only Figma ≠ code list. PRs #4 to #28, checked against `main` on 2026-11-16, tidied 2026-11-20 (numbers kept).
+**3 logged changes: 1 not in Figma, 2 unsure.** All three are closed as kept as built (rows 9, 34, 36). Rows that match Figma are removed, so this is the only Figma ≠ code list. PRs #4 to #28, checked against `main` on 2026-11-16, tidied 2026-11-20 (numbers kept).
 
 How this was made: each merged PR's description and diff was read; changes that affect how the site looks or behaves were checked against the DC-Website Figma file (`jflBE0QjXmZldgiO0i8i8t`, Components page `51:10920`) and the DC Design System library. Nothing was edited in Figma or code.
 
@@ -12,9 +12,7 @@ How this was made: each merged PR's description and diff was read; changes that 
 | # | PR | What changed | Where in code | Type | In Figma? | Suggested Figma action | Basis |
 |---|----|--------------|---------------|------|-----------|------------------------|-------|
 | 9 | #22 | Home hero card photos and the wide feature image are muted looping videos with a poster; paused under reduced motion; portrait videos cropped to 4:3 on mobile. No pause control. | Hero.astro; index.astro; motion.js | component | No | none (closed: no controls, by design; WCAG 2.2.2 logged as an accepted risk in open-items) | Checked in Figma: Hero frame has text only. Per PR/open-items: Figma note says "Animated with DC event photos". Closed by Simon. |
-| 13 | #13, #23 | "What we do" block and the Hero-to-What-we-do gap use `Spacing/3xl` (160/160/80), the same as Figma. Outer and header gaps use tokens, not flat 64 and 24. | WhatWeDo.astro; Hero.astro; site.css `.what-we-do*` | layout | Yes (matches) | add Section rhythm | Checked in Figma: `Spacing/3xl` is 160 / 160 / 80 and `tokens.css` matches (Simon confirmed). No Section rhythm gives it, so it is set directly. |
 | 34 | #23 | Case study inset image is content width minus `--space-lg` each side from 640 (1088 at 1280, 496 at 640); grows above 1280 (1384 at 1920, was capped at 1000). | CaseStudyImageSingle.astro; site.css `.cs-single--inset` | layout | Unsure | none (closed: kept as built, grows above 1280, per Simon) | Per PR/open-items: matches Figma at 1280 and 640. Figma has no frame above 1280. |
-| 35 | #26 | Nav, Mobile Menu and Footer logos link to `/`. | Nav.astro; MobileMenu.astro; Footer.astro | behaviour | Unsure | document behaviour | Checked in Figma: Nav logo alt is "Dave Clark Home"; Footer logo is a plain vector. No link behaviour stated. |
 | 36 | #14, #18 | Reduced motion zeroes the motion durations; hovers still animate colour at 150ms. | site.css | behaviour | Unsure | none (closed: colour hovers kept as built, per Simon) | Per PR/open-items. |
 
 ## Questions for Simon (Figma match)
@@ -36,9 +34,9 @@ Found while matching the code to Figma. Nothing below was changed in code; each 
   | Home Contact block | feature, flush bottom | 48 / 0 | 64 / 0 | 96 / 0 | 96 top, 0 bottom |
 
   Gaps this gives: Home video to Contact content 96 / 128 / 192 (Figma 96); Contact to Offices on the Contact page 96 / 128 / 192 (Figma 96).
-- [ ] **Offices "Email" row.** Figma shows an Email row on all five cards; `offices.json` has no emails. Supply them or drop the row in Figma. Also: should the empty form status line reserve space?
+- [ ] **Offices "Email" row.** Figma shows an Email row on all five cards; `offices.json` has no emails. Supply them or drop the row in Figma.
 - [ ] **Leadership.** Figma shows a LinkedIn link on all 8 profiles; the JSON has a URL for 3. Supply the other 5. The portrait overhang is 56px in Figma (not a token); code uses `--space-md` (48).
-- [ ] **Case study Grid 1x2 gap.** Figma's second Grid 1x2 uses gap `xl` (96); the first uses `lg` (64). Code uses `lg` for both.
+- [ ] **Links that look like text (WCAG 1.4.1).** As in Figma, the Facts links ("Meet the team →" and so on) and the Footer's Department of Internal Affairs link are the same colour as the text around them with no underline, at rest or on hover (Simon: exact Figma). Only the → arrow and the keyboard focus ring mark them as links. An audit may flag this.
 - [ ] **Tag pill height.** Figma cards and lockups draw tags 22px tall (5xs / 3xs in the new names); code keeps 4xs/xs (32px). `.Tags` is being rebuilt from `.Tag` in Figma; revisit after.
 - [x] **Case Study Image / Single ratio.** Now 5:3, as in Figma.
 - [x] **Header photo height.** Confirmed by Simon: fixed `--space-10xl` (256 / 384 / 448), as in Figma.
