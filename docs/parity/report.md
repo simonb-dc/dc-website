@@ -14,7 +14,7 @@ Checked 2026-11-22 against `main` at the branch point. Read only: no code, Figma
 - **minor:** spacing, size, colour or content differences. The structure is the same.
 - **major:** a block is missing, added or reordered, or the layout is clearly different.
 
-Each page is rated on its own blocks. The shared Nav, Contact block and Footer are rated once, under Shared blocks.
+Each page's rating includes the differences in the shared Nav, Contact block and Footer it contains. Those are listed once, under Shared blocks, rather than repeated on every page.
 
 ### Global items (listed once, left out of every rating)
 - **Font.** Inter stands in for Matter, and Inter sets wider. Text wraps differently in many places. For example: the Home hero intro (Figma 2 lines, 777px; built 2 lines with a different break, 649px), the `/work/` title (Figma 2 lines; built 3 lines in the same 600px box), the About Staff Grid "Group Creative Director/Partner" (built wraps to 2 lines), Wider Team "Business Development Manager", the Services Activate caption, and the profile bios. Most block-height differences of 20 to 60px on text-heavy blocks come from this.
@@ -33,7 +33,6 @@ At planning time, `/work/tax-traders/` (`1:1704`) was 3260 wide, with 1512 conte
 |---|---|---|---|---|
 | Nav | Nothing visible | — | — | — |
 | Contact block | Gap from the form to "Who you'll hear from" | ~88px | ~134px (block 1393 → 1447) | **New** |
-| Contact block | Form fields slightly taller | — | +~3px each | **New** (minor) |
 | Footer | Link row pitch | 28px | ~25px (block 530 → 517) | **New** |
 | Footer | "Github" label | Github | GitHub | **New** (Figma is likely the typo) |
 | Footer | "Department of Internal Affairs" and "Privacy policy" | not underlined | underlined | **New** |
@@ -60,7 +59,6 @@ At planning time, `/work/tax-traders/` (`1:1704`) was 3260 wide, with 1512 conte
 | Facts row height | ~152px (block 584) | 131px (block 522) | Q "Facts row heights" |
 | Facts row 3 "About us →" link | present | missing | **New**. Deliberate in code: `Facts.astro` leaves out links to the current page. |
 | Facts links underlined | not underlined | underlined | Same conflict as Home (open-items "Facts link underline") |
-| Staff Grid padding | 96 at every size | 96 at 1280 (matches here) | Q "Section rhythm" (differs at other widths only) |
 | Wider Team block height | 2128 | 2179 | font (rows wrap) |
 | Header, Text Lockup, Grid 1x3, Accordion + Image | match | match | — |
 
@@ -70,9 +68,8 @@ At planning time, `/work/tax-traders/` (`1:1704`) was 3260 wide, with 1512 conte
 | What differs | Figma | Built | In drift log? |
 |---|---|---|---|
 | Content carousels height | 1645 | 1669 | font (Activate caption wraps to 2 lines) |
-| Pill text colour | `Text/Inverse` | `--color-service-on-*` | Q "Services" (not visible in dark at this size) |
 
-**Rating: match**
+**Rating: minor** (page blocks match; the shared Contact block and Footer differ)
 
 ### `/work/` (`1:1681`) → `work.jpg`
 | What differs | Figma | Built | In drift log? |
@@ -129,7 +126,7 @@ These share one template. The Profile block is 800 wide in both.
 |---|---|
 | `/` | minor |
 | `/about-us/` | minor |
-| `/services/` | match |
+| `/services/` | minor (shared blocks only) |
 | `/work/` | minor |
 | `/work/tax-traders/` | minor |
 | `/contact/` (both frames) | minor |
@@ -137,7 +134,7 @@ These share one template. The Profile block is 800 wide in both.
 | `/georgie-mccowan/`, `/katie-tat/`, `/gligor-kotushevski/`, `/geoffrey-ballenden/`, `/lynne-paynter/` | minor |
 | Shared: Nav / Contact block / Footer | match / minor / minor |
 
-No page is major. Every structure matches: same blocks, same order.
+No page is major and none fully matches. Every structure matches: same blocks, same order. Services' own blocks match; it is minor only because of the shared Contact block and Footer.
 
 ## New items, not in the drift log (not added; for Simon to decide)
 1. Home hero logo tiles sit mid-left in Figma, bottom-left in code.
