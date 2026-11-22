@@ -228,7 +228,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ============================================================
    CONTACT
    ============================================================ */
-.contact{gap:var(--space-lg)}
+/* Form to "Who you'll hear from": Figma Contact (1:2626) binds Spacing/xl on Tablet and Mobile (64 / 48) and Spacing/lg on Desktop (64) */
+.contact{gap:var(--space-xl)}
+@media (min-width:1280px){.contact{gap:var(--space-lg)}}
 .contact__form-wrap{border-top:1px solid var(--color-border-default);padding-top:var(--space-2xl);display:flex;justify-content:center}
 /* First block on the Contact page: no divider, only the section's Feature padding above the form */
 .contact--first .contact__form-wrap{border-top:0;padding-top:0}
@@ -261,6 +263,8 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .details textarea{resize:none}
 .details .cta{margin:0 var(--base-3) var(--base-3);align-self:flex-start;padding:var(--base-3) var(--base-4);border:0;cursor:pointer}
 .form__note{color:var(--color-text-secondary);min-height:1.2em}
+/* Empty status line takes no space (Figma has none); it stays in the accessibility tree so aria-live still announces */
+.form__note:empty{position:absolute}
 
 /* Team */
 .team{display:flex;flex-direction:column;gap:var(--space-md);align-items:center;width:100%}
@@ -297,6 +301,9 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .footer__top > *{flex:1 1 var(--base-80)}
 .footer__links{display:flex;gap:var(--space-xs)}
 .footer__links ul{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-5xs)}
+/* Figma Link Bold: 2 above the text, then 2 and a 1px underline below, so rows are 28 apart */
+.footer__links li{padding-bottom:calc(var(--space-6xs) + 1px)}
+.footer__links li > span{display:inline-block;padding-top:var(--space-6xs)}
 .footer__bottom{display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:flex-end}
 .footer__bottom > *{flex:1 1 280px;display:flex;flex-direction:column;gap:var(--space-sm)}
 .footer__bottom .right{gap:var(--space-md)}
@@ -307,7 +314,6 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 @media (forced-colors:active){.coat{background:CanvasText}}
 @media print{.coat{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .muted{color:var(--color-text-body)}
-.muted a{text-decoration:underline}
 .legal{display:flex;gap:var(--space-xs);flex-wrap:wrap;align-items:center}
 
 /* ============================================================
@@ -335,8 +341,6 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .fact__value{text-box:trim-both cap alphabetic}
 .fact__value,.fact__text{flex:1 1 0;min-width:0;margin:0}
 .fact__text{display:flex;flex-direction:column}
-.fact__body{color:var(--color-text-secondary)}
-.fact__body a{text-decoration:underline}
 
 /* Grid 1x3 and Text Column */
 .grid-1x3{flex-direction:row;flex-wrap:wrap;gap:var(--space-lg)}
@@ -588,7 +592,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .hero__card:nth-child(2){align-self:flex-end}
 .hero__photo,.hero__logo{grid-area:1/1;min-width:0;min-height:0}
 .hero__photo{width:100%;height:100%;object-fit:cover}
-.hero__logo{align-self:end;justify-self:start;width:var(--base-16);height:var(--base-16)}
+.hero__logo{align-self:center;justify-self:start;width:var(--base-16);height:var(--base-16)}
 /* Kia (Figma): tile bound to Icon/Primary, mark to Icon/Inverse, so both flip with the theme */
 .hero__logo--themed{background:var(--color-icon-primary)}
 .hero__mark{display:block;width:100%;height:100%;background:var(--color-icon-inverse);-webkit-mask:var(--mark) center/100% 100% no-repeat;mask:var(--mark) center/100% 100% no-repeat}

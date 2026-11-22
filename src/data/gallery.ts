@@ -216,7 +216,7 @@ export const rules: Record<string, string> = {
   about: "Section width medium (profiles: 800 / 590 / 590), rhythm standard. Name in H3; bio in Small Body.",
   accordion: "Accordion titles in H4.",
   accordionImage: "Section width large (Life at Dave Clark: 1000 / 740 / 740), rhythm standard. Title in H2.",
-  contact: "Section rhythm feature (--space-xl). Title in H1. Form fields two-up: 2 / 2 / 1 columns.",
+  contact: "Section rhythm feature (--space-xl). Title in H1. Form fields two-up: 2 / 2 / 1 columns. Form to “Who you’ll hear from” gap 64 / 64 / 48 (Figma binds lg on Desktop, xl on Tablet and Mobile).",
   offices: "Location grid: 3 / 2 / 1 columns. \"Our studios\" in H2; office subtitle in H3.",
   staffGrid: "Section rhythm feature (--space-xl). Card grid: 4 / 3 / 2 columns. Title in H2.",
   teamMember: "List rows in Body Subheader. Bio in Small Body.",
