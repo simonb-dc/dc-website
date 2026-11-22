@@ -46,11 +46,11 @@ At planning time, `/work/tax-traders/` (`1:1704`) was 3260 wide, with 1512 conte
 | What differs | Figma | Built | In drift log? |
 |---|---|---|---|
 | Hero logo tiles (Kia, Tencent, ANZ): vertical position | about 244px from the card top (mid-left edge) | bottom-left corner (487px from top) | **New** |
-| Hero logo tile size | 92px | 96px | open-items "Home logo tile size" |
+| Hero logo tile size | ~96px measured in the `192:2905` render | 96px | open-items "Home logo tile size" says Figma is 92. **The render suggests it now matches; the open item may be stale.** |
 | Facts row height | ~152px per row (block 584) | 131px (block 522) | Q "Facts row heights" (the log says Home Figma is 117. The frame now draws ~152.) |
 | Facts description colour | primary (white) | secondary (grey) | **New** (About's Figma Facts use secondary) |
-| Facts links underlined | not underlined in this render | underlined | open-items says Figma underlines them (closed, kept). **The render disagrees. Check in Figma.** |
-| Feature video: space above | 96 (end of Facts block) | 0 (flush-top; offset comes from Facts) | Q "Section rhythm" (Home feature video row) |
+| Facts links underlined | not underlined | underlined | open-items "Facts link underline" says Figma underlines them (closed, kept). **Figma now shows no underline on Home or About. Check.** |
+| Feature video to Contact divider | ~96 | ~192 | Q "Section rhythm" (Home feature video and Home Contact rows, "Gaps this gives") |
 
 **Rating: minor**
 
@@ -58,7 +58,8 @@ At planning time, `/work/tax-traders/` (`1:1704`) was 3260 wide, with 1512 conte
 | What differs | Figma | Built | In drift log? |
 |---|---|---|---|
 | Facts row height | ~152px (block 584) | 131px (block 522) | Q "Facts row heights" |
-| Facts row 3 "About us →" link | present | missing | **New** (possibly deliberate, since it would link to the page you're on) |
+| Facts row 3 "About us →" link | present | missing | **New**. Deliberate in code: `Facts.astro` leaves out links to the current page. |
+| Facts links underlined | not underlined | underlined | Same conflict as Home (open-items "Facts link underline") |
 | Staff Grid padding | 96 at every size | 96 at 1280 (matches here) | Q "Section rhythm" (differs at other widths only) |
 | Wider Team block height | 2128 | 2179 | font (rows wrap) |
 | Header, Text Lockup, Grid 1x3, Accordion + Image | match | match | — |
@@ -90,7 +91,7 @@ At planning time, `/work/tax-traders/` (`1:1704`) was 3260 wide, with 1512 conte
 | Case Study Image / Single ratio (all three) | 16:9 (1216×684 full, 1088×612 inset) | 5:3 (1216×729, 1088×653) | **Conflicts with closed Q "Single ratio: now 5:3, as in Figma".** The page frame draws 16:9. |
 | Single image block heights | 924 / 852 / 852 | 970 / 894 / 894 | follows from the ratio |
 | Quote padding | 64 top, 96 bottom (block 403) | 96 / 96 (block 436) | Q "Section rhythm" (Quote row) |
-| Second Grid 1x2 gap | `xl` 96 | `lg` 64 | Q "Case study Grid 1x2 gap" |
+| Second Grid 1x2 gap | 64 (columns at x 0 and 640, 576 wide) | 64 | Matches at 1280. Q "Case study Grid 1x2 gap" (says Figma uses 96) **may be stale or about another breakpoint.** |
 | Related cards | placeholder image, "Subtitle", location "NZ" at right | real image and subtitle, no location label | Q "Related" (spec) + global (placeholder). The missing "NZ" label is **New**. |
 | Case Study Image / Double, Grid 1x2 (first) | match | match | — |
 
@@ -141,8 +142,8 @@ No page is major. Every structure matches: same blocks, same order.
 ## New items, not in the drift log (not added; for Simon to decide)
 1. Home hero logo tiles sit mid-left in Figma, bottom-left in code.
 2. Home Facts descriptions are primary (white) in Figma, secondary in code. About's Figma Facts use secondary.
-3. The Home Facts links show no underline in the Figma render, but open-items says Figma underlines them. Check.
-4. About Facts row 3 has no "About us →" link in code.
+3. The Home and About Facts links show no underline in Figma, but open-items says Figma underlines them. Check. (Also: Home logo tiles now measure ~96 in Figma, and the second Grid 1x2 gap is 64 at 1280, so the open item on tile size and the drift question on the Grid 1x2 gap may be stale.)
+4. About Facts row 3 has no "About us →" link in code. This is deliberate: there are no links to the current page.
 5. Case Study Image / Single is drawn 16:9 in the Tax Traders frame, but the closed drift item says 5:3 matches Figma.
 6. Tax Traders lockup has 7 tags in code and 5 in Figma.
 7. Related cards: Figma shows a location label ("NZ"); code doesn't.
