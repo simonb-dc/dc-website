@@ -165,7 +165,7 @@ export const sections: GallerySection[] = [
   {
     id: "media", title: "Media", nodeId: "51:10925",
     entries: [
-      e("image1x1", "Image 1x1", "1:2416", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, badge: "Closest rendering", note: "No component of its own. Closest rendering: the square image of Case Study Image / Double." }),
+      e("image1x1", "Image 1x1", "1:2416", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, badge: "Closest rendering", note: "No component of its own. The square image of Case Study Image / Double." }),
       e("image3x5", "Image 3x5", "1:2412", [], { notBuilt: true, badge: "Not built in code", note: "Not built in code: no 3:5 image exists. (ImageAndText's wide image is 5:3, landscape.)" }),
       e("image16x9", "Image 16x9", "1:2414", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, badge: "Not built in code", note: "Not built in code: no 16:9 image exists. (Case Study Image / Single is 5:3, as in Figma.)" }),
       e("caseStudyImageSingle", "Case Study Image / Single", "1:3120", ["CaseStudyImageSingle", "CaseStudyImage", "CaseStudyCaption"], {
@@ -194,7 +194,7 @@ export const sections: GallerySection[] = [
 
 /** Code components with no Figma component of their own that are not listed under a Figma entry above */
 export const codeOnly: { key: string; name: string; components: string[]; note: string }[] = [
-  { key: "serviceSection", name: "ServiceSection (with Carousel)", components: ["ServiceSection", "Carousel", "TagList"], note: "One capability on the Services page, with its tag group and carousel. No Figma component yet (to be created)." },
+  { key: "serviceSection", name: "ServiceSection (with Carousel)", components: ["ServiceSection", "Carousel", "TagList"], note: "One capability on the Services page, with its tag group and carousel. Figma now has \"Service Section\" (192:3746, Breakpoint x Service variants); not yet mapped here (see open items)." },
 ];
 
 /** Built in code: the entry has a code component of its own. Shown as the
