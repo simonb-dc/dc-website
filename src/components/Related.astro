@@ -10,7 +10,7 @@ interface Props {
 }
 const { title, projects } = Astro.props;
 ---
-<div class="related">
+<div class="related" data-figma="Related">
   <h2 class="related__title t-h2">{title}</h2>
   <div class="related__grid">
     {projects.map(project => <ImageAndText project={project} headingLevel={3} />)}

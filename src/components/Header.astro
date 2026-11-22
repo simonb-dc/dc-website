@@ -9,7 +9,7 @@ interface Props extends HeaderContent {
 }
 const { eyebrow, title, intro, image, align = "center" } = Astro.props;
 ---
-<Section width="full" rhythm="standard" class:list={["header", { "header--left": align === "left" }]}>
+<Section width="full" rhythm="standard" data-figma="Header" class:list={["header", { "header--left": align === "left" }]}>
   <div class="header__titles">
     {eyebrow && <p class="header__eyebrow t-h4">{eyebrow}</p>}
     <h1 class="header__title t-h1">{title.map((line, i) => <>{i > 0 && <><br class="header__br" /> </>}{line}</>)}</h1>

@@ -13,7 +13,7 @@ interface Props {
 }
 const { title, people, idPrefix = "" } = Astro.props;
 ---
-<Section width="full" rhythm="feature" id={`${idPrefix}leadership`} aria-labelledby={`${idPrefix}leadership-title`} class="staff">
+<Section width="full" rhythm="feature" data-figma="Staff Grid" id={`${idPrefix}leadership`} aria-labelledby={`${idPrefix}leadership-title`} class="staff">
   <h2 class="t-h2" id={`${idPrefix}leadership-title`}>{title}</h2>
   <ul class="staff__grid">
     {people.map(p => (

@@ -13,7 +13,7 @@ interface Props {
 }
 const { image, inset = false, priority = false } = Astro.props;
 ---
-<Section width="full" rhythm="feature">
+<Section width="full" rhythm="feature" data-figma="Case Study Image / Single">
   <div class:list={["cs-single", { "cs-single--inset": inset }]}>
     <CaseStudyImage image={image} ratio="wide" priority={priority} />
   </div>

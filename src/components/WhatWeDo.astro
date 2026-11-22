@@ -15,7 +15,7 @@ interface Props {
 }
 const { eyebrow, items, text, idPrefix = "" } = Astro.props;
 ---
-<Section width="large" rhythm="statement" data-spacing="3xl" class="what-we-do" aria-labelledby={`${idPrefix}what-we-do-title`}>
+<Section width="large" rhythm="statement" data-figma="What We Do" data-spacing="3xl" class="what-we-do" aria-labelledby={`${idPrefix}what-we-do-title`}>
   <div class="what-we-do__header">
     <p class="what-we-do__eyebrow t-large-body-sub" id={`${idPrefix}what-we-do-title`}>{eyebrow}</p>
     <ul class="what-we-do__list">
