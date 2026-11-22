@@ -1,7 +1,9 @@
 /* Structure and sample data for the hidden component gallery (/components/).
    The gallery mirrors the Figma "Components" page of DC-Website
-   (jflBE0QjXmZldgiO0i8i8t, page node 51:10920): the same sections, the same
-   component names (leading dots included) and the same order.
+   (jflBE0QjXmZldgiO0i8i8t, page node 51:10920): the same numbered sections, the
+   same component names (leading dots included) and the same order. Section is
+   the one exception: it lives in the DC Design System library and is listed
+   under 01 Site-wide.
    This is gallery-only data. It is not site content and is not part of the
    CMS shape in types.ts. */
 import type { AccordionItem, Image, Leader, Person, Project, TeamMember } from "./types";
@@ -58,24 +60,35 @@ const resp = (d: string, t: string, m: string, noTablet = false, prop = "Respons
 
 export const sections: GallerySection[] = [
   {
-    id: "global", title: "Global", nodeId: "51:10921",
+    id: "site-wide", title: "01 Site-wide", nodeId: "200:2775",
     entries: [
       e("nav", "Nav", "1:1469", ["Nav", "Logo"], {
         states: [s("Breakpoint=Mobile", "1:1470"), s("Breakpoint=Tablet", "1:1478"), s("Breakpoint=Desktop", "1:1492")],
         note: "Breakpoint variants are shown with the width switch at the top. Below 640px the links collapse into the Menu button. The two dots are the light/dark switch (Figma's hidden Nav indicator; filled dot = theme in use). It does nothing here: use the Light / Dark switch in the gallery bar.",
       }),
       e("footer", "Footer", "1:2168", ["Footer", "Logo"]),
-      e("mobileMenu", ".Mobile Menu", "1:2262", ["MobileMenu", "Logo"], {
-        note: "Shown open inside a contained box, as a static picture: in the gallery the Menu and Close buttons do nothing and it is not a dialog. On a real page it is fixed and covers the screen.",
-      }),
       e("mobileMenuButtons", "Mobile Menu Buttons", "1:2249", [], {
         states: [s("State=Menu", "1:2250"), s("State=Close", "1:2254")], notBuilt: true,
         note: "Shared style, not a separate component: the .menu-btn style, written out in Nav (Menu) and MobileMenu (Close). Shown as the same markup.",
+      }),
+      e("mobileMenu", ".Mobile Menu", "1:2262", ["MobileMenu", "Logo"], {
+        note: "Shown open inside a contained box, as a static picture: in the gallery the Menu and Close buttons do nothing and it is not a dialog. On a real page it is fixed and covers the screen.",
       }),
       e("menuLinks", ".Menu Links", "1:2270", [], {
         states: [s("Property 1=default", "1:2271"), s("Property 1=hover", "1:2274")], notBuilt: true,
         note: "Shared style, not a separate component: the .menu__link style used inside MobileMenu. Shown as the same markup.",
       }),
+      e("iconMenu", ".Icon Menu", "1:2260", [], { notBuilt: true, note: "Shared style, not a separate component: an inline SVG inside Nav's Menu button. Shown as the same SVG." }),
+      e("iconClose", ".Icon Close", "1:2258", [], { notBuilt: true, note: "Shared style, not a separate component: an inline SVG inside MobileMenu's Close button. Shown as the same SVG." }),
+      e("section", "Section", "13:91", ["Section"], {
+        figmaFile: LIBRARY_FILE,
+        note: "From the DC Design System library (not the DC-Website Components page). The wrapper every block sits in. The optional flush prop (top or bottom) removes the padding on one side; Home uses it below the hero and above the feature image.",
+      }),
+    ],
+  },
+  {
+    id: "actions-and-tags", title: "02 Actions and tags", nodeId: "200:2833",
+    entries: [
       e("cta", "CTA", "1:2760", [], {
         states: [s("State=Default", "1:2761"), s("State=Hover", "1:2765")], notBuilt: true,
         note: "Shared style, not a separate component: the .cta class (Nav, MobileMenu, ContactForm). Shown as the same markup.",
@@ -88,28 +101,22 @@ export const sections: GallerySection[] = [
         states: [s("State=Default", "1:2620"), s("State=Hover", "1:2623")], notBuilt: true,
         note: "Shared style, not a separate component: the .link class with .t-body-sub (Footer).",
       }),
+      e("filter", "Filter", "78:10979", ["WorkFilter", "ImageGrid", "ImageAndText", "TagList"], {
+        note: "Live: the buttons filter the small grid under them (the gallery scopes each filter to its own demo).",
+      }),
+      e("tag", ".Tag", "78:10978", ["TagList", "WorkFilter"], {
+        states: [s("State=Default", "78:10972"), s("State=Hover", "78:10974"), s("State=Selected", "78:10976")],
+        note: "Default and Hover are links (TagList). Selected is the pressed button in the Work filter (aria-pressed).",
+      }),
       e("tags", ".Tags", "1:2423", ["TagList"]),
       e("arrows", ".Arrows", "1:2418", ["Carousel"], {
         states: [s("Direction=Left", "1:2419"), s("Direction=Right", "1:2421")],
         note: "The arrows are part of Carousel: Left and Right sit side by side at the right of the caption. Carousel is shown as the closest rendering.",
       }),
-      e("iconMenu", ".Icon Menu", "1:2260", [], { notBuilt: true, note: "Shared style, not a separate component: an inline SVG inside Nav's Menu button. Shown as the same SVG." }),
-      e("iconClose", ".Icon Close", "1:2258", [], { notBuilt: true, note: "Shared style, not a separate component: an inline SVG inside MobileMenu's Close button. Shown as the same SVG." }),
-      e("tag", ".Tag", "78:10978", ["TagList", "WorkFilter"], {
-        states: [s("State=Default", "78:10972"), s("State=Hover", "78:10974"), s("State=Selected", "78:10976")],
-        note: "Default and Hover are links (TagList). Selected is the pressed button in the Work filter (aria-pressed).",
-      }),
-      e("filter", "Filter", "78:10979", ["WorkFilter", "ImageGrid", "ImageAndText", "TagList"], {
-        note: "Live: the buttons filter the small grid under them (the gallery scopes each filter to its own demo).",
-      }),
-      e("section", "Section", "13:91", ["Section"], {
-        figmaFile: LIBRARY_FILE,
-        note: "From the DC Design System library (not the DC-Website Components page). The wrapper every block sits in. The optional flush prop (top or bottom) removes the padding on one side; Home uses it below the hero and above the feature image.",
-      }),
     ],
   },
   {
-    id: "page-blocks", title: "Page blocks", nodeId: "51:10922",
+    id: "page-sections", title: "03 Page sections", nodeId: "200:2889",
     entries: [
       e("hero", "Hero", "1:1385", ["Hero"]),
       e("header", "Header", "1:2785", ["Header"], {
@@ -124,10 +131,6 @@ export const sections: GallerySection[] = [
       e("textColumn", "Text Column", "1:3051", ["TextColumn"]),
       e("facts", "Facts", "1:1948", ["Facts"]),
       e("quote", "Quote", "1:3136", ["Quote"], { states: resp("1:3137", "1:3141", "", true), note: TOOLBAR }),
-      e("profile", "Profile", "1:2128", ["Profile"], {
-        states: [s("Responsive=Desktop", "1:2129"), s("Responsive=Tablet", "1:2143"), s("Responsive=Mobile", "1:2157")],
-        note: "A leader's profile page. Responsive variants are shown with the width switch.",
-      }),
       e("accordion", "Accordion", "1:2236", ["Accordion"], { note: "Figma has three closed rows and no open variant. Click a row to open it (one open at a time)." }),
       e("accordionImage", "Accordion + Image", "1:2965", ["AccordionImage", "Accordion"]),
       e("contact", "Contact", "1:2626", ["Contact", "ContactForm", "TeamSection"], { states: resp("1:2627", "1:2664", "1:2701"), note: TOOLBAR }),
@@ -135,25 +138,24 @@ export const sections: GallerySection[] = [
     ],
   },
   {
-    id: "people", title: "People", nodeId: "51:10923",
+    id: "services", title: "04 Services", nodeId: "200:2963",
     entries: [
-      e("teamSection", "Team Section", "1:2043", ["TeamSection"], {
-        states: [s("Location=NZ", "1:2044"), s("Location=AU", "1:2065"), s("Location=SG", "1:2086"), s("Location=HK", "1:2107")],
-        note: "The office tabs and contact card.",
+      e("serviceSection", "Service Section", "192:3746", ["ServiceSection", "Carousel", "TagList"], {
+        states: [
+          s("Breakpoint=Desktop, Service=Design", "192:3673"), s("Breakpoint=Desktop, Service=Engineer", "192:3682"), s("Breakpoint=Desktop, Service=Activate", "192:3691"),
+          s("Breakpoint=Tablet, Service=Design", "192:3700"), s("Breakpoint=Tablet, Service=Engineer", "192:3709"), s("Breakpoint=Tablet, Service=Activate", "192:3718"),
+          s("Breakpoint=Mobile, Service=Design", "192:3727"), s("Breakpoint=Mobile, Service=Engineer", "192:3736"), s("Breakpoint=Mobile, Service=Activate", "192:3745"),
+        ],
+        note: "One capability on the Services page, with its tag group and carousel. Breakpoint variants are shown with the width switch at the top.",
       }),
-      e("staffGrid", "Staff Grid", "1:2004", ["StaffGrid"], { states: resp("1:2005", "1:2016", "1:2027"), note: TOOLBAR }),
-      e("teamMember", ".Team Member", "1:2948", ["TeamMember"], {
-        states: [s("Open=false", "1:2949")],
-        note: "Figma only has Open=false. Open=true is shown too, as built in code (not in Figma).",
-      }),
-      e("teamMemberHeader", ".Team Member / Header", "1:2954", ["TeamMember"], {
-        states: [s("State=Default", "1:2955"), s("State=Hover", "1:2960")],
-      }),
-      e("widerTeam", "Wider Team", "1:2810", ["WiderTeam", "TeamMember"], { note: "The list of .Team Member rows (one open at a time)." }),
+      e("serviceDesign", "Design", "1:1451", ["WhatWeDo"], { states: [s("state=default", "1:1452"), s("state=hover", "1:1454")], note: "Mapped to a word in WhatWeDo (Home). Hover shows the pill." }),
+      e("serviceEngineer", "Engineer", "1:1457", ["WhatWeDo"], { states: [s("state=default", "1:1458"), s("state=hover", "1:1460")] }),
+      e("serviceActivate", "Activate", "1:1463", ["WhatWeDo"], { states: [s("state=default", "1:1464"), s("state=hover", "1:1466")] }),
+      e("servicesButton", ".Services Button", "1:1448", ["WhatWeDo"], { note: "The pill inside WhatWeDo (no component of its own). It is shown in all three service colours, forced visible." }),
     ],
   },
   {
-    id: "work", title: "Work", nodeId: "51:10924",
+    id: "work", title: "05 Work", nodeId: "200:3018",
     entries: [
       e("workFeature", "Work Feature", "1:3031", ["WorkFeature", "ImageAndText"], { states: resp("1:3032", "1:3039", "1:3046", false, "Breakpoint"), note: TOOLBAR }),
       e("related", "Related", "1:2038", ["Related", "ImageAndText"]),
@@ -163,11 +165,37 @@ export const sections: GallerySection[] = [
     ],
   },
   {
-    id: "media", title: "Media", nodeId: "51:10925",
+    id: "people", title: "06 People", nodeId: "200:3050",
+    entries: [
+      e("profile", "Profile", "1:2128", ["Profile"], {
+        states: [s("Responsive=Desktop", "1:2129"), s("Responsive=Tablet", "1:2143"), s("Responsive=Mobile", "1:2157")],
+        note: "A leader's profile page. Responsive variants are shown with the width switch.",
+      }),
+      e("staffGrid", "Staff Grid", "1:2004", ["StaffGrid"], { states: resp("1:2005", "1:2016", "1:2027"), note: TOOLBAR }),
+      e("teamSection", "Team Section", "1:2043", ["TeamSection"], {
+        states: [s("Location=NZ", "1:2044"), s("Location=AU", "1:2065"), s("Location=SG", "1:2086"), s("Location=HK", "1:2107")],
+        note: "The office tabs and contact card.",
+      }),
+      e("widerTeam", "Wider Team", "1:2810", ["WiderTeam", "TeamMember"], { note: "The list of .Team Member rows (one open at a time)." }),
+      e("teamMember", ".Team Member", "1:2948", ["TeamMember"], {
+        states: [s("Open=false", "1:2949")],
+        note: "Figma only has Open=false. Open=true is shown too, as built in code (not in Figma).",
+      }),
+      e("teamMemberHeader", ".Team Member / Header", "1:2954", ["TeamMember"], {
+        states: [s("State=Default", "1:2955"), s("State=Hover", "1:2960")],
+      }),
+    ],
+  },
+  {
+    id: "media", title: "07 Media", nodeId: "200:3098",
     entries: [
       e("image1x1", "Image 1x1", "1:2416", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, badge: "Closest rendering", note: "No component of its own. The square image of Case Study Image / Double." }),
       e("image3x5", "Image 3x5", "1:2412", [], { notBuilt: true, badge: "Not built in code", note: "Not built in code: no 3:5 image exists. (ImageAndText's wide image is 5:3, landscape.)" }),
       e("image16x9", "Image 16x9", "1:2414", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, badge: "Not built in code", note: "Not built in code: no 16:9 image exists. (Case Study Image / Single is 5:3, as in Figma.)" }),
+      e("imageAndText", "Image and Text", "1:2738", ["ImageAndText", "TagList"], {
+        states: [s("Image Ratio=1:1", "1:2739"), s("Image Ratio=5:3", "1:2749")],
+        note: "Image Ratio=5:3 is the code `wide` card (landscape) from 640px.",
+      }),
       e("caseStudyImageSingle", "Case Study Image / Single", "1:3120", ["CaseStudyImageSingle", "CaseStudyImage", "CaseStudyCaption"], {
         note: "Figma has one variant. The code `inset` option is shown as well.",
       }),
@@ -175,27 +203,12 @@ export const sections: GallerySection[] = [
       e("grid1x2", "Grid 1x2", "1:3149", ["GridOneByTwo", "TextColumn"]),
       e("grid1x3", "Grid 1x3", "1:3145", ["GridOneByThree", "TextColumn"]),
       e("imageGrid", "Image Grid", "1:1958", ["ImageGrid", "ImageAndText"], { states: resp("1:1959", "1:1974", "1:1989"), note: TOOLBAR }),
-      e("imageAndText", "Image and Text", "1:2738", ["ImageAndText", "TagList"], {
-        states: [s("Image Ratio=1:1", "1:2739"), s("Image Ratio=5:3", "1:2749")],
-        note: "Image Ratio=5:3 is the code `wide` card (landscape) from 640px.",
-      }),
-    ],
-  },
-  {
-    id: "services", title: "Services", nodeId: "51:10926",
-    entries: [
-      e("serviceDesign", "Design", "1:1451", ["WhatWeDo"], { states: [s("state=default", "1:1452"), s("state=hover", "1:1454")], note: "Mapped to a word in WhatWeDo (Home). Hover shows the pill." }),
-      e("serviceEngineer", "Engineer", "1:1457", ["WhatWeDo"], { states: [s("state=default", "1:1458"), s("state=hover", "1:1460")] }),
-      e("serviceActivate", "Activate", "1:1463", ["WhatWeDo"], { states: [s("state=default", "1:1464"), s("state=hover", "1:1466")] }),
-      e("servicesButton", ".Services Button", "1:1448", ["WhatWeDo"], { note: "The pill inside WhatWeDo (no component of its own). It is shown in all three service colours, forced visible." }),
     ],
   },
 ];
 
 /** Code components with no Figma component of their own that are not listed under a Figma entry above */
-export const codeOnly: { key: string; name: string; components: string[]; note: string }[] = [
-  { key: "serviceSection", name: "ServiceSection (with Carousel)", components: ["ServiceSection", "Carousel", "TagList"], note: "One capability on the Services page, with its tag group and carousel. Figma now has \"Service Section\" (192:3746, Breakpoint x Service variants); not yet mapped here (see open items)." },
-];
+export const codeOnly: { key: string; name: string; components: string[]; note: string }[] = [];
 
 /** Built in code: the entry has a code component of its own. Shown as the
     green status dot in the gallery index; "not built" entries get a grey one. */

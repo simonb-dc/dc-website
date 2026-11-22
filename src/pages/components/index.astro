@@ -27,7 +27,7 @@ const codeOnlyEntries: GalleryEntry[] = codeOnly.map(c => ({
 }));
 const groups = [
   ...sections.map(sec => ({ id: sec.id, title: sec.title, nodeId: sec.nodeId, entries: sec.entries, rowId: (en: GalleryEntry) => `${sec.id}-${en.key}` })),
-  { id: "code-only", title: "Code only", nodeId: undefined, entries: codeOnlyEntries, rowId: (en: GalleryEntry) => `code-${en.key}` },
+  ...(codeOnlyEntries.length ? [{ id: "code-only", title: "Code only", nodeId: undefined, entries: codeOnlyEntries, rowId: (en: GalleryEntry) => `code-${en.key}` }] : []),
 ];
 const all = groups.flatMap(g => g.entries);
 const builtCount = all.filter(isBuilt).length;
