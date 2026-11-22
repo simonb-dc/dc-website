@@ -28,7 +28,7 @@ import ServiceSection from "../components/ServiceSection.astro";
 import StaffGrid from "../components/StaffGrid.astro";
 import TagList from "../components/TagList.astro";
 import TeamMember from "../components/TeamMember.astro";
-import TeamSelector from "../components/TeamSelector.astro";
+import TeamSection from "../components/TeamSection.astro";
 import TextColumn from "../components/TextColumn.astro";
 import TextLockup from "../components/TextLockup.astro";
 import WhatWeDo from "../components/WhatWeDo.astro";
@@ -255,7 +255,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
   <Panel label="Awkward content" stack><State entry={entry} name="Default"><Mark c="Quote"><Quote text={`“${G.longText} ${G.longText}”`} name={G.longWord} role={G.longTitle} /></Mark></State></Panel>
 </>)}
 
-{k === "about" && (<>
+{k === "profile" && (<>
   <Panel label="Ideal content" stack><State entry={entry} name="Current width"><Mark c="Profile"><Profile person={leadership[0]} idPrefix={px("i")} /></Mark></State></Panel>
   <Panel label="Awkward content" stack>
     <State entry={entry} name="Current width" caption="Long name, role and bio, missing photo"><Mark c="Profile"><Profile person={G.awkwardLeader} idPrefix={px("a")} /></Mark></State>
@@ -295,11 +295,11 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 
 {k === "teamSection" && (<>
   <Panel label="Ideal content">
-    {["NZ", "AU", "SG", "HK"].map(id => <State entry={entry} name={`Location=${id}`}><Mark c="TeamSelector"><TeamSelector team={team} selected={id} idPrefix={px(`i${id}`)} /></Mark></State>)}
+    {["NZ", "AU", "SG", "HK"].map(id => <State entry={entry} name={`Location=${id}`}><Mark c="TeamSection"><TeamSection team={team} selected={id} idPrefix={px(`i${id}`)} /></Mark></State>)}
   </Panel>
   <Panel label="Awkward content">
-    <State entry={entry} name="Location=NZ" caption="Long name and role"><Mark c="TeamSelector"><TeamSelector team={G.awkwardTeam} selected="NZ" idPrefix={px("aNZ")} /></Mark></State>
-    <State entry={entry} name="Location=SG" caption="Long tab label"><Mark c="TeamSelector"><TeamSelector team={G.awkwardTeam} selected="SG" idPrefix={px("aSG")} /></Mark></State>
+    <State entry={entry} name="Location=NZ" caption="Long name and role"><Mark c="TeamSection"><TeamSection team={G.awkwardTeam} selected="NZ" idPrefix={px("aNZ")} /></Mark></State>
+    <State entry={entry} name="Location=SG" caption="Long tab label"><Mark c="TeamSection"><TeamSection team={G.awkwardTeam} selected="SG" idPrefix={px("aSG")} /></Mark></State>
   </Panel>
 </>)}
 
