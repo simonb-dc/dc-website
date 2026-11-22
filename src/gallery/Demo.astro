@@ -447,9 +447,11 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 </>)}
 
 {k === "serviceSection" && (<>
-  <Panel label="Ideal content" stack><State entry={entry} name="design"><Mark c="Section"><Section width="full" rhythm="standard" class="services"><Mark c="ServiceSection"><ServiceSection service={services[0]} idPrefix={px("i")} /></Mark></Section></Mark></State></Panel>
+  <Panel label="Ideal content" stack>
+    {services.map(sv => <State entry={entry} name={`Service=${sv.title}`}><Mark c="Section"><Section width="full" rhythm="standard" class="services"><Mark c="ServiceSection"><ServiceSection service={sv} idPrefix={px(`i${sv.id}`)} /></Mark></Section></Mark></State>)}
+  </Panel>
   <Panel label="Awkward content" stack>
-    <State entry={entry} name="engineer" caption="Long title and overview, slides without images (the tag group has 4 tags)">
+    <State entry={entry} name="Service=Engineer" caption="Long title and overview, slides without images (the tag group has 4 tags)">
       <Mark c="Section"><Section width="full" rhythm="standard" class="services"><Mark c="ServiceSection"><ServiceSection idPrefix={px("a")} service={{ id: "engineer", title: G.longWord, overview: G.longText, slides: [{ client: G.longTitle, outline: G.longText }, { client: "Second", outline: "Empty image", image: { src: "", alt: "Missing image" } }] }} /></Mark></Section></Mark>
     </State>
   </Panel>

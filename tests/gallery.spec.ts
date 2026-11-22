@@ -139,7 +139,7 @@ test("light mode renders the components with the light tokens; the gallery frame
   await page.evaluate(() => localStorage.setItem("dc-theme", "dark"));
   await page.goto("/components/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  const plate = page.locator("#page-blocks-header .g-plate").first();
+  const plate = page.locator("#page-sections-header .g-plate").first();
   const bar = page.locator("[data-toolbar]");
   const darkPlate = await plate.evaluate(el => getComputedStyle(el).backgroundColor);
   const darkBar = await bar.evaluate(el => getComputedStyle(el).backgroundColor);
@@ -174,7 +174,7 @@ test("at 640, specimens below Nav and in the last rows are exactly 640 wide", as
   await page.goto("/components/");
   await page.getByRole("button", { name: "640 px wide", exact: true }).click();
   const frame = page.frameLocator("iframe");
-  const ids = ["global-menuLinks", "page-blocks-offices", "global-footer"];
+  const ids = ["site-wide-menuLinks", "page-sections-offices", "site-wide-footer"];
   // and the last row on the page, whichever it is
   ids.push(await frame.locator("[data-gallery-entry]").last().getAttribute("id") as string);
   for (const id of ids) {
