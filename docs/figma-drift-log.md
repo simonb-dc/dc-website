@@ -36,7 +36,6 @@ Found while matching the code to Figma. Nothing below was changed in code; each 
   Gaps this gives: Home video to Contact content 96 / 128 / 192 (Figma 96); Contact to Offices on the Contact page 96 / 128 / 192 (Figma 96).
 - [ ] **Offices "Email" row.** Figma shows an Email row on all five cards; `offices.json` has no emails. Supply them or drop the row in Figma.
 - [ ] **Leadership.** Figma shows a LinkedIn link on all 8 profiles; the JSON has a URL for 3. Supply the other 5. The portrait overhang is 56px in Figma (not a token); code uses `--space-md` (48).
-- [ ] **Links that look like text (WCAG 1.4.1).** As in Figma, the Facts links ("Meet the team →" and so on) and the Footer's Department of Internal Affairs link are the same colour as the text around them with no underline, at rest or on hover (Simon: exact Figma). Only the → arrow and the keyboard focus ring mark them as links. An audit may flag this.
 - [ ] **Tag pill height.** Figma cards and lockups draw tags 22px tall (5xs / 3xs in the new names); code keeps 4xs/xs (32px). `.Tags` is being rebuilt from `.Tag` in Figma; revisit after.
 - [x] **Case Study Image / Single ratio.** Now 5:3, as in Figma.
 - [x] **Header photo height.** Confirmed by Simon: fixed `--space-10xl` (256 / 384 / 448), as in Figma.

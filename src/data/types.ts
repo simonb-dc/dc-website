@@ -235,7 +235,7 @@ export interface HomeContent {
   hero: {
     title: string;
     intro: string;
-    /** Three photo cards, each with a client logo tile in the bottom-left corner */
+    /** Three photo cards, each with a client logo tile on its left edge, centred top to bottom */
     cards: {
       video: Video;
       /** `themed`: src is a mark-only SVG drawn on an `--color-icon-primary` tile in `--color-icon-inverse` (flips with the theme); otherwise src is a ready-made tile image */
