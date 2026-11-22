@@ -21,7 +21,7 @@ const rule = rules[entry.key];
       <span class:list={["g-dot", built ? "g-dot--built" : "g-dot--unbuilt"]} aria-hidden="true"></span>
       <h3 class="g-row__name" id={`${id}-name`}>{entry.figmaName}</h3>
     </div>
-    <p class="g-row__status">{built ? "Built in code" : "Not built as a component"}</p>
+    <p class="g-row__status">{built ? "Built in code" : (entry.badge ?? "Shared style, not a separate component")}</p>
 
     <dl class="g-props">
       <div class="g-prop">
@@ -46,9 +46,10 @@ const rule = rules[entry.key];
         <dt>Figma</dt>
         <dd>
           <ul class="g-links">
-            <li><a class="g-link" href={figmaUrl(entry.nodeId)} target="_blank" rel="noopener">Open in Figma<span class="sr-only"> ({entry.figmaName}, opens in a new tab)</span></a></li>
+            {entry.figmaFile && <li><span class="g-chip">DC Design System library</span></li>}
+            <li><a class="g-link" href={figmaUrl(entry.nodeId, entry.figmaFile)} target="_blank" rel="noopener">Open in Figma<span class="sr-only"> ({entry.figmaName}, opens in a new tab)</span></a></li>
             {entry.states?.map(st => (
-              <li><a class="g-link" href={figmaUrl(st.nodeId)} target="_blank" rel="noopener">{st.name}<span class="sr-only"> in Figma (opens in a new tab)</span></a></li>
+              <li><a class="g-link" href={figmaUrl(st.nodeId, entry.figmaFile)} target="_blank" rel="noopener">{st.name}<span class="sr-only"> in Figma (opens in a new tab)</span></a></li>
             ))}
           </ul>
         </dd>

@@ -66,7 +66,7 @@ or added yet. Do not add one unless asked.
   - `ServiceSection.astro` — one capability (title, overview, tags) plus its carousel.
   - `Carousel.astro` — slide track, caption and arrows (swipe, arrows, arrow keys, wrap-around).
   - `ContactForm.astro` — the contact form (sending is not connected yet).
-  - `TeamSelector.astro` — office tabs and contact card, linked to the form's location choice.
+  - `TeamSection.astro` (Figma "Team Section") — office tabs and contact card, linked to the form's location choice.
   - `ImageAndText.astro` — the project card (Figma "Image and Text"): image, title, subtitle, tags.
   - `WorkFeature.astro` — the four staggered featured projects on the Work page.
   - `Offices.astro` — "Our studios" lockup and the studio cards grid (Contact page).

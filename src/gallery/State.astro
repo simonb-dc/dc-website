@@ -21,7 +21,7 @@ const node = entry.states?.find(st => st.name === name);
   <figcaption class="g-state__label g-chrome">
     <span class="g-state__name">{name}</span>
     {hover && <span class="g-chip">Forced</span>}
-    {node && <a class="g-link" href={figmaUrl(node.nodeId)} target="_blank" rel="noopener">Figma<span class="sr-only"> ({name}, opens in a new tab)</span></a>}
+    {node && <a class="g-link" href={figmaUrl(node.nodeId, entry.figmaFile)} target="_blank" rel="noopener">Figma<span class="sr-only"> ({name}, opens in a new tab)</span></a>}
     {caption && <span class="g-state__caption">{caption}</span>}
   </figcaption>
   <div class:list={["g-plate", { "is-hover": hover }]}><slot /></div>

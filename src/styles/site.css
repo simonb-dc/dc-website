@@ -287,7 +287,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
   .card__text .t-large-body-sub{letter-spacing:-.04em}
 }
 .card__img img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
-/* Team card fades in over the slow duration after the person changes (see TeamSelector.astro) */
+/* Team card fades in over the slow duration after the person changes (see TeamSection.astro) */
 .card{transition:opacity var(--motion-duration-slow) var(--motion-ease-out)}
 .card.is-swapping{opacity:0;transition:none}
 .card__img{overflow:hidden;width:var(--c-contact-avatar-size);height:var(--c-contact-avatar-size);flex-shrink:0;border-radius:var(--layout-corner-radius)}

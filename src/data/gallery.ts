@@ -7,9 +7,11 @@
 import type { AccordionItem, Image, Leader, Person, Project, TeamMember } from "./types";
 
 export const FIGMA_FILE = "jflBE0QjXmZldgiO0i8i8t";
-/** Link to a node of the DC-Website Figma file */
-export const figmaUrl = (nodeId: string) =>
-  `https://www.figma.com/design/${FIGMA_FILE}/DC-Website?node-id=${nodeId.replace(":", "-")}`;
+/** The DC Design System library (Section and the Layout rules live there) */
+export const LIBRARY_FILE = "Cqgnv95u1nRFuvZmxSLy0S";
+/** Link to a node of the DC-Website Figma file, or of another file (the library) */
+export const figmaUrl = (nodeId: string, file = FIGMA_FILE) =>
+  `https://www.figma.com/design/${file}/${file === LIBRARY_FILE ? "DC-Design-System" : "DC-Website"}?node-id=${nodeId.replace(":", "-")}`;
 
 export interface GalleryState {
   /** The Figma variant name, shown as the label */
@@ -30,6 +32,10 @@ export interface GalleryEntry {
   note?: string;
   /** No code counterpart of its own: the demo is the closest rendering, or a "Not built in code" note */
   notBuilt?: boolean;
+  /** Status text when notBuilt (default: "Shared style, not a separate component") */
+  badge?: string;
+  /** Figma file key when the component lives in another file (the DC Design System library) */
+  figmaFile?: string;
 }
 
 export interface GallerySection {
@@ -64,37 +70,41 @@ export const sections: GallerySection[] = [
       }),
       e("mobileMenuButtons", "Mobile Menu Buttons", "1:2249", [], {
         states: [s("State=Menu", "1:2250"), s("State=Close", "1:2254")], notBuilt: true,
-        note: "No component of its own: the .menu-btn style, written out in Nav (Menu) and MobileMenu (Close). Shown as the same markup.",
+        note: "Shared style, not a separate component: the .menu-btn style, written out in Nav (Menu) and MobileMenu (Close). Shown as the same markup.",
       }),
       e("menuLinks", ".Menu Links", "1:2270", [], {
         states: [s("Property 1=default", "1:2271"), s("Property 1=hover", "1:2274")], notBuilt: true,
-        note: "No component of its own: the .menu__link style used inside MobileMenu. Shown as the same markup.",
+        note: "Shared style, not a separate component: the .menu__link style used inside MobileMenu. Shown as the same markup.",
       }),
       e("cta", "CTA", "1:2760", [], {
         states: [s("State=Default", "1:2761"), s("State=Hover", "1:2765")], notBuilt: true,
-        note: "No component of its own: the .cta class (Nav, MobileMenu, ContactForm). Shown as the same markup.",
+        note: "Shared style, not a separate component: the .cta class (Nav, MobileMenu, ContactForm). Shown as the same markup.",
       }),
       e("link", "Link", "1:2612", [], {
         states: [s("State=Default", "1:2613"), s("State=Hover", "1:2616")], notBuilt: true,
-        note: "No component of its own: the .link class with .t-body (Nav, Footer, Profile).",
+        note: "Shared style, not a separate component: the .link class with .t-body (Nav, Footer, Profile).",
       }),
       e("linkBold", "Link Bold", "1:2619", [], {
         states: [s("State=Default", "1:2620"), s("State=Hover", "1:2623")], notBuilt: true,
-        note: "No component of its own: the .link class with .t-body-sub (Footer).",
+        note: "Shared style, not a separate component: the .link class with .t-body-sub (Footer).",
       }),
       e("tags", ".Tags", "1:2423", ["TagList"]),
       e("arrows", ".Arrows", "1:2418", ["Carousel"], {
         states: [s("Direction=Left", "1:2419"), s("Direction=Right", "1:2421")],
         note: "The arrows are part of Carousel: Left and Right sit side by side at the right of the caption. Carousel is shown as the closest rendering.",
       }),
-      e("iconMenu", ".Icon Menu", "1:2260", [], { notBuilt: true, note: "Not built in code as a component: an inline SVG inside Nav's Menu button. Shown as the same SVG." }),
-      e("iconClose", ".Icon Close", "1:2258", [], { notBuilt: true, note: "Not built in code as a component: an inline SVG inside MobileMenu's Close button. Shown as the same SVG." }),
+      e("iconMenu", ".Icon Menu", "1:2260", [], { notBuilt: true, note: "Shared style, not a separate component: an inline SVG inside Nav's Menu button. Shown as the same SVG." }),
+      e("iconClose", ".Icon Close", "1:2258", [], { notBuilt: true, note: "Shared style, not a separate component: an inline SVG inside MobileMenu's Close button. Shown as the same SVG." }),
       e("tag", ".Tag", "78:10978", ["TagList", "WorkFilter"], {
         states: [s("State=Default", "78:10972"), s("State=Hover", "78:10974"), s("State=Selected", "78:10976")],
         note: "Default and Hover are links (TagList). Selected is the pressed button in the Work filter (aria-pressed).",
       }),
       e("filter", "Filter", "78:10979", ["WorkFilter", "ImageGrid", "ImageAndText", "TagList"], {
         note: "Live: the buttons filter the small grid under them (the gallery scopes each filter to its own demo).",
+      }),
+      e("section", "Section", "13:91", ["Section"], {
+        figmaFile: LIBRARY_FILE,
+        note: "From the DC Design System library (not the DC-Website Components page). The wrapper every block sits in. The optional flush prop (top or bottom) removes the padding on one side; Home uses it below the hero and above the feature image.",
       }),
     ],
   },
@@ -114,22 +124,22 @@ export const sections: GallerySection[] = [
       e("textColumn", "Text Column", "1:3051", ["TextColumn"]),
       e("facts", "Facts", "1:1948", ["Facts"]),
       e("quote", "Quote", "1:3136", ["Quote"], { states: resp("1:3137", "1:3141", "", true), note: TOOLBAR }),
-      e("about", "About", "1:2128", ["Profile"], {
+      e("profile", "Profile", "1:2128", ["Profile"], {
         states: [s("Responsive=Desktop", "1:2129"), s("Responsive=Tablet", "1:2143"), s("Responsive=Mobile", "1:2157")],
-        note: "Mapped to Profile (a leader's profile page). Responsive variants are shown with the width switch.",
+        note: "A leader's profile page. Responsive variants are shown with the width switch.",
       }),
       e("accordion", "Accordion", "1:2236", ["Accordion"], { note: "Figma has three closed rows and no open variant. Click a row to open it (one open at a time)." }),
       e("accordionImage", "Accordion + Image", "1:2965", ["AccordionImage", "Accordion"]),
-      e("contact", "Contact", "1:2626", ["Contact", "ContactForm", "TeamSelector"], { states: resp("1:2627", "1:2664", "1:2701"), note: TOOLBAR }),
+      e("contact", "Contact", "1:2626", ["Contact", "ContactForm", "TeamSection"], { states: resp("1:2627", "1:2664", "1:2701"), note: TOOLBAR }),
       e("offices", "Offices", "1:2984", ["Offices"], { states: resp("1:2985", "1:3001", "1:3016"), note: TOOLBAR }),
     ],
   },
   {
     id: "people", title: "People", nodeId: "51:10923",
     entries: [
-      e("teamSection", "Team Section", "1:2043", ["TeamSelector"], {
+      e("teamSection", "Team Section", "1:2043", ["TeamSection"], {
         states: [s("Location=NZ", "1:2044"), s("Location=AU", "1:2065"), s("Location=SG", "1:2086"), s("Location=HK", "1:2107")],
-        note: "Mapped to TeamSelector (office tabs and contact card).",
+        note: "The office tabs and contact card.",
       }),
       e("staffGrid", "Staff Grid", "1:2004", ["StaffGrid"], { states: resp("1:2005", "1:2016", "1:2027"), note: TOOLBAR }),
       e("teamMember", ".Team Member", "1:2948", ["TeamMember"], {
@@ -139,6 +149,7 @@ export const sections: GallerySection[] = [
       e("teamMemberHeader", ".Team Member / Header", "1:2954", ["TeamMember"], {
         states: [s("State=Default", "1:2955"), s("State=Hover", "1:2960")],
       }),
+      e("widerTeam", "Wider Team", "1:2810", ["WiderTeam", "TeamMember"], { note: "The list of .Team Member rows (one open at a time)." }),
     ],
   },
   {
@@ -154,9 +165,9 @@ export const sections: GallerySection[] = [
   {
     id: "media", title: "Media", nodeId: "51:10925",
     entries: [
-      e("image1x1", "Image 1x1", "1:2416", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, note: "No component of its own. Closest rendering: the square image of Case Study Image / Double." }),
-      e("image3x5", "Image 3x5", "1:2412", [], { notBuilt: true, note: "Not built in code: no 3:5 image exists. (ImageAndText's wide image is 5:3, landscape.)" }),
-      e("image16x9", "Image 16x9", "1:2414", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, note: "Not built in code: no 16:9 image exists. (Case Study Image / Single is 5:3, as in Figma.)" }),
+      e("image1x1", "Image 1x1", "1:2416", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, badge: "Closest rendering", note: "No component of its own. The square image of Case Study Image / Double." }),
+      e("image3x5", "Image 3x5", "1:2412", [], { notBuilt: true, badge: "Not built in code", note: "Not built in code: no 3:5 image exists. (ImageAndText's wide image is 5:3, landscape.)" }),
+      e("image16x9", "Image 16x9", "1:2414", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, badge: "Not built in code", note: "Not built in code: no 16:9 image exists. (Case Study Image / Single is 5:3, as in Figma.)" }),
       e("caseStudyImageSingle", "Case Study Image / Single", "1:3120", ["CaseStudyImageSingle", "CaseStudyImage", "CaseStudyCaption"], {
         note: "Figma has one variant. The code `inset` option is shown as well.",
       }),
@@ -183,9 +194,7 @@ export const sections: GallerySection[] = [
 
 /** Code components with no Figma component of their own that are not listed under a Figma entry above */
 export const codeOnly: { key: string; name: string; components: string[]; note: string }[] = [
-  { key: "section", name: "Section", components: ["Section"], note: "The wrapper every block sits in. Mirrors the Section component in the DC Design System library, not the DC-Website components page. The optional flush prop (top or bottom) removes the padding on one side; Home uses it below the hero and above the feature image." },
-  { key: "serviceSection", name: "ServiceSection (with Carousel)", components: ["ServiceSection", "Carousel", "TagList"], note: "One capability on the Services page, with its tag group and carousel. No Figma component in the Components page." },
-  { key: "widerTeam", name: "WiderTeam", components: ["WiderTeam", "TeamMember"], note: "The list of .Team Member rows on the About page. The code comment calls it Figma \"Wider Team\", but the Components page has no such component." },
+  { key: "serviceSection", name: "ServiceSection (with Carousel)", components: ["ServiceSection", "Carousel", "TagList"], note: "One capability on the Services page, with its tag group and carousel. Figma now has \"Service Section\" (192:3746, Breakpoint x Service variants); not yet mapped here (see open items)." },
 ];
 
 /** Built in code: the entry has a code component of its own. Shown as the
@@ -213,7 +222,7 @@ export const rules: Record<string, string> = {
   textLockup: "Section rhythm statement (--space-2xl: 128 / 96 / 64). Statement in a Display style; eyebrow in H4.",
   facts: "Section rhythm standard (--space-lg). Numbers in Facts; descriptions in Body.",
   quote: "Quote in H2 (section title); attribution in Body Subheader.",
-  about: "Section width medium (profiles: 800 / 590 / 590), rhythm standard. Name in H3; bio in Small Body.",
+  profile: "Section width medium (profiles: 800 / 590 / 590), rhythm standard. Name in H3; bio in Small Body.",
   accordion: "Accordion titles in H4.",
   accordionImage: "Section width large (Life at Dave Clark: 1000 / 740 / 740), rhythm standard. Title in H2.",
   contact: "Section rhythm feature (--space-xl). Title in H1. Form fields two-up: 2 / 2 / 1 columns. Form to “Who you’ll hear from” gap 64 / 64 / 48 (Figma binds lg on Desktop, xl on Tablet and Mobile).",
