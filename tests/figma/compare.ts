@@ -18,7 +18,8 @@
    in Figma is "not in Figma".
 
    Not compared: text content (Figma copy is partly placeholder), heights that
-   follow the copy, font family (Inter stands in for Matter; see CLAUDE.md),
+   follow the copy, a content box made only of layers that hug their text
+   (a centred row of tag pills: its width follows the font), font family (Inter stands in for Matter; see CLAUDE.md),
    colours hidden under a photo or video, and image placeholders (.ph: no image
    supplied yet). */
 import type { Node, Paint, TypeStyle } from "./figma-api";
@@ -206,17 +207,22 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
      it as the element's own background, which the code side doesn't count either. */
   const background = (c: Node, parent: Node) => parent === node && !c.children?.length && !hasImage(c)
     && c.layoutPositioning === "ABSOLUTE" && covers(c.absoluteBoundingBox, parent.absoluteBoundingBox);
-  const leaves = (n: Node): NonNullable<Node["absoluteBoundingBox"]>[] => (n.children ?? [])
+  const leafNodes = (n: Node): Node[] => (n.children ?? [])
     .filter(c => c.visible !== false && c.absoluteBoundingBox && c.absoluteBoundingBox.width > 0 && !background(c, n))
-    .flatMap(c => (plain(c) ? leaves(c) : [c.absoluteBoundingBox!]));
-  const kids = leaves(node);
+    .flatMap(c => (plain(c) ? leafNodes(c) : [c]));
+  const leafs = leafNodes(node);
+  const kids = leafs.map(c => c.absoluteBoundingBox!);
+  /* Content that only hugs its text (Filter: a centred, wrapping row of tag
+     pills) is as wide as the copy set in the font, and Inter stands in for
+     Matter, so its x and width follow the font like a copy-driven height: not compared. */
+  const hugs = leafs.length > 0 && leafs.every(c => c.layoutSizingHorizontal === "HUG");
   const left = kids.length ? Math.min(...kids.map(k => k.x)) : box.x;
   const right = kids.length ? Math.max(...kids.map(k => k.x + k.width)) : box.x + box.width;
   return {
     x: !o.sectionLike && ox !== undefined ? r(box.x - ox) : null,
     width: !o.sectionLike && sized ? r(box.width) : null,
-    contentX: o.sectionLike && ox !== undefined ? r(left - ox) : null,
-    contentWidth: o.sectionLike && sized ? r(right - left) : null,
+    contentX: o.sectionLike && ox !== undefined && !hugs ? r(left - ox) : null,
+    contentWidth: o.sectionLike && sized && !hugs ? r(right - left) : null,
     height: sized && node.layoutSizingVertical === "FIXED" ? r(box.height) : null,
     paddingTop: rhythm.paddingTop ?? 0, paddingBottom: rhythm.paddingBottom ?? 0,
     paddingLeft: o.sectionLike ? null : node.paddingLeft ?? 0,
@@ -270,11 +276,13 @@ export function measureDom(selectorIndex: number): Measure {
     return `${r(px(s.fontSize))}px / ${r(lineHeight(s))}px / ${r(ls)}px / ${s.fontWeight}`;
   };
   /* A colour under a photo or video isn't seen: skip the background of an img
-     or video itself, or of an element a photo or video fully covers. */
+     or video itself, or of an element a photo or video fully covers (a logo
+     image doesn't count: its tile is part of the logo, as in Figma). */
   const media = (e: Element) => {
     if (/^(IMG|VIDEO)$/.test(e.tagName)) return true;
     const b = e.getBoundingClientRect();
-    return [...e.querySelectorAll("img, video")].some(m => {
+    // A logo image over its tile isn't a photo: the tile is the logo's own colour (Figma "Logo Container")
+    return [...e.querySelectorAll("img, video")].filter(m => !m.closest('[class*="logo" i]')).some(m => {
       const c = m.getBoundingClientRect();
       return c.left <= b.left + 1 && c.top <= b.top + 1 && c.right >= b.right - 1 && c.bottom >= b.bottom - 1;
     });
@@ -314,13 +322,22 @@ export function measureDom(selectorIndex: number): Measure {
       const c = toHex(s.color); if (c) add("text colours", c, from);
       families.add(s.fontFamily.split(",")[0].replace(/["']/g, "").trim());
     }
-    // Input placeholders are the text Figma draws in an empty field
+    /* Input placeholders are the text Figma draws in an empty field. Chrome
+       forces line-height: normal on ::placeholder (a browser !important rule
+       no page style can change), but the text sits in the field's own line
+       box, so the field's line height is the one drawn. */
     if ((e instanceof HTMLInputElement || e instanceof HTMLTextAreaElement) && e.placeholder) {
       const p = getComputedStyle(e, "::placeholder");
-      add("text styles", textKey(p), `${from}::placeholder`);
+      const key = textKey(p).split(" / ");
+      key[1] = `${r(lineHeight(s))}px`;
+      add("text styles", key.join(" / "), `${from}::placeholder`);
       const c = toHex(p.color); if (c) add("text colours", c, `${from}::placeholder`);
     }
-    const bg = toHex(s.backgroundColor); if (bg && !media(e)) add("shape colours", bg, from);
+    /* Logo artwork drawn with a CSS mask (the Kia mark: one colour through the
+       logo's shape) is artwork, like a vector inside a Figma "logo" layer. */
+    const mask = s.getPropertyValue("mask-image") || s.getPropertyValue("-webkit-mask-image");
+    const artwork = !!mask && mask !== "none" && !!e.closest('[class*="logo" i]');
+    const bg = toHex(s.backgroundColor); if (bg && !media(e) && !artwork) add("shape colours", bg, from);
     for (const side of ["top", "right", "bottom", "left"]) {
       if (px(s.getPropertyValue(`border-${side}-width`)) > 0) {
         const c = toHex(s.getPropertyValue(`border-${side}-color`)); if (c) add("shape colours", c, from);
@@ -486,6 +503,21 @@ export function figmaBlocks(frame: Node): Node[] {
   };
   walk(frame);
   return out;
+}
+
+/* A variant as the page instance shows it: layers the instance hides or shows
+   with a boolean component property (Image Grid's Title is off on the Work
+   page) follow the instance, so a variant isn't compared with layers the page
+   doesn't draw. */
+export function withInstanceProps(variant: Node, instance: Node): Node {
+  const props = instance.componentProperties ?? {};
+  const apply = (n: Node): Node => {
+    const ref = n.componentPropertyReferences?.visible;
+    const p = ref ? props[ref] : undefined;
+    const visible = p?.type === "BOOLEAN" && p.value === false ? false : n.visible;
+    return { ...n, visible, children: n.children?.map(apply) };
+  };
+  return apply(variant);
 }
 
 /** "Breakpoint=Desktop, Service=Design" → { Breakpoint: "Desktop", Service: "Design" } */

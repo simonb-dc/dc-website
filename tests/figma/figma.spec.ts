@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pages } from "../pages";
 import { settle } from "../helpers";
 import { CACHE, type Cache, type Node } from "./figma-api";
-import { BREAKPOINT_PROPS, diff, figmaBlocks, isSectionLike, measureDom, measureFigma, variantProps, type Row } from "./compare";
+import { BREAKPOINT_PROPS, diff, figmaBlocks, isSectionLike, measureDom, measureFigma, variantProps, withInstanceProps, type Row } from "./compare";
 
 /* Read when the tests run, not when they are listed (listing can happen
    before global-setup.ts has written the cache). */
@@ -142,7 +142,7 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
               const p = variantProps(v.name);
               return p[key] === mode && Object.entries(own).every(([k, val]) => k === key || p[k] === val);
             });
-            if (variant) target = variant;
+            if (variant) target = withInstanceProps(variant, block);
           }
           if (!target) {
             const componentName = set?.name ?? component?.name ?? block.name;

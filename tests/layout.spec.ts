@@ -19,6 +19,15 @@ const padding: Record<string, Record<Frame, number>> = {
   feature: { desktop: 96, tablet: 64, mobile: 48 },
   statement: { desktop: 128, tablet: 96, mobile: 64 },
 };
+/* Blocks whose Figma padding no rhythm gives (Section `pad`), top and bottom */
+const all = (n: number): Record<Frame, number> => ({ desktop: n, tablet: n, mobile: n });
+const pads: Record<string, { top: Record<Frame, number>; bottom: Record<Frame, number> }> = {
+  profile: { top: all(64), bottom: all(64) },
+  grid: { top: all(96), bottom: all(96) }, // Staff Grid, Image Grid
+  quote: { top: { desktop: 64, tablet: 48, mobile: 96 }, bottom: { desktop: 96, tablet: 64, mobile: 96 } }, // Tablet: no variant, Desktop bindings
+  "contact-first": { top: { desktop: 128, tablet: 64, mobile: 48 }, bottom: all(0) }, // Contact page
+  offices: { top: padding.feature, bottom: { desktop: 48, tablet: 0, mobile: 0 } }, // Contact page
+};
 const footerTop = padding.feature;
 // Home "What we do" uses Spacing/3xl directly (no Section rhythm covers it)
 const whatWeDo: Record<Frame, number> = { desktop: 160, tablet: 160, mobile: 80 };
@@ -53,7 +62,7 @@ for (const { name, path } of pages) {
               rhythm: el.getAttribute("data-rhythm")!,
               flush: el.getAttribute("data-flush"),
               whatWeDo: el.getAttribute("data-spacing") === "3xl",
-              padBottomMd: el.getAttribute("data-pad-bottom") === "md",
+              pad: el.getAttribute("data-pad"),
               left: r.left, right: r.right, top: r.top, bottom: r.bottom,
               padTop: px(s.paddingTop), padBottom: px(s.paddingBottom),
               padLeft: px(s.paddingLeft), padRight: px(s.paddingRight),
@@ -75,6 +84,7 @@ for (const { name, path } of pages) {
         const last = i === m.sections.length - 1;
         expect.soft(maxWidth[s.width], `${at}: known width`).toBeDefined();
         expect.soft(padding[s.rhythm], `${at}: known rhythm`).toBeDefined();
+        if (s.pad) expect.soft(pads[s.pad], `${at}: known pad ${s.pad}`).toBeDefined();
         if (!maxWidth[s.width] || !padding[s.rhythm]) return;
 
         // The section fills the page and its side padding is the screen margin
@@ -92,12 +102,13 @@ for (const { name, path } of pages) {
         expect.soft(s.scrollWidth, `${at}: nothing overflows the section`).toBeLessThanOrEqual(s.clientWidth);
 
         // Rhythm: equal top and bottom padding (a last section keeps its bottom
-        // padding unless Figma has none: Contact is flush at the bottom), and none on a side the
-        // Section marks as flush (data-flush)
+        // padding unless Figma has none: Contact is flush at the bottom), none on a side the
+        // Section marks as flush (data-flush), and a block's own Figma padding where it has one (data-pad)
+        const own = s.pad ? pads[s.pad] : undefined;
         const pad = s.whatWeDo ? whatWeDo[frame] : padding[s.rhythm][frame];
-        expect.soft(s.padTop, `${at}: top padding`).toBe(s.flush === "top" ? 0 : pad);
-        const padBottom = s.flush === "bottom" ? 0 : s.padBottomMd ? padding.compact[frame] : pad; // Offices: Figma 48 / 32 / 24
-        expect.soft(s.padBottom, `${at}: bottom padding`).toBe(padBottom);
+        const flushTop = s.flush === "top" || s.flush === "both", flushBottom = s.flush === "bottom" || s.flush === "both";
+        expect.soft(s.padTop, `${at}: top padding`).toBe(flushTop ? 0 : own ? own.top[frame] : pad);
+        expect.soft(s.padBottom, `${at}: bottom padding`).toBe(flushBottom ? 0 : own ? own.bottom[frame] : pad);
 
         // Sections stack with no gap between them
         if (!last) expect.soft(Math.round(m.sections[i + 1].top - s.bottom), `${at}: no gap to the next section`).toBe(0);

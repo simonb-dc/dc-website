@@ -1,8 +1,10 @@
 ---
-/* Figma "Hero": Home headline, intro and three photo cards (looping videos, decorative). Each card has the
-   client's logo tile sitting flush against its left edge, centred top to
-   bottom (Figma Client Cards, 192:608). One Feature section, flush at the bottom: as in Figma,
-   What we do's own padding is the space below the cards. */
+/* Figma "Hero" and "Client Cards": the Home headline and intro (Hero, a Feature
+   section), then the three photo cards (looping videos, decorative) as their own
+   block with no padding, as in Figma: What we do's own padding is the space below
+   the cards. Each card has the client's logo tile (Figma "Logo Container") sitting
+   flush against its left edge, centred top to bottom (Figma Client Cards, 192:608).
+   Each card sits in a container whose padding offsets it (Figma "Container"). */
 import Section from "./Section.astro";
 import type { HomeContent } from "../data/types";
 
@@ -13,14 +15,15 @@ interface Props {
 }
 const { title, intro, cards } = Astro.props;
 ---
-<Section width="full" rhythm="feature" data-figma="Hero" flush="bottom" class="hero" data-motion="stagger">
-  <div class="hero__text">
-    <h1 class="hero__title t-mega">{title}</h1>
-    <p class="hero__intro t-h3">{intro}</p>
-  </div>
-  <ul class="hero__cards" data-figma="Client Cards">
+<Section width="full" rhythm="feature" data-figma="Hero" class="hero" data-motion="stagger">
+  <h1 class="hero__title t-mega">{title}</h1>
+  <p class="hero__intro t-h3">{intro}</p>
+</Section>
+<Section width="full" rhythm="feature" flush="both" data-figma="Client Cards" class="client-cards" data-motion="stagger">
+  <ul class="hero__cards">
     {cards.map((card) => (
-      <li class="hero__card">
+      <li class="hero__item">
+       <div class="hero__card">
         <video
           class="hero__photo"
           src={card.video.src}
@@ -39,8 +42,11 @@ const { title, intro, cards } = Astro.props;
             <span class="hero__mark" style={`--mark:url("${card.logo.src}")`}></span>
           </span>
         ) : (
-          <img class="hero__logo" src={card.logo.src} alt={card.logo.alt} width="96" height="96" />
+          <span class="hero__logo" style={card.logo.tile ? `background-color:${card.logo.tile}` : undefined}>
+            <img class="hero__logo-img" src={card.logo.src} alt={card.logo.alt} width="96" height="96" />
+          </span>
         )}
+       </div>
       </li>
     ))}
   </ul>

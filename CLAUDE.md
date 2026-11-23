@@ -141,8 +141,12 @@ Values are Desktop / Tablet / Mobile.
   top padding (`--space-xl`) adds to it, so the gap to the footer line is the section's bottom padding plus the Footer's.
 - Exception: Home "What we do" uses `--space-3xl` (160 / 160 / 80) as its padding, set directly with `--section-rhythm`
   in `site.css` because no Section rhythm covers it (see `docs/open-items.md`).
-- Exception: `<Section flush="top|bottom">` removes the padding on one side, where the design butts two
-  blocks together (Home: below the hero and above the feature image). The layout test allows for it. Use sparingly.
+- Exception: `<Section flush="top|bottom|both">` removes the padding on that side, where the design butts two
+  blocks together (Home: Client Cards and the feature image; Work Feature; Home Contact bottom). The layout test allows for it. Use sparingly.
+- Exception: `<Section pad="…">` gives a block the padding its Figma component binds where no rhythm does
+  (Mobile / Tablet / Desktop, top / bottom): `profile` 64 everywhere; `grid` (Staff Grid, Image Grid) 96 everywhere;
+  `quote` 96 / 48 / 64 top and 96 / 64 / 96 bottom; `contact-first` (Contact page) 48 / 64 / 128 top, 0 bottom;
+  `offices` (Contact page) Feature top, 0 / 0 / 48 bottom. Values in `site.css` (`.section--pad-*`) and the layout test's `pads` table.
 
 **Spacing inside a section**
 - Section title and its content: `--space-md` (48 / 32 / 24). This is the Section's built-in gap.
@@ -205,7 +209,7 @@ Values are Desktop / Tablet / Mobile.
 - Gallery test (`tests/gallery.spec.ts`): fails if a component in `src/components/` is missing from the gallery.
 - Figma match (`tests/figma/`, own config `playwright.figma.config.ts`, `npm run test:figma` with `FIGMA_TOKEN` set; CI uses the `FIGMA_TOKEN` secret):
   compares each page with the DC-Website Figma file and fails on any difference. At 1280 each page is compared with its Desktop frame
-  (every frame whose name starts with `/`, found on every page and inside Figma sections; an address used twice fails, except `/contact/`, pinned to `1:1929`).
+  (every frame whose name starts with `/`, found on every page and inside Figma sections; an address used twice fails, except `/contact/`, pinned to `1:1929`, and a page drawn at several breakpoints, where the one frame 1280 or wider is the Desktop frame).
   At 640 and 320 each block is compared with its component's Tablet and Mobile variant (`Breakpoint` or `Responsive` property).
   At all three, every Responsive variable in the DC Design System library must equal the CSS custom property with its code name.
   Checked: block order, x, width, padding, gap, radius, fixed heights, and the text styles, text colours, fills, border colours, spacing and radii used inside each block.

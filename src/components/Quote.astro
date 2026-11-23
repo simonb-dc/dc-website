@@ -10,7 +10,7 @@ interface Props {
 }
 const { text, name, role } = Astro.props;
 ---
-<Section width="medium" rhythm="feature" data-figma="Quote">
+<Section width="medium" rhythm="feature" pad="quote" data-figma="Quote" class="quote-block">
   <figure class="quote">
     <blockquote class="quote__text t-h2"><p>{text}</p></blockquote>
     <figcaption class="quote__by">

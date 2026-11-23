@@ -59,17 +59,35 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    centres the content; rhythm is equal top and bottom padding.
    See CLAUDE.md → Layout rules.
    ============================================================ */
-.section{padding:var(--section-rhythm) var(--screen-margin)}
+.section{padding:var(--section-pad-top,var(--section-rhythm)) var(--screen-margin) var(--section-pad-bottom,var(--section-rhythm))}
 .section--compact{--section-rhythm:var(--space-md)}
 .section--standard{--section-rhythm:var(--space-lg)}
 .section--feature{--section-rhythm:var(--space-xl)}
 .section--statement{--section-rhythm:var(--space-2xl)}
 /* flush: no padding on that side, where the design butts two blocks together
-   (Home: hero cards to What we do, Facts to the feature image) */
-.section--flush-top{padding-top:0}
-.section--flush-bottom{padding-bottom:0}
-/* Offices (last block on Contact): Figma pads 48 / 32 / 24 below, not its Feature rhythm */
-.section[data-pad-bottom="md"]{padding-bottom:var(--space-md)}
+   (Home: Client Cards and the feature image; Work Feature) */
+.section--flush-top,.section--flush-both{padding-top:0}
+.section--flush-bottom,.section--flush-both{padding-bottom:0}
+/* pad: a block's own Figma padding, where no rhythm gives it. Each binds a
+   different Spacing step per breakpoint variant (Mobile / Tablet / Desktop),
+   mirrored here; the px values are in the layout test's `pads` table. */
+.section--pad-profile{--section-pad-top:var(--space-2xl);--section-pad-bottom:var(--space-2xl)}   /* 64 / 64 / 64 */
+.section--pad-grid{--section-pad-top:var(--space-4xl);--section-pad-bottom:var(--space-4xl)}      /* Staff Grid, Image Grid: 96 / 96 / 96 */
+.section--pad-quote{--section-pad-top:var(--space-4xl);--section-pad-bottom:var(--space-4xl)}     /* Mobile 96 / 96 */
+.section--pad-contact-first{--section-pad-top:var(--space-xl);--section-pad-bottom:0}              /* Contact page: title 48 / 64 / 128 below the nav */
+.section--pad-offices{--section-pad-bottom:0}                                                      /* Contact page: 0 / 0 / 48 below */
+@media (min-width:640px){
+  .section--pad-profile{--section-pad-top:var(--space-xl);--section-pad-bottom:var(--space-xl)}
+  .section--pad-grid{--section-pad-top:var(--space-2xl);--section-pad-bottom:var(--space-2xl)}
+  /* Quote has no Tablet variant: the Desktop bindings (lg top, xl bottom) are used */
+  .section--pad-quote{--section-pad-top:var(--space-lg);--section-pad-bottom:var(--space-xl)}
+}
+@media (min-width:1280px){
+  .section--pad-profile{--section-pad-top:var(--space-lg);--section-pad-bottom:var(--space-lg)}
+  .section--pad-grid{--section-pad-top:var(--space-xl);--section-pad-bottom:var(--space-xl)}
+  .section--pad-contact-first{--section-pad-top:var(--space-2xl)}
+  .section--pad-offices{--section-pad-bottom:var(--space-md)}
+}
 .section__content{width:100%;margin-inline:auto;display:flex;flex-direction:column;gap:var(--space-md)}
 .section__content--full{max-width:var(--layout-max-width)}
 .section__content--large{max-width:var(--layout-content-width-lg)}
@@ -161,8 +179,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    HEADER
    ============================================================ */
 .header{align-items:center;text-align:center}
-.header__titles{display:flex;flex-direction:column;gap:var(--space-2xs);align-items:center}
-.header__eyebrow{color:var(--color-text-body)}
+.header__titles{display:flex;flex-direction:column;gap:var(--space-2xs);align-items:center;align-self:stretch}
+.header__eyebrow{color:var(--color-text-body);align-self:stretch} /* fills the width, as in Figma (Frame 1184) */
 .header__title{max-width:var(--layout-content-width-sm)}
 /* The frame holds the photo's size (and its grey placeholder, see MOTION); the photo fills it */
 .header__media{display:block;width:100%;max-width:var(--layout-content-width-lg);height:var(--space-10xl);border-radius:var(--layout-corner-radius)}
@@ -184,7 +202,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .service{display:grid;grid-template-columns:1fr;gap:var(--space-sm);padding-bottom:var(--space-md);
   border-bottom:1px solid var(--color-border-default)}
 .service:last-child{border-bottom:0;padding-bottom:0}
-.service__text{display:flex;flex-direction:column;gap:var(--space-sm);justify-content:space-between}
+.service__text{display:flex;flex-direction:column;gap:var(--space-lg)} /* Figma "Title + Overview + Tags": 32 at every size (Mobile lg / Tablet md / Desktop sm) */
+@media (min-width:640px){.service__text{gap:var(--space-md)}}
+@media (min-width:1280px){.service__text{gap:var(--space-sm)}}
+/* Service tags (Figma Tablet and Mobile "Tags"): 12 apart, an unbound value in Figma (--base-3);
+   Mobile adds 8 above and below. Desktop keeps the tag list's 8. */
+.service .tags{gap:var(--base-3);padding-block:var(--space-4xs)}
+@media (min-width:640px){.service .tags{padding-block:0}}
+@media (min-width:1280px){.service .tags{gap:var(--space-4xs)}}
+/* Design differs in Figma: title to overview 16 / 24 (Mobile sm / Tablet sm), tags 8 apart */
+.service--design .service__text{gap:var(--space-sm)}
+.service--design .tags{gap:var(--space-4xs)}
+@media (min-width:640px){.service--design .service__text{gap:var(--space-sm)}}
 .service__body{display:flex;flex-direction:column;gap:var(--space-xs)}
 .tags{display:flex;flex-wrap:wrap;gap:var(--space-4xs);list-style:none;margin:0;padding:0}
 /* Tag (Figma ".Tag"): Default, Hover and Selected. Used as a link in the
@@ -197,6 +226,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tag[aria-pressed="true"]{background:var(--color-text-primary);border-color:var(--color-text-primary);color:var(--color-text-inverse)}
 
 /* Work filter (Figma "Filter" 79:10998): All plus the eight tags, wrapping, centred */
+.work-filter{gap:var(--space-4xs)} /* Figma Filter: 8 */
 .work-filter__row{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-4xs)}
 .image-grid__empty{color:var(--color-text-secondary)}
 @media (min-width:640px){
@@ -231,7 +261,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* Form to "Who you'll hear from": Figma Contact (1:2626) binds Spacing/xl on Tablet and Mobile (64 / 48) and Spacing/lg on Desktop (64) */
 .contact{gap:var(--space-xl)}
 @media (min-width:1280px){.contact{gap:var(--space-lg)}}
-.contact__form-wrap{border-top:1px solid var(--color-border-default);padding-top:var(--space-2xl);display:flex;justify-content:center}
+/* Divider to form: Figma Contact "Section" binds Spacing/xl on Mobile and Tablet (48 / 64), Spacing/2xl on Desktop (128) */
+.contact__form-wrap{border-top:1px solid var(--color-border-default);padding-top:var(--space-xl);display:flex;justify-content:center}
+@media (min-width:1280px){.contact__form-wrap{padding-top:var(--space-2xl)}}
 /* First block on the Contact page: no divider, only the section's Feature padding above the form */
 .contact--first .contact__form-wrap{border-top:0;padding-top:0}
 .contact__inner{width:100%;max-width:726px;display:flex;flex-direction:column;gap:var(--space-lg);align-items:center}
@@ -239,8 +271,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* Contact (Figma 1:2626) binds a different Spacing step per breakpoint variant: the px values match the steps named here. */
 .form{width:100%;display:flex;flex-direction:column;gap:var(--space-lg);--field-pad:var(--space-xs)}
 .form__row{display:grid;grid-template-columns:1fr;gap:var(--space-xs)}
-@media (min-width:640px){.form{gap:var(--space-md);--field-pad:var(--space-2xs)}.form__row{grid-template-columns:1fr 1fr;gap:var(--space-sm)}}
-@media (min-width:1280px){.form{gap:var(--space-sm);--field-pad:var(--space-3xs)}.form__row{gap:var(--space-xs)}}
+/* Form Row grid gaps are 20 on Tablet and Desktop, unbound in Figma (--base-5) */
+@media (min-width:640px){.form{gap:var(--space-md);--field-pad:var(--space-2xs)}.form__row{grid-template-columns:1fr 1fr;gap:var(--base-5)}}
+@media (min-width:1280px){.form{gap:var(--space-sm);--field-pad:var(--space-3xs)}}
 .field{height:var(--base-16);border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius);display:flex;align-items:flex-start}
 .field input{flex:1;align-self:flex-start;height:auto}
 .field input,.details textarea{flex:1;width:100%;border:0;background:transparent;color:var(--color-text-primary);
@@ -261,13 +294,16 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .option input:focus-visible + span{outline:2px solid var(--color-text-primary);outline-offset:2px}
 .details{height:220px;border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius);display:flex;flex-direction:column}
 .details textarea{resize:none}
-.details .cta{margin:0 var(--base-3) var(--base-3);align-self:flex-start;padding:var(--base-3) var(--base-4);border:0;cursor:pointer}
+/* "Start the conversation" (Figma Project Details › Button): 13 / 17 padding and a 10 gap,
+   unbound in Figma (no token has these values; logged in docs/figma-drift-log.md) */
+.details .cta{margin:0 var(--base-3) var(--base-3);align-self:flex-start;padding:13px 17px;gap:10px;border:0;cursor:pointer}
 .form__note{color:var(--color-text-secondary);min-height:1.2em}
 /* Empty status line takes no space (Figma has none); it stays in the accessibility tree so aria-live still announces */
 .form__note:empty{position:absolute}
 
 /* Team */
 .team{display:flex;flex-direction:column;gap:var(--space-md);align-items:center;width:100%}
+.team__title{align-self:stretch;text-align:center} /* fills the width, as in Figma (Team Title) */
 .team__tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2xs) var(--space-xs)}
 .team__tab{display:inline-flex;align-items:center;gap:var(--space-5xs);min-width:var(--base-16);color:var(--color-text-secondary);
   transition:color var(--motion-duration-medium) var(--motion-ease-out)}
@@ -279,13 +315,6 @@ legend{padding:0;margin-bottom:var(--space-sm)}
   box-shadow:0 4px 40px var(--color-shadow-default);display:flex;gap:var(--space-xs)}
 .card__text{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:var(--c-contact-avatar-size)}
 .card__text p:last-child{color:var(--color-text-secondary)}
-/* Mobile Team Section variant sets the card in Body Subheader + Body;
-   tablet and desktop use Large Body Subheader + Large Body */
-@media (max-width:639.98px){
-  .card__text,.card__text .t-large-body-sub{font-size:var(--type-body);line-height:1.2}
-  .card__text{letter-spacing:-.02em}
-  .card__text .t-large-body-sub{letter-spacing:-.04em}
-}
 .card__img img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 /* Team card fades in over the slow duration after the person changes (see TeamSection.astro) */
 .card{transition:opacity var(--motion-duration-slow) var(--motion-ease-out)}
@@ -331,10 +360,11 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .lockup{align-items:center;text-align:center}
 .lockup--left{align-items:flex-start;text-align:left}
 .lockup__eyebrow{color:var(--color-text-secondary);max-width:var(--layout-content-width-md)}
-.lockup__lines{display:flex;flex-direction:column;gap:var(--space-md);max-width:var(--layout-content-width-md)}
+.lockup__lines{display:flex;flex-direction:column;gap:var(--space-md);width:100%;max-width:var(--layout-content-width-md)}
 .lockup__line--sub{color:var(--color-text-secondary)}
 
 /* Facts */
+.facts-block{gap:0} /* Figma Facts: rows touch */
 .facts{margin:0}
 /* Row padding and gap from Figma Facts (1:1948): Spacing/xs top and gap, Spacing/md bottom.
    The numbers are trimmed to cap height, as in Figma, so rows are not
@@ -343,6 +373,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .fact__value{text-box:trim-both cap alphabetic}
 .fact__value,.fact__text{flex:1 1 0;min-width:0;margin:0}
 .fact__text{display:flex;flex-direction:column}
+.facts--secondary .fact__body{color:var(--color-text-secondary)} /* Figma About Statistic Description: label primary, text secondary (Home: all primary) */
 
 /* Grid 1x3 and Text Column */
 .grid-1x3{flex-direction:row;flex-wrap:wrap;gap:var(--space-lg)}
@@ -395,41 +426,50 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 @media (min-width:640px){.offices__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1280px){.offices__grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--space-sm)}}
 
-/* Profile (Figma "About" block): leader profile page.
-   Mobile: back link, image, then name and role, then bio, one column.
-   Tablet and desktop: the image sits left of the name; the bio sits in the
-   right half. The supporting image overlaps the main image's bottom-left.
-   Offsets: tablet -32/0 is --space-md/none (exact). Desktop Figma -56/-56
-   has no token; rounded to --space-md (48), see the pull request.
-   The left offset never exceeds the space beside the content column
-   (100cqw is the section's width inside its margins), so the photo is never
-   clipped at the screen edge, e.g. between 640 and 704px wide. */
-#profile,[data-profile]{container-type:inline-size}
-.profile{gap:0}
-.profile__top{position:relative;display:flex;flex-direction:column;margin-top:var(--space-lg)} /* Figma: Back link to portrait is Mobile lg / Tablet md / Desktop sm, a constant 32px */
+/* Profile (Figma "Profile" block): leader profile page.
+   Mobile (Figma Responsive=Mobile): a frame holding the back link and the
+   portrait (32 apart, 16 below), then name and role, then bio, 48 apart. The
+   back link sits over the top of .profile__top, whose ::before holds its
+   height (Figma Link: 2 + 19 + 2 + 1 = 24), so the frame's spacing is the
+   same as Figma's.
+   Tablet and desktop: back link, then the image left of the name, 32 apart;
+   the bio sits in the right half. The supporting image overlaps the main
+   image's bottom-left by 32 (tablet, --space-md) and 56 (desktop,
+   --space-md + --space-4xs), as in Figma. Between 640 and 703px wide that
+   puts up to 7px of it past the screen's left edge, as the Figma Tablet
+   variant does at 640. */
+.profile{position:relative;gap:var(--space-xl)}
+.profile__back{position:absolute;top:0;left:0}
+.profile__top{position:relative;display:flex;flex-direction:column;gap:var(--space-lg)}
+.profile__top::before{content:"";height:var(--base-6)}
+.profile__img{margin-bottom:var(--space-sm)}
+.profile__title{margin-top:calc(var(--space-xl) - var(--space-lg))}
 .profile__img{display:block;width:100%;aspect-ratio:1;border-radius:var(--layout-corner-radius)}
 .profile__img img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .profile__support{display:none;position:absolute;border-radius:var(--layout-corner-radius)}
 .profile__support img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.profile__title{display:flex;flex-direction:column;gap:var(--space-5xs);margin-top:calc(var(--space-sm) + var(--space-xl));overflow-wrap:anywhere}
+.profile__title{display:flex;flex-direction:column;gap:var(--space-5xs);overflow-wrap:anywhere}
 .profile__role{color:var(--color-text-secondary)}
-.profile__text{margin-top:var(--space-xl)}
 .profile__bio{display:flex;flex-direction:column;gap:var(--space-md);color:var(--color-text-body)}
 .profile__para{margin:0}
 .profile__back{align-self:flex-start}
 .profile__linkedin{align-self:flex-start;color:var(--color-text-primary)}
 @media (min-width:640px){
-  .profile__top{display:grid;grid-template-columns:var(--space-8xl) minmax(0,1fr);column-gap:var(--screen-gutter);align-items:start;margin-top:var(--space-md)}
-  .profile__img{width:var(--space-8xl)}
+  /* Figma: Back link to the image is Tablet md / Desktop sm, a constant 32px; the image row and the bio touch */
+  .profile{gap:0}
+  .profile__back{position:static}
+  .profile__top{display:grid;grid-template-columns:var(--space-8xl) minmax(0,1fr);gap:0 var(--screen-gutter);align-items:start;margin-top:var(--space-md)}
+  .profile__top::before{content:none}
+  .profile__img{width:var(--space-8xl);margin-bottom:0}
   .profile__title{margin-top:0}
-  .profile__support{display:block;width:var(--space-3xl);height:var(--space-3xl);left:calc(-1 * min(var(--space-md), (100cqw - 100%) / 2));bottom:0}
-  .profile__text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--screen-gutter);margin-top:0}
+  .profile__support{display:block;width:var(--space-3xl);height:var(--space-3xl);left:calc(-1 * var(--space-md));bottom:calc(-1 * var(--space-md))}
+  .profile__text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--screen-gutter)}
   .profile__bio{grid-column:2;gap:var(--space-sm)}
 }
 @media (min-width:1280px){
   .profile__top{grid-template-columns:var(--space-9xl) minmax(0,1fr);margin-top:var(--space-sm)}
   .profile__img{width:var(--space-9xl)}
-  .profile__support{width:var(--space-4xl);height:var(--space-4xl);left:calc(-1 * min(var(--space-md), (100cqw - 100%) / 2));bottom:calc(-1 * var(--space-md))}
+  .profile__support{width:var(--space-4xl);height:var(--space-4xl);left:calc(-1 * (var(--space-md) + var(--space-4xs)));bottom:calc(-1 * (var(--space-md) + var(--space-4xs)))}
   .profile__bio{gap:var(--space-xs)}
 }
 
@@ -493,25 +533,33 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 }
 
 /* Work Feature: one column on mobile (cards are --space-xl apart: Figma Mobile binds Spacing/xl, 48px, between all four).
-   From tablet: two rows of two, staggered with the offset classes below.
-   Row 1 columns are --space-lg apart (Figma: --space-sm padding on each card).
-   Row 2 is inset --space-2xl each side, columns --space-lg apart. */
+   From tablet: two rows of two, staggered. As in Figma, each card (A to D)
+   carries its own padding and the cards share each row equally after it
+   (flex: 1 1 0), so the rows have no gap of their own. */
 .work-feature{gap:var(--space-xl)}
-.work-feature__row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}
+.work-feature__row{display:flex;flex-direction:column;gap:var(--space-xl)}
 @media (min-width:640px){
   .work-feature{gap:0}
-  .work-feature__row{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-lg)}
-  .work-feature__row--top{align-items:end}
-  .work-feature__row--bottom{align-items:start;padding-inline:var(--space-2xl)}
-  /* A: bottom of the row, --space-5xs (4px) above it */
-  .work-feature__item--low{margin-bottom:var(--space-5xs)}
-  /* B: --space-lg of space below, so A hangs lower than B */
-  .work-feature__item--high{margin-bottom:var(--space-lg)}
-  /* C: pushed down so D starts higher (tablet --space-lg, desktop --space-2xl) */
-  .work-feature__item--step{margin-top:var(--space-lg)}
+  .work-feature__row{flex-direction:row;gap:0}
+  .work-feature__item{flex:1 1 0}
+  .work-feature__row--top{align-items:flex-end}
+  .work-feature__row--bottom{align-items:flex-start}
+  /* A hangs lower than B: A sits 4 above the row's bottom, B 32 / 48 / 64 above it */
+  .work-feature__item--a{padding:var(--space-lg) var(--space-sm) var(--space-5xs) 0}
+  .work-feature__item--b{padding:0 0 var(--space-lg) var(--space-sm)}
+  /* Row 2 is inset 96 / 128 each side; C starts lower than D */
+  .work-feature__item--c{padding:var(--space-lg) var(--space-lg) 0 var(--space-2xl)}
+  .work-feature__item--d{padding:0 var(--space-2xl) var(--space-sm) 0}
 }
-@media (min-width:1280px){.work-feature__item--step{margin-top:var(--space-2xl)}}
+@media (min-width:1280px){
+  .work-feature__item--c{padding-top:var(--space-2xl)}
+  .work-feature__item--d{padding-bottom:var(--space-2xl)}
+}
 
+/* Image Grid: Figma's gap is 48 at every size (Mobile xl / Tablet lg / Desktop md) */
+.image-grid{gap:var(--space-xl)}
+@media (min-width:640px){.image-grid{gap:var(--space-lg)}}
+@media (min-width:1280px){.image-grid{gap:var(--space-md)}}
 /* Image Grid: Card grid pattern, 2 / 3 / 4 columns. Row gap --space-md
    (24 / 32 / 48) and column gap --space-xs (12 / 16 / 24), as bound in Figma. */
 .image-grid__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md) var(--space-xs)}
@@ -527,7 +575,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 /* Text Lockup with tags: lines sit together, --space-sm to the tags */
 .lockup--tagged{gap:var(--space-sm)}
 .lockup--tagged .lockup__lines{gap:0}
-.lockup__tags{max-width:var(--layout-content-width-md)}
+.lockup__tags{width:100%;max-width:var(--layout-content-width-md)}
 
 /* Image with caption (Single and Double share it) */
 .cs-figure{margin:0;display:flex;flex-direction:column;gap:var(--space-2xs);min-width:0}
@@ -537,6 +585,8 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .cs-caption{display:flex;flex-direction:column;gap:var(--space-5xs)}
 .cs-caption__text{color:var(--color-text-secondary)}
 
+/* Case Study Image / Single: Figma's frame spaces the image and caption --space-2xs */
+.cs-single-block{gap:var(--space-2xs)}
 /* Case Study Image / Single, inset: --space-lg in from each side of the
    content (Figma 1088 of 1216 on desktop, 496 of 592 on tablet); no inset on mobile */
 @media (min-width:640px){
@@ -544,10 +594,11 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 }
 
 /* Case Study Image / Double: stacked on mobile (--space-xl apart, Figma 48),
-   side by side from 640 (--space-xs) */
+   side by side from 640 (--space-xs). As in Figma it is a wrapping row whose
+   wrap gap is --space-xl at every size. */
 .cs-double{gap:var(--space-xl)}
 @media (min-width:640px){
-  .cs-double{flex-direction:row;gap:var(--space-xs)}
+  .cs-double{flex-direction:row;flex-wrap:wrap;gap:var(--space-xl) var(--space-xs)}
   .cs-double > .cs-figure{flex:1 1 0}
 }
 
@@ -563,6 +614,10 @@ legend{padding:0;margin-bottom:var(--space-sm)}
   .grid-1x2__col--empty{display:block}
 }
 
+/* Quote: the block's gap is 48 at every size (Mobile xl / Desktop md), as is the figure's */
+.quote-block{gap:var(--space-xl)}
+@media (min-width:640px){.quote-block{gap:var(--space-lg)}}
+@media (min-width:1280px){.quote-block{gap:var(--space-md)}}
 /* Quote: left-aligned on mobile, centred from 640 */
 .quote{margin:0;display:flex;flex-direction:column;gap:var(--space-xl)}
 /* Figma Quote: gap is 48 at every breakpoint (Mobile xl, Desktop md) */
@@ -582,34 +637,42 @@ legend{padding:0;margin-bottom:var(--space-sm)}
    Logo tile: Figma 92 / 92 / 60 has no token, so the nearest --base-* step
    is used (96 / 96 / 64).
    ============================================================ */
-/* Hero: text, then three cards. Desktop and tablet: three columns, the middle
-   card dropped by --space-xl (tablet) / --space-lg (desktop). Mobile: stacked, each card --space-xl short of
-   the full width, the middle one pushed right. */
-.hero{gap:var(--space-xl)}
-.hero__text{display:flex;flex-direction:column;align-items:center;gap:var(--space-lg);width:100%;max-width:var(--layout-content-width-md);margin-inline:auto;text-align:center}
-.hero__title,.hero__intro{margin:0}
+/* Hero: text only (its Feature padding is the space to the cards).
+   Client Cards: three cards, each in a container (Figma "Container") whose
+   padding offsets it. Desktop and tablet: three columns, the middle card
+   dropped by --space-xl (tablet) / --space-lg (desktop). Mobile: stacked, each
+   card --space-xl short of the full width, the middle one pushed right. */
+.hero{align-items:center;gap:var(--space-lg);text-align:center} /* Figma Hero: title and intro 64 apart, each 800 wide */
+.hero__title,.hero__intro{margin:0;width:100%;max-width:var(--layout-content-width-md)}
 .hero__intro{color:var(--color-text-secondary)}
+.client-cards{gap:var(--space-sm)} /* the block's gap, as the cards' (Figma Client Cards: Mobile sm / Tablet gutter / Desktop xs) */
+@media (min-width:640px){.client-cards{gap:var(--screen-gutter)}}
+@media (min-width:1280px){.client-cards{gap:var(--space-xs)}}
 .hero__cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-sm)}
-.hero__card{display:grid;width:calc(100% - var(--space-xl));aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:var(--layout-corner-radius);background:var(--color-surface-subtle)}
-.hero__card:nth-child(2){align-self:flex-end}
+.hero__item{padding-right:var(--space-xl)}
+.hero__item:nth-child(2){padding-right:0;padding-left:var(--space-xl)}
+.hero__card{display:grid;aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:var(--layout-corner-radius);background:var(--color-surface-subtle)}
 .hero__photo,.hero__logo{grid-area:1/1;min-width:0;min-height:0}
 .hero__photo{width:100%;height:100%;object-fit:cover}
-.hero__logo{align-self:center;justify-self:start;width:var(--base-16);height:var(--base-16)}
+/* Logo tile (Figma "Logo Container"): the client's colour (from home.json) behind the logo */
+.hero__logo{display:block;align-self:center;justify-self:start;width:var(--base-16);height:var(--base-16)}
+.hero__logo-img{display:block;width:100%;height:100%}
 /* Kia (Figma): tile bound to Icon/Primary, mark to Icon/Inverse, so both flip with the theme */
 .hero__logo--themed{background:var(--color-icon-primary)}
 .hero__mark{display:block;width:100%;height:100%;background:var(--color-icon-inverse);-webkit-mask:var(--mark) center/100% 100% no-repeat;mask:var(--mark) center/100% 100% no-repeat}
 @media (forced-colors:active){.hero__logo--themed{forced-color-adjust:none;background:Canvas;outline:1px solid CanvasText;outline-offset:-1px}.hero__mark{forced-color-adjust:none;background:CanvasText}}
 @media print{.hero__logo--themed,.hero__mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (min-width:640px){
-  .hero__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--screen-gutter);align-items:start}
-  .hero__card{width:auto;aspect-ratio:486/728}
-  .hero__card:nth-child(2){align-self:auto;margin-top:var(--space-xl)}
+  .hero__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--screen-gutter);align-items:start}
+  .hero__item,.hero__item:nth-child(2){padding:0}
+  .hero__item:nth-child(2){padding-top:var(--space-xl)}
+  .hero__card{aspect-ratio:486/728}
   .hero__logo{width:var(--base-24);height:var(--base-24)}
 }
 @media (min-width:1280px){
   /* Figma binds a different step per variant: Tablet gutter / xl, Desktop xs / lg (20 / 64 and 24 / 64px) */
   .hero__cards{column-gap:var(--space-xs)}
-  .hero__card:nth-child(2){margin-top:var(--space-lg)}
+  .hero__item:nth-child(2){padding-top:var(--space-lg)}
 }
 
 /* What we do: eyebrow, three display words (links), closing statement */

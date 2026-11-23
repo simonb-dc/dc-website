@@ -12,10 +12,10 @@ const { team, selected, idPrefix = "" } = Astro.props;
 const first = team.find(p => p.id === selected) ?? team[0];
 ---
 <div class="team" data-team>
-  <h2 class="t-h2">Who you’ll hear from:</h2>
-  <div class="team__tabs t-body-sub" role="tablist" aria-label="Office">
+  <h2 class="team__title t-h2">Who you’ll hear from:</h2>
+  <div class="team__tabs" role="tablist" aria-label="Office">
     {team.map(p => (
-      <button class="team__tab" role="tab" type="button" id={`${idPrefix}tab-${p.id}`} data-office={p.id} aria-controls={`${idPrefix}team-panel`} aria-selected={p.id === first.id ? "true" : "false"} tabindex={p.id === first.id ? 0 : -1}>{p.label}</button>
+      <button class="team__tab t-body-sub" role="tab" type="button" id={`${idPrefix}tab-${p.id}`} data-office={p.id} aria-controls={`${idPrefix}team-panel`} aria-selected={p.id === first.id ? "true" : "false"} tabindex={p.id === first.id ? 0 : -1}>{p.label}</button>
     ))}
   </div>
   <div class="card" role="tabpanel" id={`${idPrefix}team-panel`} aria-live="polite" aria-labelledby={`${idPrefix}tab-${first.id}`} data-office={first.id}>

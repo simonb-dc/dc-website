@@ -31,6 +31,10 @@ export type Node = {
   fills?: Paint[]; strokes?: Paint[]; strokeWeight?: number;
   style?: TypeStyle; styleOverrideTable?: Record<string, Partial<TypeStyle> & { fills?: Paint[] }>;
   explicitVariableModes?: Record<string, string>;
+  /** Instances: the component property values set on this instance (a boolean hides or shows a layer) */
+  componentProperties?: Record<string, { type: string; value: unknown }>;
+  /** Layers inside a component: which component property drives which field (e.g. visible → "Title#740:0") */
+  componentPropertyReferences?: Record<string, string>;
 };
 export type Paint = { type: string; visible?: boolean; opacity?: number; color?: { r: number; g: number; b: number; a: number }; boundVariables?: { color?: { id: string } } };
 export type TypeStyle = { fontFamily?: string; fontSize?: number; fontWeight?: number; lineHeightPx?: number; letterSpacing?: number };
@@ -90,7 +94,7 @@ async function nodes(file: string, ids: string[], depth?: number) {
    it misses frames that sit inside sections. */
 async function findPageFrames(errors: string[], warnings: string[]) {
   const top = await get<FileResponse>(`/files/${DESIGN_FILE}?depth=1`);
-  const found: { address: string; id: string }[] = [];
+  const found: { address: string; id: string; width: number }[] = [];
   let queue = (top.document.children ?? []).map(p => p.id);
   while (queue.length) {
     const res = await nodes(DESIGN_FILE, queue, 1);
@@ -98,16 +102,27 @@ async function findPageFrames(errors: string[], warnings: string[]) {
     for (const entry of Object.values(res)) {
       for (const child of entry?.document.children ?? []) {
         if (child.type === "SECTION") queue.push(child.id);
-        else if (child.type === "FRAME" && child.name.startsWith("/")) found.push({ address: child.name.trim(), id: child.id });
+        else if (child.type === "FRAME" && child.name.startsWith("/")) found.push({ address: child.name.trim(), id: child.id, width: child.absoluteBoundingBox?.width ?? 0 });
       }
     }
   }
   const byAddress = new Map<string, string[]>();
   for (const f of found) byAddress.set(f.address, [...(byAddress.get(f.address) ?? []), f.id]);
+  const width = (id: string) => found.find(f => f.id === id)?.width ?? 0;
   const chosen: Record<string, string> = {};
   for (const [address, ids] of byAddress) {
     if (ids.length === 1) { chosen[address] = ids[0]; continue; }
     const pin = PINNED[address];
+    /* A page drawn at each breakpoint (Desktop 1280, plus Tablet and Mobile page
+       frames under the same address, as /work/tax-traders/ is) is one page: the
+       Desktop frame is the one 1280 or wider. Blocks at 640 and 320 are still
+       compared with their component's variants. */
+    const desktop = ids.filter(id => width(id) >= 1280);
+    if (!pin && desktop.length === 1) {
+      chosen[address] = desktop[0];
+      warnings.push(`${address}: ${ids.length} frames share the address; using the Desktop frame ${desktop[0]} (the others are narrower breakpoint frames).`);
+      continue;
+    }
     if (pin && ids.includes(pin)) {
       chosen[address] = pin;
       warnings.push(`Figma has ${ids.length} frames named ${address} (${ids.join(", ")}). Using ${pin}, as recorded in the drift log. Delete the other frame in Figma.`);

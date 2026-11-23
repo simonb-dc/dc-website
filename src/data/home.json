@@ -9,11 +9,11 @@
       },
       {
         "video": { "src": "/video/video_6a63b2c7.mp4", "poster": "/assets/img/home/tencent-poster.webp", "width": 720, "height": 1080 },
-        "logo": { "src": "/assets/img/home/tencent.svg", "alt": "Tencent" }
+        "logo": { "src": "/assets/img/home/tencent.svg", "alt": "Tencent", "tile": "#0052D9" }
       },
       {
         "video": { "src": "/video/video_89c4e95d.mp4", "poster": "/assets/img/home/anz-poster.webp", "width": 720, "height": 1080 },
-        "logo": { "src": "/assets/img/home/anz.svg", "alt": "ANZ" }
+        "logo": { "src": "/assets/img/home/anz.svg", "alt": "ANZ", "tile": "#1F76E1" }
       }
     ]
   },

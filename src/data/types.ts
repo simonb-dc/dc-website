@@ -239,7 +239,11 @@ export interface HomeContent {
     cards: {
       video: Video;
       /** `themed`: src is a mark-only SVG drawn on an `--color-icon-primary` tile in `--color-icon-inverse` (flips with the theme); otherwise src is a ready-made tile image */
-      logo: { src: string; alt: string; themed?: boolean };
+      logo: {
+        src: string; alt: string; themed?: boolean;
+        /** The tile's colour behind the logo (the client's brand colour, Figma "Logo Container"), as a hex value */
+        tile?: string;
+      };
     }[];
   };
   whatWeDo: {

@@ -7,13 +7,15 @@ import type { Fact } from "../data/types";
 
 interface Props {
   facts: Fact[];
+  /** The text under each label in secondary colour (Figma About page); primary otherwise (Figma Home page) */
+  secondary?: boolean;
 }
-const { facts } = Astro.props;
+const { facts, secondary = false } = Astro.props;
 const withSlash = (path: string) => (path.endsWith("/") ? path : `${path}/`);
 const isThisPage = (href: string) => withSlash(href) === withSlash(Astro.url.pathname);
 ---
-<Section width="full" rhythm="standard" data-figma="Facts" aria-label="Dave Clark in numbers">
-  <dl class="facts">
+<Section width="full" rhythm="standard" data-figma="Facts" class="facts-block" aria-label="Dave Clark in numbers">
+  <dl class:list={["facts", { "facts--secondary": secondary }]}>
     {facts.map(f => (
       <div class="fact">
         <dt class="fact__value t-facts">{f.value}</dt>
