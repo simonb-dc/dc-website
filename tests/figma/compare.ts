@@ -6,7 +6,8 @@
    padding (a Figma block with none of its own uses its nested "Section", or,
    for a Section or bar, its only auto-layout child; code uses .wrap when the
    outer element has none),
-   gap, corner radius, and a fixed height.
+   gap (a Section or bar looks through frames whose only child is an
+   auto-layout frame), corner radius, and a fixed height.
    Per block, the values used anywhere inside it: text styles (size, line
    height, letter spacing, weight), text colours, shape colours (fills and
    strokes alike), spacing (paddings and fixed gaps) and corner radii. Each
@@ -77,6 +78,8 @@ function lookup(colours: ColourTable, id: string) {
 
 const SHAPES = ["VECTOR", "ELLIPSE", "LINE", "BOOLEAN_OPERATION", "STAR", "POLYGON", "REGULAR_POLYGON"];
 const hasImage = (n: Node) => (n.fills ?? []).some(p => (p.type === "IMAGE" || p.type === "VIDEO") && p.visible !== false);
+/** The visible children that auto layout places (not absolutely positioned ones) */
+const inFlow = (n: Node) => (n.children ?? []).filter(c => c.visible !== false && c.layoutPositioning !== "ABSOLUTE");
 const covers = (a: Node["absoluteBoundingBox"], b: Node["absoluteBoundingBox"]) =>
   !!a && !!b && a.x <= b.x + 1 && a.y <= b.y + 1 && a.x + a.width >= b.x + b.width - 1 && a.y + a.height >= b.y + b.height - 1;
 
@@ -152,9 +155,16 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
         (n.rectangleCornerRadii ?? [n.cornerRadius ?? 0]).forEach(v => v > 0 && add("corner radii", radiusKey(v, b.width, b.height), from));
       }
       if (n.layoutMode && n.layoutMode !== "NONE") {
+        /* A gap only spaces something between two or more children (Footer › Logo
+           has one). A single text child still counts: the copy decides how many
+           paragraphs there are, and copy isn't compared. */
+        const kids = inFlow(n);
+        const spaced = kids.length > 1 || kids[0]?.type === "TEXT";
         const gaps = [
-          n.primaryAxisAlignItems === "SPACE_BETWEEN" ? 0 : n.itemSpacing, // auto gap: not a value
-          n.layoutWrap === "WRAP" && n.counterAxisAlignContent !== "SPACE_BETWEEN" ? n.counterAxisSpacing : 0,
+          n.primaryAxisAlignItems === "SPACE_BETWEEN" || !spaced ? 0 : n.itemSpacing, // auto gap: not a value
+          spaced && n.layoutWrap === "WRAP" && n.counterAxisAlignContent !== "SPACE_BETWEEN" ? n.counterAxisSpacing : 0,
+          // Grid auto layout keeps its gaps in their own fields
+          ...(spaced && n.layoutMode === "GRID" ? [n.gridRowGap, n.gridColumnGap] : []),
         ];
         [n.paddingTop, n.paddingBottom, n.paddingLeft, n.paddingRight, ...gaps]
           .forEach(v => v && v > 0 && add("spacing", `${r(v)}px`, from));
@@ -175,13 +185,19 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
      background plus a "Max-width" row), is a wrapper: its own gap has nothing
      to space, so padding and gap are read from that child. Code does the same
      (padding from .wrap when the outer element has none). */
-  const flow = (n: Node) => (n.children ?? []).filter(c => c.visible !== false && c.layoutPositioning !== "ABSOLUTE");
   const wrapped = (n: Node) => {
-    const only = n.layoutMode && n.layoutMode !== "NONE" && flow(n).length === 1 ? flow(n)[0] : null;
-    return only && only.type === "FRAME" && only.layoutMode && only.layoutMode !== "NONE" ? only : null;
+    const only = n.layoutMode && n.layoutMode !== "NONE" && inFlow(n).length === 1 ? inFlow(n)[0] : null;
+    // Rows and columns only: a grid frame's gaps are in other fields (Image Grid › Grid)
+    return only && only.type === "FRAME" && (only.layoutMode === "HORIZONTAL" || only.layoutMode === "VERTICAL") ? only : null;
   };
   const rhythm = own ? node : nestedSection(node) ?? (o.sectionLike ? wrapped(node) : null) ?? node;
-  const auto = rhythm.layoutMode && rhythm.layoutMode !== "NONE";
+  /* Gap: a Section or bar whose rhythm is its own padding but which holds a
+     single auto-layout frame (Footer › Stroke › Max-width + content) spaces
+     nothing itself; the gap is read from the first frame down that isn't such
+     a wrapper, where code's .wrap gap sits. */
+  let spacer = rhythm;
+  if (o.sectionLike && rhythm === node) for (let next = wrapped(spacer); next; next = wrapped(spacer)) spacer = next;
+  const auto = spacer.layoutMode && spacer.layoutMode !== "NONE";
   // Content box: the union of the visible content, going through plain wrapper frames
   const plain = (c: Node) => ["FRAME", "GROUP"].includes(c.type) && (c.children ?? []).some(k => k.visible !== false)
     && !colours(c.fills).length && !(c.fills ?? []).some(p => p.type !== "SOLID" && p.visible !== false) && !((c.strokeWeight ?? 0) > 0 && colours(c.strokes).length);
@@ -205,8 +221,8 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
     paddingTop: rhythm.paddingTop ?? 0, paddingBottom: rhythm.paddingBottom ?? 0,
     paddingLeft: o.sectionLike ? null : node.paddingLeft ?? 0,
     paddingRight: o.sectionLike ? null : node.paddingRight ?? 0,
-    gap: auto && rhythm.primaryAxisAlignItems !== "SPACE_BETWEEN" ? rhythm.itemSpacing ?? 0 : null,
-    axis: rhythm.layoutMode === "HORIZONTAL" ? "row" : "column",
+    gap: auto && spacer.primaryAxisAlignItems !== "SPACE_BETWEEN" ? spacer.itemSpacing ?? 0 : null,
+    axis: spacer.layoutMode === "HORIZONTAL" ? "row" : "column",
     radius: radiusKey(node.cornerRadius ?? 0, box.width, box.height),
     sets, families: [...families], unresolved,
   };
@@ -312,7 +328,13 @@ export function measureDom(selectorIndex: number): Measure {
     }
     // The root's side padding is the screen margin, outside the Figma block
     const sides = e === el ? [] : [s.paddingLeft, s.paddingRight];
-    const gaps = s.justifyContent.includes("space-") ? [] : [s.rowGap, s.columnGap];
+    /* A gap only spaces something between two or more children, counted as
+       Figma does (elements and bare text). A single text child still counts,
+       as on the Figma side: the copy decides how many paragraphs there are. */
+    const items = [...e.childNodes].filter(c => c.nodeType === 3 ? !!c.textContent!.trim() : c instanceof Element && shown(c));
+    const textLeaf = (c: ChildNode) => c.nodeType === 3 || (!(c as Element).children.length && !!c.textContent!.trim());
+    const spaced = items.length > 1 || (items.length === 1 && textLeaf(items[0]));
+    const gaps = s.justifyContent.includes("space-") || !spaced ? [] : [s.rowGap, s.columnGap];
     // Vertical margins space things too (horizontal ones are often auto, for centring)
     const margins = e === el ? [] : [s.marginTop, s.marginBottom];
     for (const v of [s.paddingTop, s.paddingBottom, ...sides, ...gaps, ...margins]) {
