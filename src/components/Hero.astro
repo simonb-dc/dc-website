@@ -13,12 +13,12 @@ interface Props {
 }
 const { title, intro, cards } = Astro.props;
 ---
-<Section width="full" rhythm="feature" flush="bottom" class="hero" data-motion="stagger">
+<Section width="full" rhythm="feature" data-figma="Hero" flush="bottom" class="hero" data-motion="stagger">
   <div class="hero__text">
     <h1 class="hero__title t-mega">{title}</h1>
     <p class="hero__intro t-h3">{intro}</p>
   </div>
-  <ul class="hero__cards">
+  <ul class="hero__cards" data-figma="Client Cards">
     {cards.map((card) => (
       <li class="hero__card">
         <video

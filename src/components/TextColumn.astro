@@ -9,7 +9,7 @@ interface Props {
 }
 const { paragraphs, sectionTitle } = Astro.props;
 ---
-<div class="text-column">
+<div class="text-column" data-figma="Text Column">
   {sectionTitle && <h2 class="t-h2">{sectionTitle}</h2>}
   <div class="text-column__content t-body">
     {paragraphs.map(p => (

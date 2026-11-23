@@ -2,6 +2,9 @@
 
 Read this before making any change. It is the standing brief for this project.
 
+## The one rule
+Figma wins, always, including responsive values at Desktop, Tablet and Mobile. When code and Figma differ, change the code. Never ask Simon to choose. Only exception: a value Figma doesn't have yet. Use the nearest token and log it in the drift log.
+
 ## What this is
 The Dave Clark agency website, rebuilt in code from the Figma designs.
 It is client-facing and represents a premium design agency, so visual quality,
@@ -15,8 +18,8 @@ speed and accessibility matter as much as working code.
   screenshots, design context). Use it to check the design rather than guessing.
   Read only: do not edit the Figma file.
 - Behaviour and structure source of truth: this repository.
-- Design authority: Simon Brunton. Claude implements; it does not make design decisions.
-  When the design is unclear, ask, or leave a note in the pull request. Do not invent.
+- Design authority: Simon Brunton, through Figma. Claude implements; it does not make design decisions.
+  Where Figma has a value, code follows it (see The one rule). Where Figma has no value yet, use the nearest token and log it in the drift log. Do not invent.
 
 ## Current state
 A static Astro site (no UI framework; behaviour is plain JavaScript in `<script>` tags
@@ -78,6 +81,7 @@ or added yet. Do not add one unless asked.
   - `Logo.astro` — the Dave Clark wordmark SVG, used by Nav, MobileMenu and Footer.
 - `public/` — copied to the site unchanged: `assets/img/` (images, WebP), `video/` (Home MP4s, copied as supplied, never re-encoded) and `robots.txt`.
 - `tests/` — Playwright layout and screenshot tests (see Layout rules → Automatic checks). `npm run test`.
+- `tests/figma/` and `playwright.figma.config.ts` — the Figma match check (see Layout rules → Automatic checks). `npm run test:figma`.
 - `.claude/agents/` — the `researcher` and `reviewer` helpers (see How the work is split).
 - `.claude/settings.json` — sets the main model (Sonnet) and the advisor (Opus) for every session.
 - `.github/workflows/` — the pull request checks and the screenshot-update workflow.
@@ -87,7 +91,7 @@ or added yet. Do not add one unless asked.
 ## Design rules
 - Breakpoints: mobile from 320px (base), tablet from 640px, desktop from 1280px. Mobile first. Do not add breakpoints.
 - Use tokens for every colour, spacing value, type size and radius. Never hard-code a value that a token covers.
-  If a token seems to be missing, say so in the pull request rather than adding one.
+  If Figma has no value or token for something, use the nearest token and log it in the drift log (The one rule); never add a token in code.
 - Spacing tokens are semantic and change per breakpoint (for example `--space-xl` is 48 / 64 / 96px).
 - Typeface: Matter. Inter is a temporary stand-in until the Matter web licence is confirmed.
   Inter is self-hosted with the pinned `@fontsource/inter` package (weights 400 and 500), imported in
@@ -199,6 +203,16 @@ Values are Desktop / Tablet / Mobile.
   The motion test also covers images: a held lazy photo is hidden then fades in, a held header photo (About, Profile) shows its grey frame at its final size and fades in fast without moving, a photo that fails (404) still shows, and photos show with JS off. Home videos: paused with reduced motion, and carry the autoplay, muted, loop, playsinline, preload and aria-hidden attributes plus a poster. `settle()` also reloads every video without autoplay and waits for its poster, so screenshots show the poster.
 - New pages must be added to `tests/pages.ts` so both tests cover them.
 - Gallery test (`tests/gallery.spec.ts`): fails if a component in `src/components/` is missing from the gallery.
+- Figma match (`tests/figma/`, own config `playwright.figma.config.ts`, `npm run test:figma` with `FIGMA_TOKEN` set; CI uses the `FIGMA_TOKEN` secret):
+  compares each page with the DC-Website Figma file and fails on any difference. At 1280 each page is compared with its Desktop frame
+  (every frame whose name starts with `/`, found on every page and inside Figma sections; an address used twice fails, except `/contact/`, pinned to `1:1929`).
+  At 640 and 320 each block is compared with its component's Tablet and Mobile variant (`Breakpoint` or `Responsive` property).
+  At all three, every Responsive variable in the DC Design System library must equal the CSS custom property with its code name.
+  Checked: block order, x, width, padding, gap, radius, fixed heights, and the text styles, text colours, fills, border colours, spacing and radii used inside each block.
+  Not checked: text content, copy-driven heights, font family (Inter stands in for Matter).
+  Each block carries `data-figma="<Figma layer name>"` (on its Section or root element); a new block needs one.
+  A component with no Tablet or Mobile variant passes only if it is in `tests/figma/missing-in-figma.json` and on its drift log line.
+  The job posts one summary comment on the pull request and updates it on each run. Check name: `Figma match`.
 
 ## Component gallery
 `/components/` is the code version of the Components page in the Figma design file, for Simon to compare
@@ -251,5 +265,6 @@ Things waiting on Simon live in two places:
 - `docs/open-items.md` holds content, brand, decisions and launch items (and accepted risks).
 - `docs/figma-drift-log.md` holds anything where Figma and code differ, including its "Questions for Simon (Figma match)" section.
 
-Do not settle either file's decisions in code; ask first.
+A difference between Figma and code is not a question: change the code to match Figma (The one rule). The "Questions for Simon (Figma match)" items are code fixes, one pull request each.
+Content, brand, decisions and launch items in `docs/open-items.md` still wait on Simon; ask first.
 When a PR raises something Simon needs to supply or decide, add it to the right file, and tick items off (or remove matching drift rows) when they're done.

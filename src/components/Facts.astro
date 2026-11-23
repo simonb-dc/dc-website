@@ -12,7 +12,7 @@ const { facts } = Astro.props;
 const withSlash = (path: string) => (path.endsWith("/") ? path : `${path}/`);
 const isThisPage = (href: string) => withSlash(href) === withSlash(Astro.url.pathname);
 ---
-<Section width="full" rhythm="standard" aria-label="Dave Clark in numbers">
+<Section width="full" rhythm="standard" data-figma="Facts" aria-label="Dave Clark in numbers">
   <dl class="facts">
     {facts.map(f => (
       <div class="fact">

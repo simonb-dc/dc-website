@@ -15,7 +15,7 @@ interface Props {
 }
 const { title, image, items, idPrefix = "" } = Astro.props;
 ---
-<Section width="large" rhythm="standard" aria-labelledby={`${idPrefix}life-title`} class="acc-img" data-acc-img>
+<Section width="large" rhythm="standard" data-figma="Accordion + Image" aria-labelledby={`${idPrefix}life-title`} class="acc-img" data-acc-img>
   <div class="acc-img__text">
     <h2 class="t-h2" id={`${idPrefix}life-title`}>{title}</h2>
     <Accordion items={items} group={`${idPrefix}life`} />

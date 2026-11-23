@@ -4,6 +4,8 @@ import { defineConfig, devices } from "@playwright/test";
    served by `astro preview`. See CLAUDE.md → Layout rules → Automatic checks. */
 export default defineConfig({
   testDir: "tests",
+  // The Figma match check has its own config (playwright.figma.config.ts) and needs FIGMA_TOKEN.
+  testIgnore: "figma/**",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

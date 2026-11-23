@@ -15,7 +15,7 @@ interface Props {
 }
 const { title, people, placeholderBio, idPrefix = "" } = Astro.props;
 ---
-<Section width="full" rhythm="feature" aria-labelledby={`${idPrefix}wider-team-title`} class="wider">
+<Section width="full" rhythm="feature" data-figma="Wider Team" aria-labelledby={`${idPrefix}wider-team-title`} class="wider">
   <h2 class="t-h2" id={`${idPrefix}wider-team-title`}>{title}</h2>
   <div class="wider__list">
     {people.map(p => <TeamMember person={p} group={`${idPrefix}wider-team`} placeholderBio={placeholderBio} />)}

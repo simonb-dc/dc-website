@@ -14,7 +14,7 @@ interface Props {
 }
 const { title, intro, offices, idPrefix = "" } = Astro.props;
 ---
-<Section width="full" rhythm="feature" data-pad-bottom="md" id={`${idPrefix}studios`} aria-labelledby={`${idPrefix}studios-title`} class="offices">
+<Section width="full" rhythm="feature" data-figma="Offices" data-pad-bottom="md" id={`${idPrefix}studios`} aria-labelledby={`${idPrefix}studios-title`} class="offices">
   <div class="offices__lockup">
     <h2 class="t-h2" id={`${idPrefix}studios-title`}>{title}</h2>
     <p class="offices__intro t-h3">{intro}</p>
