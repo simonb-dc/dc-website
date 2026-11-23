@@ -301,8 +301,9 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .footer__top > *{flex:1 1 var(--base-80)}
 .footer__links{display:flex;gap:var(--space-xs)}
 .footer__links ul{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-5xs)}
-/* Figma Link Bold: 2 above the text, then 2 and a 1px underline below, so rows are 28 apart */
-.footer__links li{padding-bottom:calc(var(--space-6xs) + 1px)}
+/* Figma Link Bold: 2 above the text, then a 2 gap and a 1px underline layer below, so rows are 28 apart.
+   The underline itself is .link::after (absolute), so the transparent border holds its 1px in the flow. */
+.footer__links li{padding-bottom:var(--space-6xs);border-bottom:1px solid transparent}
 .footer__links li > span{display:inline-block;padding-top:var(--space-6xs)}
 .footer__bottom{display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:flex-end}
 .footer__bottom > *{flex:1 1 280px;display:flex;flex-direction:column;gap:var(--space-sm)}
