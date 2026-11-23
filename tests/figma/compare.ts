@@ -3,7 +3,9 @@
 
    Per block: content x and width (Sections and full-width bars: the union of
    what sits inside them, on both sides), or x and width (other blocks);
-   padding (a Figma block with none of its own uses its nested "Section"),
+   padding (a Figma block with none of its own uses its nested "Section", or,
+   for a Section or bar, its only auto-layout child; code uses .wrap when the
+   outer element has none),
    gap, corner radius, and a fixed height.
    Per block, the values used anywhere inside it: text styles (size, line
    height, letter spacing, weight), text colours, shape colours (fills and
@@ -168,25 +170,26 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
   const ox = o.origin?.absoluteBoundingBox!.x;
   // Rhythm: the block's own padding, or its nested Section's when it has none
   const own = (node.paddingTop ?? 0) > 0 || (node.paddingBottom ?? 0) > 0;
-  /* A block with no padding of its own whose only laid-out child is an
-     auto-layout frame (Nav: a "Fill" background drawn absolutely, plus a
-     "Max-width" row) is a wrapper: its own gap is between one item and nothing,
-     so padding and gap are read from that child instead. Code does the same
+  /* A full-width bar or Section with no padding of its own, whose only child
+     that auto layout places is an auto-layout frame (Nav: an absolute "Fill"
+     background plus a "Max-width" row), is a wrapper: its own gap has nothing
+     to space, so padding and gap are read from that child. Code does the same
      (padding from .wrap when the outer element has none). */
   const flow = (n: Node) => (n.children ?? []).filter(c => c.visible !== false && c.layoutPositioning !== "ABSOLUTE");
   const wrapped = (n: Node) => {
     const only = n.layoutMode && n.layoutMode !== "NONE" && flow(n).length === 1 ? flow(n)[0] : null;
     return only && only.type === "FRAME" && only.layoutMode && only.layoutMode !== "NONE" ? only : null;
   };
-  const rhythm = own ? node : nestedSection(node) ?? wrapped(node) ?? node;
+  const rhythm = own ? node : nestedSection(node) ?? (o.sectionLike ? wrapped(node) : null) ?? node;
   const auto = rhythm.layoutMode && rhythm.layoutMode !== "NONE";
   // Content box: the union of the visible content, going through plain wrapper frames
   const plain = (c: Node) => ["FRAME", "GROUP"].includes(c.type) && (c.children ?? []).some(k => k.visible !== false)
     && !colours(c.fills).length && !(c.fills ?? []).some(p => p.type !== "SOLID" && p.visible !== false) && !((c.strokeWeight ?? 0) > 0 && colours(c.strokes).length);
-  /* A background layer (positioned absolutely and covering the block, like the
-     Nav's "Fill" at inset -10px) isn't content: code draws it as the element's
-     own background, which the code side doesn't count either. */
-  const background = (c: Node, parent: Node) => c.layoutPositioning === "ABSOLUTE" && covers(c.absoluteBoundingBox, parent.absoluteBoundingBox);
+  /* A background layer (a childless layer positioned absolutely and covering
+     the block, like the Nav's "Fill" at inset -10px) isn't content: code draws
+     it as the element's own background, which the code side doesn't count either. */
+  const background = (c: Node, parent: Node) => parent === node && !c.children?.length && !hasImage(c)
+    && c.layoutPositioning === "ABSOLUTE" && covers(c.absoluteBoundingBox, parent.absoluteBoundingBox);
   const leaves = (n: Node): NonNullable<Node["absoluteBoundingBox"]>[] => (n.children ?? [])
     .filter(c => c.visible !== false && c.absoluteBoundingBox && c.absoluteBoundingBox.width > 0 && !background(c, n))
     .flatMap(c => (plain(c) ? leaves(c) : [c.absoluteBoundingBox!]));
