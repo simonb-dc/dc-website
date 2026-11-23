@@ -209,7 +209,7 @@ Values are Desktop / Tablet / Mobile.
 - Gallery test (`tests/gallery.spec.ts`): fails if a component in `src/components/` is missing from the gallery.
 - Figma match (`tests/figma/`, own config `playwright.figma.config.ts`, `npm run test:figma` with `FIGMA_TOKEN` set; CI uses the `FIGMA_TOKEN` secret):
   compares each page with the DC-Website Figma file and fails on any difference. At 1280 each page is compared with its Desktop frame
-  (every frame whose name starts with `/`, found on every page and inside Figma sections; an address used twice fails, except `/contact/`, pinned to `1:1929`).
+  (every frame whose name starts with `/`, found on every page and inside Figma sections; an address used twice fails, except `/contact/`, pinned to `1:1929`, and a page drawn at several breakpoints, where the one frame 1280 or wider is the Desktop frame).
   At 640 and 320 each block is compared with its component's Tablet and Mobile variant (`Breakpoint` or `Responsive` property).
   At all three, every Responsive variable in the DC Design System library must equal the CSS custom property with its code name.
   Checked: block order, x, width, padding, gap, radius, fixed heights, and the text styles, text colours, fills, border colours, spacing and radii used inside each block.
