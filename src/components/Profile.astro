@@ -13,7 +13,7 @@ interface Props {
 const { person, idPrefix = "" } = Astro.props;
 const { name, role, bio, linkedin, profileImage, supportingImage } = person;
 ---
-<Section width="medium" rhythm="standard" data-figma="Profile" id={`${idPrefix}profile`} aria-labelledby={`${idPrefix}profile-name`} class="profile" data-profile>
+<Section width="medium" rhythm="standard" pad="profile" data-figma="Profile" id={`${idPrefix}profile`} aria-labelledby={`${idPrefix}profile-name`} class="profile" data-profile>
   <a class="link t-body profile__back" href="/about-us/#leadership">← Back</a>
   <div class="profile__top">
     <div class="profile__img fade-frame"><img data-fade="fast" fetchpriority="high" src={profileImage.src} alt={profileImage.alt} width="1200" height="1200"></div>

@@ -14,13 +14,13 @@ interface Props {
 }
 const [a, b, c, d] = Astro.props.projects;
 ---
-<Section width="full" rhythm="compact" data-figma="Work Feature" aria-label="Featured work" class="work-feature">
+<Section width="full" rhythm="compact" flush="both" data-figma="Work Feature" aria-label="Featured work" class="work-feature">
   <div class="work-feature__row work-feature__row--top">
-    <ImageAndText project={a} wide priority class="work-feature__item--low" />
-    <ImageAndText project={b} priority class="work-feature__item--high" />
+    <ImageAndText project={a} wide priority class="work-feature__item work-feature__item--a" />
+    <ImageAndText project={b} priority class="work-feature__item work-feature__item--b" />
   </div>
   <div class="work-feature__row work-feature__row--bottom">
-    <ImageAndText project={c} class="work-feature__item--step" />
-    <ImageAndText project={d} />
+    <ImageAndText project={c} class="work-feature__item work-feature__item--c" />
+    <ImageAndText project={d} class="work-feature__item work-feature__item--d" />
   </div>
 </Section>

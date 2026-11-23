@@ -21,23 +21,9 @@ Found while matching the code to Figma. Nothing below has been changed in code y
 
 Under CLAUDE.md → The one rule (Figma wins), the items below are not questions: each is a code fix to match Figma, made in its own pull request. The Figma match check (`tests/figma/`) reports them. Only values Figma doesn't have yet stay here, logged.
 
-- [ ] **Section rhythm vs Figma padding.** Figma uses constant or asymmetric paddings that the Section rhythms (pinned by the layout test) don't give. Code today, measured in the built site (top / bottom px at 320 / 640 / 1280):
-
-  | Block | Rhythm | 320 | 640 | 1280 | Figma |
-  |---|---|---|---|---|---|
-  | Quote | feature | 48 / 48 | 64 / 64 | 96 / 96 | 96 on mobile; 64 top, 96 bottom on the case study frame |
-  | Image Grid | feature | 48 / 48 | 64 / 64 | 96 / 96 | 96 at every size |
-  | Staff Grid | feature | 48 / 48 | 64 / 64 | 96 / 96 | 96 at every size |
-  | Profile | standard | 32 / 32 | 48 / 48 | 64 / 64 | 64 at every size |
-  | Work Feature | compact | 24 / 24 | 32 / 32 | 48 / 48 | 0 |
-  | Contact block (Contact page) | feature | 48 / 48 | 64 / 64 | 96 / 96 | title 128 below the nav, 0 bottom |
-  | Offices (Contact page) | feature, bottom md | 48 / 24 | 64 / 32 | 96 / 48 | 96 top, 48 bottom |
-  | Home feature video | feature, flush top | 0 / 48 | 0 / 64 | 0 / 96 | none |
-  | Home Contact block | feature, flush bottom | 48 / 0 | 64 / 0 | 96 / 0 | 96 top, 0 bottom |
-
-  Gaps this gives: Home video to Contact content 96 / 128 / 192 (Figma 96); Contact to Offices on the Contact page 96 / 128 / 192 (Figma 96).
+- [ ] **Unbound values in Figma (Figma match).** Code matches these exactly, but Figma has no token bound, so code uses a raw value or the primitive with that value. Bind them in Figma: Contact › Project Details › Button padding 13 / 17 and gap 10 (raw px in `site.css` `.details .cta`); Contact › Form Row grid gaps 20 on Tablet and Desktop (`--base-5`); Service Section Tablet and Mobile tag gap 12 (`--base-3`) and tag side padding 16.
 - [ ] **Offices "Email" row.** Figma shows an Email row on all five cards; `offices.json` has no emails. Supply them or drop the row in Figma.
-- [ ] **Leadership.** Figma shows a LinkedIn link on all 8 profiles; the JSON has a URL for 3. Supply the other 5. The portrait overhang is 56px in Figma (not a token); code uses `--space-md` (48).
+- [ ] **Leadership.** Figma shows a LinkedIn link on all 8 profiles; the JSON has a URL for 3. Supply the other 5.
 - [ ] **Tag pill height.** Figma cards and lockups draw tags 22px tall (5xs / 3xs in the new names); code keeps 4xs/xs (32px). `.Tags` is being rebuilt from `.Tag` in Figma; revisit after.
 - [x] **Case Study Image / Single ratio.** Now 5:3, as in Figma.
 - [x] **Header photo height.** Confirmed by Simon: fixed `--space-10xl` (256 / 384 / 448), as in Figma.
@@ -48,6 +34,5 @@ Under CLAUDE.md → The one rule (Figma wins), the items below are not questions
 - [ ] **Related.** Figma has "Related" and "Related Case Studies" with different specs; code follows "Related".
 - [ ] **Missing Tablet/Mobile variants (Figma match check).** Page blocks whose Figma component has no Tablet or Mobile variant, so the Figma match check cannot compare them at 640 / 320 (listed in `tests/figma/missing-in-figma.json`; remove both once the variant exists): Hero, Header, Text Lockup, Text Column, Facts, Quote (Tablet only), Accordion + Image, Wider Team, Related, Case Study Image / Single, Case Study Image / Double, Grid 1x2, Grid 1x3, Filter, Footer. Also without variants (not page blocks, so not in the check): Team Section, `.Team Member`. Code uses the nearest token until then. Text Lockup without tags has no variant (current gap kept). Accordion open state isn't drawn.
 - [ ] **Card text weights.** Image Grid subtitles are Large Body on mobile (was Body); wide Work Feature subtitles are weight 500 from 640. Confirm.
-- [ ] **Profile spacing.** `.profile__text` top margin is now `--space-xl` (was md); mobile title margin 64 (was 32). Confirm.
 - [ ] **Two-up min widths.** Figma binds `Spacing/8xl` (192 on mobile) for the Footer and Accordion + Image column minimum; code keeps 320 because 192 wraps two-up inside 320 to 639.
 - [ ] **Figma mistakes to fix.** Two `/contact/` frames (code follows `1:1929`); Header "Text Size = Facts" stale on About, Work; Services intro layer named with About copy; Tax Traders subtitle has a stray "Subtitle"; Work Feature card A has a raw 4px bottom padding; `Spacing/3xl` reads 128 at tablet on the Profile frame (1:1777) (library says 160); Case Study Image / Double and Related descriptions say stacked gap 48 and row gap 8, but the drawn nodes still show 96 and 32; Offices Mobile is 480 wide with row 3 hidden and overflowing; Desktop Grid child order mismatch; mixed Base/Spacing bindings.

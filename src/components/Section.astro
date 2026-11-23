@@ -15,9 +15,13 @@
        statement = --space-2xl  (128 / 96 / 64)
    - The last section in <main> keeps its rhythm padding; the Footer's own top
      padding adds to it (Figma "Page template").
-   - `flush` ("top" or "bottom") removes the padding on that side, where the
-     design butts two blocks together (Home: hero to What we do, Facts to the
-     feature image). Use sparingly; the layout test allows for it.
+   - `flush` ("top", "bottom" or "both") removes the padding on that side, where the
+     design butts two blocks together (Home: Client Cards, the feature image).
+     Use sparingly; the layout test allows for it.
+   - `pad` names a padding the rhythms don't give, where the Figma block binds
+     its own (Profile, Staff Grid, Image Grid, Quote, the Contact page's
+     Contact and Offices). The values live in site.css (`.section--pad-*`) and
+     in the layout test's `pads` table.
    - Inside, the content is a column with --space-md between children
      (the "section title and its content" gap).
 
@@ -32,13 +36,15 @@ interface Props extends Omit<HTMLAttributes<"section">, "class"> {
   width?: SectionWidth;
   rhythm?: SectionRhythm;
   /** No padding on this side (see the comment above) */
-  flush?: "top" | "bottom";
+  flush?: "top" | "bottom" | "both";
+  /** A block's own Figma padding (see the comment above) */
+  pad?: "profile" | "grid" | "quote" | "contact-first" | "offices";
   /** Extra classes for the content box (the element that holds the slot) */
   class?: string;
 }
-const { width = "full", rhythm = "standard", flush, class: className, ...attrs } = Astro.props;
+const { width = "full", rhythm = "standard", flush, pad, class: className, ...attrs } = Astro.props;
 ---
-<section class:list={["section", `section--${rhythm}`, flush && `section--flush-${flush}`]} data-section data-width={width} data-rhythm={rhythm} data-flush={flush} {...attrs}>
+<section class:list={["section", `section--${rhythm}`, flush && `section--flush-${flush}`, pad && `section--pad-${pad}`]} data-section data-width={width} data-rhythm={rhythm} data-flush={flush} data-pad={pad} {...attrs}>
   <div class:list={["section__content", `section__content--${width}`, className]}>
     <slot />
   </div>

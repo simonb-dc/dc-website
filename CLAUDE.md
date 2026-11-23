@@ -141,8 +141,12 @@ Values are Desktop / Tablet / Mobile.
   top padding (`--space-xl`) adds to it, so the gap to the footer line is the section's bottom padding plus the Footer's.
 - Exception: Home "What we do" uses `--space-3xl` (160 / 160 / 80) as its padding, set directly with `--section-rhythm`
   in `site.css` because no Section rhythm covers it (see `docs/open-items.md`).
-- Exception: `<Section flush="top|bottom">` removes the padding on one side, where the design butts two
-  blocks together (Home: below the hero and above the feature image). The layout test allows for it. Use sparingly.
+- Exception: `<Section flush="top|bottom|both">` removes the padding on that side, where the design butts two
+  blocks together (Home: Client Cards and the feature image; Work Feature; Home Contact bottom). The layout test allows for it. Use sparingly.
+- Exception: `<Section pad="…">` gives a block the padding its Figma component binds where no rhythm does
+  (Mobile / Tablet / Desktop, top / bottom): `profile` 64 everywhere; `grid` (Staff Grid, Image Grid) 96 everywhere;
+  `quote` 96 / 48 / 64 top and 96 / 64 / 96 bottom; `contact-first` (Contact page) 48 / 64 / 128 top, 0 bottom;
+  `offices` (Contact page) Feature top, 0 / 0 / 48 bottom. Values in `site.css` (`.section--pad-*`) and the layout test's `pads` table.
 
 **Spacing inside a section**
 - Section title and its content: `--space-md` (48 / 32 / 24). This is the Section's built-in gap.

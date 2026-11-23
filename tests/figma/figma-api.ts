@@ -31,6 +31,10 @@ export type Node = {
   fills?: Paint[]; strokes?: Paint[]; strokeWeight?: number;
   style?: TypeStyle; styleOverrideTable?: Record<string, Partial<TypeStyle> & { fills?: Paint[] }>;
   explicitVariableModes?: Record<string, string>;
+  /** Instances: the component property values set on this instance (a boolean hides or shows a layer) */
+  componentProperties?: Record<string, { type: string; value: unknown }>;
+  /** Layers inside a component: which component property drives which field (e.g. visible → "Title#740:0") */
+  componentPropertyReferences?: Record<string, string>;
 };
 export type Paint = { type: string; visible?: boolean; opacity?: number; color?: { r: number; g: number; b: number; a: number }; boundVariables?: { color?: { id: string } } };
 export type TypeStyle = { fontFamily?: string; fontSize?: number; fontWeight?: number; lineHeightPx?: number; letterSpacing?: number };
