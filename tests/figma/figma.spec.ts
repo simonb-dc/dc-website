@@ -9,7 +9,7 @@
    Figma is read once per run by global-setup.ts. Each test writes its rows
    to figma-report/, and report.ts turns them into the pull request summary. */
 import { test, expect, type Page } from "@playwright/test";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pages } from "../pages";
 import { settle } from "../helpers";
 import { CACHE, type Cache, type Node } from "./figma-api";
@@ -30,12 +30,22 @@ const widths = [
 ] as const;
 
 type Result = { title: string; page?: string; width?: number; rows: Row[]; notes: string[] };
+const resultFile = () => `figma-report/results/${test.info().testId}.json`;
 function record(result: Result) {
   mkdirSync("figma-report/results", { recursive: true });
-  const file = result.title.replace(/[^\w-]+/g, "_");
-  writeFileSync(`figma-report/results/${file}.json`, JSON.stringify(result));
+  writeFileSync(resultFile(), JSON.stringify(result));
   expect(result.rows, `${result.rows.length} difference(s) from Figma: see figma-report/summary.md`).toEqual([]);
 }
+
+/* A test that stops before record() (a timeout, a page that won't load,
+   an image that never fades in) still shows as a failure in the summary. */
+test.afterEach(async ({}, info) => {
+  if (info.status === info.expectedStatus || existsSync(resultFile())) return;
+  mkdirSync("figma-report/results", { recursive: true });
+  writeFileSync(resultFile(), JSON.stringify({
+    title: info.title, rows: [{ block: "test", property: "did not finish", figma: "—", code: (info.error?.message ?? info.status ?? "").split("\n")[0] }], notes: [],
+  }));
+});
 
 async function setTheme(page: Page, theme: string) {
   await page.evaluate(async t => {
@@ -141,7 +151,8 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
         }
 
         await setTheme(page, theme);
-        const f = measureFigma(target, mode === "Desktop" ? frame.node : null);
+        const contentWidth = width - 2 * (mode === "Tablet" ? 24 : 20); // screen margins (Layout rules)
+        const f = mode === "Desktop" ? measureFigma(target, frame.node) : measureFigma(target, null, contentWidth);
         const c = await page.evaluate(measureDom, index);
         rows.push(...diff(block.name, f, c));
         const fam = f.families.filter(x => !c.families.includes(x));

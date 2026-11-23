@@ -91,7 +91,8 @@ jobs:
           path: figma-report/
           retention-days: 14
       - name: Post or update the pull request comment
-        if: always() && github.event_name != 'push'
+        # Fork pull requests get no secrets and a read-only token
+        if: always() && github.event_name != 'push' && github.event.pull_request.head.repo.fork != true
         uses: actions/github-script@v7
         with:
           script: |

@@ -17,7 +17,7 @@ How this was made: each merged PR's description and diff was read; changes that 
 
 ## Questions for Simon (Figma match)
 
-Found while matching the code to Figma. Nothing below was changed in code; each needs a decision (or a Figma fix).
+Found while matching the code to Figma. Nothing below has been changed in code yet.
 
 Under CLAUDE.md → The one rule (Figma wins), the items below are not questions: each is a code fix to match Figma, made in its own pull request. The Figma match check (`tests/figma/`) reports them. Only values Figma doesn't have yet stay here, logged.
 
@@ -46,8 +46,7 @@ Under CLAUDE.md → The one rule (Figma wins), the items below are not questions
 - [ ] **Nav.** The Figma Icon Group + Menu frame is 96px wide and overflows; the logo widths (90 / 110 / 141) are raw px in Figma, so they are raw in code.
 - [ ] **Services.** Pill text colour is `Text/Inverse` in Figma vs `--color-service-on-*` in code; the hover pill fill is a raw hex in Figma.
 - [ ] **Related.** Figma has "Related" and "Related Case Studies" with different specs; code follows "Related".
-- [ ] **Missing Tablet/Mobile variants (Figma match check).** Page blocks whose Figma component has no Tablet or Mobile variant, so the Figma match check cannot compare them at 640 / 320 (listed in `tests/figma/missing-in-figma.json`; remove both once the variant exists): Hero, Header, Text Lockup, Text Column, Facts, Quote (Tablet only), Accordion + Image, Wider Team, Related, Case Study Image / Single, Case Study Image / Double, Grid 1x2, Grid 1x3, Filter, Footer. Code uses the nearest token until then.
-- [ ] **Missing Tablet/Mobile variants in Figma.** Hero, Header, Accordion + Image, Team Section, Wider Team, `.Team Member`, Related, Case Study Single/Double, Grid 1x2/1x3. Existing code behaviour kept. Text Lockup without tags has no variant (current gap kept). Accordion open state isn't drawn.
+- [ ] **Missing Tablet/Mobile variants (Figma match check).** Page blocks whose Figma component has no Tablet or Mobile variant, so the Figma match check cannot compare them at 640 / 320 (listed in `tests/figma/missing-in-figma.json`; remove both once the variant exists): Hero, Header, Text Lockup, Text Column, Facts, Quote (Tablet only), Accordion + Image, Wider Team, Related, Case Study Image / Single, Case Study Image / Double, Grid 1x2, Grid 1x3, Filter, Footer. Also without variants (not page blocks, so not in the check): Team Section, `.Team Member`. Code uses the nearest token until then. Text Lockup without tags has no variant (current gap kept). Accordion open state isn't drawn.
 - [ ] **Card text weights.** Image Grid subtitles are Large Body on mobile (was Body); wide Work Feature subtitles are weight 500 from 640. Confirm.
 - [ ] **Profile spacing.** `.profile__text` top margin is now `--space-xl` (was md); mobile title margin 64 (was 32). Confirm.
 - [ ] **Two-up min widths.** Figma binds `Spacing/8xl` (192 on mobile) for the Footer and Accordion + Image column minimum; code keeps 320 because 192 wraps two-up inside 320 to 639.

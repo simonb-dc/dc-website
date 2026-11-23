@@ -11,9 +11,10 @@
 import type { Node, Paint, TypeStyle } from "./figma-api";
 
 export type Measure = {
-  x: number | null; width: number; height: number | null;
+  x: number | null; width: number | null; height: number | null;
   paddingTop: number; paddingBottom: number; paddingLeft: number; paddingRight: number;
-  gap: number | null; radius: number;
+  /** Figma: itemSpacing and its axis. Code: the row and column gaps. */
+  gap: number | null; axis?: "row" | "column"; rowGap?: number; columnGap?: number; radius: number;
   sets: Record<SetName, string[]>;
   families: string[];
 };
@@ -33,7 +34,11 @@ const solid = (paints?: Paint[]) => (paints ?? []).filter(p => p.type === "SOLID
 export const styleKey = (s: TypeStyle) => `${r(s.fontSize ?? 0)}px / ${r(s.lineHeightPx ?? 0)}px / ${r(s.letterSpacing ?? 0)}px / ${s.fontWeight ?? 400}`;
 
 /* Figma side. `origin` is the page frame (for x); null for a component variant. */
-export function measureFigma(node: Node, origin: Node | null): Measure {
+/* `maxWidth` (640 / 320 only): a variant is drawn at any width on the
+   Components canvas, so its width and height are compared only when they are
+   fixed and fit the screen's content width; otherwise they say nothing about
+   the 640 / 320 layout. */
+export function measureFigma(node: Node, origin: Node | null, maxWidth?: number): Measure {
   const box = node.absoluteBoundingBox!;
   const sets: Record<SetName, Set<string>> = Object.fromEntries(SET_NAMES.map(n => [n, new Set<string>()])) as never;
   const families = new Set<string>();
@@ -56,17 +61,20 @@ export function measureFigma(node: Node, origin: Node | null): Measure {
           .forEach(v => v && v > 0 && sets.spacing.add(`${r(v)}px`));
       }
     }
-    n.children?.forEach(walk);
+    // Slot contents (Grid columns) are blocks of their own, measured separately
+    n.children?.filter(c => c.type !== "SLOT").forEach(walk);
   };
   walk(node);
+  const sized = maxWidth === undefined || (node.layoutSizingHorizontal === "FIXED" && box.width <= maxWidth);
   const auto = node.layoutMode && node.layoutMode !== "NONE";
   return {
     x: origin ? r(box.x - origin.absoluteBoundingBox!.x) : null,
-    width: r(box.width),
-    height: node.layoutSizingVertical === "FIXED" ? r(box.height) : null,
+    width: sized ? r(box.width) : null,
+    height: sized && node.layoutSizingVertical === "FIXED" ? r(box.height) : null,
     paddingTop: node.paddingTop ?? 0, paddingBottom: node.paddingBottom ?? 0,
     paddingLeft: node.paddingLeft ?? 0, paddingRight: node.paddingRight ?? 0,
     gap: auto ? node.itemSpacing ?? 0 : null,
+    axis: node.layoutMode === "HORIZONTAL" ? "row" : "column",
     radius: node.cornerRadius ?? 0,
     sets: Object.fromEntries(SET_NAMES.map(n => [n, [...sets[n]].sort()])) as Record<SetName, string[]>,
     families: [...families],
@@ -101,6 +109,7 @@ export function measureDom(selectorIndex: number): Measure {
   };
   const families = new Set<string>();
   const visit = (e: Element) => {
+    if (e !== el && e.hasAttribute("data-figma")) return; // a block of its own
     if (!shown(e)) return;
     const s = getComputedStyle(e);
     const hasText = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim());
@@ -117,7 +126,9 @@ export function measureDom(selectorIndex: number): Measure {
         const c = toHex(s.getPropertyValue(`border-${side.toLowerCase()}-color`)); if (c) sets["border colours"].add(c);
       }
     }
-    for (const v of [s.paddingTop, s.paddingBottom, s.paddingLeft, s.paddingRight, s.rowGap, s.columnGap]) {
+    // The root's side padding is the screen margin, outside the Figma block
+    const sides = e === el ? [] : [s.paddingLeft, s.paddingRight];
+    for (const v of [s.paddingTop, s.paddingBottom, ...sides, s.rowGap, s.columnGap]) {
       if (v.endsWith("px") && px(v) > 0) sets.spacing.add(`${r(px(v))}px`);
     }
     for (const v of [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius]) {
@@ -132,14 +143,13 @@ export function measureDom(selectorIndex: number): Measure {
   const box = (el.querySelector(":scope > .section__content, :scope > .wrap") ?? el) as HTMLElement;
   const rect = box.getBoundingClientRect();
   const outer = getComputedStyle(el), inner = getComputedStyle(box);
-  const gapOf = (s: CSSStyleDeclaration) => s.flexDirection.startsWith("row") && s.display.includes("flex") ? px(s.columnGap) : px(s.rowGap);
   return {
     x: r(rect.left + window.scrollX),
     width: r(rect.width),
     height: r(el.getBoundingClientRect().height),
     paddingTop: px(outer.paddingTop), paddingBottom: px(outer.paddingBottom),
     paddingLeft: px(inner.paddingLeft), paddingRight: px(inner.paddingRight),
-    gap: gapOf(inner),
+    gap: null, rowGap: px(inner.rowGap), columnGap: px(inner.columnGap),
     radius: px(inner.borderTopLeftRadius),
     sets: Object.fromEntries(Object.entries(sets).map(([k, v]) => [k, [...v].sort()])) as Record<SetName, string[]>,
     families: [...families],
@@ -160,7 +170,8 @@ export function diff(block: string, figma: Measure, code: Measure): Row[] {
   num("padding bottom", figma.paddingBottom, code.paddingBottom);
   num("padding left", figma.paddingLeft, code.paddingLeft);
   num("padding right", figma.paddingRight, code.paddingRight);
-  num("gap", figma.gap, figma.gap === null ? null : code.gap);
+  // A horizontal Figma row spaces items with the column gap, a vertical one with the row gap
+  num("gap", figma.gap, figma.gap === null ? null : (figma.axis === "row" ? code.columnGap : code.rowGap) ?? null);
   num("corner radius", figma.radius, code.radius);
   for (const name of SET_NAMES) {
     const f = new Set(figma.sets[name]), c = new Set(code.sets[name]);

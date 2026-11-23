@@ -91,7 +91,7 @@ or added yet. Do not add one unless asked.
 ## Design rules
 - Breakpoints: mobile from 320px (base), tablet from 640px, desktop from 1280px. Mobile first. Do not add breakpoints.
 - Use tokens for every colour, spacing value, type size and radius. Never hard-code a value that a token covers.
-  If a token seems to be missing, say so in the pull request rather than adding one.
+  If Figma has no value or token for something, use the nearest token and log it in the drift log (The one rule); never add a token in code.
 - Spacing tokens are semantic and change per breakpoint (for example `--space-xl` is 48 / 64 / 96px).
 - Typeface: Matter. Inter is a temporary stand-in until the Matter web licence is confirmed.
   Inter is self-hosted with the pinned `@fontsource/inter` package (weights 400 and 500), imported in
@@ -266,5 +266,5 @@ Things waiting on Simon live in two places:
 - `docs/figma-drift-log.md` holds anything where Figma and code differ, including its "Questions for Simon (Figma match)" section.
 
 A difference between Figma and code is not a question: change the code to match Figma (The one rule). The "Questions for Simon (Figma match)" items are code fixes, one pull request each.
-Content, brand and launch items in `docs/open-items.md` still wait on Simon; ask first.
+Content, brand, decisions and launch items in `docs/open-items.md` still wait on Simon; ask first.
 When a PR raises something Simon needs to supply or decide, add it to the right file, and tick items off (or remove matching drift rows) when they're done.

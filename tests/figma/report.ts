@@ -21,7 +21,7 @@ export default function report() {
 
   const out: string[] = [MARKER];
   if (!results.length) out.push("## Figma match: ❌ did not run", "", "No results were written. Open the job log for the error (often a missing `FIGMA_TOKEN`).");
-  else if (!failed.length) out.push("## Figma match: ✅ the site matches Figma", "");
+  else if (!failed.length) out.push(`## Figma match: ✅ the site matches Figma (${results.length} checks)`, "");
   else out.push(`## Figma match: ❌ ${total} difference${total === 1 ? "" : "s"} in ${failed.length} of ${results.length} checks`, "");
   out.push(
     "Compared with the [DC-Website Figma file](https://www.figma.com/design/jflBE0QjXmZldgiO0i8i8t): pages at 1280 against their Desktop frame, blocks at 640 and 320 against their component's Tablet and Mobile variants, and the Responsive variables at all three. Figma wins: change the code to match (CLAUDE.md → The one rule).",
