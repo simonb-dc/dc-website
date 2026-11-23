@@ -232,6 +232,8 @@ export async function fetchFigma(): Promise<Cache> {
     errors.push(`Could not read the DC Design System variables (${(e as Error).message}). The Figma variables API needs an Enterprise plan and a token that can open the library file.`);
   }
   const modeName = modeNamer(local, published);
+  // Colour variables local to the design file (not in the library), such as the Quote attribution's
+  const designLocal = await get<LocalVariables>(`/files/${DESIGN_FILE}/variables/local`).catch(() => null);
 
   const frameIds = await findPageFrames(errors, warnings);
   const framesRes = await withAncestors(DESIGN_FILE, Object.values(frameIds));
@@ -273,7 +275,7 @@ export async function fetchFigma(): Promise<Cache> {
     }
   }
 
-  return { frames, components, sets, responsive: local ? responsiveVars(local, errors) : null, colours: local ? colourTable(local) : {}, errors, warnings };
+  return { frames, components, sets, responsive: local ? responsiveVars(local, errors) : null, colours: { ...(designLocal ? colourTable(designLocal) : {}), ...(local ? colourTable(local) : {}) }, errors, warnings };
 }
 
 export function writeCache(cache: Cache) {

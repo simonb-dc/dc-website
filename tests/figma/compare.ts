@@ -59,6 +59,13 @@ export const styleKey = (s: TypeStyle) => `${r(s.fontSize ?? 0)}px / ${r(s.lineH
 /** A radius of at least half the shorter side draws a pill, whatever the number (Figma 300, code 999) */
 const radiusKey = (v: number, w: number, h: number) => (v >= Math.min(w, h) / 2 - 0.5 ? "pill" : `${r(v)}px`);
 
+/** Up to 3 distinct "where from" labels per value, joined with "; " */
+export function addLabel(existing: string | undefined, from: string) {
+  if (!existing) return from;
+  const all = existing.split("; ");
+  return all.includes(from) || all.length >= 3 ? existing : `${existing}; ${from}`;
+}
+
 /** "VariableID:<key>/<id>" (from a library) or "VariableID:<id>" (local) → table entry */
 function lookup(colours: ColourTable, id: string) {
   const body = id.replace(/^VariableID:/, "");
@@ -99,7 +106,7 @@ export type FigmaOptions = {
 export function measureFigma(node: Node, o: FigmaOptions): Measure {
   const box = node.absoluteBoundingBox!;
   const sets: Record<SetName, ValueSet> = Object.fromEntries(SET_NAMES.map(n => [n, {}])) as never;
-  const add = (set: SetName, value: string, from: string) => { sets[set][value] ??= from; };
+  const add = (set: SetName, value: string, from: string) => { sets[set][value] = addLabel(sets[set][value], from); };
   const families = new Set<string>();
   let unresolved = 0;
   const colour = (p: Paint): string | null => {
@@ -116,8 +123,10 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
   const overlaps = (a: Node["absoluteBoundingBox"], b: Node["absoluteBoundingBox"]) =>
     !a || !b || (a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height);
 
-  const walk = (n: Node, parent: Node | null, clip: Node["absoluteBoundingBox"] | null) => {
+  const walk = (n: Node, parent: Node | null, clip: Node["absoluteBoundingBox"] | null, inLogo = false) => {
     if (n.visible === false || n.opacity === 0) return;
+    // Logo artwork: code shows logos as images or its own SVG, so vector colours inside a "logo" layer aren't compared
+    const logo = inLogo || /logo/i.test(n.name);
     if (n.type === "COMPONENT_SET") return; // variants that aren't in use
     const b = n.absoluteBoundingBox;
     if (b && (b.width <= 0 || b.height <= 0) && n.type !== "LINE") return;
@@ -134,8 +143,9 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
     } else if (["FRAME", "INSTANCE", "COMPONENT", "RECTANGLE", ...SHAPES].includes(n.type) && b) {
       // A colour under a photo (an image fill on the layer or on a child covering it) isn't seen
       const underImage = hasImage(n) || (n.children ?? []).some(c => c.visible !== false && hasImage(c) && covers(c.absoluteBoundingBox, b));
-      if (!underImage) colours(n.fills).forEach(c => add("shape colours", c, from));
-      if ((n.strokeWeight ?? 0) > 0) colours(n.strokes).forEach(c => add("shape colours", c, from));
+      const artwork = logo && SHAPES.includes(n.type);
+      if (!underImage && !artwork) colours(n.fills).forEach(c => add("shape colours", c, from));
+      if ((n.strokeWeight ?? 0) > 0 && !artwork) colours(n.strokes).forEach(c => add("shape colours", c, from));
       if (!SHAPES.includes(n.type)) {
         (n.rectangleCornerRadii ?? [n.cornerRadius ?? 0]).forEach(v => v > 0 && add("corner radii", radiusKey(v, b.width, b.height), from));
       }
@@ -150,7 +160,7 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
     }
     const nextClip = n.clipsContent && b ? b : clip;
     // Slot contents (Grid columns) are blocks of their own, measured separately
-    n.children?.filter(c => c.type !== "SLOT").forEach(c => walk(c, n, nextClip));
+    n.children?.filter(c => c.type !== "SLOT").forEach(c => walk(c, n, nextClip, logo));
   };
   walk(node, null, null);
 
@@ -160,8 +170,13 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
   const own = (node.paddingTop ?? 0) > 0 || (node.paddingBottom ?? 0) > 0;
   const rhythm = own ? node : nestedSection(node) ?? node;
   const auto = rhythm.layoutMode && rhythm.layoutMode !== "NONE";
-  // Content box: the union of the visible children
-  const kids = (node.children ?? []).filter(c => c.visible !== false && c.absoluteBoundingBox && c.absoluteBoundingBox.width > 0).map(c => c.absoluteBoundingBox!);
+  // Content box: the union of the visible content, going through plain wrapper frames
+  const plain = (c: Node) => ["FRAME", "GROUP"].includes(c.type) && (c.children ?? []).some(k => k.visible !== false)
+    && !colours(c.fills).length && !(c.fills ?? []).some(p => p.type !== "SOLID" && p.visible !== false) && !((c.strokeWeight ?? 0) > 0 && colours(c.strokes).length);
+  const leaves = (n: Node): NonNullable<Node["absoluteBoundingBox"]>[] => (n.children ?? [])
+    .filter(c => c.visible !== false && c.absoluteBoundingBox && c.absoluteBoundingBox.width > 0)
+    .flatMap(c => (plain(c) ? leaves(c) : [c.absoluteBoundingBox!]));
+  const kids = leaves(node);
   const left = kids.length ? Math.min(...kids.map(k => k.x)) : box.x;
   const right = kids.length ? Math.max(...kids.map(k => k.x + k.width)) : box.x + box.width;
   return {
@@ -222,10 +237,22 @@ export function measureDom(selectorIndex: number): Measure {
     return `${r(px(s.fontSize))}px / ${r(lineHeight(s))}px / ${r(ls)}px / ${s.fontWeight}`;
   };
   /* A colour under a photo or video isn't seen: skip the background of an img
-     or video, or of anything with one inside it. */
-  const media = (e: Element) => /^(IMG|VIDEO)$/.test(e.tagName) || !!e.querySelector("img, video");
+     or video itself, or of an element a photo or video fully covers. */
+  const media = (e: Element) => {
+    if (/^(IMG|VIDEO)$/.test(e.tagName)) return true;
+    const b = e.getBoundingClientRect();
+    return [...e.querySelectorAll("img, video")].some(m => {
+      const c = m.getBoundingClientRect();
+      return c.left <= b.left + 1 && c.top <= b.top + 1 && c.right >= b.right - 1 && c.bottom >= b.bottom - 1;
+    });
+  };
   const sets: Record<string, Record<string, string>> = { "text styles": {}, "text colours": {}, "shape colours": {}, spacing: {}, "corner radii": {} };
-  const add = (set: string, value: string, from: string) => { sets[set][value] ??= from; };
+  const add = (set: string, value: string, from: string) => {
+    const existing = sets[set][value];
+    if (!existing) { sets[set][value] = from; return; }
+    const all = existing.split("; ");
+    if (!all.includes(from) && all.length < 3) sets[set][value] = `${existing}; ${from}`;
+  };
   const families = new Set<string>();
   let placeholders = 0;
   const SVG_SHAPES = /^(path|circle|rect|ellipse|line|polygon|polyline)$/i;
@@ -237,8 +264,13 @@ export function measureDom(selectorIndex: number): Measure {
     const from = label(e);
     const b = e.getBoundingClientRect();
     if (e instanceof SVGElement) {
-      if (SVG_SHAPES.test(e.tagName)) {
-        for (const v of [s.fill, s.stroke]) { const c = toHex(v); if (c) add("shape colours", c, from); }
+      // Logo artwork isn't compared (see Figma side); an open line has no visible fill
+      if (SVG_SHAPES.test(e.tagName) && !e.closest('[class*="logo" i], [aria-label*="logo" i]')) {
+        const bb = (e as SVGGraphicsElement).getBBox();
+        const fill = bb.width > 0 && bb.height > 0 ? toHex(s.fill) : null;
+        if (fill) add("shape colours", fill, from);
+        const stroke = px(s.strokeWidth) > 0 ? toHex(s.stroke) : null;
+        if (stroke) add("shape colours", stroke, from);
       }
       [...e.children].forEach(visit);
       return;
@@ -264,7 +296,9 @@ export function measureDom(selectorIndex: number): Measure {
     // The root's side padding is the screen margin, outside the Figma block
     const sides = e === el ? [] : [s.paddingLeft, s.paddingRight];
     const gaps = s.justifyContent.includes("space-") ? [] : [s.rowGap, s.columnGap];
-    for (const v of [s.paddingTop, s.paddingBottom, ...sides, ...gaps]) {
+    // Vertical margins space things too (horizontal ones are often auto, for centring)
+    const margins = e === el ? [] : [s.marginTop, s.marginBottom];
+    for (const v of [s.paddingTop, s.paddingBottom, ...sides, ...gaps, ...margins]) {
       if (v.endsWith("px") && px(v) > 0) add("spacing", `${r(px(v))}px`, from);
     }
     for (const v of [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius]) {
@@ -280,8 +314,28 @@ export function measureDom(selectorIndex: number): Measure {
   const rect = el.getBoundingClientRect();
   const box = inner ?? el;
   const bs = getComputedStyle(box), br = box.getBoundingClientRect();
-  // Content: the union of what is shown inside the content box
-  const kids = [...box.children].filter(shown).map(k => k.getBoundingClientRect()).filter(k => k.width > 0);
+  // Content: the union of what is shown inside the content box, going through plain wrappers
+  const plain = (k: Element) => {
+    if (k instanceof SVGElement || /^(IMG|VIDEO|INPUT|TEXTAREA|BUTTON|SELECT)$/.test(k.tagName) || !k.children.length) return false;
+    const ks = getComputedStyle(k);
+    const hasText = [...k.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim());
+    const border = ["top", "right", "bottom", "left"].some(side => px(ks.getPropertyValue(`border-${side}-width`)) > 0);
+    return !hasText && !toHex(ks.backgroundColor) && !border;
+  };
+  const leaves = (n: Element): DOMRect[] => [...n.children].filter(shown)
+    .flatMap(k => (plain(k) ? leaves(k) : [k.getBoundingClientRect()])).filter(k => k.width > 0);
+  const kids = leaves(box);
+  /* The visible gap: the space between the first two children next to each
+     other along each axis, whether made with gap, margins or padding. */
+  const direct = [...box.children].filter(shown).map(k => k.getBoundingClientRect()).filter(k => k.width > 0 && k.height > 0);
+  const visible = (axis: "row" | "column") => {
+    const sorted = [...direct].sort((a, b) => (axis === "column" ? a.top - b.top : a.left - b.left));
+    for (let i = 1; i < sorted.length; i++) {
+      const d = axis === "column" ? sorted[i].top - sorted[i - 1].bottom : sorted[i].left - sorted[i - 1].right;
+      if (d >= -0.5) return r(Math.max(0, d));
+    }
+    return null;
+  };
   const cl = kids.length ? Math.min(...kids.map(k => k.left)) : br.left;
   const cr = kids.length ? Math.max(...kids.map(k => k.right)) : br.right;
   return {
@@ -292,7 +346,7 @@ export function measureDom(selectorIndex: number): Measure {
     height: r(rect.height),
     paddingTop: px(outer.paddingTop), paddingBottom: px(outer.paddingBottom),
     paddingLeft: sectionLike ? null : px(outer.paddingLeft), paddingRight: sectionLike ? null : px(outer.paddingRight),
-    gap: null, rowGap: px(bs.rowGap), columnGap: px(bs.columnGap),
+    gap: null, rowGap: visible("column") ?? px(bs.rowGap), columnGap: visible("row") ?? px(bs.columnGap),
     radius: radiusKey(px(bs.borderTopLeftRadius), br.width, br.height),
     sets: sets as Record<SetName, Record<string, string>>,
     families: [...families], placeholders,
@@ -315,7 +369,17 @@ function pairTextStyles(block: string, f: ValueSet, c: ValueSet): Row[] {
   const free = new Set(onlyC);
   const rows: Row[] = [];
   const missing: string[] = [];
+  const word = (label: string) => label.split(" › ").pop()!.toLowerCase().replace(/[^a-z]/g, "");
   for (const fv of onlyF) {
+    // 1. By role: a Figma "Title" layer pairs with a code element whose class says "title"
+    const names = f[fv].split("; ").map(word).filter(w => w.length >= 3);
+    const named = Object.keys(c).find(cv => names.some(w => c[cv].toLowerCase().split("; ").some(l => l.replace(/^[a-z0-9]+/, "").includes(w))));
+    if (named) {
+      free.delete(named);
+      rows.push({ block, property: "text styles", figma: `${fv} (${f[fv]})`, code: `${named} (${c[named]})` });
+      continue;
+    }
+    // 2. By size
     const a = parseStyle(fv);
     let best: string | null = null, bestScore = Infinity;
     for (const cv of free) {
