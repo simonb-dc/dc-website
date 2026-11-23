@@ -6,8 +6,8 @@
    padding (a Figma block with none of its own uses its nested "Section", or,
    for a Section or bar, its only auto-layout child; code uses .wrap when the
    outer element has none),
-   gap (read where two or more children are spaced, so a one-child wrapper
-   is looked through), corner radius, and a fixed height.
+   gap (a Section or bar looks through frames whose only child is an
+   auto-layout frame), corner radius, and a fixed height.
    Per block, the values used anywhere inside it: text styles (size, line
    height, letter spacing, weight), text colours, shape colours (fills and
    strokes alike), spacing (paddings and fixed gaps) and corner radii. Each
@@ -187,8 +187,8 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
   const rhythm = own ? node : nestedSection(node) ?? (o.sectionLike ? wrapped(node) : null) ?? node;
   /* Gap: a Section or bar whose rhythm is its own padding but which holds a
      single auto-layout frame (Footer › Stroke › Max-width + content) spaces
-     nothing itself; the gap is read from the first frame down with two or
-     more children, where code's .wrap gap sits. */
+     nothing itself; the gap is read from the first frame down that isn't such
+     a wrapper, where code's .wrap gap sits. */
   let spacer = rhythm;
   if (o.sectionLike && rhythm === node) for (let next = wrapped(spacer); next; next = wrapped(spacer)) spacer = next;
   const auto = spacer.layoutMode && spacer.layoutMode !== "NONE";
