@@ -181,7 +181,7 @@ export function responsiveVars(local: LocalVariables, errors: string[]): Respons
     return typeof value === "number" || typeof value === "string" ? value : null;
   };
   return Object.values(variables)
-    .filter(v => v.variableCollectionId === responsive.id && (v.resolvedType === "FLOAT" || v.resolvedType === "STRING"))
+    .filter(v => v.variableCollectionId === responsive.id && v.resolvedType === "FLOAT")
     .map(v => ({
       name: v.name,
       cssVar: v.codeSyntax?.WEB?.match(/--[\w-]+/)?.[0] ?? null,

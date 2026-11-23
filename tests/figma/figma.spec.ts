@@ -80,6 +80,7 @@ for (const { width, mode } of widths) {
     for (const v of figmaCache().responsive!) {
       if (!(mode in v.values)) continue; // mode names didn't match: reported once by the first test
       const figma = v.values[mode];
+      if (typeof figma !== "number") continue; // only number variables have a CSS value (Screen/Device is a label)
       if (!v.cssVar) { rows.push({ block: "Responsive", property: v.name, figma: String(figma), code: "no code name set on the Figma variable" }); continue; }
       const value = code[v.cssVar];
       if (!value) { rows.push({ block: "Responsive", property: `${v.name} (${v.cssVar})`, figma: String(figma), code: "not defined in tokens.css" }); continue; }
@@ -159,6 +160,17 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
         const f = mode === "Desktop" ? measureFigma(target, { ...opts, origin: frame.node }) : measureFigma(target, { ...opts, maxWidth: contentWidth });
         if (f.unresolved) notes.push(`${block.name}: ${f.unresolved} Figma colour(s) bound to a variable not found in the DC Design System library; used Figma's own value.`);
         const c = await page.evaluate(measureDom, index);
+        if (c.placeholders) notes.push(`${block.name}: ${c.placeholders} image placeholder(s) in code (no image supplied yet) not compared.`);
+        if (block.name === "Contact") {
+          // The default state the page shows: which office tab is selected
+          const codeTab = await page.evaluate(i => document.querySelectorAll("[data-figma]")[i].querySelector('[role="tab"][aria-selected="true"]')?.textContent?.trim() ?? "", index);
+          const findTeam = (n: Node): Node | undefined => n.name === "Team Section" && n.type === "INSTANCE" ? n : n.children?.map(findTeam).find(Boolean);
+          const team = findTeam(target);
+          const figmaTab = team?.componentId ? variantProps(figmaCache().components[team.componentId]?.name ?? "").Location : undefined;
+          notes.push(`Contact: compared in its default state, the ${codeTab || "first"} tab (Figma Team Section Location=${figmaTab ?? "unknown"}).`);
+          const abbrev: Record<string, string> = { "New Zealand": "NZ", Australia: "AU", Singapore: "SG", "Hong Kong": "HK" };
+          if (figmaTab && codeTab && abbrev[codeTab] !== figmaTab) rows.push({ block: "Contact", property: "default tab", figma: figmaTab, code: codeTab });
+        }
         rows.push(...diff(block.name, f, c));
         const fam = f.families.filter(x => !c.families.includes(x));
         if (fam.length) notes.push(`${block.name}: Figma font ${fam.join(", ")}, code ${c.families.join(", ")} (documented stand-in, not compared).`);
