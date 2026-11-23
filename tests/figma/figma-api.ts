@@ -24,7 +24,7 @@ export type Node = {
   absoluteBoundingBox?: { x: number; y: number; width: number; height: number };
   layoutMode?: "NONE" | "HORIZONTAL" | "VERTICAL" | "GRID";
   primaryAxisAlignItems?: string; counterAxisAlignContent?: string; layoutWrap?: string; clipsContent?: boolean;
-  layoutSizingVertical?: string; layoutSizingHorizontal?: string;
+  layoutSizingVertical?: string; layoutSizingHorizontal?: string; layoutPositioning?: "AUTO" | "ABSOLUTE";
   paddingTop?: number; paddingBottom?: number; paddingLeft?: number; paddingRight?: number;
   itemSpacing?: number; counterAxisSpacing?: number;
   cornerRadius?: number; rectangleCornerRadii?: number[];
