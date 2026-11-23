@@ -155,8 +155,11 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
         (n.rectangleCornerRadii ?? [n.cornerRadius ?? 0]).forEach(v => v > 0 && add("corner radii", radiusKey(v, b.width, b.height), from));
       }
       if (n.layoutMode && n.layoutMode !== "NONE") {
-        // A gap only spaces something when there are two or more children (Footer › Logo has one)
-        const spaced = inFlow(n).length > 1;
+        /* A gap only spaces something between two or more children (Footer › Logo
+           has one). A single text child still counts: the copy decides how many
+           paragraphs there are, and copy isn't compared. */
+        const kids = inFlow(n);
+        const spaced = kids.length > 1 || kids[0]?.type === "TEXT";
         const gaps = [
           n.primaryAxisAlignItems === "SPACE_BETWEEN" || !spaced ? 0 : n.itemSpacing, // auto gap: not a value
           spaced && n.layoutWrap === "WRAP" && n.counterAxisAlignContent !== "SPACE_BETWEEN" ? n.counterAxisSpacing : 0,
@@ -325,8 +328,13 @@ export function measureDom(selectorIndex: number): Measure {
     }
     // The root's side padding is the screen margin, outside the Figma block
     const sides = e === el ? [] : [s.paddingLeft, s.paddingRight];
-    // A gap only spaces something between two or more shown children (as on the Figma side)
-    const gaps = s.justifyContent.includes("space-") || [...e.children].filter(shown).length < 2 ? [] : [s.rowGap, s.columnGap];
+    /* A gap only spaces something between two or more children, counted as
+       Figma does (elements and bare text). A single text child still counts,
+       as on the Figma side: the copy decides how many paragraphs there are. */
+    const items = [...e.childNodes].filter(c => c.nodeType === 3 ? !!c.textContent!.trim() : c instanceof Element && shown(c));
+    const textLeaf = (c: ChildNode) => c.nodeType === 3 || (!(c as Element).children.length && !!c.textContent!.trim());
+    const spaced = items.length > 1 || (items.length === 1 && textLeaf(items[0]));
+    const gaps = s.justifyContent.includes("space-") || !spaced ? [] : [s.rowGap, s.columnGap];
     // Vertical margins space things too (horizontal ones are often auto, for centring)
     const margins = e === el ? [] : [s.marginTop, s.marginBottom];
     for (const v of [s.paddingTop, s.paddingBottom, ...sides, ...gaps, ...margins]) {
