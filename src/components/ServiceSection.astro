@@ -11,7 +11,7 @@ interface Props {
 }
 const { service, idPrefix = "" } = Astro.props;
 ---
-<section class="service" data-figma={`Service Section · ${service.title}`} id={`${idPrefix}${service.id}`} aria-labelledby={`${idPrefix}${service.id}-title`}>
+<section class={`service service--${service.id}`} data-figma={`Service Section · ${service.title}`} id={`${idPrefix}${service.id}`} aria-labelledby={`${idPrefix}${service.id}-title`}>
   <div class="service__text">
     <h2 class="t-h2" id={`${idPrefix}${service.id}-title`}>{service.title}</h2>
     <div class="service__body">

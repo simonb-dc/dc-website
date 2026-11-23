@@ -210,6 +210,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .service .tags{gap:var(--base-3);padding-block:var(--space-4xs)}
 @media (min-width:640px){.service .tags{padding-block:0}}
 @media (min-width:1280px){.service .tags{gap:var(--space-4xs)}}
+/* Design differs in Figma: title to overview 16 / 24 (Mobile sm / Tablet sm), tags 8 apart */
+.service--design .service__text{gap:var(--space-sm)}
+.service--design .tags{gap:var(--space-4xs)}
+@media (min-width:640px){.service--design .service__text{gap:var(--space-sm)}}
 .service__body{display:flex;flex-direction:column;gap:var(--space-xs)}
 .tags{display:flex;flex-wrap:wrap;gap:var(--space-4xs);list-style:none;margin:0;padding:0}
 /* Tag (Figma ".Tag"): Default, Hover and Selected. Used as a link in the
@@ -369,7 +373,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .fact__value{text-box:trim-both cap alphabetic}
 .fact__value,.fact__text{flex:1 1 0;min-width:0;margin:0}
 .fact__text{display:flex;flex-direction:column}
-.fact__body{color:var(--color-text-secondary)} /* Figma Statistic Description: label primary, text secondary */
+.facts--secondary .fact__body{color:var(--color-text-secondary)} /* Figma About Statistic Description: label primary, text secondary (Home: all primary) */
 
 /* Grid 1x3 and Text Column */
 .grid-1x3{flex-direction:row;flex-wrap:wrap;gap:var(--space-lg)}

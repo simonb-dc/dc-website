@@ -276,11 +276,13 @@ export function measureDom(selectorIndex: number): Measure {
     return `${r(px(s.fontSize))}px / ${r(lineHeight(s))}px / ${r(ls)}px / ${s.fontWeight}`;
   };
   /* A colour under a photo or video isn't seen: skip the background of an img
-     or video itself, or of an element a photo or video fully covers. */
+     or video itself, or of an element a photo or video fully covers (a logo
+     image doesn't count: its tile is part of the logo, as in Figma). */
   const media = (e: Element) => {
     if (/^(IMG|VIDEO)$/.test(e.tagName)) return true;
     const b = e.getBoundingClientRect();
-    return [...e.querySelectorAll("img, video")].some(m => {
+    // A logo image over its tile isn't a photo: the tile is the logo's own colour (Figma "Logo Container")
+    return [...e.querySelectorAll("img, video")].filter(m => !m.closest('[class*="logo" i]')).some(m => {
       const c = m.getBoundingClientRect();
       return c.left <= b.left + 1 && c.top <= b.top + 1 && c.right >= b.right - 1 && c.bottom >= b.bottom - 1;
     });

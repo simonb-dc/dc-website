@@ -246,7 +246,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 </>)}
 
 {k === "facts" && (<>
-  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Facts"><Facts facts={about.facts} /></Mark></State></Panel>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Facts"><Facts facts={about.facts} secondary /></Mark></State></Panel>
   <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long numbers, labels and text, unbroken word"><Mark c="Facts"><Facts facts={G.awkwardFacts} /></Mark></State></Panel>
 </>)}
 
