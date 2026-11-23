@@ -10,6 +10,7 @@
      Mobile values) and the collections' modes (to tell light from dark). */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { figmaBlocks, hex, type ColourTable } from "./compare";
 
 export const DESIGN_FILE = "jflBE0QjXmZldgiO0i8i8t";
 export const LIBRARY_FILE = "Cqgnv95u1nRFuvZmxSLy0S";
@@ -22,6 +23,7 @@ export type Node = {
   children?: Node[]; componentId?: string;
   absoluteBoundingBox?: { x: number; y: number; width: number; height: number };
   layoutMode?: "NONE" | "HORIZONTAL" | "VERTICAL" | "GRID";
+  primaryAxisAlignItems?: string; counterAxisAlignContent?: string; layoutWrap?: string; clipsContent?: boolean;
   layoutSizingVertical?: string; layoutSizingHorizontal?: string;
   paddingTop?: number; paddingBottom?: number; paddingLeft?: number; paddingRight?: number;
   itemSpacing?: number; counterAxisSpacing?: number;
@@ -30,7 +32,7 @@ export type Node = {
   style?: TypeStyle; styleOverrideTable?: Record<string, Partial<TypeStyle> & { fills?: Paint[] }>;
   explicitVariableModes?: Record<string, string>;
 };
-export type Paint = { type: string; visible?: boolean; opacity?: number; color?: { r: number; g: number; b: number; a: number } };
+export type Paint = { type: string; visible?: boolean; opacity?: number; color?: { r: number; g: number; b: number; a: number }; boundVariables?: { color?: { id: string } } };
 export type TypeStyle = { fontFamily?: string; fontSize?: number; fontWeight?: number; lineHeightPx?: number; letterSpacing?: number };
 
 export type Frame = { address: string; id: string; theme: string; node: Node };
@@ -43,6 +45,8 @@ export type Cache = {
   components: Record<string, { name: string; setId?: string }>;
   sets: Record<string, ComponentSet>;
   responsive: ResponsiveVar[] | null;
+  /** Library colour variables resolved per theme, for colours bound in Figma */
+  colours: ColourTable;
   errors: string[];
   warnings: string[];
 };
@@ -129,7 +133,7 @@ async function withAncestors(file: string, ids: string[]) {
 }
 
 type LocalVariables = { meta: {
-  variables: Record<string, { id: string; name: string; variableCollectionId: string; resolvedType: string; valuesByMode: Record<string, unknown>; codeSyntax?: { WEB?: string } }>;
+  variables: Record<string, { id: string; key?: string; name: string; variableCollectionId: string; resolvedType: string; valuesByMode: Record<string, unknown>; codeSyntax?: { WEB?: string } }>;
   variableCollections: Record<string, { id: string; name: string; key?: string; defaultModeId: string; modes: { modeId: string; name: string }[] }>;
 } };
 type PublishedVariables = { meta: { variableCollections: Record<string, { id: string; subscribed_id: string; name: string }> } };
@@ -154,13 +158,21 @@ function modeNamer(local: LocalVariables | null, published: PublishedVariables |
   };
 }
 
-function responsiveVars(local: LocalVariables): ResponsiveVar[] {
+/* The Responsive collection's modes, matched to Desktop / Tablet / Mobile by
+   name (case-insensitive, contains), so "💻 Desktop" or "desktop 1280" work.
+   Any mode that can't be matched is reported with the real names. */
+export function responsiveVars(local: LocalVariables, errors: string[]): ResponsiveVar[] {
   const { variables, variableCollections } = local.meta;
   const responsive = Object.values(variableCollections).find(c => c.name === "Responsive");
   if (!responsive) throw new Error('The DC Design System library has no "Responsive" variable collection.');
+  const wanted = ["Desktop", "Tablet", "Mobile"];
+  const modeFor = Object.fromEntries(wanted.map(w => [w, responsive.modes.find(m => m.name.toLowerCase().includes(w.toLowerCase()))]));
+  const unmatched = wanted.filter(w => !modeFor[w]);
+  if (unmatched.length) errors.push(`The Responsive collection's modes are named ${responsive.modes.map(m => `"${m.name}"`).join(", ")}; none matches ${unmatched.join(", ")}.`);
   const resolve = (value: unknown, modeId: string, seen = 0): number | string | null => {
     if (value && typeof value === "object" && (value as { type?: string }).type === "VARIABLE_ALIAS") {
-      const target = variables[(value as { id: string }).id];
+      const id = (value as { id: string }).id;
+      const target = variables[id] ?? Object.values(variables).find(v => v.id === id);
       if (!target || seen > 10) return null;
       const coll = variableCollections[target.variableCollectionId];
       const next = target.valuesByMode[modeId] ?? target.valuesByMode[coll.defaultModeId];
@@ -173,8 +185,36 @@ function responsiveVars(local: LocalVariables): ResponsiveVar[] {
     .map(v => ({
       name: v.name,
       cssVar: v.codeSyntax?.WEB?.match(/--[\w-]+/)?.[0] ?? null,
-      values: Object.fromEntries(responsive.modes.map(m => [m.name, resolve(v.valuesByMode[m.modeId], m.modeId)])),
+      values: Object.fromEntries(wanted.filter(w => modeFor[w]).map(w => [w, resolve(v.valuesByMode[modeFor[w]!.modeId], modeFor[w]!.modeId)])),
     }));
+}
+
+/* Every library colour variable resolved for Light and Dark. A collection with a
+   mode named like the theme uses it; others (Primitaves) use their default.
+   Keyed by variable key (how other files refer to it) and by id. */
+export function colourTable(local: LocalVariables): ColourTable {
+  const { variables, variableCollections } = local.meta;
+  const modeOf = (collectionId: string, theme: string) => {
+    const c = variableCollections[collectionId];
+    return c?.modes.find(m => m.name.toLowerCase().includes(theme))?.modeId ?? c?.defaultModeId;
+  };
+  const byId = Object.fromEntries(Object.values(variables).map(v => [v.id, v]));
+  const resolve = (id: string, theme: string, seen = 0): string | undefined => {
+    const v = byId[id] ?? variables[id];
+    if (!v || seen > 10) return undefined;
+    const value = v.valuesByMode[modeOf(v.variableCollectionId, theme)!] as { type?: string; id?: string; r?: number; g?: number; b?: number; a?: number } | undefined;
+    if (!value || typeof value !== "object") return undefined;
+    if (value.type === "VARIABLE_ALIAS") return resolve(value.id!, theme, seen + 1);
+    return value.r !== undefined ? hex(value as { r: number; g: number; b: number; a: number }) : undefined;
+  };
+  const table: ColourTable = {};
+  for (const v of Object.values(variables)) {
+    if (v.resolvedType !== "COLOR") continue;
+    const entry = { light: resolve(v.id, "light"), dark: resolve(v.id, "dark") };
+    table[v.id] = entry;
+    if (v.key) table[v.key] = entry;
+  }
+  return table;
 }
 
 export async function fetchFigma(): Promise<Cache> {
@@ -213,7 +253,9 @@ export async function fetchFigma(): Promise<Cache> {
     id, name: f.node.name, node: f.node,
     themes: Object.fromEntries((f.node.children ?? []).map(v => [v.id, modeName({ ...f.modes, ...(v.explicitVariableModes ?? {}) }) ?? "dark"])),
   });
-  const setIds = [...new Set(Object.values(components).map(c => c.setId).filter((s): s is string => !!s))];
+  // Only the page blocks' sets: nested components (such as Client Logo) aren't compared on their own
+  const blockComponents = Object.values(frames).flatMap(f => figmaBlocks(f.node)).map(b => b.componentId).filter((c): c is string => !!c);
+  const setIds = [...new Set(blockComponents.map(c => components[c]?.setId).filter((s): s is string => !!s))];
   const localIds = setIds.filter(id => !framesRes.componentSets[id]?.remote);
   if (localIds.length) {
     const res = await withAncestors(DESIGN_FILE, localIds);
@@ -226,11 +268,12 @@ export async function fetchFigma(): Promise<Cache> {
       const f = res.found[meta.meta.node_id];
       if (f) sets[id] = toSet(id, f);
     } catch (e) {
-      errors.push(`Component set ${framesRes.componentSets[id].name} could not be read: ${(e as Error).message}`);
+      const scope = (e as { status?: number }).status === 403 ? " The token also needs the library_assets:read scope to read published component sets." : "";
+      errors.push(`Component set ${framesRes.componentSets[id].name} could not be read: ${(e as Error).message}${scope}`);
     }
   }
 
-  return { frames, components, sets, responsive: local ? responsiveVars(local) : null, errors, warnings };
+  return { frames, components, sets, responsive: local ? responsiveVars(local, errors) : null, colours: local ? colourTable(local) : {}, errors, warnings };
 }
 
 export function writeCache(cache: Cache) {

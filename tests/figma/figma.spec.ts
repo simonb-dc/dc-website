@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pages } from "../pages";
 import { settle } from "../helpers";
 import { CACHE, type Cache, type Node } from "./figma-api";
-import { BREAKPOINT_PROPS, diff, figmaBlocks, measureDom, measureFigma, variantProps, type Row } from "./compare";
+import { BREAKPOINT_PROPS, diff, figmaBlocks, isSectionLike, measureDom, measureFigma, variantProps, type Row } from "./compare";
 
 /* Read when the tests run, not when they are listed (listing can happen
    before global-setup.ts has written the cache). */
@@ -78,6 +78,7 @@ for (const { width, mode } of widths) {
       Object.fromEntries(ns.map(n => [n, getComputedStyle(document.documentElement).getPropertyValue(n).trim()])), names);
     const rows: Row[] = [];
     for (const v of figmaCache().responsive!) {
+      if (!(mode in v.values)) continue; // mode names didn't match: reported once by the first test
       const figma = v.values[mode];
       if (!v.cssVar) { rows.push({ block: "Responsive", property: v.name, figma: String(figma), code: "no code name set on the Figma variable" }); continue; }
       const value = code[v.cssVar];
@@ -127,7 +128,8 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
         const index = dom[at].index;
 
         let target: Node | null = block;
-        let theme = frame.theme;
+        // Everything is resolved in the page's theme, variants included
+        const theme = frame.theme;
         if (mode !== "Desktop") {
           target = null;
           const component = block.componentId ? figmaCache().components[block.componentId] : undefined;
@@ -139,7 +141,7 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
               const p = variantProps(v.name);
               return p[key] === mode && Object.entries(own).every(([k, val]) => k === key || p[k] === val);
             });
-            if (variant) { target = variant; theme = set.themes[variant.id] ?? theme; }
+            if (variant) target = variant;
           }
           if (!target) {
             const componentName = set?.name ?? component?.name ?? block.name;
@@ -152,7 +154,10 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
 
         await setTheme(page, theme);
         const contentWidth = width - 2 * (mode === "Tablet" ? 24 : 20); // screen margins (Layout rules)
-        const f = mode === "Desktop" ? measureFigma(target, frame.node) : measureFigma(target, null, contentWidth);
+        const sectionLike = await page.evaluate(isSectionLike, index);
+        const opts = { sectionLike, theme, colours: figmaCache().colours };
+        const f = mode === "Desktop" ? measureFigma(target, { ...opts, origin: frame.node }) : measureFigma(target, { ...opts, maxWidth: contentWidth });
+        if (f.unresolved) notes.push(`${block.name}: ${f.unresolved} Figma colour(s) bound to a variable not found in the DC Design System library; used Figma's own value.`);
         const c = await page.evaluate(measureDom, index);
         rows.push(...diff(block.name, f, c));
         const fam = f.families.filter(x => !c.families.includes(x));
