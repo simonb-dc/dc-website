@@ -160,6 +160,8 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
         const gaps = [
           n.primaryAxisAlignItems === "SPACE_BETWEEN" || !spaced ? 0 : n.itemSpacing, // auto gap: not a value
           spaced && n.layoutWrap === "WRAP" && n.counterAxisAlignContent !== "SPACE_BETWEEN" ? n.counterAxisSpacing : 0,
+          // Grid auto layout keeps its gaps in their own fields
+          ...(spaced && n.layoutMode === "GRID" ? [n.gridRowGap, n.gridColumnGap] : []),
         ];
         [n.paddingTop, n.paddingBottom, n.paddingLeft, n.paddingRight, ...gaps]
           .forEach(v => v && v > 0 && add("spacing", `${r(v)}px`, from));
@@ -182,7 +184,8 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
      (padding from .wrap when the outer element has none). */
   const wrapped = (n: Node) => {
     const only = n.layoutMode && n.layoutMode !== "NONE" && inFlow(n).length === 1 ? inFlow(n)[0] : null;
-    return only && only.type === "FRAME" && only.layoutMode && only.layoutMode !== "NONE" ? only : null;
+    // Rows and columns only: a grid frame's gaps are in other fields (Image Grid › Grid)
+    return only && only.type === "FRAME" && (only.layoutMode === "HORIZONTAL" || only.layoutMode === "VERTICAL") ? only : null;
   };
   const rhythm = own ? node : nestedSection(node) ?? (o.sectionLike ? wrapped(node) : null) ?? node;
   /* Gap: a Section or bar whose rhythm is its own padding but which holds a
@@ -322,7 +325,8 @@ export function measureDom(selectorIndex: number): Measure {
     }
     // The root's side padding is the screen margin, outside the Figma block
     const sides = e === el ? [] : [s.paddingLeft, s.paddingRight];
-    const gaps = s.justifyContent.includes("space-") ? [] : [s.rowGap, s.columnGap];
+    // A gap only spaces something between two or more shown children (as on the Figma side)
+    const gaps = s.justifyContent.includes("space-") || [...e.children].filter(shown).length < 2 ? [] : [s.rowGap, s.columnGap];
     // Vertical margins space things too (horizontal ones are often auto, for centring)
     const margins = e === el ? [] : [s.marginTop, s.marginBottom];
     for (const v of [s.paddingTop, s.paddingBottom, ...sides, ...gaps, ...margins]) {

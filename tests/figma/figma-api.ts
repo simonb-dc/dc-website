@@ -26,7 +26,7 @@ export type Node = {
   primaryAxisAlignItems?: string; counterAxisAlignContent?: string; layoutWrap?: string; clipsContent?: boolean;
   layoutSizingVertical?: string; layoutSizingHorizontal?: string; layoutPositioning?: "AUTO" | "ABSOLUTE";
   paddingTop?: number; paddingBottom?: number; paddingLeft?: number; paddingRight?: number;
-  itemSpacing?: number; counterAxisSpacing?: number;
+  itemSpacing?: number; counterAxisSpacing?: number; gridRowGap?: number; gridColumnGap?: number;
   cornerRadius?: number; rectangleCornerRadii?: number[];
   fills?: Paint[]; strokes?: Paint[]; strokeWeight?: number;
   style?: TypeStyle; styleOverrideTable?: Record<string, Partial<TypeStyle> & { fills?: Paint[] }>;
