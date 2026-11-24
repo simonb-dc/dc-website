@@ -12,10 +12,6 @@ on:
         description: Delete artifacts older than this many days
         default: "1"
         required: true
-  # TEMPORARY: registers the workflow on this branch so it can be dispatched
-  # before it is on main. The job skips on this event. Remove before merge.
-  pull_request:
-    types: [synchronize]
 
 permissions:
   actions: write
@@ -23,7 +19,6 @@ permissions:
 jobs:
   clean:
     name: Clean up artifacts
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@v7
