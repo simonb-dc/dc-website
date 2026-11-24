@@ -1,55 +1,479 @@
 [
-  {"name": "Adam Taylor", "role": "Head of Copy", "location": "NZ"},
-  {"name": "Adam Van Kampen", "role": "Head of Design", "location": "NZ"},
-  {"name": "Adrian Clapperton", "role": "Senior Designer", "location": "NZ"},
-  {"name": "Adrian Domingo", "role": "Senior Web Developer", "location": "NZ"},
-  {"name": "Ana Priestley", "role": "Senior Delivery Manager", "location": "NZ"},
-  {"name": "Brad Avison", "role": "Motion Designer", "location": "NZ"},
-  {"name": "Caroline Joseph", "role": "Senior Test Analyst", "location": "NZ"},
-  {"name": "Devin Fennell", "role": "Design Director", "location": "NZ"},
-  {"name": "Elfrida Stefani", "role": "Accountant", "location": "NZ"},
-  {"name": "Gavin Brown", "role": "Design Director", "location": "NZ"},
-  {"name": "Harry Zhou", "role": "Site Reliability Engineer", "location": "NZ"},
-  {"name": "Hazel Davies", "role": "Senior Designer", "location": "NZ"},
-  {"name": "Jane Bennett", "role": "Digital Designer", "location": "NZ"},
-  {"name": "Jane McKenzie", "role": "Group Account Director", "location": "NZ"},
-  {"name": "Jo Managh", "role": "Management Accountant", "location": "NZ"},
-  {"name": "Joe Wuthrich", "role": "Developer", "location": "NZ"},
-  {"name": "Kartik Patel", "role": "Development Lead", "location": "NZ"},
-  {"name": "Kember Norton", "role": "Account Director", "location": "NZ"},
-  {"name": "Logan Joblin", "role": "Digital Producer", "location": "NZ"},
-  {"name": "Luke Wyatt", "role": "UX Director", "location": "NZ"},
-  {"name": "Mel McClintock", "role": "Account Director", "location": "NZ"},
-  {"name": "Michael Frogley", "role": "Motion Director", "location": "NZ"},
-  {"name": "Nadine Julian", "role": "Senior Delivery Manager", "location": "NZ"},
-  {"name": "Peter Kemp", "role": "Senior Artworker", "location": "NZ"},
-  {"name": "Pete Oliver", "role": "Senior Motion Designer", "location": "NZ"},
-  {"name": "Ray Shi", "role": "Senior Web Developer", "location": "NZ"},
-  {"name": "Rosette Tienzo", "role": "Senior Developer", "location": "NZ"},
-  {"name": "Sandra Hoogerbrug", "role": "UX Designer", "location": "NZ"},
-  {"name": "Simon Brunton", "role": "Senior Product Designer", "location": "NZ"},
-  {"name": "Simon Smith", "role": "Digital Design Director", "location": "NZ"},
-  {"name": "Spencer Bliss", "role": "Design Director", "location": "NZ"},
-  {"name": "Stewart Van der Wal", "role": "Senior Motion Designer", "location": "NZ"},
-  {"name": "Tim Cooke", "role": "Senior Digital Designer", "location": "NZ"},
-  {"name": "Ash Lyall", "role": "Design Director", "location": "AUS"},
-  {"name": "Bonnie Murphy", "role": "Senior Account Manager", "location": "AUS"},
-  {"name": "Bryce Pepper", "role": "Senior Designer", "location": "AUS"},
-  {"name": "Emily Bourke", "role": "Organisational and HR Administrator", "location": "AUS"},
-  {"name": "Emma Dale", "role": "Design Director", "location": "AUS"},
-  {"name": "Elaine Ma", "role": "Account Director", "location": "AUS"},
-  {"name": "Frank Longo", "role": "Account Director", "location": "AUS"},
-  {"name": "Louis Lucente", "role": "Senior Copywriter", "location": "AUS"},
-  {"name": "Marcus Petaccia", "role": "Design Director", "location": "AUS"},
-  {"name": "Marina McManaway", "role": "Digital Experience Director", "location": "AUS"},
-  {"name": "Matt James", "role": "Senior Designer", "location": "AUS"},
-  {"name": "Patrick Johns", "role": "Mid-weight Designer", "location": "AUS"},
-  {"name": "Paul Whitworth", "role": "General Manager Australia", "location": "AUS"},
-  {"name": "Peter Torckler", "role": "Motion Designer", "location": "AUS"},
-  {"name": "Raman Sunkari", "role": "Lead Test Analyst", "location": "AUS"},
-  {"name": "Sophia Ruting", "role": "Business Development Manager", "location": "AUS"},
-  {"name": "Tahlia Vincent", "role": "Business Director", "location": "AUS"},
-  {"name": "Andrew Martin", "role": "General Manager Singapore", "location": "SG"},
-  {"name": "Jeremy Yang", "role": "Design Director Singapore", "location": "SG"},
-  {"name": "Keegan Tan", "role": "Creative", "location": "SG"}
+  {
+    "name": "Adam Taylor",
+    "role": "Head of Copy",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/adam-taylor.webp"
+    },
+    "bio": "Adam has worked in advertising for over 15 years. During that time, he’s created award-winning campaigns for some of New Zealand’s biggest (and smallest) brands. While he’s proficient at making highly successful ads, he’s a skilled creative who loves getting under the skin of briefs to ensure the work is not only outstanding but gets results too."
+  },
+  {
+    "name": "Adam Van Kampen",
+    "role": "Head of Design",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/adam-van-kampen.webp"
+    },
+    "bio": "With a sharp eye for detail, Adam has a honed skillset in typography, layout, and digital experiences—with a special interest in helping brands express themselves across various mediums. His 10 years of experience spans across a wide variety of health, tech, finance and small business clients across New Zealand and the United States."
+  },
+  {
+    "name": "Adrian Clapperton",
+    "role": "Senior Designer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/adrian-clapperton.webp"
+    },
+    "bio": "Adrian is our annual reports guru and a safe pair of hands for any creative rollout. Before arriving at Dave Clark, the print and layout specialist was crowned MPA Magazine Designer of the Year for his work on Idealog, Urbis, and Good."
+  },
+  {
+    "name": "Adrian Domingo",
+    "role": "Senior Web Developer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/adrian-domingo.webp"
+    },
+    "bio": "A versatile developer, Adrian thrives on jumping between complex projects and diverse tech stacks. With years of experience working remotely and internationally in the Philippines, the USA, and Australia, he now brings his expertise to our Auckland studio. Adrian is a keen explorer of AI and its practical applications, a passion he carries into his downtime when he isn't busy being a dedicated father to his three children."
+  },
+  {
+    "name": "Ana Priestley",
+    "role": "Senior Delivery Manager",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/ana-priestley.webp"
+    },
+    "bio": "Ana brings over 15 years of experience delivering digital projects across the public and private sectors. Beginning her career as a front-end developer for seven years before moving into project delivery, she combines technical depth with delivery expertise to lead large-scale digital initiatives from concept to completion."
+  },
+  {
+    "name": "Brad Avison",
+    "role": "Motion Designer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/brad-avison.webp"
+    },
+    "bio": "Brad is slowly but surely conquering every design discipline. First, he was a graphic designer at the best ad agencies. Then he rose to the top of app design and collected a Best Award. Now he’s into motion because he loves 3D."
+  },
+  {
+    "name": "Caroline Joseph",
+    "role": "Senior Test Analyst",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/caroline-joseph.webp"
+    },
+    "bio": "With a decade of experience testing mobile and web applications, Caroline brings a sharp eye for the user experience, always asking questions early and placing herself in the user's shoes. A clear communicator, she pairs genuine passion for her craft with a relentless drive to refine it."
+  },
+  {
+    "name": "Devin Fennell",
+    "role": "Design Director",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/devin-fennell.webp"
+    },
+    "bio": "Devin is responsible for all aspects of design and project management. A multiple winner at Best Awards, London International Awards and RED, he specialises in creative platform and communications strategy development."
+  },
+  {
+    "name": "Elfrida Stefani",
+    "role": "Accountant",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/elfrida-stefani.webp"
+    },
+    "bio": "Elfrida’s role involves overseeing payroll and participating in month-end accounting responsibilities for all of our 5 studios. Her attention to detail and dedication in ensuring accurate financial records make her an integral part of the team. On top of all that, Elfrida takes an active role in our onboarding process for new employees, where her friendly and welcoming approach ensures a smooth and comfortable start for new staff."
+  },
+  {
+    "name": "Gavin Brown",
+    "role": "Design Director",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/gavin-brown.webp"
+    },
+    "bio": "Gavin is a print specialist, who has evolved into a slick stylist with a very keen photographic eye. Before joining us he led the design team at Brewin Dolphin, one of the UK’s largest investment managers."
+  },
+  {
+    "name": "Harry Zhou",
+    "role": "Site Reliability Engineer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/harry-zhou.webp"
+    },
+    "bio": "Harry has over 15-year engineering experience in the ICT industry. Harry's passionate about learning new skills and problem solving, and puts a lot of emphasis on automating and improving the reliability of supported services."
+  },
+  {
+    "name": "Hazel Davies",
+    "role": "Senior Designer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/hazel-davies.webp"
+    },
+    "bio": "Hazel’s an energetic and confident communicator who thrives in collaborative environments. With over 10 years’ experience in design and education Hazel brings Dave Clark a wide range of knowledge and skills, as well as an unparalleled expertise of the Adobe Suite. With a knack for turning tricky concepts into easy to understand masterpieces Hazel is a welcome addition to any project."
+  },
+  {
+    "name": "Jane Bennett",
+    "role": "Digital Designer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/jane-bennett.webp"
+    },
+    "bio": "Jane started her design career on the client side, with a prestigious national law firm. Then she freelanced for a year to find the perfect design agency to call home. Ten years later she’s still with us. Jane is the queen of craft, a perfectionist who loves to construct engaging online experiences through pixel-perfect design for mobile and web applications."
+  },
+  {
+    "name": "Jane McKenzie",
+    "role": "Group Account Director",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/jane-mckenzie.webp"
+    },
+    "bio": "Jane, our retail and digital expert, boasts an impressive 20-year career in advertising, brand marketing, and digital agencies, both locally and internationally. She's passionate about design's power to build brands and make a positive impact. With a keen understanding of our clients' needs and a knack for nurturing strong relationships, Jane's dedication fuels our commitment to excellence in branding and delivering results."
+  },
+  {
+    "name": "Jo Managh",
+    "role": "Management Accountant",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/jo-managh.webp"
+    },
+    "bio": "Jo plays a pivotal role in keeping Dave Clark running behind the scenes. An experienced accountant and finance manager, she looks after billings for all clients across our network and ensures suppliers are paid on time. All in her classic calm and friendly way. No small feat indeed."
+  },
+  {
+    "name": "Joe Wuthrich",
+    "role": "Developer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/joe-wuthrich.webp"
+    },
+    "bio": "Joe’s work as a junior full-stack developer for the DC development team showcases his adaptability and commitment. He skilfully navigates front-end and back-end tasks, creating efficient code and effective designs. Joe’s enthusiasm for problem-solving and desire to keep growing his skill set support the team's efforts."
+  },
+  {
+    "name": "Kartik Patel",
+    "role": "Development Lead",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/kartik-patel.webp"
+    },
+    "bio": "As well as being a hands on senior developer Kartik leads our team of developers in their everyday practice. A well rounded and experienced developer who is across the latest back and front end tools and techniques he is our player-coach building high-performing apps and websites for corporate, government and healthcare brands."
+  },
+  {
+    "name": "Kember Norton",
+    "role": "Account Director",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/kember-norton.webp"
+    },
+    "bio": "Kember has extensive experience managing brand campaigns and digital projects across multiple channels. In the past decade she’s looked after major clients such as Z Energy, BHP Billiton, ANZ, NZ Post and Apple & Pear Australia."
+  },
+  {
+    "name": "Logan Joblin",
+    "role": "Digital Producer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/logan-joblin.webp"
+    },
+    "bio": "Logan's a Digital Producer who transforms client's website ideas from initial concepts through to finished projects. With experience in AI products and the virtual reality gaming industry, Logan has a diverse background in product design and project management, making him adaptable to any assignment."
+  },
+  {
+    "name": "Luke Wyatt",
+    "role": "UX Director",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/luke-wyatt.webp"
+    },
+    "bio": "Luke is our digital and UX specialist, an avid champion of user centric, multi-platform design and believer in creating fantastic digital experiences that drive real business success and growth. As a full stack digital product designer and user experience champion, Luke has experience across multiple industries from London to now Auckland."
+  },
+  {
+    "name": "Mel McClintock",
+    "role": "Account Director",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/mel-mcclintock.webp"
+    },
+    "bio": "Mel’s a former designer who has managed major design projects for Air New Zealand, Lotto, Auckland Transport and Genesis Energy. Today she mostly works across ANZ’s wealth and retail portfolios."
+  },
+  {
+    "name": "Michael Frogley",
+    "role": "Motion Director",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/michael-frogley.webp"
+    },
+    "bio": "Michael has top international experience, having helped in the rebrand of Sky News, PlayStation’s move to HD, and many other projects in the UK. An experienced videographer, he’s both creative and technical lead for motion projects."
+  },
+  {
+    "name": "Nadine Julian",
+    "role": "Senior Delivery Manager",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/nadine-julian.webp"
+    },
+    "bio": "Nadine is a digital marketing and project management professional who turns big ideas, busy teams, and tight deadlines into smart, seamless digital experiences. Strategic, creative, and naturally collaborative, she’s a problem-solver who loves bringing people together, getting things done, and making the process look easy."
+  },
+  {
+    "name": "Peter Kemp",
+    "role": "Senior Artworker",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/peter-kemp.webp"
+    },
+    "bio": "Peter wears many hats as studio manager, senior artworker and chief fire warden. After an eternity spent working in print shops, there’s not much this man doesn’t know about print production. He’s the logic to our designers’ creativity."
+  },
+  {
+    "name": "Pete Oliver",
+    "role": "Senior Motion Designer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/pete-oliver.webp"
+    },
+    "bio": "Pete has a passion for both 2D and 3D animation, a keen eye for detail, and enjoys problem solving new challenges in the world of motion design. Before joining Dave Clark Pete gained valuable experience freelancing across Auckland."
+  },
+  {
+    "name": "Ray Shi",
+    "role": "Senior Web Developer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/ray-shi.webp"
+    },
+    "bio": "Ray operates with the efficiency of a Swiss clock on back as well as front-end developments. A smart coder who is committed to robust testing, he drives many of our decisions on CMS, social media and banner work."
+  },
+  {
+    "name": "Rosette Tienzo",
+    "role": "Senior Developer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/rosette-tienzo.webp"
+    },
+    "bio": "Rosette started her career as a backend developer and has continued to expand her expertise ever since. Her passion for creating things has led her to explore cloud infrastructure and develop a keen eye for detail in web application development. These experiences inspired her to build something of her own, leading her to create a mobile app with her partner, which was released in early 2026."
+  },
+  {
+    "name": "Sandra Hoogerbrug",
+    "role": "UX Designer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/sandra-hoogerbrug.webp"
+    },
+    "bio": "Sandra is a former category manager with retail giant, The Warehouse. Her understanding of customer purchasing decisions and behaviours plays a huge role in our creation of consistent customer journeys across touchpoints."
+  },
+  {
+    "name": "Simon Brunton",
+    "role": "Senior Product Designer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/simon-brunton.webp"
+    },
+    "bio": "Simon is our swiss army knife Product Designer, he's passionate about building great experiences and pushing creative boundaries. With over ten years in the industry, he loves working with people to craft delightful & impactful products."
+  },
+  {
+    "name": "Simon Smith",
+    "role": "Digital Design Director",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/simon-smith.webp"
+    },
+    "bio": "Simon is our go-to guy for the visual design of digital projects. Working with Jonathan on everything from digital guidelines to app design, he marries sound UX engineering with crafted visual solutions to produce beautifully simple experiences."
+  },
+  {
+    "name": "Spencer Bliss",
+    "role": "Design Director",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/spencer-bliss.webp"
+    },
+    "bio": "Spencer champions the customer experience, providing much of the upfront thinking that is critical to the success of our projects. The passionate presenter has a strong understanding of branding after working at agencies like Landor (UK)."
+  },
+  {
+    "name": "Stewart Van der Wal",
+    "role": "Senior Motion Designer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/stewart-van-der-wal.webp"
+    },
+    "bio": "Stewart has developed a broad scope of skills from design to technical director. He has worked on major brands such as ANZ, Mazda, Genesis Energy, Z Energy, Lotto, Spark, 2 Degrees, The Warehouse Group to name a few. He possesses a can-do attitude and is not afraid to immerse himself into any project."
+  },
+  {
+    "name": "Tim Cooke",
+    "role": "Senior Digital Designer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/tim-cooke.webp"
+    },
+    "bio": "Tim has worked on major digital projects for the likes of Te Papa and NZ Festival of the Arts. His strong understanding of project management, strategy and front-end development are all vital to the success of our digital projects."
+  },
+  {
+    "name": "Ash Lyall",
+    "role": "Design Director",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/ash-lyall.webp"
+    },
+    "bio": "Ash leads our Sydney design team on everything from bespoke brand identities to some of Australia’s largest corporate brand systems. If anyone can elevate customer experiences through design, it is Ash."
+  },
+  {
+    "name": "Bonnie Murphy",
+    "role": "Senior Account Manager",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/bonnie-murphy.webp"
+    },
+    "bio": "With over 20 years’ experience in sales and marketing, Bonnie is driven to find innovative ways to connect brands to the right customers. Having worked on both the agency and client side, she is a strong communicator with a genuine personality who loves building great relationships with clients and her team."
+  },
+  {
+    "name": "Bryce Pepper",
+    "role": "Senior Designer",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/bryce-pepper.webp"
+    },
+    "bio": "Specialising in illustration and brand design, Brad's expertise lies in crafting distinctive visual narratives and strategic branding that elevates brands and captivates audiences. This proficiency is supported by his extensive experience working across a variety of large and small-scale brands."
+  },
+  {
+    "name": "Emily Bourke",
+    "role": "Organisational and HR Administrator",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/emily-bourke.webp"
+    },
+    "bio": "Emily plays a pivotal role in integrating our Australian team and maintaining strong connections between the Australian and New Zealand teams. Her exceptional organisational skills shine as she plans and coordinates events, fosters team cohesion, and cultivates a positive work culture."
+  },
+  {
+    "name": "Emma Dale",
+    "role": "Design Director",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/emma-dale.webp"
+    },
+    "bio": "Emma is a creative and highly organised director with a diverse background spanning multiple sectors and markets. As natural problem-solver with the ability to make the complex simple, she is able to deliver considered and thoughtful work across all mediums."
+  },
+  {
+    "name": "Elaine Ma",
+    "role": "Account Director",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/elaine-ma.webp"
+    },
+    "bio": "Over the 10 year’s experience in branding and design agencies, Elaine has worked with big-name clients like Commonwealth Bank Australia, Rest Super, AMP Capital and Toyota Australia. She always delivers great project outcomes with her excellent project management skills and proactive approach."
+  },
+  {
+    "name": "Frank Longo",
+    "role": "Account Director",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/frank-longo.webp"
+    },
+    "bio": "Frank’s account service experience and keen eye for design has resulted in outstanding strategic, creative solutions for a range of high-profile accounts including ANZ, Medibank, BMW Financial Services and Mercedes Benz. With 20 years of experience in design, production and client service, Frank is committed to developing healthy and rewarding relationships to deliver outstanding and successful creative outcomes."
+  },
+  {
+    "name": "Louis Lucente",
+    "role": "Senior Copywriter",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/louis-lucente.webp"
+    },
+    "bio": "Lou’s thing is making brands clearer, sharper, and more vivid with words. With a diverse creative background, he pushes for culture-shaping work that builds deeper connections and fine-tunes brand communications — to make music, not just noise."
+  },
+  {
+    "name": "Marcus Petaccia",
+    "role": "Design Director",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/marcus-petaccia.webp"
+    },
+    "bio": "Marcus is graphic & visual communication Senior Designer specialising in brand identity and digital design. Creating strategically-led designs that inspires and engages audiences."
+  },
+  {
+    "name": "Marina McManaway",
+    "role": "Digital Experience Director",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/marina-mcmanaway.webp"
+    },
+    "bio": "Marina specialises in digital transformation and strategic design within the financial services sector. She enhances customer experiences and drives business growth by leveraging technology and human-centred design. By building strong stakeholder relationships to tackle business challenges, Marina consistently maintains a focus on human perspectives, to guide new ventures and achieve strategic outcomes."
+  },
+  {
+    "name": "Matt James",
+    "role": "Senior Designer",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/matt-james.webp"
+    },
+    "bio": "A big-picture thinker, Matt is passionate about distilling complex ideas into compelling design that truly resonate with audiences. Drawing on his experience working with medium-large scale brands that span a range of sectors, he always has a thoughtful approach to design. His commitment to innovate ensures that every project not only delivers but also leaves a lasting impression."
+  },
+  {
+    "name": "Patrick Johns",
+    "role": "Mid-weight Designer",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/patrick-johns.webp"
+    },
+    "bio": "Patrick is a multi-disciplinary communication designer with an attention to fine detail. Growing up in the culturally diverse city of Melbourne has greatly influenced his design language with problem solving and effective communication being at the core of his abilities."
+  },
+  {
+    "name": "Paul Whitworth",
+    "role": "General Manager Australia",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/paul-whitworth.webp"
+    },
+    "bio": "A mature, well-rounded marketing professional with both client and agency side experience, spanning multiple sectors and international markets. A commercially astute brand marketer with the ability to drive positive outcomes within large, complex, service-driven organisations."
+  },
+  {
+    "name": "Peter Torckler",
+    "role": "Motion Designer",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/peter-torckler.webp"
+    },
+    "bio": "Pete is a native across both print and digital, working on everything from catalogues & in-store promotions to digital banners & social videos. With experience in-agency and in-house, he’s always looking to learn more and is dedicated to delivering the best result on every job."
+  },
+  {
+    "name": "Raman Sunkari",
+    "role": "Lead Test Analyst",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/raman-sunkari.webp"
+    },
+    "bio": "Raman is best known for his ability to think outside the square and apply innovative test methodologies. We rely on his expertise at every stage of web and mobile testing, from test design to test execution."
+  },
+  {
+    "name": "Sophia Ruting",
+    "role": "Business Development Manager",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/sophia-ruting.webp"
+    },
+    "bio": "Sophia’s Fine Arts background brings a design consulting flair to her approach. She’s passionate and dedicated to engaging people with creative experiences to drive brand and business success. Her experience includes large portfolios with SAP Global, Westpac, Rest and ANZ."
+  },
+  {
+    "name": "Tahlia Vincent",
+    "role": "Business Director",
+    "location": "AUS",
+    "image": {
+      "src": "/assets/img/team/tahlia-vincent.webp"
+    },
+    "bio": "Tahlia is a dynamic professional with extensive experience in strategic problem-solving and project management. Known for her relationship-driven leadership and exceptional communication skills, she is passionate about delivering outstanding client service and building strong, lasting partnerships. Her collaborative approach ensures success across a wide range of projects and initiatives."
+  },
+  {
+    "name": "Andrew Martin",
+    "role": "General Manager Singapore",
+    "location": "SG",
+    "image": {
+      "src": "/assets/img/team/andrew-martin.webp"
+    },
+    "bio": "Andrew is a former business director with TBWA London who has worked in Asia for more than 7 years, across various clients and categories. He’s responsible for the day-to-day strategic direction of Dave Clark clients in the region."
+  },
+  {
+    "name": "Jeremy Yang",
+    "role": "Design Director Singapore",
+    "location": "SG",
+    "image": {
+      "src": "/assets/img/team/jeremy-yang.webp"
+    },
+    "bio": "Jeremy has worked across a wide range of traditional and digital advertising projects in Singapore including ones for the Ministry of Manpower and the Media Development Authority. He plays a lead role in the creative work coming out of our Singapore studio."
+  },
+  {
+    "name": "Keegan Tan",
+    "role": "Creative",
+    "location": "SG",
+    "image": {
+      "src": "/assets/img/team/keegan-tan.webp"
+    },
+    "bio": "Keegan stands out as a print design specialist with good experience across everything from high-profile FMCG accounts to global charities like World Vision. He’s a creative thinker who has a keen eye for detail and boundless enthusiasm."
+  }
 ]
