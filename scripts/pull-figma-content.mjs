@@ -12,7 +12,7 @@
      the page shows them.
      → `location` on the matching entry in work.json, leadership.json or
        offices.json, matched by card title; tags in work.json (Figma's tags lead,
-       the project's other tags are kept for the Work filter); and
+       missing ones are added; fails if the card can't show Figma's set); and
        src/data/card-display.json, which says per block whether its cards show
        location and tags (from the page instance's Location and Tags settings).
 
@@ -107,7 +107,10 @@ async function pullWiderTeam() {
     if (!["NZ", "AUS", "SG"].includes(location)) throw new Error(`${name}: location "${location}" is not NZ, AUS or SG.`);
     // The photo sits in the hidden "Expanded Content" (Open=false), so search hidden layers too
     const image = (function any(n) { if (n.name === "Image") return n; for (const c of n.children ?? []) { const r = any(c); if (r) return r; } return null; })(row);
-    const ref = image?.fills?.find(f => f.type === "IMAGE" && f.visible !== false)?.imageRef;
+    const fill = image?.fills?.find(f => f.type === "IMAGE" && f.visible !== false);
+    const ref = fill?.imageRef;
+    // The photo is centre-cropped to a square, which is what Figma draws for an untransformed FILL
+    if (fill && (fill.scaleMode !== "FILL" || fill.imageTransform)) throw new Error(`${name}: the photo is positioned or cropped in Figma (scaleMode ${fill.scaleMode}${fill.imageTransform ? ", transformed" : ""}); the script only does a centre crop. Reset it in Figma, or extend the script.`);
     const slug = slugify(name);
     const person = { name, role, location };
     if (ref) {
@@ -122,7 +125,7 @@ async function pullWiderTeam() {
   if (dupes.length) throw new Error(`Two Wider Team people share a name: ${dupes.join(", ")}`);
 
   await mkdir(TEAM_IMG, { recursive: true });
-  const before = new Set(await readdir(TEAM_IMG));
+  const before = new Set((await readdir(TEAM_IMG)).filter(f => f.endsWith(".webp")));
   for (let i = 0; i < photos.length; i += 6) {
     await Promise.all(photos.slice(i, i + 6).map(async ({ slug, url }) => {
       const res = await fetch(url);
@@ -205,10 +208,16 @@ async function pullCards() {
           console.warn(`! ${file}.json "${e.name ?? e.city}": Figma shows tags, but this entry has no tags field; not written.`);
           continue;
         }
-        // Cards show the first tags in tags.json order; Figma's must be those
-        const shown = [...e.tags].sort((a, b) => order.indexOf(a) - order.indexOf(b)).slice(0, 3);
+        /* Cards show the first 3 of a project's tags in tags.json order
+           (resolveTags), so the order in the file can't pick them. Figma's card
+           tags must be exactly those; add any that are missing, and fail when
+           Figma shows a set the site can't (a later tag shown, an earlier one not). */
+        const sorted = list => [...new Set(list)].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+        const merged = sorted([...e.tags, ...s.tags]);
+        const shown = merged.slice(0, 3);
         const same = shown.length === s.tags.length && s.tags.every(t => shown.includes(t));
-        if (!same) e.tags = [...s.tags, ...e.tags.filter(t => !s.tags.includes(t))];
+        if (!same) throw new Error(`${file}.json "${e.title ?? e.name}": Figma's card shows ${s.tags.join(", ")}, but the card shows the first 3 of the project's tags in tags.json order (${shown.join(", ")}). Fix the tags in Figma or in ${file}.json.`);
+        if (merged.length !== e.tags.length) e.tags = [...e.tags, ...s.tags.filter(t => !e.tags.includes(t))];
       }
     }
   }
