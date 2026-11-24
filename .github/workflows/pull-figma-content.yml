@@ -10,6 +10,10 @@ name: Pull content from Figma
 
 on:
   workflow_dispatch:
+  # TEMPORARY: registers the workflow on this branch so it can be dispatched
+  # before it is on main. The job skips on this event. Remove before merge.
+  pull_request:
+    types: [opened, synchronize]
 
 permissions:
   contents: write
@@ -19,6 +23,7 @@ permissions:
 jobs:
   pull:
     name: Pull content from Figma
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
