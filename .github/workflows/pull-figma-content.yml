@@ -1,0 +1,70 @@
+# Pull content from Figma (run by hand: Actions → "Pull content from Figma" →
+# Run workflow). Reads card content from the DC-Website Figma file with the
+# FIGMA_TOKEN secret (Wider Team names, roles, locations, bios and photos;
+# card locations and tags; see scripts/pull-figma-content.mjs), writes it into
+# the site's data files and images, and opens a pull request into the branch it
+# was run from. Nothing is opened when the site already matches Figma.
+# Needs the repository setting "Allow GitHub Actions to create and approve pull
+# requests" (Settings → Actions → General).
+name: Pull content from Figma
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  pull:
+    name: Pull content from Figma
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Read Figma and write the data files and images
+        run: npm run pull:figma
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+      - name: Commit to a new branch and open a pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE: ${{ github.ref_name }}
+          BRANCH: figma-content/${{ github.run_id }}
+        run: |
+          git add -A src/data public/assets/img/team
+          if git diff --cached --quiet; then
+            echo "The site already matches Figma. Nothing to commit." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git commit -m "Pull content from Figma"
+          git push -u origin "$BRANCH"
+          {
+            echo "Content pulled from the [DC-Website Figma file](https://www.figma.com/design/jflBE0QjXmZldgiO0i8i8t) by the **Pull content from Figma** workflow ([run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}))."
+            echo
+            echo "Changed files:"
+            echo
+            git diff --name-only HEAD~1 | sed 's/^/- `/; s/$/`/'
+          } > pr-body.md
+          url=$(gh pr create --base "$BASE" --head "$BRANCH" --title "Pull content from Figma" --body-file pr-body.md)
+          echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+      # A pull request opened with GITHUB_TOKEN doesn't start other workflows,
+      # so start the Checks on the new branch (as "Update screenshots" does).
+      - name: Run the Checks on the new branch
+        if: steps.pr.outputs.branch != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS --fail -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/checks.yml/dispatches" \
+            -d '{"ref":"${{ steps.pr.outputs.branch }}"}'

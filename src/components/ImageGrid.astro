@@ -10,18 +10,20 @@
    filter matches nothing. */
 import Section from "./Section.astro";
 import ImageAndText from "./ImageAndText.astro";
-import type { Project } from "../data/types";
+import type { CardDisplayContent, Project } from "../data/types";
+import cardDisplay from "../data/card-display.json";
 
 interface Props {
   projects: Project[];
   featured?: Project[];
 }
 const { projects, featured = [] } = Astro.props;
+const display = (cardDisplay as CardDisplayContent)["Image Grid"];
 ---
 <Section width="full" rhythm="feature" pad="grid" data-figma="Image Grid" aria-label="More work" class="image-grid">
   <ul class="image-grid__list">
-    {featured.map(p => <li data-featured hidden><ImageAndText project={p} /></li>)}
-    {projects.map(p => <li><ImageAndText project={p} /></li>)}
+    {featured.map(p => <li data-featured hidden><ImageAndText project={p} display={display} /></li>)}
+    {projects.map(p => <li><ImageAndText project={p} display={display} /></li>)}
   </ul>
   <p class="image-grid__empty t-body" hidden>No projects match this tag yet.</p>
 </Section>

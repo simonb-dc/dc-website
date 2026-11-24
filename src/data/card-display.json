@@ -1,0 +1,22 @@
+{
+  "Staff Grid": {
+    "location": false,
+    "tags": false
+  },
+  "Image Grid": {
+    "location": false,
+    "tags": true
+  },
+  "Work Feature": {
+    "location": false,
+    "tags": true
+  },
+  "Related": {
+    "location": true,
+    "tags": true
+  },
+  "Offices": {
+    "location": false,
+    "tags": false
+  }
+}

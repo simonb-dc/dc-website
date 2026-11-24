@@ -311,11 +311,11 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 {k === "teamMember" && (<>
   <Panel label="Ideal content">
     <State entry={entry} name="Open=false"><Mark c="TeamMember"><TeamMember person={wider[0]} group={px("i1")} placeholderBio={placeholderBio} /></Mark></State>
-    <State entry={entry} name="Open=true" caption="Code only, not in Figma"><Mark c="TeamMember"><TeamMember person={wider[0]} group={px("i2")} placeholderBio={placeholderBio} open /></Mark></State>
+    <State entry={entry} name="Open=true" caption="Photo and bio from Figma"><Mark c="TeamMember"><TeamMember person={wider[0]} group={px("i2")} placeholderBio={placeholderBio} open /></Mark></State>
   </Panel>
   <Panel label="Awkward content">
     <State entry={entry} name="Open=false" caption="Long name and role"><Mark c="TeamMember"><TeamMember person={G.awkwardMember} group={px("a1")} placeholderBio={placeholderBio} /></Mark></State>
-    <State entry={entry} name="Open=true" caption="Code only. Long bio, no photo"><Mark c="TeamMember"><TeamMember person={G.awkwardMember} group={px("a2")} placeholderBio={placeholderBio} open /></Mark></State>
+    <State entry={entry} name="Open=true" caption="Long bio, no photo"><Mark c="TeamMember"><TeamMember person={G.awkwardMember} group={px("a2")} placeholderBio={placeholderBio} open /></Mark></State>
   </Panel>
 </>)}
 
@@ -401,11 +401,12 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
   <Panel label="Ideal content">
     <State entry={entry} name="Image Ratio=1:1"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={work.featured[1]} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=5:3" caption="code `wide` (5:3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={work.featured[0]} wide /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=1:1" caption="With location line, as in Related (Location=true)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={{ ...work.featured[3], location: work.featured[3].location ?? "NZ" }} display={{ location: true, tags: true }} /></Mark></div></State>
     <State entry={entry} name="Hover (code only, no Figma state)" caption="Title underline on a linked card" hover><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={{ ...work.featured[1], href: "/work/" }} /></Mark></div></State>
   </Panel>
   <Panel label="Awkward content">
     <State entry={entry} name="Image Ratio=1:1" caption="0 tags, missing image"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk([])} /></Mark></div></State>
-    <State entry={entry} name="Image Ratio=1:1" caption="1 tag"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(["saas"])} /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=1:1" caption="1 tag, long subtitle with location"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={{ ...awk(["saas"]), location: "AUS" }} display={{ location: true, tags: true }} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=1:1" caption="8 tags (card shows 3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=5:3" caption="code `wide`, 8 tags"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} wide /></Mark></div></State>
   </Panel>

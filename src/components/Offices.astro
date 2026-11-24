@@ -1,9 +1,13 @@
 ---
 /* Figma "Offices": "Our studios" lockup and a Location grid of studio cards
    (1 column mobile, 2 tablet, 3 desktop), in the numbered order 01 to 05.
-   The email line is optional and hidden when an office has none. */
+   The email line is optional and hidden when an office has none. The address
+   sits in Figma's "Secondary" row (its lines kept with white-space: pre-line);
+   the location line shows at its end only when card-display.json says so
+   (off in Figma today). */
 import Section from "./Section.astro";
-import type { Office } from "../data/types";
+import type { CardDisplayContent, Office } from "../data/types";
+import cardDisplay from "../data/card-display.json";
 
 interface Props {
   title: string;
@@ -13,6 +17,7 @@ interface Props {
   idPrefix?: string;
 }
 const { title, intro, offices, idPrefix = "" } = Astro.props;
+const display = (cardDisplay as CardDisplayContent).Offices;
 ---
 <Section width="full" rhythm="feature" pad="offices" data-figma="Offices" id={`${idPrefix}studios`} aria-labelledby={`${idPrefix}studios-title`} class="offices">
   <div class="offices__lockup">
@@ -26,9 +31,10 @@ const { title, intro, offices, idPrefix = "" } = Astro.props;
         <div class="office__text">
           <div class="office__head">
             <h3 class="office__city t-large-body">{o.city}</h3>
-            <address class="office__address t-large-body-sub">
-              {o.address.map(line => <span>{line}</span>)}
-            </address>
+            <div class="office__secondary">
+              <address class="office__address t-large-body-sub">{o.address.join("\n")}</address>
+              {display.location && o.location && <span class="office__location t-large-body-sub">{o.location}</span>}
+            </div>
           </div>
           {o.email && <a class="office__email t-large-body" href={`mailto:${o.email}`}>{o.email}</a>}
         </div>

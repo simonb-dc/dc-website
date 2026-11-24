@@ -7,20 +7,22 @@
    (--low, --high, --step), all from space tokens, not the per-card padding in Figma. */
 import Section from "./Section.astro";
 import ImageAndText from "./ImageAndText.astro";
-import type { Project } from "../data/types";
+import type { CardDisplayContent, Project } from "../data/types";
+import cardDisplay from "../data/card-display.json";
 
 interface Props {
   projects: Project[];
 }
 const [a, b, c, d] = Astro.props.projects;
+const display = (cardDisplay as CardDisplayContent)["Work Feature"];
 ---
 <Section width="full" rhythm="compact" flush="both" data-figma="Work Feature" aria-label="Featured work" class="work-feature">
   <div class="work-feature__row work-feature__row--top">
-    <ImageAndText project={a} wide priority class="work-feature__item work-feature__item--a" />
-    <ImageAndText project={b} priority class="work-feature__item work-feature__item--b" />
+    <ImageAndText project={a} display={display} wide priority class="work-feature__item work-feature__item--a" />
+    <ImageAndText project={b} display={display} priority class="work-feature__item work-feature__item--b" />
   </div>
   <div class="work-feature__row work-feature__row--bottom">
-    <ImageAndText project={c} class="work-feature__item work-feature__item--c" />
-    <ImageAndText project={d} class="work-feature__item work-feature__item--d" />
+    <ImageAndText project={c} display={display} class="work-feature__item work-feature__item--c" />
+    <ImageAndText project={d} display={display} class="work-feature__item work-feature__item--d" />
   </div>
 </Section>

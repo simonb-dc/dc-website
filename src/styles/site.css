@@ -395,6 +395,10 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .staff__text{display:flex;flex-direction:column;gap:var(--space-5xs);overflow-wrap:anywhere}
 /* Figma "Secondary" is Large Body (regular) in secondary colour at every breakpoint; name and role sit 4px apart (Spacing/5xs) */
 .staff__role{color:var(--color-text-secondary)}
+/* Figma "Secondary" row: role (or subtitle, address) and the optional location line */
+.staff__secondary,.office__secondary,.image-text__secondary{display:flex;align-items:flex-start;gap:var(--space-3xs)}
+.staff__role,.office__address,.image-text__subtitle{flex:1;min-width:0;margin:0}
+.staff__location,.office__location,.image-text__location{flex-shrink:0;color:var(--color-text-secondary);text-decoration:none;white-space:nowrap}
 @media (min-width:640px){
   .staff__grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--space-sm)}
 }
@@ -417,7 +421,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .office__text{display:flex;flex-direction:column;gap:var(--space-4xs);overflow-wrap:anywhere}
 .office__head{display:flex;flex-direction:column;gap:var(--space-4xs)}
 .office__city{margin:0;color:var(--color-text-primary)}
-.office__address{display:flex;flex-direction:column;font-style:normal;color:var(--color-text-secondary)}
+.office__address{font-style:normal;white-space:pre-line;color:var(--color-text-secondary)}
 .office__email{align-self:flex-start;color:var(--color-text-secondary);text-decoration:underline;transition:color var(--motion-duration-fast) var(--motion-ease-out)}
 .office__email:hover,.office__email:focus-visible,.is-hover .office__email,.office__email.is-hover{color:var(--color-text-primary)}
 @media (max-width:639.98px){

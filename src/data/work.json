@@ -1,6 +1,8 @@
 {
   "header": {
-    "title": ["Our best work happens when the brief matters."],
+    "title": [
+      "Our best work happens when the brief matters."
+    ],
     "intro": "Public platforms. Digital products. Brand systems. Communications. Work that needs to perform in the real world."
   },
   "featured": [
@@ -18,7 +20,8 @@
         "alt": "A hand holding a smartphone that shows the Govt.nz app wallet screen against a pale blue sky",
         "width": 1400,
         "height": 840
-      }
+      },
+      "location": "NZ"
     },
     {
       "slug": "tencent",
@@ -71,7 +74,8 @@
         "alt": "A glossy white app tile with a blue question-mark and exclamation icon on a soft grey background",
         "width": 1400,
         "height": 1400
-      }
+      },
+      "location": "NZ"
     }
   ],
   "projects": [

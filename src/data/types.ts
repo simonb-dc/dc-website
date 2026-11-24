@@ -88,6 +88,8 @@ export interface Leader {
   profileImage: Image & { alt: string };
   /** Smaller overlapping profile image (400px). `alt: ""` means decorative. */
   supportingImage?: Image & { alt: string };
+  /** Location line on the Staff Grid card, pulled from Figma. Shown only when card-display.json says so. */
+  location?: string;
 }
 
 /** One person in "Our wider team". Without `image` or `bio` the open row
@@ -147,7 +149,18 @@ export interface Project {
   image: Image & { alt: string; width: number; height: number };
   /** Link to the project's case study page (src/data/case-studies.json). Empty for projects without one. */
   href?: string;
+  /** Location line (Figma "Secondary › Location"), pulled from Figma. Shown only where the block shows it (card-display.json). */
+  location?: string;
 }
+
+/** Whether a block's cards show their location line and tags (card-display.json, pulled from Figma) */
+export interface CardDisplay {
+  location: boolean;
+  tags: boolean;
+}
+
+/** card-display.json: one entry per card block, by its Figma layer name */
+export type CardDisplayContent = Record<"Staff Grid" | "Image Grid" | "Work Feature" | "Related" | "Offices", CardDisplay>;
 
 export interface WorkContent {
   header: HeaderContent;
@@ -207,6 +220,8 @@ export interface Office {
   /** Optional: the email line is hidden when absent */
   email?: string;
   image: Image & { alt: string };
+  /** Location line on the card, pulled from Figma. Shown only when card-display.json says so. */
+  location?: string;
 }
 
 /** Figma "Offices": lockup and the location grid */
