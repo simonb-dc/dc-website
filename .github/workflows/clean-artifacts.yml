@@ -1,0 +1,50 @@
+# Clean up artifacts (run by hand: Actions → "Clean up artifacts" → Run
+# workflow). Deletes every workflow artifact older than the given number of
+# days and reports how much space that freed in the run summary. Artifacts
+# count toward the Actions storage quota; new ones are kept 3 days
+# (retention-days in checks.yml).
+name: Clean up artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      min_age_days:
+        description: Delete artifacts older than this many days
+        default: "1"
+        required: true
+  # TEMPORARY: registers the workflow on this branch so it can be dispatched
+  # before it is on main. The job skips on this event. Remove before merge.
+  pull_request:
+    types: [synchronize]
+
+permissions:
+  actions: write
+
+jobs:
+  clean:
+    name: Clean up artifacts
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          MIN_AGE_DAYS: ${{ inputs.min_age_days }}
+        with:
+          script: |
+            const days = Number(process.env.MIN_AGE_DAYS);
+            if (!Number.isFinite(days) || days < 0) throw new Error(`min_age_days must be a number of days, got "${process.env.MIN_AGE_DAYS}"`);
+            const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
+            const { owner, repo } = context.repo;
+            const all = await github.paginate(github.rest.actions.listArtifactsForRepo, { owner, repo, per_page: 100 });
+            const mb = n => (n / 1024 / 1024).toFixed(1);
+            let deleted = 0, freed = 0, kept = 0, keptBytes = 0, expired = 0;
+            for (const a of all) {
+              if (a.expired) { expired++; continue; } // already removed by GitHub, counts for nothing
+              if (new Date(a.created_at).getTime() < cutoff) {
+                await github.rest.actions.deleteArtifact({ owner, repo, artifact_id: a.id });
+                deleted++; freed += a.size_in_bytes;
+              } else { kept++; keptBytes += a.size_in_bytes; }
+            }
+            const line = `Deleted ${deleted} artifacts older than ${days} day(s): ${mb(freed)} MB freed (${freed} bytes). Kept ${kept} newer ones (${mb(keptBytes)} MB). ${expired} were already expired.`;
+            core.info(line);
+            await core.summary.addHeading("Clean up artifacts").addRaw(line).write();

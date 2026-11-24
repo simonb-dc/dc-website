@@ -52,7 +52,7 @@ jobs:
           path: |
             playwright-report/
             test-results/
-          retention-days: 14
+          retention-days: 3
 
   # Compares every page with the Figma design file and fails on any
   # difference (CLAUDE.md → The one rule). Posts one summary comment on the
@@ -89,7 +89,7 @@ jobs:
         with:
           name: figma-report
           path: figma-report/
-          retention-days: 14
+          retention-days: 3
       - name: Post or update the pull request comment
         # Fork pull requests get no secrets and a read-only token
         if: always() && github.event_name != 'push' && github.event.pull_request.head.repo.fork != true

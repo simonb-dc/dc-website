@@ -87,7 +87,7 @@ or added yet. Do not add one unless asked.
 - `tests/figma/` and `playwright.figma.config.ts` — the Figma match check (see Layout rules → Automatic checks). `npm run test:figma`.
 - `.claude/agents/` — the `researcher` and `reviewer` helpers (see How the work is split).
 - `.claude/settings.json` — sets the main model (Sonnet) and the advisor (Opus) for every session.
-- `.github/workflows/` — the pull request checks, the screenshot-update workflow and "Pull content from Figma" (run by hand from the Actions tab: runs `npm run pull:figma` and opens a pull request into the branch it ran from; needs the "Allow GitHub Actions to create and approve pull requests" setting).
+- `.github/workflows/` — the pull request checks, the screenshot-update workflow, "Clean up artifacts" (run by hand: deletes workflow artifacts older than a given number of days, default 1, and reports the space freed; report artifacts are kept 3 days) and "Pull content from Figma" (run by hand from the Actions tab: runs `npm run pull:figma` and opens a pull request into the branch it ran from; needs the "Allow GitHub Actions to create and approve pull requests" setting).
 - `astro.config.mjs` — Astro settings (static output).
 - `vercel.json` — tells Vercel to build with Astro and serve `dist/`, and sends a noindex header for `/components/`.
 
