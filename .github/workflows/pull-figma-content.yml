@@ -4,16 +4,14 @@
 # card locations and tags; see scripts/pull-figma-content.mjs), writes it into
 # the site's data files and images, and opens a pull request into the branch it
 # was run from. Nothing is opened when the site already matches Figma.
-# Needs the repository setting "Allow GitHub Actions to create and approve pull
-# requests" (Settings → Actions → General).
+# Opening the pull request needs the repository setting "Allow GitHub Actions
+# to create and approve pull requests" (Settings → Actions → General). Without
+# it the branch is still pushed, and the run summary links to open the pull
+# request by hand.
 name: Pull content from Figma
 
 on:
   workflow_dispatch:
-  # TEMPORARY: registers the workflow on this branch so it can be dispatched
-  # before it is on main. The job skips on this event. Remove before merge.
-  pull_request:
-    types: [opened, synchronize]
 
 permissions:
   contents: write
@@ -23,7 +21,6 @@ permissions:
 jobs:
   pull:
     name: Pull content from Figma
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -60,9 +57,14 @@ jobs:
             echo
             git diff --name-only HEAD~1 | sed 's/^/- `/; s/$/`/'
           } > pr-body.md
-          url=$(gh pr create --base "$BASE" --head "$BRANCH" --title "Pull content from Figma" --body-file pr-body.md)
-          echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          if url=$(gh pr create --base "$BASE" --head "$BRANCH" --title "Pull content from Figma" --body-file pr-body.md); then
+            echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
+          else
+            link="${{ github.server_url }}/${{ github.repository }}/compare/$BASE...$BRANCH?expand=1"
+            echo "::warning::Pushed $BRANCH but could not open the pull request (turn on Settings → Actions → General → Allow GitHub Actions to create and approve pull requests). Open it here: $link"
+            echo "Pushed \`$BRANCH\`, but GitHub Actions may not open pull requests in this repository. [Open the pull request]($link)." >> "$GITHUB_STEP_SUMMARY"
+          fi
       # A pull request opened with GITHUB_TOKEN doesn't start other workflows,
       # so start the Checks on the new branch (as "Update screenshots" does).
       - name: Run the Checks on the new branch

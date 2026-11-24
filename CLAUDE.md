@@ -50,6 +50,9 @@ or added yet. Do not add one unless asked.
 - `src/data/tags.json` — the eight official service tags (slug, label, group), in the order they show everywhere. Projects and case study lockups store tag slugs; each Services section shows the group whose id matches it.
 - `src/data/tags.ts` — `resolveTags` (slugs to tags in file order, fails the build on an unknown slug), `tagHref` (`/work/?tag=<slug>`) and `tagsForGroup`.
 - `src/data/team.json` — the people in "Who you'll hear from", one per office.
+- `src/data/wider-team.json` — "Our wider team" (About): name, role, location, bio and photo (`public/assets/img/team/`, 448px). Pulled from Figma; don't edit by hand.
+- `src/data/card-display.json` — per card block (Staff Grid, Image Grid, Work Feature, Related, Offices), whether its cards show the location line and tags, as the Figma page does. Pulled from Figma.
+- `scripts/pull-figma-content.mjs` — `npm run pull:figma` (needs `FIGMA_TOKEN`): reads the Wider Team and the card location and tags from the DC-Website Figma file and writes `wider-team.json`, the team photos, `card-display.json` and `location` on matching entries in `work.json`, `leadership.json` and `offices.json` (Figma's card tags lead; a project's other tags are kept for the Work filter). Run by the "Pull content from Figma" workflow.
 - `src/data/types.ts` — the shape of that content. This is the shape a CMS will supply later.
 - `src/scripts/motion.js` — the section scroll-reveal and image fade-in script (content photos marked `data-fade` fade in once loaded; logos and script-swapped images are not marked), also pauses `video[autoplay]` while reduced motion is on (and follows the setting live), inlined in `<head>` by `BaseLayout` (sets `motion-ready` on `<html>`; off for reduced motion, no JS, or `data-motion="off"`, which the gallery uses).
 - `src/layouts/BaseLayout.astro` — the `<html>`/`<head>` shared by every page (fonts, CSS, noindex tag, default theme).
@@ -84,7 +87,7 @@ or added yet. Do not add one unless asked.
 - `tests/figma/` and `playwright.figma.config.ts` — the Figma match check (see Layout rules → Automatic checks). `npm run test:figma`.
 - `.claude/agents/` — the `researcher` and `reviewer` helpers (see How the work is split).
 - `.claude/settings.json` — sets the main model (Sonnet) and the advisor (Opus) for every session.
-- `.github/workflows/` — the pull request checks and the screenshot-update workflow.
+- `.github/workflows/` — the pull request checks, the screenshot-update workflow and "Pull content from Figma" (run by hand from the Actions tab: runs `npm run pull:figma` and opens a pull request into the branch it ran from; needs the "Allow GitHub Actions to create and approve pull requests" setting).
 - `astro.config.mjs` — Astro settings (static output).
 - `vercel.json` — tells Vercel to build with Astro and serve `dist/`, and sends a noindex header for `/components/`.
 
@@ -209,9 +212,10 @@ Values are Desktop / Tablet / Mobile.
 - Gallery test (`tests/gallery.spec.ts`): fails if a component in `src/components/` is missing from the gallery.
 - Figma match (`tests/figma/`, own config `playwright.figma.config.ts`, `npm run test:figma` with `FIGMA_TOKEN` set; CI uses the `FIGMA_TOKEN` secret):
   compares each page with the DC-Website Figma file and fails on any difference. At 1280 each page is compared with its Desktop frame
-  (every frame whose name starts with `/`, found on every page and inside Figma sections; an address used twice fails, except `/contact/`, pinned to `1:1929`, and a page drawn at several breakpoints, where the one frame 1280 or wider is the Desktop frame).
+  (every frame whose name starts with `/`, found on every page except Archive and inside Figma sections; an address used twice fails, except `/contact/`, pinned to `1:1929`, and a page drawn at several breakpoints, where the one frame 1280 or wider is the Desktop frame).
   At 640 and 320 each block is compared with its component's Tablet and Mobile variant (`Breakpoint` or `Responsive` property).
   At all three, every Responsive variable in the DC Design System library must equal the CSS custom property with its code name.
+  A variant follows the page instance's settings, including those of the cards inside it (Staff Grid's cards have Location and Tags off on the About page), and the body of a closed `<details>` counts as hidden (Figma's hidden "Expanded Content").
   Checked: block order, x, width, padding, gap, radius, fixed heights, and the text styles, text colours, fills, border colours, spacing and radii used inside each block.
   Not checked: text content, copy-driven heights, font family (Inter stands in for Matter).
   Each block carries `data-figma="<Figma layer name>"` (on its Section or root element); a new block needs one.
@@ -231,7 +235,7 @@ light/dark theme, set with the Light / Dark switch in the gallery bar.
 - **Every new or changed component must appear in the gallery.**
 
 ## Images
-- WebP, resized for their largest display size at 2x. Carousel images 1000px wide, header 2000px wide, portraits 400px.
+- WebP, resized for their largest display size at 2x. Carousel images 1000px wide, header 2000px wide, portraits 400px, Wider Team photos 448px (2x the 224px slot).
 - Content photos get `data-fade` and a grey frame (`.fade-frame`). Logos, SVGs, script-swapped images and priority (above-the-fold, `fetchpriority="high"`) images don't, except the page header photos (Header on About and Services, the Profile portrait): they use `data-fade="fast"`, whose grey frame shows from first paint whatever the motion setting (JS on; not shown with JS off), holds the photo's size and drops once the photo is in, and the photo fades in over `--motion-duration-fast`. The Home hero photos stay as they are.
 - Every informative image needs meaningful alt text. Decorative images get `alt=""`.
 - Videos (Home hero cards and feature band): MP4 in `public/video/`, copied as supplied, never re-encoded. Each has a `poster` still (WebP in `public/assets/img/home/`), `autoplay muted loop playsinline preload="metadata"`, `width`/`height` and `aria-hidden="true"` (decorative). No `data-fade`. `settle()` reloads every video without autoplay, so tests and screenshots see the poster.
