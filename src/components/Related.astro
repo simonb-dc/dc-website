@@ -1,18 +1,21 @@
 ---
 /* Figma "Related": title and two project cards (Image and Text) that link to
-   other projects. Two columns at every breakpoint. */
+   other projects. Two columns at every breakpoint. The cards show their
+   location line and tags, as in Figma (card-display.json). */
 import ImageAndText from "./ImageAndText.astro";
-import type { Project } from "../data/types";
+import type { CardDisplayContent, Project } from "../data/types";
+import cardDisplay from "../data/card-display.json";
 
 interface Props {
   title: string;
   projects: Project[];
 }
 const { title, projects } = Astro.props;
+const display = (cardDisplay as CardDisplayContent).Related;
 ---
 <div class="related" data-figma="Related">
   <h2 class="related__title t-h2">{title}</h2>
   <div class="related__grid">
-    {projects.map(project => <ImageAndText project={project} headingLevel={3} />)}
+    {projects.map(project => <ImageAndText project={project} display={display} headingLevel={3} />)}
   </div>
 </div>

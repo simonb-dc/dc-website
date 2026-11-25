@@ -89,13 +89,14 @@ async function nodes(file: string, ids: string[], depth?: number) {
   return out;
 }
 
-/* Walk every page, going into sections (any depth), collecting top-level
-   frames whose name starts with "/". depth=2 on the file is not enough:
-   it misses frames that sit inside sections. */
+/* Walk every page except "Archive" (archived frames aren't the live design),
+   going into sections (any depth), collecting top-level frames whose name
+   starts with "/". depth=2 on the file is not enough: it misses frames that
+   sit inside sections. */
 async function findPageFrames(errors: string[], warnings: string[]) {
   const top = await get<FileResponse>(`/files/${DESIGN_FILE}?depth=1`);
   const found: { address: string; id: string; width: number }[] = [];
-  let queue = (top.document.children ?? []).map(p => p.id);
+  let queue = (top.document.children ?? []).filter(p => !/^archive$/i.test(p.name.trim())).map(p => p.id);
   while (queue.length) {
     const res = await nodes(DESIGN_FILE, queue, 1);
     queue = [];

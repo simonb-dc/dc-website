@@ -18,7 +18,7 @@ Content to confirm or supply.
 - [ ] Larger original photos for the case study and office cards.
 - [ ] Higher-resolution Home videos. The hero videos are 720px wide but show at up to 488px (2x needs about 976px); the feature video is 1280px wide but shows at up to 1512px, so it is upscaled even on a standard screen.
 - [ ] Real copy for placeholders: About page "Lorem"/"Dolar" text, Life at Dave Clark descriptions, case study text, "Subtitle" on QT Hotels and Octagon (Work page).
-- [ ] Wider Team photos and bios (53 people).
+- [x] Wider Team photos and bios (53 people). Pulled from Figma (`npm run pull:figma`).
 - [ ] Review all Claude-written alt text. (The Home hero and feature videos are decorative, with no alt text.)
 - [x] Home feature image: Figma annotation says "Animated with DC event photos". Now a looping video (`/video/wide-purple.mp4`).
 - [ ] Confirm the four Home videos are the right content for each slot (Kia, Tencent, ANZ cards and the feature band).
@@ -45,7 +45,7 @@ Not yet decided by Simon. Do not settle these in code.
 - [x] **`--space-2xs` and `--space-3xs` token quirk.** Fixed: the Figma library swapped the names (3xs = 12 / 8 / 8, 2xs = 16 / 12 / 8); `tokens.css` regenerated and every use swapped, with no visual change.
 - [ ] **Matter web licence.** Inter is a temporary stand-in until the licence is confirmed.
   - When Matter lands, re-check the Home "What we do" hover pills: `.what-we-do__pill` is `top: 41.5%` (in `src/styles/site.css`), tuned on the Inter stand-in so the pill centre sits 0.3623em below the top of the glyphs, which is the offset Figma draws (frames 1:1454, 1:1460, 1:1466, from node data). Matter's glyph top differs slightly, so re-measure at 375, 640 and 1280.
-- [ ] Design for an opened Wider Team row (in Figma).
+- [x] Design for an opened Wider Team row (in Figma). `.Team Member` Open=true (`282:2636`); code follows its spacing tokens.
 - [ ] Which CMS to use.
 - [x] **Logo link to Home.** Done: the Nav, Mobile Menu and Footer logos all link to `/`.
 - [x] **Section rhythm for `Spacing/3xl`.** Simon chose the token: Home "What we do" and the gap below the hero use `--space-3xl` (160 / 160 / 80) via `data-spacing="3xl"` in `site.css`, not a Section rhythm. 
@@ -56,11 +56,11 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Work filter empty state.** Figma has no design for "no projects match". Code shows "No projects match this tag yet." in Body, secondary colour (it can't appear today: every tag has projects). Confirm the copy and design.
 - [ ] **Work filter spacing.** Figma's Filter is a fixed 96px frame, so wrapped rows overflow into Work Feature on tablet and mobile. Code uses even `--space-md` padding above and below the pills (compact Section). Confirm, or give the gap below.
 - [x] **Empty form status line.** Takes no space while empty, so the form to "Who you'll hear from" gap matches Figma (64 / 64 / 48; Figma has no status line). It still announces its message to screen readers.
-- [ ] Tax Traders: tags (7 vs 5), Related 'NZ' label and single-image ratio, parked for the pilot.
+- [ ] Tax Traders: tags (7 vs 5), Related 'NZ' label and single-image ratio, parked for the pilot. The Related 'NZ' line now shows (confirmed correct for both projects); the Related heading is "Related work" (Figma's Related › Title still reads the placeholder "Title": update it to match).
 - [ ] **Full-width footer line (parked).** Idea: run the footer's top rule edge to edge across the window instead of stopping at the page margins (Figma Footer 1:1294 stops at the margins). Parked by Simon; not built. If wanted later: draw it with `.footer__inner::before` spanning `calc(50% - 50vw)` each side, with `overflow-x: clip` on `.footer`, and update Figma.
 - [ ] **Temp form embed for testing.** The Figma Home page has an orange Figma Sites test placeholder between the feature image and Contact. It is skipped in code. Decide whether a form embed belongs there.
 - [ ] **Carousel arrow hover.** Not in Figma. Code fills the circle on hover; confirm or supply the design.
-- [ ] **Team Member open state.** Figma has no Open=true variant. Code keeps the name underline when a row is open; confirm.
+- [x] **Team Member open state.** Figma now has Open=true (`282:2636`), which underlines the name as code does.
 - [ ] **Engineer pill contrast.** White on the Engineer pink is about 3.5:1, below the 4.5:1 minimum. Built as designed; needs a brand decision (a darker pink or a different text colour).
 - [x] **Pause control (WCAG 2.2.2).** Closed: no controls, by design (Simon). Logged as an accepted risk below.
 - [ ] **Video cache.** `/video/` has the same one-day cache as images; a replaced file with the same name may show the old one for a day.

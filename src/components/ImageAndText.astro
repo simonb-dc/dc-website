@@ -8,9 +8,14 @@
    subtitle are one link (its accessible name is the title and subtitle). The
    tags follow as sibling links to the filtered Work page, because links can't
    nest. `data-tags` lists all of the project's tag slugs for the Work filter;
-   the card shows the first 3. */
+   the card shows the first 3.
+
+   The subtitle sits in Figma's "Secondary" row, with the location line at its
+   end. `display` says whether this block's cards show the location and tags
+   (src/data/card-display.json, pulled from Figma: only Related shows the
+   location today). */
 import TagList from "./TagList.astro";
-import type { Project } from "../data/types";
+import type { CardDisplay, Project } from "../data/types";
 
 interface Props {
   project: Project;
@@ -20,11 +25,14 @@ interface Props {
   priority?: boolean;
   /** Heading level of the title: 2 on the Work page, 3 inside Related */
   headingLevel?: 2 | 3;
+  /** Whether the card shows its location and tags (the block's entry in card-display.json) */
+  display?: CardDisplay;
   class?: string;
 }
-const { project, wide = false, priority = false, headingLevel = 2, class: className } = Astro.props;
+const { project, wide = false, priority = false, headingLevel = 2, display = { location: false, tags: true }, class: className } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
-const { title, subtitle, tags, image, href } = project;
+const { title, subtitle, tags, image, href, location } = project;
+const places: Record<string, string> = { NZ: "New Zealand", AUS: "Australia", AU: "Australia", SG: "Singapore", HK: "Hong Kong" };
 const Main = href ? "a" : "div";
 ---
 <div class:list={["image-text", { "image-text--wide": wide }, className]} data-tags={tags.join(" ")}>
@@ -38,8 +46,11 @@ const Main = href ? "a" : "div";
     </div>
     <div class="image-text__head">
       <Heading class="image-text__title t-large-body"><span class="image-text__name">{title}</span></Heading>
-      <p class="image-text__subtitle t-large-body">{subtitle}</p>
+      <div class="image-text__secondary">
+        <p class="image-text__subtitle t-large-body">{subtitle}</p>
+        {display.location && location && <abbr class="image-text__location t-large-body-sub" title={places[location]}>{location}</abbr>}
+      </div>
     </div>
   </Main>
-  <TagList slugs={tags} max={3} />
+  {display.tags && <TagList slugs={tags} max={3} />}
 </div>

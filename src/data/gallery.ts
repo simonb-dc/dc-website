@@ -178,8 +178,8 @@ export const sections: GallerySection[] = [
       }),
       e("widerTeam", "Wider Team", "1:2810", ["WiderTeam", "TeamMember"], { note: "The list of .Team Member rows (one open at a time)." }),
       e("teamMember", ".Team Member", "1:2948", ["TeamMember"], {
-        states: [s("Open=false", "1:2949")],
-        note: "Figma only has Open=false. Open=true is shown too, as built in code (not in Figma).",
+        states: [s("Open=false", "1:2949"), s("Open=true", "282:2636")],
+        note: "Name, role, location, bio and photo are pulled from Figma (npm run pull:figma).",
       }),
       e("teamMemberHeader", ".Team Member / Header", "1:2954", ["TeamMember"], {
         states: [s("State=Default", "1:2955"), s("State=Hover", "1:2960")],
@@ -194,7 +194,7 @@ export const sections: GallerySection[] = [
       e("image16x9", "Image 16x9", "1:2414", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, badge: "Not built in code", note: "Not built in code: no 16:9 image exists. (Case Study Image / Single is 5:3, as in Figma.)" }),
       e("imageAndText", "Image and Text", "1:2738", ["ImageAndText", "TagList"], {
         states: [s("Image Ratio=1:1", "1:2739"), s("Image Ratio=5:3", "1:2749")],
-        note: "Image Ratio=5:3 is the code `wide` card (landscape) from 640px.",
+        note: "Image Ratio=5:3 is the code `wide` card (landscape) from 640px. The location line shows only where Figma's page shows it (Related), from card-display.json.",
       }),
       e("caseStudyImageSingle", "Case Study Image / Single", "1:3120", ["CaseStudyImageSingle", "CaseStudyImage", "CaseStudyCaption"], {
         note: "Figma has one variant. The code `inset` option is shown as well.",

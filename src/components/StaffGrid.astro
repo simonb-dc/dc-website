@@ -1,9 +1,12 @@
 ---
 /* Figma "Staff Grid": leadership grid of portraits. One variant per breakpoint
    (4 columns desktop, 3 tablet, 2 mobile). Each portrait and name links to the
-   person's profile page (one link per person; its accessible name is the name and role). */
+   person's profile page (one link per person; its accessible name is the name and role).
+   The role sits in Figma's "Secondary" row; the location line shows at its end
+   only when card-display.json says so (off in Figma today). */
 import Section from "./Section.astro";
-import type { Leader } from "../data/types";
+import type { CardDisplayContent, Leader } from "../data/types";
+import cardDisplay from "../data/card-display.json";
 
 interface Props {
   title: string;
@@ -12,6 +15,7 @@ interface Props {
   idPrefix?: string;
 }
 const { title, people, idPrefix = "" } = Astro.props;
+const display = (cardDisplay as CardDisplayContent)["Staff Grid"];
 ---
 <Section width="full" rhythm="feature" pad="grid" data-figma="Staff Grid" id={`${idPrefix}leadership`} aria-labelledby={`${idPrefix}leadership-title`} class="staff">
   <h2 class="t-h2" id={`${idPrefix}leadership-title`}>{title}</h2>
@@ -24,7 +28,10 @@ const { title, people, idPrefix = "" } = Astro.props;
             : <div class="staff__img ph" aria-hidden="true"></div>}
           <div class="staff__text">
             <p class="t-large-body"><span class="staff__name">{p.name}</span></p>
-            <p class="t-large-body staff__role">{p.role}</p>
+            <div class="staff__secondary">
+              <p class="t-large-body staff__role">{p.role}</p>
+              {display.location && p.location && <span class="staff__location t-large-body-sub">{p.location}</span>}
+            </div>
           </div>
         </a>
       </li>

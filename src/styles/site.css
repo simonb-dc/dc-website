@@ -395,6 +395,10 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .staff__text{display:flex;flex-direction:column;gap:var(--space-5xs);overflow-wrap:anywhere}
 /* Figma "Secondary" is Large Body (regular) in secondary colour at every breakpoint; name and role sit 4px apart (Spacing/5xs) */
 .staff__role{color:var(--color-text-secondary)}
+/* Figma "Secondary" row: role (or subtitle, address) and the optional location line */
+.staff__secondary,.office__secondary,.image-text__secondary{display:flex;align-items:flex-start;gap:var(--space-3xs)}
+.staff__role,.office__address,.image-text__subtitle{flex:1;min-width:0;margin:0}
+.staff__location,.office__location,.image-text__location{flex-shrink:0;color:var(--color-text-secondary);text-decoration:none;white-space:nowrap}
 @media (min-width:640px){
   .staff__grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--space-sm)}
 }
@@ -417,7 +421,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .office__text{display:flex;flex-direction:column;gap:var(--space-4xs);overflow-wrap:anywhere}
 .office__head{display:flex;flex-direction:column;gap:var(--space-4xs)}
 .office__city{margin:0;color:var(--color-text-primary)}
-.office__address{display:flex;flex-direction:column;font-style:normal;color:var(--color-text-secondary)}
+.office__address{font-style:normal;white-space:pre-line;color:var(--color-text-secondary)}
 .office__email{align-self:flex-start;color:var(--color-text-secondary);text-decoration:underline;transition:color var(--motion-duration-fast) var(--motion-ease-out)}
 .office__email:hover,.office__email:focus-visible,.is-hover .office__email,.office__email.is-hover{color:var(--color-text-primary)}
 @media (max-width:639.98px){
@@ -481,16 +485,16 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .member__header:hover,.member__header:focus-visible,.is-hover .member__header,.member__header.is-hover{border-top-color:var(--color-icon-primary)}
 .member__header::-webkit-details-marker{display:none}
 .member__name{flex:1 1 0;min-width:1px}
-.member__meta{flex:1 1 0;min-width:var(--base-32);display:flex;gap:var(--base-6);color:var(--color-text-secondary)}
+.member__meta{flex:1 1 0;min-width:var(--space-2xl);display:flex;gap:var(--space-xs);color:var(--color-text-secondary)}
 .member__role{flex:1 1 0;min-width:1px}
 /* Figma shows the location at 60% opacity, which fails WCAG AA contrast
    (about 2.6:1). Full secondary colour is used instead; raised in the PR. */
 .member__loc{flex-shrink:0;text-decoration:none;white-space:nowrap}
 .member[open] .member__name{text-decoration:underline;text-underline-offset:.2em}
-.member__body{display:flex;gap:var(--base-6);margin-top:var(--space-4xs);padding-bottom:var(--space-sm)}
+.member__body{display:flex;gap:var(--space-xs);margin-top:var(--space-4xs);padding-bottom:var(--space-sm)}
 .member__img{flex-shrink:0;width:var(--base-56);height:var(--base-56);max-width:40%;object-fit:cover;border-radius:var(--layout-corner-radius)}
 .member__img > img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.member__bio{flex:1;min-width:0;max-width:var(--base-144)}
+.member__bio{flex:1;min-width:0;max-width:var(--space-12xl)}
 
 /* Accordion + Image and Accordion */
 .acc-img{flex-direction:row;flex-wrap:wrap;gap:var(--space-lg) var(--screen-gutter)}

@@ -255,6 +255,9 @@ export function measureDom(selectorIndex: number): Measure {
     if (s.display === "none" || s.visibility === "hidden" || s.opacity === "0") return false;
     if (s.position === "absolute" && s.getPropertyValue("clip") === "rect(0px, 0px, 0px, 0px)") return false; // visually hidden
     if (s.clipPath === "inset(50%)") return false;
+    // The body of a closed <details> isn't drawn (Figma: a hidden "Expanded Content")
+    const closed = e.closest("details:not([open])");
+    if (closed && e !== closed && !e.closest("summary")) return false;
     return e.getClientRects().length > 0;
   };
   const label = (e: Element) => e.tagName.toLowerCase() + (e.classList[0] ? `.${e.classList[0]}` : "");
@@ -505,19 +508,53 @@ export function figmaBlocks(frame: Node): Node[] {
   return out;
 }
 
-/* A variant as the page instance shows it: layers the instance hides or shows
-   with a boolean component property (Image Grid's Title is off on the Work
-   page) follow the instance, so a variant isn't compared with layers the page
-   doesn't draw. */
+/* A variant as the page instance shows it: layers the instance hides with a
+   boolean component property (Image Grid's Title is off on the Work page)
+   follow the instance, so a variant isn't compared with layers the page
+   doesn't draw. The same goes one level down: the cards inside a block (Staff
+   Grid's cards have Location, Tags and Email off on the About page) take the
+   settings of the page's matching card, found by layer path, else by position
+   among the cards with the same properties. */
 export function withInstanceProps(variant: Node, instance: Node): Node {
-  const props = instance.componentProperties ?? {};
-  const apply = (n: Node): Node => {
+  type Props = NonNullable<Node["componentProperties"]>;
+  const signature = (n: Node) => Object.keys(n.componentProperties ?? {}).sort().join("|");
+  const byPath = new Map<string, Node>();
+  const bySignature = new Map<string, Node[]>();
+  /** Layer path keys, numbered when two siblings share a path */
+  const keyer = () => { const used = new Map<string, number>(); return (path: string) => { const i = (used.get(path) ?? 0) + 1; used.set(path, i); return i > 1 ? `${path}#${i}` : path; }; };
+  const pageKey = keyer();
+  const collect = (n: Node, path: string) => {
+    for (const c of n.children ?? []) {
+      const key = pageKey(`${path}/${c.name}`);
+      if (c.type === "INSTANCE") {
+        byPath.set(key, c);
+        bySignature.set(signature(c), [...(bySignature.get(signature(c)) ?? []), c]);
+      }
+      collect(c, key);
+    }
+  };
+  collect(instance, "");
+  const variantKey = keyer();
+  const taken = new Map<string, number>();
+  const apply = (n: Node, props: Props, path: string): Node => {
     const ref = n.componentPropertyReferences?.visible;
     const p = ref ? props[ref] : undefined;
     const visible = p?.type === "BOOLEAN" && p.value === false ? false : n.visible;
-    return { ...n, visible, children: n.children?.map(apply) };
+    const children = n.children?.map(c => {
+      const key = variantKey(`${path}/${c.name}`);
+      let scope = props;
+      if (c.type === "INSTANCE") {
+        const sig = signature(c);
+        const i = taken.get(sig) ?? 0;
+        taken.set(sig, i + 1);
+        const match = byPath.get(key) ?? bySignature.get(sig)?.[i];
+        if (match?.componentProperties) scope = { ...props, ...match.componentProperties };
+      }
+      return apply(c, scope, key);
+    });
+    return { ...n, visible, children };
   };
-  return apply(variant);
+  return apply(variant, instance.componentProperties ?? {}, "");
 }
 
 /** "Breakpoint=Desktop, Service=Design" → { Breakpoint: "Desktop", Service: "Design" } */
