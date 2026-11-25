@@ -1,0 +1,188 @@
+{
+  "slug": "worldline",
+  "title": "Worldline",
+  "intro": "Paid in full.",
+  "tags": [
+    "graphic-design",
+    "content-creation",
+    "motion-design"
+  ],
+  "description": "Paid in full.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Worldline.",
+        "Paid in full."
+      ],
+      "tags": [
+        "graphic-design",
+        "content-creation",
+        "motion-design"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/worldline/single-1.webp",
+        "alt": "Worldline — a new name and a new look",
+        "width": 1600,
+        "height": 926,
+        "title": "Worldline — a new name and a new look",
+        "caption": "Reintroducing Paymark’s experience and capabilities under the Worldline brand."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Paid in full.",
+              "text": "Since 1989, Paymark’s EFTPOS network has been letting Kiwis pay and getting retailers paid. Behind the scenes, the business continued to innovate and grow for New Zealand businesses."
+            },
+            {
+              "title": "A new chapter",
+              "text": "In 2021, Paymark joined global payments powerhouse Worldline. A new name and brand created the opportunity to reintroduce the business and its capabilities to New Zealand."
+            },
+            {
+              "title": "Global brand, local relevance",
+              "text": "We selected and streamlined the elements of Worldline’s global guidelines that best represented the brand in New Zealand, then brought them to life with vibrant colours and tailored imagery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/worldline/single-2.webp",
+        "alt": "A vibrant change",
+        "width": 1600,
+        "height": 900,
+        "title": "A vibrant change",
+        "caption": "The local brand expression pairs Worldline’s visual language with bold colour and imagery."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/worldline/double-1-a.webp",
+          "alt": "Digital wallets",
+          "width": 900,
+          "height": 992,
+          "title": "Digital wallets",
+          "caption": "Worldline’s payments story, brought to life on mobile."
+        },
+        {
+          "src": "/assets/img/case-studies/worldline/double-1-b.webp",
+          "alt": "Paymark is now Worldline",
+          "width": 900,
+          "height": 900,
+          "title": "Paymark is now Worldline",
+          "caption": "Digital communications introduce customers to the new brand."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/worldline/single-3.webp",
+        "alt": "Showcasing Worldline’s capabilities",
+        "width": 1600,
+        "height": 901,
+        "title": "Showcasing Worldline’s capabilities",
+        "caption": "Illustrated brand content puts innovative payments in focus."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "With a new brand, strong offering and big plans for the future, it’s just the beginning for Worldline.",
+      "attribution": "A vibrant change — Worldline, New Zealand",
+      "tone": "primary"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/worldline/double-2-a.webp",
+          "alt": "Safer payments made simple",
+          "width": 900,
+          "height": 991,
+          "title": "Safer payments made simple",
+          "caption": "Print collateral carries the refreshed Worldline identity."
+        },
+        {
+          "src": "/assets/img/case-studies/worldline/double-2-b.webp",
+          "alt": "Welcoming customers to Worldline",
+          "width": 900,
+          "height": 992,
+          "title": "Welcoming customers to Worldline",
+          "caption": "Outdoor creative introduces the new name and familiar expertise."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "An internal relaunch",
+              "text": "Vibrant colours and tailored imagery rolled out across posters, films, presentations and merchandise, designed to excite and invigorate Worldline’s experienced local team."
+            },
+            {
+              "title": "A customer-facing rollout",
+              "text": "We informed and welcomed customers to the new brand across outdoor, digital and owned channels, introducing Worldline’s new identity while drawing on its local experience."
+            },
+            {
+              "title": "Experience and capabilities",
+              "text": "A follow-up brand video showcased Worldline’s experience and capabilities. The rollout introduced a new brand and strong offering, with big plans for the future."
+            }
+          ],
+          "sectionTitle": "A vibrant change."
+        },
+        {
+          "type": "related",
+          "title": "Brand in use",
+          "cards": [
+            {
+              "title": "Presentations",
+              "tags": [
+                "graphic-design"
+              ],
+              "subtitle": "Worldline",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/worldline/related-1.webp",
+                "alt": "Presentations",
+                "width": 1104,
+                "height": 1104
+              }
+            },
+            {
+              "title": "Tailored imagery",
+              "tags": [
+                "graphic-design"
+              ],
+              "subtitle": "Worldline",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/worldline/related-2.webp",
+                "alt": "Tailored imagery",
+                "width": 900,
+                "height": 900
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

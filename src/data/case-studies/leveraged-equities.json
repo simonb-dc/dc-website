@@ -1,0 +1,192 @@
+{
+  "slug": "leveraged-equities",
+  "title": "Leveraged Equities",
+  "intro": "A sharper look.",
+  "tags": [
+    "graphic-design",
+    "digital-design",
+    "web-development"
+  ],
+  "description": "A sharper look.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Leveraged Equities",
+        "A sharper look."
+      ],
+      "tags": [
+        "graphic-design",
+        "digital-design",
+        "web-development"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/leveraged-equities/single-1.webp",
+        "alt": "Leveraged Equities · A sharper identity",
+        "width": 2000,
+        "height": 1157,
+        "title": "Leveraged Equities · A sharper identity",
+        "caption": "The new monogram applied to exterior signage."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Sharp look for a sharp team",
+              "text": "Leveraged Equities’ brand and website needed a redesign to match the sophistication of their offer. The brief called for a high-end, premium look that retained a connection to parent company Forsyth Barr."
+            },
+            {
+              "title": "A new look.",
+              "text": "To modernise Leveraged Equities, we created a brand grounded in carefully curated elements: a wordmark, a monogram, a muted colour palette, and a blend of institutional and natural imagery."
+            },
+            {
+              "title": "The identity in use",
+              "text": "The project imagery shows the identity across signage, printed collateral and the website. Together, the wordmark, monogram, palette and image selection express the premium direction of the redesign."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/leveraged-equities/single-2.webp",
+        "alt": "A premium digital presence",
+        "width": 2000,
+        "height": 1295,
+        "title": "A premium digital presence",
+        "caption": "The redesigned website brings the brand’s refined typography and natural imagery to desktop."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/leveraged-equities/double-1-a.webp",
+          "alt": "Natural imagery",
+          "width": 1100,
+          "height": 1361,
+          "title": "Natural imagery",
+          "caption": "A muted botanical photograph from the brand’s curated image selection."
+        },
+        {
+          "src": "/assets/img/case-studies/leveraged-equities/double-1-b.webp",
+          "alt": "The identity in print",
+          "width": 1103,
+          "height": 1103,
+          "title": "The identity in print",
+          "caption": "The wordmark and monogram applied to a report cover."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/leveraged-equities/single-3.webp",
+        "alt": "A new look · Brand guidelines",
+        "width": 2002,
+        "height": 1127,
+        "title": "A new look · Brand guidelines",
+        "caption": "Wordmark, monogram, colour and typography brought together in the identity guidelines."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "A wordmark, a monogram and a muted palette. A new look grounded in institutional and natural imagery.",
+      "attribution": "The design approach · Leveraged Equities",
+      "tone": "primary"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/leveraged-equities/double-2-a.webp",
+          "alt": "The website on laptop",
+          "width": 1100,
+          "height": 1211,
+          "title": "The website on laptop",
+          "caption": "The refreshed identity extends into the website’s layouts and typography."
+        },
+        {
+          "src": "/assets/img/case-studies/leveraged-equities/double-2-b.webp",
+          "alt": "Institutional imagery",
+          "width": 1100,
+          "height": 1211,
+          "title": "Institutional imagery",
+          "caption": "Architectural photography complements the natural imagery in the brand."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Client and context",
+              "text": "Leveraged Equities. The brief was to modernise the brand and website while retaining a connection to its parent company, Forsyth Barr."
+            },
+            {
+              "title": "Services",
+              "text": "Graphic Design · Digital Design · Web Development. The case study presents the identity through signage, print collateral, brand guidelines and website designs."
+            },
+            {
+              "title": "Identity elements",
+              "text": "A carefully curated wordmark and monogram, a muted colour palette, and institutional and natural imagery form the foundation of the refreshed brand."
+            }
+          ],
+          "sectionTitle": "Project details"
+        },
+        {
+          "type": "related",
+          "title": "Digital applications",
+          "cards": [
+            {
+              "title": "Mobile experience",
+              "tags": [
+                "digital-design",
+                "web-development",
+                "graphic-design"
+              ],
+              "subtitle": "Leveraged Equities",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/leveraged-equities/related-1.webp",
+                "alt": "Mobile experience",
+                "width": 1100,
+                "height": 1211
+              }
+            },
+            {
+              "title": "Website interface",
+              "tags": [
+                "digital-design",
+                "web-development",
+                "graphic-design"
+              ],
+              "subtitle": "Leveraged Equities",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/leveraged-equities/related-2.webp",
+                "alt": "Website interface",
+                "width": 1102,
+                "height": 1102
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

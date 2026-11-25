@@ -1,0 +1,187 @@
+{
+  "slug": "all-blacks-silver-fern",
+  "title": "All Blacks Silver Fern",
+  "intro": "A symbol of national pride.",
+  "tags": [
+    "graphic-design",
+    "brand-strategy"
+  ],
+  "description": "A symbol of national pride.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "All Blacks Silver Fern",
+        "A symbol of national pride."
+      ],
+      "tags": [
+        "graphic-design",
+        "brand-strategy"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/all-blacks-silver-fern/single-1.webp",
+        "alt": "All Blacks Silver Fern",
+        "width": 2000,
+        "height": 1157,
+        "title": "All Blacks Silver Fern",
+        "caption": "A symbol of national pride. Project imagery: Dave Clark."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "The challenge",
+              "text": "Until 1986, the All Blacks silver fern had changed many times but had no trademark protection. The New Zealand Rugby Football Union needed a unique device to brand the team and create merchandising opportunities."
+            },
+            {
+              "title": "The approach",
+              "text": "Dave Clark’s solution was simple: a series of elongated triangles that make up the shape of a silver fern. The resulting identity gave the NZRFU a distinctive logo that could be registered and protected."
+            },
+            {
+              "title": "The outcome",
+              "text": "With a registered logo, the NZRFU could move forward with commercial activity to grow the sport at all levels. The silver fern went on to become a world-famous rugby icon and a national emblem."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/all-blacks-silver-fern/single-2.webp",
+        "alt": "From sketch to registered identity",
+        "width": 2000,
+        "height": 1165,
+        "title": "From sketch to registered identity",
+        "caption": "The silver fern, simplified into a distinctive series of elongated triangles."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/all-blacks-silver-fern/double-1-a.webp",
+          "alt": "The original sketch",
+          "width": 2003,
+          "height": 2003,
+          "title": "The original sketch",
+          "caption": "Detail from the source comparison image."
+        },
+        {
+          "src": "/assets/img/case-studies/all-blacks-silver-fern/double-1-b.webp",
+          "alt": "The registered logo",
+          "width": 2003,
+          "height": 2003,
+          "title": "The registered logo",
+          "caption": "Detail showing the fern and New Zealand All Blacks wordmark."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/all-blacks-silver-fern/single-3.webp",
+        "alt": "A changing fern. A lasting identity.",
+        "width": 1088,
+        "height": 612,
+        "title": "A changing fern. A lasting identity.",
+        "caption": "The source timeline shows versions from 1884, 1913, 1920, 1960 and 1986."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "A registered identity for the team.\nNew opportunities for the sport.\nA world-famous icon.\nA national emblem.",
+      "attribution": "Watch Dave Clark: “The Making of a Kiwi Rugby Icon” →",
+      "tone": "primary"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/all-blacks-silver-fern/double-2-a.webp",
+          "alt": "1960 · An earlier fern",
+          "width": 1020,
+          "height": 1020,
+          "title": "1960 · An earlier fern",
+          "caption": "Detail from the source logo-history image."
+        },
+        {
+          "src": "/assets/img/case-studies/all-blacks-silver-fern/double-2-b.webp",
+          "alt": "1986 · The registered identity",
+          "width": 1020,
+          "height": 1020,
+          "title": "1986 · The registered identity",
+          "caption": "The geometric fern and New Zealand All Blacks wordmark."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Client",
+              "text": "New Zealand Rugby Football Union (NZRFU)"
+            },
+            {
+              "title": "Year",
+              "text": "1986"
+            },
+            {
+              "title": "Services",
+              "text": "Illustration, Brand Strategy and Graphic Design."
+            }
+          ],
+          "sectionTitle": "Project details"
+        },
+        {
+          "type": "related",
+          "title": "Explore the story",
+          "cards": [
+            {
+              "title": "Watch Dave Clark",
+              "tags": [
+                "motion-design"
+              ],
+              "subtitle": "The making of an icon",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/all-blacks-silver-fern/related-1.webp",
+                "alt": "Watch Dave Clark",
+                "width": 1104,
+                "height": 1104
+              }
+            },
+            {
+              "title": "Read the case study",
+              "tags": [
+                "graphic-design",
+                "brand-strategy"
+              ],
+              "subtitle": "All Blacks Silver Fern",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/all-blacks-silver-fern/related-2.webp",
+                "alt": "Read the case study",
+                "width": 1104,
+                "height": 1104
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

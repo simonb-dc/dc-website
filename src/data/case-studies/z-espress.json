@@ -1,0 +1,190 @@
+{
+  "slug": "z-espress",
+  "title": "Z Espress",
+  "intro": "Fresh food. Fresh personality.",
+  "tags": [
+    "brand-strategy",
+    "graphic-design",
+    "motion-design",
+    "content-creation"
+  ],
+  "description": "Fresh food. Fresh personality.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Z Espress",
+        "Fresh food. Fresh personality."
+      ],
+      "tags": [
+        "brand-strategy",
+        "graphic-design",
+        "motion-design",
+        "content-creation"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/z-espress/single-1.webp",
+        "alt": "Z Espress · Z Energy",
+        "width": 2000,
+        "height": 1156,
+        "title": "Z Espress · Z Energy",
+        "caption": "A distinctive identity for food and coffee on the go. View the full case study →"
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "The brief",
+              "text": "Z Energy invested in barista coffee and a wide range of fresh deli options for people on the go. Z Espress needed a modernised brand and fresh packaging that looked as good as the range tasted."
+            },
+            {
+              "title": "The challenge",
+              "text": "Create a clearer distinction between Z’s food and drink offering and its fuel business. The identity needed to feel fresh and down to earth, while staying true to Z’s playful brand personality."
+            },
+            {
+              "title": "A distinctive offer",
+              "text": "A fresh, natural colour palette pairs with energetic, hand-drawn illustrations inspired by New Zealand. The resulting personality speaks to Kiwis on the go, from their coffee cup to their deli packaging."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/z-espress/single-2.webp",
+        "alt": "Injecting personality into packaging",
+        "width": 1920,
+        "height": 1080,
+        "title": "Injecting personality into packaging",
+        "caption": "New Zealand–inspired illustration brings a down-to-earth character to bags and coffee cups."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/z-espress/double-1-a.webp",
+          "alt": "Taking the brand nationwide",
+          "width": 1200,
+          "height": 1200,
+          "title": "Taking the brand nationwide",
+          "caption": "Coffee advertising brings the refreshed identity to the street."
+        },
+        {
+          "src": "/assets/img/case-studies/z-espress/double-1-b.webp",
+          "alt": "A fresh look for the deli",
+          "width": 1200,
+          "height": 1200,
+          "title": "A fresh look for the deli",
+          "caption": "Friendly packaging helps the food range stand out on the shelf."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/z-espress/single-3.webp",
+        "alt": "One personality, across every touchpoint",
+        "width": 1920,
+        "height": 1080,
+        "title": "One personality, across every touchpoint",
+        "caption": "Playful product stickers and campaign collateral extend the brand across the range."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "Making Z Espress look as good\nas it tastes, with a modernised\nbrand and fresh packaging\nto match.",
+      "attribution": "The design challenge · Z Energy",
+      "tone": "primary"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/z-espress/double-2-a.webp",
+          "alt": "Coffee on the go",
+          "width": 1100,
+          "height": 1359,
+          "title": "Coffee on the go",
+          "caption": "A fresh palette and hand-drawn character on the everyday cup."
+        },
+        {
+          "src": "/assets/img/case-studies/z-espress/double-2-b.webp",
+          "alt": "The brand, worn with pride",
+          "width": 1200,
+          "height": 1200,
+          "title": "The brand, worn with pride",
+          "caption": "The visual personality extends to Z Espress staff uniforms."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Better packaging",
+              "text": "Working with Z and its producers, we explored ways to improve packaging during the redesign: reducing excess air inside packs and using more sustainable materials, alongside a fresh look for the range."
+            },
+            {
+              "title": "Beyond the shelf",
+              "text": "The refresh reached beyond individual products to Z’s flagship stores and a nationwide marketing campaign. Brand Strategy, Graphic Design, Motion Design, Content Creation, Print Collateral and Illustration supported the work."
+            },
+            {
+              "title": "The outcome",
+              "text": "Fresh, friendly packaging stood out on shelves and encouraged customers to try something new on the go. Z Espress product sales rose, with coffee orders reaching all-time highs, as reported in the case study."
+            }
+          ],
+          "sectionTitle": "A holistic approach."
+        },
+        {
+          "type": "related",
+          "title": "Brand details",
+          "cards": [
+            {
+              "title": "Fresh signals",
+              "tags": [
+                "graphic-design"
+              ],
+              "subtitle": "Product stickers",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/z-espress/related-1.webp",
+                "alt": "Fresh signals",
+                "width": 900,
+                "height": 900
+              }
+            },
+            {
+              "title": "Kiwi character",
+              "tags": [
+                "graphic-design"
+              ],
+              "subtitle": "Illustrated packaging",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/z-espress/related-2.webp",
+                "alt": "Kiwi character",
+                "width": 1100,
+                "height": 1359
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

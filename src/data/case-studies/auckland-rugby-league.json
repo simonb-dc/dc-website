@@ -1,0 +1,188 @@
+{
+  "slug": "auckland-rugby-league",
+  "title": "Auckland Rugby League",
+  "intro": "A brand for the future.",
+  "tags": [
+    "graphic-design",
+    "motion-design",
+    "content-creation"
+  ],
+  "description": "A brand for the future.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Auckland Rugby League",
+        "A brand for the future."
+      ],
+      "tags": [
+        "graphic-design",
+        "motion-design",
+        "content-creation"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/auckland-rugby-league/single-1.webp",
+        "alt": "For the win",
+        "width": 2000,
+        "height": 1084,
+        "title": "For the win",
+        "caption": "Auckland Rugby League’s refreshed identity, applied to outdoor posters."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "A time of transformation",
+              "text": "Auckland Rugby League (ARL) was undertaking a multi-year organisational transformation. The brand needed fresh energy and a modern expression to support that transition."
+            },
+            {
+              "title": "Modernising a beloved institute",
+              "text": "The brief was to energise and modernise the brand, enabling and empowering the organisation to embrace its vibrant, diverse and forward-thinking future."
+            },
+            {
+              "title": "Raising ARL’s profile",
+              "text": "The goal was to raise ARL’s profile as a reputable and leading sporting organisation in Aotearoa and internationally, beginning with a refresh of the brand."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/auckland-rugby-league/single-2.webp",
+        "alt": "A digital touchpoint",
+        "width": 1600,
+        "height": 1036,
+        "title": "A digital touchpoint",
+        "caption": "The refreshed ARL identity shown on a laptop website mockup."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/auckland-rugby-league/double-1-a.webp",
+          "alt": "On the field",
+          "width": 1100,
+          "height": 1238,
+          "title": "On the field",
+          "caption": "The ARL crest and chevron pattern applied to a jersey."
+        },
+        {
+          "src": "/assets/img/case-studies/auckland-rugby-league/double-1-b.webp",
+          "alt": "A recognisable symbol",
+          "width": 1100,
+          "height": 1238,
+          "title": "A recognisable symbol",
+          "caption": "An enlarged ARL symbol in the brand’s red palette."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/auckland-rugby-league/single-3.webp",
+        "alt": "In the feed",
+        "width": 1600,
+        "height": 863,
+        "title": "In the feed",
+        "caption": "Graphic templates for Auckland Rugby League’s social media content."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "Building from the inside out to raise ARL’s profile in Aotearoa and internationally, with a smart, modern design system.",
+      "attribution": "For the win — the ambition behind the brand refresh",
+      "tone": "primary"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/auckland-rugby-league/double-2-a.webp",
+          "alt": "Off the field",
+          "width": 1100,
+          "height": 1237,
+          "title": "Off the field",
+          "caption": "The ARL wordmark applied to a knitted beanie."
+        },
+        {
+          "src": "/assets/img/case-studies/auckland-rugby-league/double-2-b.webp",
+          "alt": "For the win",
+          "width": 1100,
+          "height": 1238,
+          "title": "For the win",
+          "caption": "A bold typographic expression of the ARL identity."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Brand refresh",
+              "text": "The project began with the brand itself. Working from the inside out, the refresh was designed to help ARL embrace its future as a vibrant, diverse and forward-thinking organisation."
+            },
+            {
+              "title": "Resourceful by design",
+              "text": "Working quickly and with a limited budget, the team created a smart, modern design system. Its purpose was to support the organisation through a multi-year period of transformation."
+            },
+            {
+              "title": "A growing range of touchpoints",
+              "text": "The refreshed brand spans apparel, digital mockups, social templates and outdoor posters. Broadcast motion: Video 1 / Video 2 (source links; clips not embedded)."
+            }
+          ],
+          "sectionTitle": "The approach"
+        },
+        {
+          "type": "related",
+          "title": "Brand details",
+          "cards": [
+            {
+              "title": "Brand expression",
+              "tags": [
+                "graphic-design"
+              ],
+              "subtitle": "For the win",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/auckland-rugby-league/related-1.webp",
+                "alt": "Brand expression",
+                "width": 1100,
+                "height": 1238
+              }
+            },
+            {
+              "title": "Brand identity",
+              "tags": [
+                "graphic-design"
+              ],
+              "subtitle": "ARL symbol",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/auckland-rugby-league/related-2.webp",
+                "alt": "Brand identity",
+                "width": 1100,
+                "height": 1238
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

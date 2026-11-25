@@ -1,0 +1,192 @@
+{
+  "slug": "anz-gomoney",
+  "title": "ANZ goMoney",
+  "intro": "The #1 banking app.",
+  "tags": [
+    "saas",
+    "ux-design",
+    "digital-design",
+    "web-development"
+  ],
+  "description": "The #1 banking app.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "ANZ goMoney",
+        "The #1 banking app."
+      ],
+      "tags": [
+        "saas",
+        "ux-design",
+        "digital-design",
+        "web-development"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/anz-gomoney/single-1.webp",
+        "alt": "ANZ goMoney",
+        "width": 2000,
+        "height": 1157,
+        "title": "ANZ goMoney",
+        "caption": "ANZ’s core banking app, designed by Dave Clark with ANZ’s internal developers."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Client & challenge",
+              "text": "ANZ partnered with Dave Clark to create goMoney, its core banking app. The task: shape an overall experience that is powerful yet simple, intuitive and scalable."
+            },
+            {
+              "title": "Design & delivery",
+              "text": "The team designed the UX, UI and visual experience, working closely with ANZ’s internal developers to complete the build."
+            },
+            {
+              "title": "Customer satisfaction",
+              "text": "The case study reports that goMoney has consistently ranked number one among banking apps for customer satisfaction."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/anz-gomoney/single-2.webp",
+        "alt": "Everyday banking, made intuitive",
+        "width": 1774,
+        "height": 998,
+        "title": "Everyday banking, made intuitive",
+        "caption": "Payment, card management and home-loan interfaces from the goMoney app."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/anz-gomoney/double-1-a.webp",
+          "alt": "ANZ",
+          "width": 1100,
+          "height": 1213,
+          "title": "ANZ",
+          "caption": "The bank behind goMoney."
+        },
+        {
+          "src": "/assets/img/case-studies/anz-gomoney/double-1-b.webp",
+          "alt": "The goMoney experience",
+          "width": 1100,
+          "height": 1214,
+          "title": "The goMoney experience",
+          "caption": "A simple entry point to mobile banking."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/anz-gomoney/single-3.webp",
+        "alt": "A consistent tablet experience",
+        "width": 1839,
+        "height": 1035,
+        "title": "A consistent tablet experience",
+        "caption": "An all-new tablet experience brings goMoney’s core functionality to a larger screen."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "Alongside ANZ’s developers, we created an app that is powerful yet simple, intuitive and scalable.",
+      "attribution": "ANZ goMoney · Design approach",
+      "tone": "primary"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/anz-gomoney/double-2-a.webp",
+          "alt": "Banking on your wrist",
+          "width": 1100,
+          "height": 1214,
+          "title": "Banking on your wrist",
+          "caption": "The goMoney watch interface."
+        },
+        {
+          "src": "/assets/img/case-studies/anz-gomoney/double-2-b.webp",
+          "alt": "Shortcuts in focus",
+          "width": 1100,
+          "height": 1213,
+          "title": "Shortcuts in focus",
+          "caption": "Quick access to key banking actions."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Evolving with users",
+              "text": "Over the years, the app has been redesigned for iOS and Android upgrades. New shortcuts and features have been informed by user feedback."
+            },
+            {
+              "title": "Across platforms",
+              "text": "An all-new tablet experience extended the app. Bringing goMoney and ANZ Internet Banking closer together creates a more consistent cross-platform experience."
+            },
+            {
+              "title": "A system for growth",
+              "text": "Ongoing design system work makes it more enjoyable and efficient for internal teams to expand the app’s core functionality."
+            }
+          ],
+          "sectionTitle": "A connected experience"
+        },
+        {
+          "type": "related",
+          "title": "Across devices",
+          "cards": [
+            {
+              "title": "Tablet banking",
+              "tags": [
+                "ux-design",
+                "digital-design",
+                "saas"
+              ],
+              "subtitle": "A new experience",
+              "image": {
+                "src": "/assets/img/case-studies/anz-gomoney/related-1.webp",
+                "alt": "Tablet banking",
+                "width": 1104,
+                "height": 1104
+              }
+            },
+            {
+              "title": "Mobile banking",
+              "tags": [
+                "ux-design",
+                "digital-design",
+                "saas"
+              ],
+              "subtitle": "iOS & Android",
+              "image": {
+                "src": "/assets/img/case-studies/anz-gomoney/related-2.webp",
+                "alt": "Mobile banking",
+                "width": 1100,
+                "height": 1213
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

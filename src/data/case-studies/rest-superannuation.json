@@ -1,0 +1,194 @@
+{
+  "slug": "rest-superannuation",
+  "title": "Rest Superannuation",
+  "intro": "Rest assured.",
+  "tags": [
+    "brand-strategy",
+    "graphic-design",
+    "digital-design",
+    "motion-design",
+    "content-creation"
+  ],
+  "description": "Rest assured.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Rest Superannuation",
+        "Rest assured."
+      ],
+      "tags": [
+        "brand-strategy",
+        "graphic-design",
+        "digital-design",
+        "motion-design",
+        "content-creation"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/rest-superannuation/single-1.webp",
+        "alt": "Rest Superannuation — brand and communications",
+        "width": 2000,
+        "height": 1157,
+        "title": "Rest Superannuation — brand and communications",
+        "caption": "Publications bring member stories, information and brand expression together."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "A collaborative partnership",
+              "text": "Dave Clark works with Rest on a comprehensive range of brand and communications projects. Together, the teams develop striking, cohesive messages for a varied membership base and internal audiences."
+            },
+            {
+              "title": "Different audiences. Clear messages.",
+              "text": "Strategies identify customer segments and effective ways to reach them. Campaigns span digital, social media, events and activations, with messaging tailored to different member groups and sectors."
+            },
+            {
+              "title": "Consistency through change",
+              "text": "As Rest’s company structure evolves, the partnership supports clear staff communications. Messages are refined and brands brought together to deliver business strategy with a consistent voice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/rest-superannuation/single-2.webp",
+        "alt": "Social campaigns",
+        "width": 1984,
+        "height": 1458,
+        "title": "Social campaigns",
+        "caption": "Audience-specific messaging across a cohesive family of social content."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/rest-superannuation/double-1-a.webp",
+          "alt": "Digital brand guidance",
+          "width": 1100,
+          "height": 1211,
+          "title": "Digital brand guidance",
+          "caption": "A shared reference for a cohesive brand across communications."
+        },
+        {
+          "src": "/assets/img/case-studies/rest-superannuation/double-1-b.webp",
+          "alt": "Illustration and iconography",
+          "width": 1100,
+          "height": 1211,
+          "title": "Illustration and iconography",
+          "caption": "A recognisable visual language across topics and audiences."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/rest-superannuation/single-3.webp",
+        "alt": "Annual report design",
+        "width": 1983,
+        "height": 1192,
+        "title": "Annual report design",
+        "caption": "A clear, consistent visual language for member information and reporting."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "Clear communications through change. Consistent messaging for Rest’s members and internal teams.",
+      "attribution": "Brand guardianship for Rest Superannuation",
+      "tone": "primary"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/rest-superannuation/double-2-a.webp",
+          "alt": "Campaign print",
+          "width": 1100,
+          "height": 1211,
+          "title": "Campaign print",
+          "caption": "Rest’s Financial Happiness Program, expressed in large-format print."
+        },
+        {
+          "src": "/assets/img/case-studies/rest-superannuation/double-2-b.webp",
+          "alt": "Brand photography",
+          "width": 1100,
+          "height": 1211,
+          "title": "Brand photography",
+          "caption": "People-focused imagery within Rest’s visual identity."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Brand guardians and advisors",
+              "text": "Working closely with Rest’s brand team, Dave Clark helps maintain consistency and reputation as the business evolves, while encouraging education and raising brand awareness."
+            },
+            {
+              "title": "A sustained partnership",
+              "text": "After several years as a brand partner, Rest is seeing a measurable difference in the quality of its communications. The ongoing collaboration brings cohesion to messaging for members and internal teams."
+            },
+            {
+              "title": "One brand. Many touchpoints.",
+              "text": "Brand strategy, graphic design, digital design, motion design and content creation support Rest’s communications across campaigns, social media, events, activations and internal teams."
+            }
+          ],
+          "sectionTitle": "Transformative work"
+        },
+        {
+          "type": "related",
+          "title": "More Rest work",
+          "cards": [
+            {
+              "title": "Publication detail",
+              "tags": [
+                "graphic-design",
+                "brand-strategy",
+                "content-creation"
+              ],
+              "subtitle": "Brand in practice",
+              "image": {
+                "src": "/assets/img/case-studies/rest-superannuation/related-1.webp",
+                "alt": "Publication detail",
+                "width": 2000,
+                "height": 1157
+              }
+            },
+            {
+              "title": "Mobile content",
+              "tags": [
+                "digital-design",
+                "content-creation",
+                "brand-strategy"
+              ],
+              "subtitle": "Member messaging",
+              "image": {
+                "src": "/assets/img/case-studies/rest-superannuation/related-2.webp",
+                "alt": "Mobile content",
+                "width": 1100,
+                "height": 1650
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
