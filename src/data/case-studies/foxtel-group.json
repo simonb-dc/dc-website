@@ -1,0 +1,180 @@
+{
+  "slug": "foxtel-group",
+  "title": "Foxtel Group",
+  "intro": "Fighting fit.",
+  "tags": [
+    "ux-design",
+    "web-development",
+    "digital-design",
+    "motion-design"
+  ],
+  "description": "Fighting fit.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Foxtel Group",
+        "Fighting fit."
+      ],
+      "tags": [
+        "ux-design",
+        "web-development",
+        "digital-design",
+        "motion-design"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/foxtel-group/single-1.webp",
+        "alt": "Foxtel Group · A new digital presence",
+        "width": 2000,
+        "height": 1083,
+        "title": "Foxtel Group · A new digital presence",
+        "caption": "A website that reflects the scale of Australia’s leading subscription television company."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Fighting fit.",
+              "text": "Foxtel Group, Australia’s leading subscription television company with millions of subscribers, needed a website to match its scale and connect more effectively with investors, analysts and media audiences."
+            },
+            {
+              "title": "Group dynamic.",
+              "text": "A refreshed brand identity and guidelines shaped an all-new digital experience. Working with the corporate communication team, we tested, refined and built the designs, launching to market in record time."
+            },
+            {
+              "title": "Media for the media.",
+              "text": "Clear navigation brings the Foxtel Group family of brands together. A unified Newsroom combines press releases, videos, imagery and other media, while iterative development continues to introduce new features."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/foxtel-group/single-2.webp",
+        "alt": "One group. A connected experience.",
+        "width": 2000,
+        "height": 1243,
+        "title": "One group. A connected experience.",
+        "caption": "The refreshed identity extends across desktop, tablet and mobile layouts."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/foxtel-group/double-1-a.webp",
+          "alt": "Group dynamic · Brand identity",
+          "width": 1103,
+          "height": 1103,
+          "title": "Group dynamic · Brand identity",
+          "caption": "Logo, typography and icon treatments from the refreshed identity."
+        },
+        {
+          "src": "/assets/img/case-studies/foxtel-group/double-1-b.webp",
+          "alt": "A consistent digital language",
+          "width": 1103,
+          "height": 1103,
+          "title": "A consistent digital language",
+          "caption": "Reusable interface patterns support the new digital experience."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/foxtel-group/single-3.webp",
+        "alt": "Built for a modern media powerhouse",
+        "width": 2000,
+        "height": 1260,
+        "title": "Built for a modern media powerhouse",
+        "caption": "Leadership and Newsroom interfaces bring the refreshed brand into the corporate website."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "A refreshed brand and a unified digital experience, connecting Foxtel Group with its investor, analyst and media audiences.",
+      "attribution": "Project outcome · Foxtel Group",
+      "tone": "secondary"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/foxtel-group/double-2-a.webp",
+          "alt": "Media for the media · Interface detail",
+          "width": 2003,
+          "height": 2003,
+          "title": "Media for the media · Interface detail",
+          "caption": "News, media releases and corporate information in a unified experience."
+        },
+        {
+          "src": "/assets/img/case-studies/foxtel-group/double-2-b.webp",
+          "alt": "The ones to watch · Tablet detail",
+          "width": 2000,
+          "height": 1083,
+          "title": "The ones to watch · Tablet detail",
+          "caption": "The Foxtel Group family of brands brought together online."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Brand to digital",
+              "text": "We refreshed the Foxtel Group brand with a full identity and guidelines, then translated that foundation into a contemporary digital experience for the business and its family of brands."
+            },
+            {
+              "title": "Design and development",
+              "text": "UX Design · Web Development · Digital Design · Web Design · Motion Design · Graphic Design. Designs were tested and refined in consultation with the corporate communication team."
+            },
+            {
+              "title": "An evolving platform",
+              "text": "The new site launched to market in record time. A unified Newsroom supports press releases, video, imagery and other media, with iterative development continuing to bring fresh features online."
+            }
+          ],
+          "sectionTitle": "Our role"
+        },
+        {
+          "type": "related",
+          "title": "Project motion",
+          "cards": [
+            {
+              "title": "Mobile walkthrough",
+              "tags": [
+                "digital-design"
+              ],
+              "subtitle": "Foxtel Group",
+              "location": "AU",
+              "video": "https://framerate.tv/embed/335940ae-13aa-418a-9fc8-9c9d3c8950db?primary_color=%23ffffff&track_color=%23ffffff&theme=minimal"
+            },
+            {
+              "title": "Brand motion",
+              "tags": [
+                "motion-design"
+              ],
+              "subtitle": "Foxtel Group",
+              "location": "AU",
+              "video": "https://framerate.tv/embed/335940ae-13aa-418a-9fc8-9c9d3c8950db?primary_color=%23ffffff&track_color=%23ffffff&theme=minimal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
