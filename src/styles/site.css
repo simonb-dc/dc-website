@@ -583,8 +583,11 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 
 /* Image with caption (Single and Double share it) */
 .cs-figure{margin:0;display:flex;flex-direction:column;gap:var(--space-2xs);min-width:0}
-.cs-figure__img{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--layout-corner-radius);background:var(--color-surface-subtle)}
+/* No background on the photo: an image Figma fits inside its frame (Fit) is exported with
+   clear sides, which show the page, as in Figma. The grey while loading is .fade-frame's. */
+.cs-figure__img{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--layout-corner-radius)}
 .cs-figure__img--wide{aspect-ratio:5/3}
+.cs-figure__img--video{aspect-ratio:16/9}
 .cs-figure__img--square{aspect-ratio:1}
 .cs-caption{display:flex;flex-direction:column;gap:var(--space-5xs)}
 .cs-caption__text{color:var(--color-text-secondary)}
@@ -629,7 +632,9 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 @media (min-width:1280px){.quote{gap:var(--space-md)}}
 .quote__text{margin:0}
 .quote__text p{margin:0}
-.quote__role{color:var(--color-text-secondary)}
+.quote__role,.quote__by--secondary{color:var(--color-text-secondary)}
+.quote__link{color:inherit;text-decoration:none}
+.quote__link:hover,.quote__link:focus-visible,.is-hover .quote__link,.quote__link.is-hover{text-decoration:underline}
 
 /* Related: title, then two cards at every breakpoint */
 .related{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-md)}

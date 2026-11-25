@@ -1,0 +1,196 @@
+{
+  "slug": "forsyth-barr",
+  "title": "Forsyth Barr",
+  "intro": "Next generation investment.",
+  "tags": [
+    "saas",
+    "ux-design",
+    "web-development",
+    "digital-design",
+    "brand-strategy"
+  ],
+  "description": "Next generation investment.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Forsyth Barr",
+        "Next generation investment."
+      ],
+      "tags": [
+        "saas",
+        "ux-design",
+        "web-development",
+        "digital-design",
+        "brand-strategy"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/forsyth-barr/single-1.webp",
+        "alt": "An integrated investment experience",
+        "width": 2000,
+        "height": 1325,
+        "title": "An integrated investment experience",
+        "caption": "A refreshed brand and digital platform for Forsyth Barr’s clients and advisers."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Next generation investment.",
+              "text": "After 80 years, Forsyth Barr had become New Zealand’s largest investment adviser and banker. Its brand and platforms needed to evolve for high-net-worth clients, large corporates and ambitious growth goals."
+            },
+            {
+              "title": "Side-by-side development.",
+              "text": "Native app and website development ran alongside a brand refresh. Clearer information architecture made the public and secure client websites easier to navigate, with critical data integrated from Forsyth Barr and Thomson Reuters."
+            },
+            {
+              "title": "User-friendly design.",
+              "text": "Testing with clients and advisers refined a simple interface for holdings, market news, results and award-winning research. A new digital publishing tool also helps Forsyth Barr’s analysts deliver their research online."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/forsyth-barr/single-2.webp",
+        "alt": "Brand and platform, side by side",
+        "width": 850,
+        "height": 446,
+        "title": "Brand and platform, side by side",
+        "caption": "A connected digital experience for the next generation of investment."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/forsyth-barr/double-1-a.webp",
+          "alt": "Investment on the move",
+          "width": 1100,
+          "height": 1148,
+          "title": "Investment on the move",
+          "caption": "A simpler experience on smaller screens."
+        },
+        {
+          "src": "/assets/img/case-studies/forsyth-barr/double-1-b.webp",
+          "alt": "Clear access to what matters",
+          "width": 1100,
+          "height": 1148,
+          "title": "Clear access to what matters",
+          "caption": "Holdings, market news, results and research."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/forsyth-barr/single-3.webp",
+        "alt": "A clearer website experience",
+        "width": 2000,
+        "height": 1325,
+        "title": "A clearer website experience",
+        "caption": "Simplified information architecture across public and secure client areas."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "An integrated investment platform.\nMore modern, responsive and faster.\nThousands of clients migrated.\nBuilt to keep evolving.",
+      "attribution": "Project outcome · Forsyth Barr · Read the case study ↗",
+      "tone": "secondary",
+      "href": "https://www.daveclarkdesign.com/en-nz/work/forsyth-barr"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/forsyth-barr/double-2-a.webp",
+          "alt": "Research and publication design",
+          "width": 662,
+          "height": 583,
+          "title": "Research and publication design",
+          "caption": "The refreshed Forsyth Barr identity in print."
+        },
+        {
+          "src": "/assets/img/case-studies/forsyth-barr/double-2-b.webp",
+          "alt": "A consistent brand presence",
+          "width": 662,
+          "height": 583,
+          "title": "A consistent brand presence",
+          "caption": "The brand refresh extends to business stationery."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Brand, design and development",
+              "text": "SaaS, UX Design, Web Development, Digital Design, Brand Strategy and Graphic Design came together to modernise Forsyth Barr’s investment experience across its brand, native app and website."
+            },
+            {
+              "title": "Right on the money.",
+              "text": "The integrated platform is more modern, fully responsive and faster, with room to extend. Thousands of clients have been migrated, while financial analysts are publishing their content more efficiently."
+            },
+            {
+              "title": "Continuous improvement",
+              "text": "The Agile delivery team continues to release enhancements based on feedback from financial advisers and clients, keeping the platform focused on the people who use it."
+            }
+          ],
+          "sectionTitle": "Built for the future"
+        },
+        {
+          "type": "related",
+          "title": "Brand meets digital",
+          "cards": [
+            {
+              "title": "Publication design",
+              "tags": [
+                "brand-strategy",
+                "graphic-design"
+              ],
+              "subtitle": "Brand refresh",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/forsyth-barr/related-1.webp",
+                "alt": "Publication design",
+                "width": 662,
+                "height": 583
+              }
+            },
+            {
+              "title": "Mobile experience",
+              "tags": [
+                "ux-design",
+                "digital-design",
+                "saas"
+              ],
+              "subtitle": "Responsive design",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/forsyth-barr/related-2.webp",
+                "alt": "Mobile experience",
+                "width": 1100,
+                "height": 1148
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

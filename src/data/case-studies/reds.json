@@ -1,0 +1,188 @@
+{
+  "slug": "reds",
+  "title": "QT Hotels — Reds",
+  "intro": "A warmer welcome.",
+  "tags": [
+    "brand-strategy",
+    "graphic-design",
+    "content-creation"
+  ],
+  "description": "A warmer welcome.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "QT Hotels — Reds",
+        "A warmer welcome."
+      ],
+      "tags": [
+        "brand-strategy",
+        "graphic-design",
+        "content-creation"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/reds/single-1.webp",
+        "alt": "Reds · QT Queenstown",
+        "width": 2000,
+        "height": 1158,
+        "title": "Reds · QT Queenstown",
+        "caption": "An inviting new identity for a bar with views to die for."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Expanding customer bases.",
+              "text": "Reds, part of QT Queenstown, is a bar with views to die for. Its branding, however, didn’t reflect the ambience QT wanted — or the broader audience the bar hoped to welcome."
+            },
+            {
+              "title": "A more inclusive atmosphere",
+              "text": "The challenge was to reimagine Reds as a more inclusive environment, drawing tourists, locals and families through the doors. The new brand needed to feel as inviting as the setting."
+            },
+            {
+              "title": "Retro inspiration. A little sass.",
+              "text": "Vintage skiing catalogues and the pattern swatches of the hotel’s furnishings inspired the identity. A whole lot of red, some fun and a little sass brought a warmer, cheekier personality to life."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/reds/single-2.webp",
+        "alt": "A warmer welcome",
+        "width": 1984,
+        "height": 1458,
+        "title": "A warmer welcome",
+        "caption": "A cheeky, distinctive visual language brought into the bar."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/reds/double-1-a.webp",
+          "alt": "Character in the details",
+          "width": 1100,
+          "height": 1211,
+          "title": "Character in the details",
+          "caption": "Playful branded coasters carry the identity to the table."
+        },
+        {
+          "src": "/assets/img/case-studies/reds/double-1-b.webp",
+          "alt": "Retro inspiration",
+          "width": 1100,
+          "height": 1211,
+          "title": "Retro inspiration",
+          "caption": "Vintage imagery meets patterns inspired by the hotel’s furnishings."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/reds/single-3.webp",
+        "alt": "A whole lot of red",
+        "width": 1984,
+        "height": 1458,
+        "title": "A whole lot of red",
+        "caption": "Photography and pattern bring energy and personality to the brand."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "A consistent, authentic voice.\nWarm, cheeky and appealing\nto everyone. Cheers to\nwidespread appeal.",
+      "attribution": "The new identity for Reds, QT Queenstown.",
+      "tone": "secondary"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/reds/double-2-a.webp",
+          "alt": "Personality on display",
+          "width": 1100,
+          "height": 1650,
+          "title": "Personality on display",
+          "caption": "The Reds identity applied to poster collateral."
+        },
+        {
+          "src": "/assets/img/case-studies/reds/double-2-b.webp",
+          "alt": "A flexible visual language",
+          "width": 1100,
+          "height": 1211,
+          "title": "A flexible visual language",
+          "caption": "Colour, pattern and imagery combine in a playful brand system."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Brand Strategy",
+              "text": "From workshop to finished art, the design process gave Reds a better sense of direction. The new identity establishes a consistent, authentic voice: warm, cheeky and appealing to everyone."
+            },
+            {
+              "title": "Graphic Design",
+              "text": "Retro skiers and furnishing patterns shaped a playful visual language. Red, pattern and character work together across the identity and collateral, bringing the bar’s personality into focus."
+            },
+            {
+              "title": "Content Creation",
+              "text": "A robust set of tools and flexible guidelines equips the Reds team to carry the brand forward. The toolkit supports ongoing collateral and content, keeping the identity consistent as it evolves."
+            }
+          ],
+          "sectionTitle": "Our role"
+        },
+        {
+          "type": "related",
+          "title": "Brand in use",
+          "cards": [
+            {
+              "title": "Reds identity",
+              "tags": [
+                "brand-strategy"
+              ],
+              "subtitle": "Brand toolkit",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/reds/related-1.webp",
+                "alt": "Reds identity",
+                "width": 2000,
+                "height": 1158
+              }
+            },
+            {
+              "title": "Reds collateral",
+              "tags": [
+                "graphic-design"
+              ],
+              "subtitle": "Print & content",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/reds/related-2.webp",
+                "alt": "Reds collateral",
+                "width": 1100,
+                "height": 1211
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

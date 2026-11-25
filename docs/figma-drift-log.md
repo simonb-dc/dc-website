@@ -22,10 +22,11 @@ Found while matching the code to Figma. Nothing below has been changed in code y
 Under CLAUDE.md → The one rule (Figma wins), the items below are not questions: each is a code fix to match Figma, made in its own pull request. The Figma match check (`tests/figma/`) reports them. Only values Figma doesn't have yet stay here, logged.
 
 - [ ] **Unbound values in Figma (Figma match).** Code matches these exactly, but Figma has no token bound, so code uses a raw value or the primitive with that value. Bind them in Figma: Contact › Project Details › Button padding 13 / 17 and gap 10 (raw px in `site.css` `.details .cta`); Contact › Form Row grid gaps 20 on Tablet and Desktop (`--base-5`); Service Section Tablet and Mobile tag gap 12 (`--base-3`) and tag side padding 16.
+- [ ] **Case study content in Figma (content pull).** `npm run pull:figma` blocks a page with placeholder text and keeps its previous file. Blocked now: `/work/tax-traders/` (lorem ipsum throughout; the old content stays), `/work/foxtel-group/` (Related card subtitles "Video unavailable" and empty card images). Warnings to fix in Figma: images under 1100px wide (Worldline, Z Espress, All Blacks Silver Fern, Forsyth Barr, Level Infinite), images set to Fit or Crop (exported as Figma draws them, letterbox included), and a link inside running text on Auckland Rugby League (shown as plain text). The full list is the pull's per-page report.
 - [ ] **Offices "Email" row.** Figma shows an Email row on all five cards; `offices.json` has no emails. Supply them or drop the row in Figma.
 - [ ] **Leadership.** Figma shows a LinkedIn link on all 8 profiles; the JSON has a URL for 3. Supply the other 5.
 - [ ] **Tag pill height.** Figma cards and lockups draw tags 22px tall (5xs / 3xs in the new names); code keeps 4xs/xs (32px). `.Tags` is being rebuilt from `.Tag` in Figma; revisit after.
-- [x] **Case Study Image / Single ratio.** Now 5:3, as in Figma.
+- [x] **Case Study Image / Single ratio.** The component's image is 5:3 ("Image 3x5"); every case study page swaps in "Image 16x9". Code follows the pages: 16:9 on `/work/<slug>/` (`ratio="video"`), 5:3 elsewhere (the gallery shows both).
 - [x] **Header photo height.** Confirmed by Simon: fixed `--space-10xl` (256 / 384 / 448), as in Figma.
 - [x] **Inverted `Spacing/2xs` / `3xs`.** Fixed in the library and code (see Decisions).
 - [ ] **Facts row heights.** Figma rows are 117px (Home) and about 152px (About); code is 131px on both. Facts numbers have no text style in Figma.

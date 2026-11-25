@@ -75,7 +75,8 @@
         "width": 1400,
         "height": 1400
       },
-      "location": "NZ"
+      "location": "NZ",
+      "href": "/work/anz-gomoney/"
     }
   ],
   "projects": [
@@ -93,7 +94,8 @@
         "alt": "A bright multi-storey office atrium with hand-lettered signs reading Integrity and Collaboration hanging from the balconies",
         "width": 800,
         "height": 800
-      }
+      },
+      "href": "/work/anz-internal-brand/"
     },
     {
       "slug": "level-infinite",
@@ -109,7 +111,8 @@
         "alt": "A tablet at an angle showing a purple games platform interface, resting on a dark textured block",
         "width": 800,
         "height": 800
-      }
+      },
+      "href": "/work/level-infinite/"
     },
     {
       "slug": "anz-agency-partnership",
@@ -129,7 +132,8 @@
         "alt": "Four pages of an ANZ brand document laid out on a blue background, with photos of a father and child and text columns",
         "width": 800,
         "height": 800
-      }
+      },
+      "href": "/work/anz-agency-partnership/"
     },
     {
       "slug": "rest",
@@ -145,7 +149,8 @@
         "alt": "A collage of green and white Rest social media posts, including a tip about super and a cartoon birdhouse",
         "width": 800,
         "height": 800
-      }
+      },
+      "href": "/work/rest-superannuation/"
     },
     {
       "slug": "kia-website",
@@ -161,7 +166,8 @@
         "alt": "A laptop on a wooden desk showing the Kia website with a red Kia car on the page",
         "width": 800,
         "height": 800
-      }
+      },
+      "href": "/work/kia-website/"
     },
     {
       "slug": "all-blacks-silver-fern",
@@ -176,7 +182,8 @@
         "alt": "A black flag on a pole with a white silver fern emblem, against a black background",
         "width": 800,
         "height": 800
-      }
+      },
+      "href": "/work/all-blacks-silver-fern/"
     },
     {
       "slug": "foxtel-group",
@@ -210,7 +217,8 @@
         "alt": "A black hanging sign on a brick wall showing the Leveraged Equities LE monogram",
         "width": 800,
         "height": 800
-      }
+      },
+      "href": "/work/leveraged-equities/"
     },
     {
       "slug": "worldline",
@@ -225,7 +233,8 @@
         "alt": "A smartphone showing the Worldline mobile wallet page about digital wallets in New Zealand",
         "width": 800,
         "height": 800
-      }
+      },
+      "href": "/work/worldline/"
     },
     {
       "slug": "qt-hotels-reds",
@@ -240,7 +249,8 @@
         "alt": "A cocktail in a coupe glass with a red hand-drawn Reds logo across the image",
         "width": 800,
         "height": 800
-      }
+      },
+      "href": "/work/reds/"
     },
     {
       "slug": "octagon",
@@ -258,7 +268,8 @@
         "alt": "A laptop showing the Octagon website with a photo of an adult carrying a child through a forest",
         "width": 800,
         "height": 800
-      }
+      },
+      "href": "/work/octagon/"
     },
     {
       "slug": "z-espress",
@@ -274,7 +285,8 @@
         "alt": "A round black Z Espress sign against a sunset sky",
         "width": 800,
         "height": 800
-      }
+      },
+      "href": "/work/z-espress/"
     }
   ]
 }

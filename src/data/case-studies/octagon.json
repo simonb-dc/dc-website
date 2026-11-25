@@ -1,0 +1,193 @@
+{
+  "slug": "octagon",
+  "title": "Octagon",
+  "intro": "Future-focused wealth.",
+  "tags": [
+    "brand-strategy",
+    "graphic-design",
+    "ux-design",
+    "digital-design",
+    "web-development"
+  ],
+  "description": "Future-focused wealth.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Octagon",
+        "Future-focused wealth."
+      ],
+      "tags": [
+        "brand-strategy",
+        "graphic-design",
+        "ux-design",
+        "digital-design",
+        "web-development"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/octagon/single-1.webp",
+        "alt": "Octagon Asset Management",
+        "width": 1995,
+        "height": 1122,
+        "title": "Octagon Asset Management",
+        "caption": "Brand identity and public website for a boutique funds manager."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Octagon Asset Management",
+              "text": "Launched in 2021, Octagon is a boutique funds management company working with both large wholesale and retail investors. We were engaged to create its brand identity and public website."
+            },
+            {
+              "title": "The brief",
+              "text": "Bring a new funds management brand to life across identity and digital. The public website needed to prioritise readability and clarity, helping clients navigate important financial information."
+            },
+            {
+              "title": "Distinctive origins",
+              "text": "The Octagon name nods to the company’s founding origins in Dunedin. Octagonal segments in the logo allude to growth, while imagery, pattern work and a natural colour palette extend its New Zealand focus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/octagon/single-2.webp",
+        "alt": "An identity with local roots",
+        "width": 1600,
+        "height": 900,
+        "title": "An identity with local roots",
+        "caption": "The Octagon name references Dunedin; the graphic segments allude to growth."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/octagon/double-1-a.webp",
+          "alt": "A New Zealand visual language",
+          "width": 1100,
+          "height": 1100,
+          "title": "A New Zealand visual language",
+          "caption": "Natural imagery and octagonal pattern work extend the identity."
+        },
+        {
+          "src": "/assets/img/case-studies/octagon/double-1-b.webp",
+          "alt": "Brand in hand",
+          "width": 1100,
+          "height": 1100,
+          "title": "Brand in hand",
+          "caption": "The Octagon identity applied to business-card collateral."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/octagon/single-3.webp",
+        "alt": "Clean and responsive",
+        "width": 2002,
+        "height": 1127,
+        "title": "Clean and responsive",
+        "caption": "A modern digital experience designed around readability and clarity."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "A fast, user-friendly experience that lets new and existing clients access financial details and disclosures with confidence.",
+      "attribution": "The digital outcome · Octagon Asset Management",
+      "tone": "secondary"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/octagon/double-2-a.webp",
+          "alt": "Readability across formats",
+          "width": 1100,
+          "height": 1108,
+          "title": "Readability across formats",
+          "caption": "The public website brings the clean, modern identity into digital."
+        },
+        {
+          "src": "/assets/img/case-studies/octagon/double-2-b.webp",
+          "alt": "Clarity of communication",
+          "width": 1100,
+          "height": 1109,
+          "title": "Clarity of communication",
+          "caption": "Responsive layouts support access to important financial information."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "A clear digital experience",
+              "text": "The clean, modern style translates seamlessly into digital. The website is carefully crafted to work in responsive formats, with readability and clarity of communication as its priorities."
+            },
+            {
+              "title": "Confidence in the detail",
+              "text": "The result is a fast, user-friendly experience. New and existing clients can access important financial details and disclosures with confidence, across the site’s responsive formats."
+            },
+            {
+              "title": "Identity across touchpoints",
+              "text": "Octagon’s New Zealand focus carries through its imagery, patterns and natural colours. From the public website to printed collateral, the work brings the new brand identity into a range of formats."
+            }
+          ],
+          "sectionTitle": "Clean and responsive."
+        },
+        {
+          "type": "related",
+          "title": "Across formats",
+          "cards": [
+            {
+              "title": "Investor collateral",
+              "tags": [
+                "brand-strategy",
+                "graphic-design"
+              ],
+              "subtitle": "Brand in print",
+              "image": {
+                "src": "/assets/img/case-studies/octagon/related-1.webp",
+                "alt": "Investor collateral",
+                "width": 2000,
+                "height": 1357
+              }
+            },
+            {
+              "title": "Fund information",
+              "tags": [
+                "ux-design",
+                "digital-design",
+                "web-development"
+              ],
+              "subtitle": "Responsive web",
+              "image": {
+                "src": "/assets/img/case-studies/octagon/related-2.webp",
+                "alt": "Fund information",
+                "width": 1104,
+                "height": 1104
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

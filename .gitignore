@@ -7,3 +7,4 @@ test-results/
 playwright-report/
 .figma-cache/
 figma-report/
+figma-pull-report.md

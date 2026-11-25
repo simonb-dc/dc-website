@@ -16,11 +16,17 @@
        src/data/card-display.json, which says per block whether its cards show
        location and tags (from the page instance's Location and Tags settings).
 
-   `--only=team` or `--only=cards` runs one part. Writes a data file only when its content changes. Fails on a tag label that
+   - Case study pages: every frame named /work/<slug>/ on the Case studies page
+     → src/data/case-studies/<slug>.json, their images and `href` on the
+       matching work.json projects (see pull-case-studies.mjs, which also
+       writes the per-page report to figma-pull-report.md).
+
+   `--only=team`, `--only=case-studies` or `--only=cards` runs one part. Writes a data file only when its content changes. Fails on a tag label that
    isn't in tags.json, or a card that matches no entry. */
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
+import { pullCaseStudies } from "./pull-case-studies.mjs";
 
 const FILE = "jflBE0QjXmZldgiO0i8i8t";
 const WIDER_TEAM = "1:1533";
@@ -228,8 +234,10 @@ async function pullCards() {
   console.log("Card display:", JSON.stringify(display));
 }
 
-// `--only=team` or `--only=cards` runs one part
+// `--only=team`, `--only=case-studies` or `--only=cards` runs one part.
+// Case studies run before cards: both write work.json, and each reads it fresh.
 const only = process.argv.find(a => a.startsWith("--only="))?.slice(7);
 if (!only || only === "team") await pullWiderTeam();
+if (!only || only === "case-studies") await pullCaseStudies({ api, file: FILE, readJson, writeJson, changed });
 if (!only || only === "cards") await pullCards();
 console.log(changed.length ? `Changed:\n  ${changed.join("\n  ")}` : "No changes: the site already matches Figma.");

@@ -1,0 +1,187 @@
+{
+  "slug": "anz-internal-brand",
+  "title": "ANZ Internal Brand",
+  "intro": "Less formal, more normal.",
+  "tags": [
+    "brand-strategy",
+    "graphic-design",
+    "content-creation"
+  ],
+  "description": "Less formal, more normal.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "ANZ Internal Brand",
+        "Less formal, more normal."
+      ],
+      "tags": [
+        "brand-strategy",
+        "graphic-design",
+        "content-creation"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/anz-internal-brand/single-1.webp",
+        "alt": "ANZ Internal Brand",
+        "width": 2000,
+        "height": 1156,
+        "title": "ANZ Internal Brand",
+        "caption": "Captivating the attention of 50,000 employees."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "The challenge",
+              "text": "ANZ was embarking on some of its biggest transformational changes in decades. The challenge: engage 50,000 employees with a bold internal brand and a wide range of deliverables."
+            },
+            {
+              "title": "A brand for everyone",
+              "text": "The system needed enough cut-through for important messages from the CEO, yet had to be simple enough for staff to use in their own day-to-day presentations."
+            },
+            {
+              "title": "Less formal, more normal",
+              "text": "Inspired by CEO Shayne Elliott’s down-to-earth leadership, we stripped assets to their simplest form. The bold marker-pen style signalled less bureaucracy and more empowerment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/anz-internal-brand/single-2.webp",
+        "alt": "A bold presence in the workplace",
+        "width": 2000,
+        "height": 1295,
+        "title": "A bold presence in the workplace",
+        "caption": "Internal messages brought into everyday spaces."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/anz-internal-brand/double-1-a.webp",
+          "alt": "Engaging staff in everyday spaces",
+          "width": 1100,
+          "height": 1650,
+          "title": "Engaging staff in everyday spaces",
+          "caption": "ANZ’s internal brand applied around the workplace."
+        },
+        {
+          "src": "/assets/img/case-studies/anz-internal-brand/double-1-b.webp",
+          "alt": "Less formal, more normal.",
+          "width": 1100,
+          "height": 1296,
+          "title": "Less formal, more normal.",
+          "caption": "An approachable, hand-drawn visual language."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/anz-internal-brand/single-3.webp",
+        "alt": "One system, many deliverables",
+        "width": 2000,
+        "height": 1203,
+        "title": "One system, many deliverables",
+        "caption": "Brand guidelines made the visual language easy to use."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "A 20% increase in staff confidence\nthat the new workplace culture could\nenable change—and a clearer\nunderstanding of the ANZ Way.",
+      "attribution": "Reported by ANZ’s HR team following the launch of the ANZ Way.",
+      "tone": "secondary",
+      "href": "https://www.daveclarkdesign.com/en-nz/work/anz-internal-brand"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/anz-internal-brand/double-2-a.webp",
+          "alt": "User-friendly tools",
+          "width": 1100,
+          "height": 1221,
+          "title": "User-friendly tools",
+          "caption": "Core messages and visual assets available for staff to use."
+        },
+        {
+          "src": "/assets/img/case-studies/anz-internal-brand/double-2-b.webp",
+          "alt": "A shared message",
+          "width": 1100,
+          "height": 1221,
+          "title": "A shared message",
+          "caption": "A consistent visual language across printed collateral."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Tools for everyday use",
+              "text": "Staff could download core messages, templates and visual elements for their own presentations. These user-friendly tools reinforced the bank’s overarching vision and built momentum internally."
+            },
+            {
+              "title": "A living illustration library",
+              "text": "A growing library of hand-drawn illustrations keeps the content fresh and visually engaging, giving staff an approachable set of assets that can evolve over time."
+            },
+            {
+              "title": "Higher interest, greater confidence",
+              "text": "ANZ’s HR team also reported greater confidence in senior leaders as active role models, and a noticeable lift in approval of the bank’s efforts to promote open, two-way communication."
+            }
+          ],
+          "sectionTitle": "Engaging with staff"
+        },
+        {
+          "type": "related",
+          "title": "In everyday use",
+          "cards": [
+            {
+              "title": "Staff communications",
+              "tags": [
+                "content-creation"
+              ],
+              "subtitle": "ANZ Internal Brand",
+              "image": {
+                "src": "/assets/img/case-studies/anz-internal-brand/related-1.webp",
+                "alt": "Staff communications",
+                "width": 1100,
+                "height": 1296
+              }
+            },
+            {
+              "title": "Employee experience",
+              "tags": [
+                "content-creation"
+              ],
+              "subtitle": "ANZ Internal Brand",
+              "image": {
+                "src": "/assets/img/case-studies/anz-internal-brand/related-2.webp",
+                "alt": "Employee experience",
+                "width": 1868,
+                "height": 1216
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

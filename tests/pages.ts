@@ -1,4 +1,14 @@
-/* Every page the automatic checks cover. Add new pages here. */
+import { readdirSync } from "node:fs";
+
+/* Every case study page, one per file pulled from Figma into src/data/case-studies/
+   (npm run pull:figma), so new case studies are covered without editing this file. */
+const caseStudies = readdirSync("src/data/case-studies")
+  .filter(f => f.endsWith(".json"))
+  .map(f => f.replace(/\.json$/, ""))
+  .sort()
+  .map(slug => ({ name: `work-${slug}`, path: `/work/${slug}/` }));
+
+/* Every page the automatic checks cover. Add new pages here (case studies are added above). */
 export const pages = [
   { name: "home", path: "/" },
   { name: "services", path: "/services/" },
@@ -6,7 +16,7 @@ export const pages = [
   { name: "work", path: "/work/" },
   { name: "contact", path: "/contact/" },
   { name: "work-tag-ux-design", path: "/work/?tag=ux-design" },
-  { name: "work-tax-traders", path: "/work/tax-traders/" },
+  ...caseStudies,
   { name: "andy-brown", path: "/andy-brown/" },
   { name: "andrew-smith", path: "/andrew-smith/" },
   { name: "katie-tat", path: "/katie-tat/" },

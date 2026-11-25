@@ -46,6 +46,8 @@ jobs:
           CI: "true"
       - name: Keep the report (with diff images) when something fails
         if: failure()
+        # A full artifact store must not fail the check: the tests decide
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
@@ -85,6 +87,7 @@ jobs:
           cat figma-report/full.md >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the full report
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: figma-report

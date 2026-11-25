@@ -1,0 +1,195 @@
+{
+  "slug": "anz-agency-partnership",
+  "title": "ANZ Agency Partnership",
+  "intro": "One brand. 32 countries.",
+  "tags": [
+    "brand-strategy",
+    "graphic-design",
+    "ux-design",
+    "digital-design",
+    "web-development"
+  ],
+  "description": "One brand. 32 countries.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "ANZ Agency Partnership",
+        "One brand. 32 countries."
+      ],
+      "tags": [
+        "brand-strategy",
+        "graphic-design",
+        "ux-design",
+        "digital-design",
+        "web-development"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/anz-agency-partnership/single-1.webp",
+        "alt": "ANZ master brand",
+        "width": 1995,
+        "height": 1122,
+        "title": "ANZ master brand",
+        "caption": "Rigorous yet flexible guidelines for a consistent global identity."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "The partnership",
+              "text": "As lead brand agency for ANZ, one of Australia’s big four banks, Dave Clark unifies brand execution across 32 countries. The global business is focused on the Asia Pacific region."
+            },
+            {
+              "title": "The challenge",
+              "text": "A global brand needs to work in every region, business unit and communication channel. From billboards to branches, apps to ATMs, each asset must feel unmistakably ANZ."
+            },
+            {
+              "title": "The approach",
+              "text": "As global brand guardian, Dave Clark sets standards and solves design problems. Assets are continuously stress-tested, supported by flexible guidelines, detailed templates and image libraries."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/anz-agency-partnership/single-2.webp",
+        "alt": "Setting standards, solving problems",
+        "width": 2002,
+        "height": 1127,
+        "title": "Setting standards, solving problems",
+        "caption": "Brand guidelines and digital templates support consistent execution across channels."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/anz-agency-partnership/double-1-a.webp",
+          "alt": "Everyday touchpoints",
+          "width": 1100,
+          "height": 1225,
+          "title": "Everyday touchpoints",
+          "caption": "Applying the ANZ identity to the ATM experience."
+        },
+        {
+          "src": "/assets/img/case-studies/anz-agency-partnership/double-1-b.webp",
+          "alt": "A shared visual language",
+          "width": 1100,
+          "height": 1225,
+          "title": "A shared visual language",
+          "caption": "Comprehensive image libraries support agency partners."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/anz-agency-partnership/single-3.webp",
+        "alt": "From guidelines to the street",
+        "width": 2000,
+        "height": 1295,
+        "title": "From guidelines to the street",
+        "caption": "The ANZ master brand applied to large-scale outdoor marketing."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "From billboards to branches,\napps to ATMs — one brand\nacross every region, business\nunit and channel.",
+      "attribution": "ANZ Agency Partnership · Global brand guardianship",
+      "tone": "secondary"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/anz-agency-partnership/double-2-a.webp",
+          "alt": "Brand in print",
+          "width": 1100,
+          "height": 1361,
+          "title": "Brand in print",
+          "caption": "Consistent execution across ANZ reports and publications."
+        },
+        {
+          "src": "/assets/img/case-studies/anz-agency-partnership/double-2-b.webp",
+          "alt": "Brand in public",
+          "width": 1100,
+          "height": 1361,
+          "title": "Brand in public",
+          "caption": "Outdoor marketing brings ANZ into everyday environments."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "One place for the brand",
+              "text": "A secure, easy-to-use web platform gives staff and suppliers universal access to guidelines, templates and core brand assets. Bringing this information together champions consistency and helps teams work more efficiently and accurately."
+            },
+            {
+              "title": "Tools for every team",
+              "text": "Hundreds of templates and comprehensive image libraries equip agency partners to deliver advertising, digital experiences, internal communications and outdoor marketing within the ANZ master brand."
+            },
+            {
+              "title": "Services",
+              "text": "UX Design · Brand Strategy · Graphic Design · Digital Design · Motion Design · Content Creation · Web Development · SaaS"
+            }
+          ],
+          "sectionTitle": "Bringing it all together"
+        },
+        {
+          "type": "related",
+          "title": "Brand in use",
+          "cards": [
+            {
+              "title": "Digital",
+              "tags": [
+                "ux-design",
+                "digital-design",
+                "saas"
+              ],
+              "subtitle": "Mobile experience",
+              "location": "ANZ",
+              "image": {
+                "src": "/assets/img/case-studies/anz-agency-partnership/related-1.webp",
+                "alt": "Digital",
+                "width": 1100,
+                "height": 1361
+              }
+            },
+            {
+              "title": "Guidelines",
+              "tags": [
+                "brand-strategy",
+                "digital-design"
+              ],
+              "subtitle": "Online brand platform",
+              "location": "ANZ",
+              "image": {
+                "src": "/assets/img/case-studies/anz-agency-partnership/related-2.webp",
+                "alt": "Guidelines",
+                "width": 1104,
+                "height": 1104
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

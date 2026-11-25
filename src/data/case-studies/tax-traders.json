@@ -1,0 +1,170 @@
+{
+  "slug": "tax-traders",
+  "title": "Tax Traders",
+  "intro": "Scaled by dolor sit amet.",
+  "tags": [
+    "brand-strategy",
+    "graphic-design",
+    "ux-design",
+    "digital-design",
+    "web-development",
+    "content-creation",
+    "motion-design"
+  ],
+  "description": "Refreshing a trusted brand for its next chapter.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Lorem by ipusm.",
+        "Scaled by dolor sit amet."
+      ],
+      "tags": [
+        "brand-strategy",
+        "graphic-design",
+        "ux-design",
+        "digital-design",
+        "web-development",
+        "content-creation",
+        "motion-design"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/tax-traders/hero.webp",
+        "alt": "A desktop monitor showing the Tax Traders website. The headline reads \"Pay your tax a better way\" above three cards: choose your preferred payment date, make payments towards your provisional tax, and goodbye penalties, hello better interest.",
+        "width": 1340,
+        "height": 754,
+        "title": "Camera obscura",
+        "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Dolar",
+              "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+            },
+            {
+              "title": "Dolar",
+              "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+            },
+            {
+              "title": "Dolar",
+              "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "inset": true,
+      "image": {
+        "src": "/assets/img/case-studies/tax-traders/inset-1.webp",
+        "alt": "Three Tax Traders cards on a dark green background: a woman in a blue shirt on blue, the headline \"The Most Preferred Tax Pool\" beside the Tax Traders logo, and a man in a tweed jacket on maroon.",
+        "width": 1339,
+        "height": 753,
+        "title": "Camera obscura",
+        "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+      }
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/tax-traders/pair-1-a.webp",
+          "alt": "A collage of tilted Tax Traders brochures and guides, including \"Tax Traders Advantage\", \"Tax pooling and ICA credits\" and \"Tax Traders training suite\".",
+          "width": 662,
+          "height": 662,
+          "title": "Camera obscura",
+          "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+        },
+        {
+          "src": "/assets/img/case-studies/tax-traders/pair-1-b.webp",
+          "alt": "Four dark blue line icons on a pale blue grid: two arrows in a loop, a bell crossed out, two people, and a calendar.",
+          "width": 662,
+          "height": 662,
+          "title": "Camera obscura",
+          "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "inset": true,
+      "image": {
+        "src": "/assets/img/case-studies/tax-traders/inset-2.webp",
+        "alt": "Three overlapping Tax Traders slides in purple, red and blue. The top slide reads \"Nurturing a caring office culture\"; each is credited to Nicola Taylor, Founder.",
+        "width": 1340,
+        "height": 754,
+        "title": "Camera obscura",
+        "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+      }
+    },
+    {
+      "type": "quote",
+      "text": "“The Lorem Ipsum app provides a secure option for people to access dolor sit amet information and services from their mobile phones.”",
+      "name": "Mr Lorem Ipsum",
+      "role": "The Minister for Ddolor sit amet"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/tax-traders/pair-2-a.webp",
+          "alt": "Coloured Tax Traders tiles on a blue background, each naming a tax type: DWT, ESCT, RWT, PAYE, GST, NRWT, FBT and RSCT.",
+          "width": 662,
+          "height": 662,
+          "title": "Camera obscura",
+          "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+        },
+        {
+          "src": "/assets/img/case-studies/tax-traders/pair-2-b.webp",
+          "alt": "A smartphone on a bright blue background showing the Tax Traders mobile site with the headline \"The smarter choice for accountants\".",
+          "width": 900,
+          "height": 900,
+          "title": "Camera obscura",
+          "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "sectionTitle": "Our role",
+          "paragraphs": [
+            {
+              "title": "Dolar",
+              "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+            },
+            {
+              "title": "Dolar",
+              "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+            },
+            {
+              "title": "Dolar",
+              "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+            }
+          ]
+        },
+        {
+          "type": "related",
+          "title": "Related work",
+          "projects": [
+            "govt-nz-app",
+            "anz-gomoney"
+          ]
+        }
+      ]
+    }
+  ]
+}

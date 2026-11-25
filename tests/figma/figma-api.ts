@@ -47,6 +47,8 @@ export type Cache = {
   frames: Record<string, Frame>;
   /** component id → its name and component set id (if it is a variant) */
   components: Record<string, { name: string; setId?: string }>;
+  /** component set id → its name (every set used by the frames, read or not) */
+  setNames: Record<string, string>;
   sets: Record<string, ComponentSet>;
   responsive: ResponsiveVar[] | null;
   /** Library colour variables resolved per theme, for colours bound in Figma */
@@ -291,7 +293,8 @@ export async function fetchFigma(): Promise<Cache> {
     }
   }
 
-  return { frames, components, sets, responsive: local ? responsiveVars(local, errors) : null, colours: { ...(designLocal ? colourTable(designLocal) : {}), ...(local ? colourTable(local) : {}) }, errors, warnings };
+  const setNames: Record<string, string> = Object.fromEntries(Object.entries(framesRes.componentSets).map(([id, c]) => [id, c.name]));
+  return { frames, components, setNames, sets, responsive: local ? responsiveVars(local, errors) : null, colours: { ...(designLocal ? colourTable(designLocal) : {}), ...(local ? colourTable(local) : {}) }, errors, warnings };
 }
 
 export function writeCache(cache: Cache) {

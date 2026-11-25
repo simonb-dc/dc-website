@@ -1,0 +1,193 @@
+{
+  "slug": "kia-website",
+  "title": "Kia Website",
+  "intro": "Driving Kia online.",
+  "tags": [
+    "ux-design",
+    "digital-design",
+    "web-development"
+  ],
+  "description": "Driving Kia online.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Kia Website.",
+        "Driving Kia online."
+      ],
+      "tags": [
+        "ux-design",
+        "digital-design",
+        "web-development"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/kia-website/single-1.webp",
+        "alt": "Kia New Zealand · Responsive website",
+        "width": 2000,
+        "height": 1334,
+        "title": "Kia New Zealand · Responsive website",
+        "caption": "A new digital experience that reflects Kia’s design ethos and engages a local market."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Driving the design of Kia online.",
+              "text": "As Kia grows in New Zealand, its website needs to reflect the brand’s design ethos. Building on our ongoing relationship, Kia engaged us to design and build an all-new responsive website."
+            },
+            {
+              "title": "Shaping the digital experience.",
+              "text": "A growing range of vehicles and powertrains called for clear navigation and labelling. Punchy local imagery, bite-sized information and detailed spec comparisons help customers explore the range."
+            },
+            {
+              "title": "Built to keep pace.",
+              "text": "Integrated dealer pages bring the network together. A new, user-friendly content management system gives the Kia team a flexible way to keep up with a rapidly evolving car market."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/kia-website/single-2.webp",
+        "alt": "Discover the Kia range",
+        "width": 2000,
+        "height": 1311,
+        "title": "Discover the Kia range",
+        "caption": "Clear navigation and concise information make a growing vehicle range easier to explore."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/kia-website/double-1-a.webp",
+          "alt": "Designed for mobile",
+          "width": 1100,
+          "height": 1323,
+          "title": "Designed for mobile",
+          "caption": "A responsive Kia experience, wherever customers browse."
+        },
+        {
+          "src": "/assets/img/case-studies/kia-website/double-1-b.webp",
+          "alt": "A clearer view of the range",
+          "width": 1100,
+          "height": 1323,
+          "title": "A clearer view of the range",
+          "caption": "Vehicle navigation and labelling support discovery."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/kia-website/single-3.webp",
+        "alt": "The desktop experience",
+        "width": 1440,
+        "height": 968,
+        "title": "The desktop experience",
+        "caption": "Responsive layouts bring the Kia brand to life across mobile, desktop and tablet."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "One national website.\nA consistent Kia experience.\nClearer journeys for customers.\nMore flexibility for the team.",
+      "attribution": "Project outcomes · Kia New Zealand",
+      "tone": "secondary",
+      "href": "https://www.daveclarkdesign.com/en-nz/work/kia-website"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/kia-website/double-2-a.webp",
+          "alt": "Vehicle pages in focus",
+          "width": 1100,
+          "height": 1650,
+          "title": "Vehicle pages in focus",
+          "caption": "Distinctive imagery gives each vehicle its own character."
+        },
+        {
+          "src": "/assets/img/case-studies/kia-website/double-2-b.webp",
+          "alt": "Local imagery. Kia character.",
+          "width": 2000,
+          "height": 1334,
+          "title": "Local imagery. Kia character.",
+          "caption": "Brand-led design connects with a New Zealand audience."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "One national umbrella",
+              "text": "Bringing individual dealer sites into one national website supports search optimisation and brand consistency. Integrated dealer pages keep the network connected within a unified Kia experience."
+            },
+            {
+              "title": "Clearer customer journeys",
+              "text": "Refined navigation makes content easier to find, while traffic from banners and social media is easier to track. The customer-centric design is equally rewarding on mobile, desktop and tablet."
+            },
+            {
+              "title": "Continuous improvement",
+              "text": "Our team continues to make content, design and structural changes to drive performance and keep information relevant. The flexible CMS also gives Kia’s team greater control as the market evolves."
+            }
+          ],
+          "sectionTitle": "Geared for success."
+        },
+        {
+          "type": "related",
+          "title": "Experience details.",
+          "cards": [
+            {
+              "title": "Designed for mobile",
+              "tags": [
+                "ux-design",
+                "digital-design",
+                "web-development"
+              ],
+              "subtitle": "Responsive design",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/kia-website/related-1.webp",
+                "alt": "Designed for mobile",
+                "width": 1100,
+                "height": 1323
+              }
+            },
+            {
+              "title": "Explore the range",
+              "tags": [
+                "ux-design",
+                "digital-design",
+                "web-development"
+              ],
+              "subtitle": "Clear navigation",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/kia-website/related-2.webp",
+                "alt": "Explore the range",
+                "width": 1100,
+                "height": 1323
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

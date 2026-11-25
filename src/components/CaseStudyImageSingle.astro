@@ -1,5 +1,7 @@
 ---
-/* Figma "Case Study Image / Single": one 5:3 image with a caption.
+/* Figma "Case Study Image / Single": one image with a caption. The
+   component's image is 5:3 ("Image 3x5"); the case study pages swap in
+   "Image 16x9", so they pass ratio="video".
    `inset` narrows it by --space-lg on each side from 640 (Figma 1088 of 1216
    on desktop, 496 of 592 on tablet). No inset on mobile, as in Figma. */
 import Section from "./Section.astro";
@@ -10,11 +12,13 @@ interface Props {
   image: CaptionedImage;
   inset?: boolean;
   priority?: boolean;
+  /** "wide" 5:3 (the component's) or "video" 16:9 (the case study pages') */
+  ratio?: "wide" | "video";
 }
-const { image, inset = false, priority = false } = Astro.props;
+const { image, inset = false, priority = false, ratio = "wide" } = Astro.props;
 ---
 <Section width="full" rhythm="feature" data-figma="Case Study Image / Single" class="cs-single-block">
   <div class:list={["cs-single", { "cs-single--inset": inset }]}>
-    <CaseStudyImage image={image} ratio="wide" priority={priority} />
+    <CaseStudyImage image={image} ratio={ratio} priority={priority} />
   </div>
 </Section>

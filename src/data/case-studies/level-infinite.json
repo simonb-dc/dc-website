@@ -1,0 +1,190 @@
+{
+  "slug": "level-infinite",
+  "title": "Level Infinite",
+  "intro": "Level up.",
+  "tags": [
+    "digital-design",
+    "web-development",
+    "ux-design"
+  ],
+  "description": "Level up.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Level Infinite",
+        "Level up."
+      ],
+      "tags": [
+        "digital-design",
+        "web-development",
+        "ux-design"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/level-infinite/single-1.webp",
+        "alt": "Level Infinite — homepage",
+        "width": 1338,
+        "height": 753,
+        "title": "Level Infinite — homepage",
+        "caption": "A website rebuilt to support an international games publisher’s ongoing growth."
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Level up",
+              "text": "Level Infinite is an international games publisher behind popular titles including Call of Duty Mobile and PUBG. Its growing portfolio needed a website ready for what came next."
+            },
+            {
+              "title": "The challenge",
+              "text": "Built years earlier, the existing website needed more functionality to meet customer expectations. With several projects in the pipeline, it needed to support the publisher’s ongoing growth."
+            },
+            {
+              "title": "The quest",
+              "text": "After thorough scoping, we chose a ground-up rebuild: a fresh foundation for best-practice UX, refined visuals and the integrations needed to make the site work more effectively."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/level-infinite/single-2.webp",
+        "alt": "Discover the games",
+        "width": 1600,
+        "height": 900,
+        "title": "Discover the games",
+        "caption": "Refined visuals bring Level Infinite’s portfolio into focus."
+      },
+      "inset": true
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/level-infinite/double-1-a.webp",
+          "alt": "PUBG Mobile",
+          "width": 900,
+          "height": 900,
+          "title": "PUBG Mobile",
+          "caption": "Game-page design from the rebuilt website."
+        },
+        {
+          "src": "/assets/img/case-studies/level-infinite/double-1-b.webp",
+          "alt": "Mobile navigation",
+          "width": 900,
+          "height": 900,
+          "title": "Mobile navigation",
+          "caption": "The Level Infinite menu on a smartphone."
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/level-infinite/single-3.webp",
+        "alt": "A more dynamic digital experience",
+        "width": 1600,
+        "height": 900,
+        "title": "A more dynamic digital experience",
+        "caption": "Website layouts combine refined visuals with clear user-experience principles."
+      },
+      "inset": true
+    },
+    {
+      "type": "quote",
+      "text": "A faster, more dynamic website. A better experience for players and content managers. Positive feedback across the business and from customers.",
+      "attribution": "Win, win, win — project outcomes",
+      "tone": "secondary"
+    },
+    {
+      "type": "image-double",
+      "images": [
+        {
+          "src": "/assets/img/case-studies/level-infinite/double-2-a.webp",
+          "alt": "Calls to action",
+          "width": 900,
+          "height": 900,
+          "title": "Calls to action",
+          "caption": "A call-to-action template within the new website."
+        },
+        {
+          "src": "/assets/img/case-studies/level-infinite/double-2-b.webp",
+          "alt": "The tablet experience",
+          "width": 900,
+          "height": 900,
+          "title": "The tablet experience",
+          "caption": "Level Infinite’s website presented on a tablet."
+        }
+      ]
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "UX Design",
+              "text": "The ground-up rebuild applied best-practice user experience from day one. Clear UX principles guided a website that works better for users and content managers."
+            },
+            {
+              "title": "Digital Design",
+              "text": "Refined visuals were incorporated seamlessly into the build, making the site look slicker and more dynamic while improving how effectively it functions for users."
+            },
+            {
+              "title": "Web Development",
+              "text": "We implemented a range of integrations, including a new API built by Level Infinite alongside our development team. The finished site met every client request."
+            }
+          ],
+          "sectionTitle": "Our role"
+        },
+        {
+          "type": "related",
+          "title": "Game-page details",
+          "cards": [
+            {
+              "title": "Game icons",
+              "tags": [
+                "digital-design",
+                "web-development",
+                "ux-design"
+              ],
+              "subtitle": "Portfolio details",
+              "image": {
+                "src": "/assets/img/case-studies/level-infinite/related-1.webp",
+                "alt": "Game icons",
+                "width": 900,
+                "height": 900
+              }
+            },
+            {
+              "title": "Honor of Kings",
+              "tags": [
+                "digital-design",
+                "web-development",
+                "ux-design"
+              ],
+              "subtitle": "Desktop game page",
+              "image": {
+                "src": "/assets/img/case-studies/level-infinite/related-2.webp",
+                "alt": "Honor of Kings",
+                "width": 900,
+                "height": 900
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
