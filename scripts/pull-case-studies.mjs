@@ -156,6 +156,15 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
       walkVisible(n, c => { if (hit) return false; if (role(c) === name && (!type || c.type === type)) { hit = c; return false; } });
       return hit;
     };
+    /** The URL when the whole text is one link: on its base style, or one override covering every character */
+    const wholeLink = n => {
+      if (n.style?.hyperlink?.type === "URL") return n.style.hyperlink.url;
+      const ids = n.characterStyleOverrides ?? [];
+      const first = ids[0];
+      if (!first || ids.length < (n.characters ?? "").length || ids.some(i => i !== first)) return null;
+      const link = n.styleOverrideTable?.[first]?.hyperlink;
+      return link?.type === "URL" ? link.url : null;
+    };
     const linkCheck = (where, n) => {
       if (!n) return;
       const partial = Object.values(n.styleOverrideTable ?? {}).some(s => s.hyperlink);
@@ -257,7 +266,7 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
           block.attribution = attribution;
           const colour = n => JSON.stringify((n?.fills ?? []).find(f => f.type === "SOLID" && visible(f))?.color ?? null);
           block.tone = colour(a) === colour(q) ? "primary" : "secondary";
-          const url = a.style?.hyperlink?.type === "URL" ? a.style.hyperlink.url : null;
+          const url = wholeLink(a);
           if (url) block.href = url;
           else linkCheck("Quote attribution", a);
         }
@@ -350,7 +359,8 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
         const rendered = render.images?.[job.shape.id];
         if (!rendered) { r.errors.push(`${job.name}: Figma could not export the cropped image`); continue; }
         input = Buffer.from(await (await fetch(rendered)).arrayBuffer());
-        r.warnings.push(`${job.name}: cropped or positioned in Figma (${job.fill.scaleMode}); exported as drawn`);
+        const how = { FIT: "fitted inside its frame (Fit)", STRETCH: "cropped (Crop)", TILE: "tiled (Tile)" }[job.fill.scaleMode] ?? `positioned (${job.fill.scaleMode})`;
+        r.warnings.push(`${job.name}: ${how} in Figma, so exported as Figma draws it`);
       }
       const out = await sharp(input).rotate().resize({ width: MAX_WIDTH, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
       const { width, height } = await sharp(out).metadata();
