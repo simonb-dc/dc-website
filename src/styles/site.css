@@ -508,6 +508,16 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .accordion__body{color:var(--color-text-secondary);padding-bottom:var(--space-2xs)}
 .member__header:focus-visible,.accordion__header:focus-visible{outline-offset:2px}
 
+/* Video (VideoEmbed): the poster is the play button, sized by the image
+   classes it carries, so the slot keeps Figma's ratio and radius before and
+   after playing. No play glyph: Figma has none (drift log). The poster with no
+   Figma image is drawn with the fill Figma gives that slot (Foxtel's cards). */
+.video-embed{display:block;width:100%;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:pointer;border-radius:var(--layout-corner-radius)}
+.video-embed:focus-visible{outline-offset:var(--space-5xs)}
+.video-embed__frame{display:block}
+.video-embed__poster{display:block;background:var(--color-text-primary)}
+.video-embed__iframe{display:block;width:100%;height:auto;border:0}
+
 /* Image and Text (Figma card): image, then title, subtitle and tags.
    Gaps are the Figma component's, per Image Ratio. 1:1 (square, the default):
    image to text --space-2xs, title to subtitle --space-5xs. 5:3 (the wide card,
@@ -517,7 +527,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .image-text{display:flex;flex-direction:column;gap:var(--space-2xs);min-width:0}
 .image-text__main{display:flex;flex-direction:column;gap:var(--space-2xs);color:inherit;text-decoration:none}
 .image-text__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
-.image-text__head{display:flex;flex-direction:column;gap:var(--space-5xs)}
+.image-text__head{display:flex;flex-direction:column;gap:var(--space-5xs);color:inherit;text-decoration:none}
 .image-text__name{position:relative}
 .image-text__subtitle{color:var(--color-text-secondary)}
 .image-text__link:focus-visible{outline-offset:var(--space-5xs);border-radius:var(--layout-corner-radius)}

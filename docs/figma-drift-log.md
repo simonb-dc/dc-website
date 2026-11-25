@@ -1,6 +1,6 @@
 # Figma drift log
 
-**3 logged changes: 1 not in Figma, 2 unsure.** All three are closed as kept as built (rows 9, 34, 36). Rows that match Figma are removed, so this is the only Figma ≠ code list. PRs #4 to #28, checked against `main` on 2026-11-16, tidied 2026-11-20 (numbers kept).
+**4 logged changes: 2 not in Figma, 2 unsure.** Rows 9, 34 and 36 are closed as kept as built; row 37 is open. Rows that match Figma are removed, so this is the only Figma ≠ code list. PRs #4 to #28, checked against `main` on 2026-11-16, tidied 2026-11-20 (numbers kept).
 
 How this was made: each merged PR's description and diff was read; changes that affect how the site looks or behaves were checked against the DC-Website Figma file (`jflBE0QjXmZldgiO0i8i8t`, Components page `51:10920`) and the DC Design System library. Nothing was edited in Figma or code.
 
@@ -14,6 +14,7 @@ How this was made: each merged PR's description and diff was read; changes that 
 | 9 | #22 | Home hero card photos and the wide feature image are muted looping videos with a poster; paused under reduced motion; portrait videos cropped to 4:3 on mobile. No pause control. | Hero.astro; index.astro; motion.js | component | No | none (closed: no controls, by design; WCAG 2.2.2 logged as an accepted risk in open-items) | Checked in Figma: Hero frame has text only. Per PR/open-items: Figma note says "Animated with DC event photos". Closed by Simon. |
 | 34 | #23 | Case study inset image is content width minus `--space-lg` each side from 640 (1088 at 1280, 496 at 640); grows above 1280 (1384 at 1920, was capped at 1000). | CaseStudyImageSingle.astro; site.css `.cs-single--inset` | layout | Unsure | none (closed: kept as built, grows above 1280, per Simon) | Per PR/open-items: matches Figma at 1280 and 640. Figma has no frame above 1280. |
 | 36 | #14, #18 | Reduced motion zeroes the motion durations; hovers still animate colour at 150ms. | site.css | behaviour | Unsure | none (closed: colour hovers kept as built, per Simon) | Per PR/open-items. |
+| 37 | this PR | Video (Figma "Video URL" on Image and Text and Case Study Image / Single): no visible play cue in Figma; code uses the poster as the button (no glyph, per Simon), "Play video: <title>" for screen readers, the site focus ring, and Framerate's player only after the press. | VideoEmbed.astro; site.css `.video-embed` | behaviour | No | Add a play cue to Image and Text and Case Study Image / Single if one is wanted; code then follows it | Checked in Figma: no play or video component on the Components page; the property has no layer. |
 
 ## Questions for Simon (Figma match)
 

@@ -1,8 +1,11 @@
 ---
 /* One image with its caption, shared by Case Study Image / Single and / Double.
-   An image with no `src` (Figma's slot is empty) shows a grey placeholder at the same ratio. */
+   An image with no `src` (Figma's slot is empty) shows a grey placeholder at the same ratio.
+   With a `video` (Figma "Video URL", Single only), the image is the poster of a
+   VideoEmbed that plays it on click; its name is the caption title. */
 import type { CaptionedImage } from "../data/types";
 import CaseStudyCaption from "./CaseStudyCaption.astro";
+import VideoEmbed from "./VideoEmbed.astro";
 
 interface Props {
   image: CaptionedImage;
@@ -11,9 +14,12 @@ interface Props {
   priority?: boolean;
 }
 const { image, ratio, priority = false } = Astro.props;
+const media = ["cs-figure__img", `cs-figure__img--${ratio}`];
 ---
 <figure class="cs-figure">
-  {image.src ? (
+  {image.video ? (
+  <VideoEmbed url={image.video} title={image.title || image.caption || image.alt || "Video"} image={image.src ? image : undefined} priority={priority} class={media} />
+  ) : image.src ? (
   <div class="fade-frame">
     <img
       class:list={["cs-figure__img", `cs-figure__img--${ratio}`]}

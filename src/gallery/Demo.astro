@@ -72,7 +72,7 @@ const firstQuote = blocks.find(b => b.type === "quote");
 const lineQuote = blocks.find(b => b.type === "quote" && b.attribution && b.href) ?? blocks.find(b => b.type === "quote" && b.attribution);
 /* Related cards pulled with a case study (no link), as Project for the card */
 const pulledRelated = blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related" && !!c.cards?.length);
-const pulledCards = (pulledRelated?.cards ?? []).slice(0, 2).map((c, i): Project => ({ slug: `card-${i}`, title: c.title, subtitle: c.subtitle ?? "", tags: c.tags, location: c.location, image: c.image ?? { src: "", alt: "", width: 1, height: 1 } }));
+const pulledCards = (pulledRelated?.cards ?? []).slice(0, 2).map((c, i): Project => ({ slug: `card-${i}`, title: c.title, subtitle: c.subtitle ?? "", tags: c.tags, location: c.location, video: c.video, image: c.image ?? { src: "", alt: "", width: 1, height: 1 } }));
 const related = blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related");
 const single = (firstSingle as { image: CaptionedImage }).image;
 const double = (firstDouble as { images: [CaptionedImage, CaptionedImage] }).images;
@@ -380,10 +380,12 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
     <State entry={entry} name="Default" caption="inset (code option)"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={single} inset /></Mark></State>
     <State entry={entry} name="Default" caption={`16:9, as on the case study pages (Figma "Image 16x9")`}><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={single} ratio="video" /></Mark></State>
     <State entry={entry} name="Default" caption="16:9, inset"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={single} ratio="video" inset /></Mark></State>
+    <State entry={entry} name="Default" caption="Video URL set: the image is the poster; press to play"><Mark c="VideoEmbed"><CaseStudyImageSingle image={{ ...single, video: G.sampleVideo }} ratio="video" /></Mark></State>
   </Panel>
   <Panel label="Awkward content" stack>
     <State entry={entry} name="Default" caption="Missing image, long caption"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={awkImg(G.longTitle, G.longText)} /></Mark></State>
     <State entry={entry} name="Default" caption="inset, missing image, no caption"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={awkImg()} inset /></Mark></State>
+    <State entry={entry} name="Default" caption="Video URL, no image: poster in Figma's fill"><Mark c="VideoEmbed"><CaseStudyImageSingle image={{ ...awkImg(G.longTitle), video: G.sampleVideo }} ratio="video" /></Mark></State>
   </Panel>
 </>)}
 
@@ -419,12 +421,14 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
     <State entry={entry} name="Image Ratio=5:3" caption="code `wide` (5:3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={work.featured[0]} wide /></Mark></div></State>
     <State entry={entry} name="Image Ratio=1:1" caption="With location line, as in Related (Location=true)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={{ ...work.featured[3], location: work.featured[3].location ?? "NZ" }} display={{ location: true, tags: true }} /></Mark></div></State>
     <State entry={entry} name="Hover (code only, no Figma state)" caption="Title underline on a linked card" hover><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={{ ...work.featured[1], href: "/work/" }} /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=1:1" caption="Video URL set: the image is a play button; press to play"><div class="g-card"><Mark c="VideoEmbed"><ImageAndText project={{ ...work.featured[1], video: G.sampleVideo }} /></Mark></div></State>
   </Panel>
   <Panel label="Awkward content">
     <State entry={entry} name="Image Ratio=1:1" caption="0 tags, missing image"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk([])} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=1:1" caption="1 tag, long subtitle with location"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={{ ...awk(["saas"]), location: "AUS" }} display={{ location: true, tags: true }} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=1:1" caption="8 tags (card shows 3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=5:3" caption="code `wide`, 8 tags"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} wide /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=1:1" caption="Video URL, no image (as Foxtel's cards): poster in Figma's fill; linked card, so only the title links"><div class="g-card"><Mark c="VideoEmbed"><ImageAndText project={{ ...awk(["motion-design"]), href: "/work/", video: G.sampleVideo }} display={{ location: true, tags: true }} /></Mark></div></State>
   </Panel>
 </>)}
 
