@@ -149,7 +149,7 @@
           },
           {
             "type": "related",
-            "title": "Title",
+            "title": "Related work",
             "projects": [
               "govt-nz-app",
               "anz-gomoney"
