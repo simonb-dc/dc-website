@@ -5,6 +5,9 @@ import { defineConfig } from "astro/config";
 // Images in /public are served as-is (already WebP and sized), so Astro's
 // image pipeline is not used.
 export default defineConfig({
+  // The current site this replaces; used for absolute URLs in /sitemap.xml.
+  // Confirm before launch (docs/open-items.md).
+  site: "https://www.daveclarkdesign.com",
   output: "static",
   trailingSlash: "ignore",
   build: { format: "directory" },

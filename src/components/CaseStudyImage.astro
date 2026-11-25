@@ -1,5 +1,6 @@
 ---
-/* One image with its caption, shared by Case Study Image / Single and / Double. */
+/* One image with its caption, shared by Case Study Image / Single and / Double.
+   An image with no `src` (Figma's slot is empty) shows a grey placeholder at the same ratio. */
 import type { CaptionedImage } from "../data/types";
 import CaseStudyCaption from "./CaseStudyCaption.astro";
 
@@ -12,6 +13,7 @@ interface Props {
 const { image, ratio, priority = false } = Astro.props;
 ---
 <figure class="cs-figure">
+  {image.src ? (
   <div class="fade-frame">
     <img
       class:list={["cs-figure__img", `cs-figure__img--${ratio}`]}
@@ -19,5 +21,6 @@ const { image, ratio, priority = false } = Astro.props;
       loading={priority ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined}
     >
   </div>
+  ) : <div class:list={["cs-figure__img", `cs-figure__img--${ratio}`, "ph"]} aria-hidden="true"></div>}
   <CaseStudyCaption title={image.title} caption={image.caption} />
 </figure>

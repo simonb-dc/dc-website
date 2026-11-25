@@ -10,7 +10,8 @@
    - work.json: the Work page header, the four featured projects and the image grid of projects
    - offices.json: the Contact page's "Our studios" lockup and office cards
    - home.json: the Home page hero cards (looping videos), "What we do" words, facts and feature video
-   - case-studies.json: one case study page per entry (/work/<slug>/), as an ordered list of content blocks
+   - case-studies/<slug>.json: one case study page each (/work/<slug>/), as an ordered list of content blocks,
+     pulled from the DC-Website Figma file by `npm run pull:figma` (loaded by case-studies.ts)
 
    A slide or person without an `image` shows a grey placeholder. */
 
@@ -66,9 +67,9 @@ export interface Fact {
   link?: { label: string; href: string };
 }
 
-/** A label and paragraph in a Text Column */
+/** A label and paragraph in a Text Column. The label is optional (a case study column can have untitled paragraphs). */
 export interface Paragraph {
-  title: string;
+  title?: string;
   text: string;
 }
 
@@ -147,7 +148,7 @@ export interface Project {
   /** Tag slugs from tags.json */
   tags: string[];
   image: Image & { alt: string; width: number; height: number };
-  /** Link to the project's case study page (src/data/case-studies.json). Empty for projects without one. */
+  /** Link to the project's case study page (src/data/case-studies/), set by `npm run pull:figma`. Empty for projects without one. */
   href?: string;
   /** Location line (Figma "Secondary › Location"), pulled from Figma. Shown only where the block shows it (card-display.json). */
   location?: string;
@@ -170,9 +171,10 @@ export interface WorkContent {
   projects: Project[];
 }
 
-/* ---------- Case study pages (case-studies.json) ---------- */
+/* ---------- Case study pages (case-studies/<slug>.json) ---------- */
 
-/** An image with its caption (Figma "Case Study Image" label: title, then text) */
+/** An image with its caption (Figma "Case Study Image" label: title, then text).
+    An empty `src` means Figma's image slot is empty: the page shows a grey placeholder. */
 export interface CaptionedImage extends Image {
   alt: string;
   width: number;
@@ -183,11 +185,22 @@ export interface CaptionedImage extends Image {
   caption?: string;
 }
 
+/** A card in a case study's Related block, pulled from Figma with the page (not a work.json project). No link. */
+export interface RelatedCard {
+  title: string;
+  subtitle?: string;
+  location?: string;
+  /** Tag slugs from tags.json */
+  tags: string[];
+  /** Without an image the card shows a grey placeholder */
+  image?: Image & { alt: string; width: number; height: number };
+}
+
 /** A column in a Grid 1x2 block */
 export type GridColumn =
   | { type: "text-column"; sectionTitle?: string; paragraphs: Paragraph[] }
-  /** `projects` are slugs from work.json (featured or grid); the page resolves them at build time */
-  | { type: "related"; title: string; projects: string[] };
+  /** Cards are either `projects` (slugs from work.json, resolved at build time) or `cards` pulled with the page */
+  | { type: "related"; title: string; projects?: string[]; cards?: RelatedCard[] };
 
 /** One content block of a case study. The page renders the blocks in order. */
 export type CaseStudyBlock =
@@ -195,16 +208,22 @@ export type CaseStudyBlock =
   /** `inset` narrows the image (Figma pads the Single image on both sides) */
   | { type: "image-single"; image: CaptionedImage; inset?: boolean }
   | { type: "image-double"; images: [CaptionedImage, CaptionedImage] }
-  | { type: "quote"; text: string; name: string; role: string }
+  /** Attribution is either `name` and `role` (shown "name, role", role in the secondary colour) or one
+      `attribution` line in `tone` (default secondary), linked when `href` is set. Line breaks in `text` are kept. */
+  | { type: "quote"; text: string; name?: string; role?: string; attribution?: string; tone?: "primary" | "secondary"; href?: string }
   /** A null column is empty: it still takes its half on desktop and is hidden below 1280 */
   | { type: "grid-1x2"; columns: [GridColumn | null, GridColumn | null] };
 
 export interface CaseStudy {
   /** The page is /work/<slug>/ */
   slug: string;
-  /** Project name, used in the page <title> */
+  /** Project name (the Text Lockup's first line), used in the page <title> */
   title: string;
-  /** Meta description */
+  /** The Text Lockup's second line */
+  intro: string;
+  /** Tag slugs from tags.json (the Text Lockup's tags) */
+  tags: string[];
+  /** Meta description (the intro line) */
   description: string;
   blocks: CaseStudyBlock[];
 }

@@ -1,7 +1,8 @@
 # Pull content from Figma (run by hand: Actions → "Pull content from Figma" →
 # Run workflow). Reads card content from the DC-Website Figma file with the
 # FIGMA_TOKEN secret (Wider Team names, roles, locations, bios and photos;
-# card locations and tags; see scripts/pull-figma-content.mjs), writes it into
+# case study pages and their images; card locations and tags; see
+# scripts/pull-figma-content.mjs), writes it into
 # the site's data files and images, and opens a pull request into the branch it
 # was run from. Nothing is opened when the site already matches Figma.
 # Opening the pull request needs the repository setting "Allow GitHub Actions
@@ -33,6 +34,11 @@ jobs:
         run: npm run pull:figma
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+      # The per-page case study report: what was built, blocked, warned and fell back
+      - name: Case study report
+        if: always()
+        run: |
+          if [ -f figma-pull-report.md ]; then cat figma-pull-report.md >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Commit to a new branch and open a pull request
         id: pr
         env:
@@ -40,7 +46,7 @@ jobs:
           BASE: ${{ github.ref_name }}
           BRANCH: figma-content/${{ github.run_id }}
         run: |
-          git add -A src/data public/assets/img/team
+          git add -A src/data public/assets/img/team public/assets/img/case-studies
           if git diff --cached --quiet; then
             echo "The site already matches Figma. Nothing to commit." >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -56,6 +62,7 @@ jobs:
             echo "Changed files:"
             echo
             git diff --name-only HEAD~1 | sed 's/^/- `/; s/$/`/'
+            if [ -f figma-pull-report.md ]; then echo; cat figma-pull-report.md; fi
           } > pr-body.md
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           if url=$(gh pr create --base "$BASE" --head "$BRANCH" --title "Pull content from Figma" --body-file pr-body.md); then

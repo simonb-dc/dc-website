@@ -40,9 +40,9 @@ import Panel from "./Panel.astro";
 import State from "./State.astro";
 import * as G from "../data/gallery";
 import { tags as allTags } from "../data/tags";
-import type { AboutContent, CaptionedImage, CaseStudy, GridColumn, HomeContent, Leader, OfficesContent, Person, Service, TeamMember as Member, WorkContent } from "../data/types";
+import type { AboutContent, CaptionedImage, GridColumn, Project, HomeContent, Leader, OfficesContent, Person, Service, TeamMember as Member, WorkContent } from "../data/types";
 import aboutData from "../data/about.json";
-import caseStudiesData from "../data/case-studies.json";
+import { caseStudies } from "../data/case-studies";
 import homeData from "../data/home.json";
 import leadershipData from "../data/leadership.json";
 import officesData from "../data/offices.json";
@@ -64,11 +64,15 @@ const work: WorkContent = workData;
 const offices: OfficesContent = officesData;
 const services: Service[] = servicesData;
 const home = homeData as unknown as HomeContent;
-const caseStudies = caseStudiesData as unknown as CaseStudy[];
 const blocks = caseStudies.flatMap(c => c.blocks);
 const firstSingle = blocks.find(b => b.type === "image-single");
 const firstDouble = blocks.find(b => b.type === "image-double");
 const firstQuote = blocks.find(b => b.type === "quote");
+/* A quote with a single attribution line (as most case studies have), linked if one is */
+const lineQuote = blocks.find(b => b.type === "quote" && b.attribution && b.href) ?? blocks.find(b => b.type === "quote" && b.attribution);
+/* Related cards pulled with a case study (no link), as Project for the card */
+const pulledRelated = blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related" && !!c.cards?.length);
+const pulledCards = (pulledRelated?.cards ?? []).slice(0, 2).map((c, i): Project => ({ slug: `card-${i}`, title: c.title, subtitle: c.subtitle ?? "", tags: c.tags, location: c.location, image: c.image ?? { src: "", alt: "", width: 1, height: 1 } }));
 const related = blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related");
 const single = (firstSingle as { image: CaptionedImage }).image;
 const double = (firstDouble as { images: [CaptionedImage, CaptionedImage] }).images;
@@ -251,8 +255,15 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 </>)}
 
 {k === "quote" && (<>
-  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Quote"><Quote {...(firstQuote as { text: string; name: string; role: string })} /></Mark></State></Panel>
-  <Panel label="Awkward content" stack><State entry={entry} name="Default"><Mark c="Quote"><Quote text={`“${G.longText} ${G.longText}”`} name={G.longWord} role={G.longTitle} /></Mark></State></Panel>
+  <Panel label="Ideal content" stack>
+    <State entry={entry} name="Default" caption="Name and role"><Mark c="Quote"><Quote {...(firstQuote as { text: string; name: string; role: string })} /></Mark></State>
+    {lineQuote?.type === "quote" && <State entry={entry} name="Default" caption="One attribution line (case studies), linked when Figma links it"><Mark c="Quote"><Quote text={lineQuote.text} attribution={lineQuote.attribution} tone={lineQuote.tone} href={lineQuote.href} /></Mark></State>}
+    {lineQuote?.type === "quote" && lineQuote.href && <State entry={entry} name="Default" caption="Attribution link, hover" hover><Mark c="Quote"><Quote text={lineQuote.text} attribution={lineQuote.attribution} tone={lineQuote.tone} href={lineQuote.href} /></Mark></State>}
+  </Panel>
+  <Panel label="Awkward content" stack>
+    <State entry={entry} name="Default"><Mark c="Quote"><Quote text={`“${G.longText} ${G.longText}”`} name={G.longWord} role={G.longTitle} /></Mark></State>
+    <State entry={entry} name="Default" caption="Several lines, no attribution"><Mark c="Quote"><Quote text={"First line.\nSecond line.\n" + G.longWord} /></Mark></State>
+  </Panel>
 </>)}
 
 {k === "profile" && (<>
@@ -336,7 +347,10 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 </>)}
 
 {k === "related" && (<>
-  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Section"><Section width="full" rhythm="standard"><Mark c="Related"><Related title={related?.title ?? "Related"} projects={relatedProjects} /></Mark></Section></Mark></State></Panel>
+  <Panel label="Ideal content" stack>
+    <State entry={entry} name="Default"><Mark c="Section"><Section width="full" rhythm="standard"><Mark c="Related"><Related title={related?.title ?? "Related"} projects={relatedProjects} /></Mark></Section></Mark></State>
+    {pulledCards.length > 0 && <State entry={entry} name="Default" caption="Cards pulled with a case study (no link)"><Mark c="Section"><Section width="full" rhythm="standard"><Mark c="Related"><Related title={pulledRelated?.title ?? "Related"} projects={pulledCards} /></Mark></Section></Mark></State>}
+  </Panel>
   <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long title, missing images, 0 and 8 tags"><Mark c="Section"><Section width="full" rhythm="standard"><Mark c="Related"><Related title={G.longTitle} projects={[awk([]), awk(G.allTagSlugs)]} /></Mark></Section></Mark></State></Panel>
 </>)}
 

@@ -24,7 +24,7 @@ speed and accessibility matter as much as working code.
 ## Current state
 A static Astro site (no UI framework; behaviour is plain JavaScript in `<script>` tags
 inside the components). Astro builds every page to plain HTML at build time, and Vercel
-deploys the `dist/` folder. Pages: Home (`/`), Services (`/services/`), About us (`/about-us/`), Work (`/work/`), Contact (`/contact/`), one profile page per leader (`/<slug>/`) and one case study page per entry in `case-studies.json` (`/work/<slug>/`).
+deploys the `dist/` folder. Pages: Home (`/`), Services (`/services/`), About us (`/about-us/`), Work (`/work/`), Contact (`/contact/`), one profile page per leader (`/<slug>/`) and one case study page per file in `src/data/case-studies/` (`/work/<slug>/`), plus `/sitemap.xml`.
 There is also a hidden component gallery at `/components/` (see Component gallery below).
 Content lives in JSON files shaped for a headless CMS; the CMS itself has not been chosen
 or added yet. Do not add one unless asked.
@@ -46,19 +46,20 @@ or added yet. Do not add one unless asked.
 - `src/data/work.json` — the Work page: header, the four featured projects and the twelve grid projects (images in `public/assets/img/work/`).
 - `src/data/offices.json` — the Contact page's "Our studios" lockup and the five office cards (address lines, optional email; images in `public/assets/img/offices/`).
 - `src/data/home.json` — the Home page: hero text and three looping video cards and the wide feature video (MP4s in `public/video/`, poster stills and logo tiles in `public/assets/img/home/`), "What we do" words and facts.
-- `src/data/case-studies.json` — the case study pages (`/work/<slug>/`): each is an ordered list of content blocks (text lockup, single and double images, quote, grid 1x2). Related cards name projects in `work.json` by slug. Images in `public/assets/img/case-studies/<slug>/`.
+- `src/data/case-studies/<slug>.json` — one case study page each (`/work/<slug>/`), pulled from Figma by `npm run pull:figma`; don't edit by hand: title, intro, tags, description and an ordered list of content blocks (text lockup, single and double images, quote, grid 1x2 with Text Column and Related). Related cards are pulled with the page (or, on Tax Traders, name `work.json` projects by slug). Images in `public/assets/img/case-studies/<slug>/`. `src/data/case-studies.ts` loads them all (sorted by slug).
 - `src/data/tags.json` — the eight official service tags (slug, label, group), in the order they show everywhere. Projects and case study lockups store tag slugs; each Services section shows the group whose id matches it.
 - `src/data/tags.ts` — `resolveTags` (slugs to tags in file order, fails the build on an unknown slug), `tagHref` (`/work/?tag=<slug>`) and `tagsForGroup`.
 - `src/data/team.json` — the people in "Who you'll hear from", one per office.
 - `src/data/wider-team.json` — "Our wider team" (About): name, role, location, bio and photo (`public/assets/img/team/`, 448px). Pulled from Figma; don't edit by hand.
 - `src/data/card-display.json` — per card block (Staff Grid, Image Grid, Work Feature, Related, Offices), whether its cards show the location line and tags, as the Figma page does. Pulled from Figma.
-- `scripts/pull-figma-content.mjs` — `npm run pull:figma` (needs `FIGMA_TOKEN`): reads the Wider Team and the card location and tags from the DC-Website Figma file and writes `wider-team.json`, the team photos, `card-display.json` and `location` on matching entries in `work.json`, `leadership.json` and `offices.json` (Figma's card tags are added if missing and must be the first 3 in `tags.json` order, as the card shows; a project's other tags are kept for the Work filter). Run by the "Pull content from Figma" workflow.
+- `scripts/pull-figma-content.mjs` — `npm run pull:figma` (needs `FIGMA_TOKEN`): reads the case study pages (`scripts/pull-case-studies.mjs`: every frame named `/work/<slug>/` on the Case studies page; blocks by main component, text by its place in the component, never layer names; images as WebP up to 2560 wide; content rules reported per page in `figma-pull-report.md`: placeholder text or a duplicate address blocks that page only, its previous file is kept; sets `href` on the `work.json` card with the same title, with overrides for Rest and QT Hotels - Reds), the Wider Team and the card location and tags from the DC-Website Figma file and writes `wider-team.json`, the team photos, `card-display.json` and `location` on matching entries in `work.json`, `leadership.json` and `offices.json` (Figma's card tags are added if missing and must be the first 3 in `tags.json` order, as the card shows; a project's other tags are kept for the Work filter). Run by the "Pull content from Figma" workflow.
 - `src/data/types.ts` — the shape of that content. This is the shape a CMS will supply later.
 - `src/scripts/motion.js` — the section scroll-reveal and image fade-in script (content photos marked `data-fade` fade in once loaded; logos and script-swapped images are not marked), also pauses `video[autoplay]` while reduced motion is on (and follows the setting live), inlined in `<head>` by `BaseLayout` (sets `motion-ready` on `<html>`; off for reduced motion, no JS, or `data-motion="off"`, which the gallery uses).
 - `src/layouts/BaseLayout.astro` — the `<html>`/`<head>` shared by every page (fonts, CSS, noindex tag, default theme).
 - `src/pages/services/index.astro` — the Services page. Puts the components together and passes in the data.
 - `src/pages/work/index.astro` — the Work page (Header, Work Feature, Image Grid).
-- `src/pages/work/[slug].astro` — one case study page per entry in `case-studies.json`; renders the blocks in order, then Contact.
+- `src/pages/work/[slug].astro` — the one case study template: a page per file in `src/data/case-studies/`; renders the blocks in order, then Contact.
+- `src/pages/sitemap.xml.ts` — `/sitemap.xml`: the static pages, leaders and case studies (not `/components/`). Absolute URLs use `site` in `astro.config.mjs`.
 - `src/pages/contact/index.astro` — the Contact page: Contact (form and team) as the page `<h1>` block, then Offices.
 - `src/pages/components/index.astro`, `src/data/gallery.ts` (sections, Figma names and node ids, sample content) and `src/gallery/` (Entry, Panel, State, Demo, Mark and the gallery-only `gallery.css`) — the hidden component gallery (see Component gallery).
 - `src/pages/index.astro` — the Home page (`/`): Hero, What we do, Facts, feature image, Contact.
@@ -208,7 +209,7 @@ Values are Desktop / Tablet / Mobile.
 - Motion test (`tests/motion.spec.ts`): reveal on scroll, content visible with JS off, no motion with reduced motion, print shows everything, and the gallery opt-out.
   `settle()` in `tests/helpers.ts` scrolls through the page first, so screenshots and layout tests see the resting state with motion on. It also waits for every image fade to finish and fails, listing the image sources, if one never loads in.
   The motion test also covers images: a held lazy photo is hidden then fades in, a held header photo (About, Profile) shows its grey frame at its final size and fades in fast without moving, a photo that fails (404) still shows, and photos show with JS off. Home videos: paused with reduced motion, and carry the autoplay, muted, loop, playsinline, preload and aria-hidden attributes plus a poster. `settle()` also reloads every video without autoplay and waits for its poster, so screenshots show the poster.
-- New pages must be added to `tests/pages.ts` so both tests cover them.
+- New pages must be added to `tests/pages.ts` so both tests cover them. Case studies are added automatically (one per file in `src/data/case-studies/`).
 - Gallery test (`tests/gallery.spec.ts`): fails if a component in `src/components/` is missing from the gallery.
 - Figma match (`tests/figma/`, own config `playwright.figma.config.ts`, `npm run test:figma` with `FIGMA_TOKEN` set; CI uses the `FIGMA_TOKEN` secret):
   compares each page with the DC-Website Figma file and fails on any difference. At 1280 each page is compared with its Desktop frame
@@ -218,7 +219,8 @@ Values are Desktop / Tablet / Mobile.
   A variant follows the page instance's settings, including those of the cards inside it (Staff Grid's cards have Location and Tags off on the About page), and the body of a closed `<details>` counts as hidden (Figma's hidden "Expanded Content").
   Checked: block order, x, width, padding, gap, radius, fixed heights, and the text styles, text colours, fills, border colours, spacing and radii used inside each block.
   Not checked: text content, copy-driven heights, font family (Inter stands in for Matter).
-  Each block carries `data-figma="<Figma layer name>"` (on its Section or root element); a new block needs one.
+  Blocks are named by their main component (component set name, else component name), not the instance's layer name, which is often renamed.
+  Each block carries `data-figma="<Figma component name>"` (on its Section or root element); a new block needs one.
   A component with no Tablet or Mobile variant passes only if it is in `tests/figma/missing-in-figma.json` and on its drift log line.
   The job posts one summary comment on the pull request and updates it on each run. Check name: `Figma match`.
 

@@ -1,6 +1,6 @@
 ---
-/* One case study page per entry in case-studies.json, for example /work/tax-traders/.
-   The page renders the entry's blocks in order. */
+/* One case study page per file in src/data/case-studies/ (pulled from Figma),
+   for example /work/tax-traders/. The page renders the file's blocks in order. */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Nav from "../../components/Nav.astro";
 import MobileMenu from "../../components/MobileMenu.astro";
@@ -13,13 +13,12 @@ import TextColumn from "../../components/TextColumn.astro";
 import Related from "../../components/Related.astro";
 import Contact from "../../components/Contact.astro";
 import Footer from "../../components/Footer.astro";
-import type { CaseStudy, GridColumn, Person, Project, WorkContent } from "../../data/types";
-import caseStudiesData from "../../data/case-studies.json";
+import type { CaseStudy, GridColumn, Person, Project, RelatedCard, WorkContent } from "../../data/types";
+import { caseStudies } from "../../data/case-studies";
 import workData from "../../data/work.json";
 import teamData from "../../data/team.json";
 
 export function getStaticPaths() {
-  const caseStudies = caseStudiesData as CaseStudy[];
   return caseStudies.map(study => ({ params: { slug: study.slug }, props: { study } }));
 }
 
@@ -27,16 +26,27 @@ const { study } = Astro.props as { study: CaseStudy };
 const team: Person[] = teamData;
 const work: WorkContent = workData;
 
-/* Related cards name projects by slug. Resolve them against work.json and link to the
-   project's case study, or to /work/ when it has none yet. An unknown slug fails the build. */
+/* Related cards either name work.json projects by slug (linked to the project's case
+   study when it has one; an unknown slug fails the build) or are cards pulled with the
+   page from Figma (no link; no image shows the grey placeholder). */
 const allProjects: Project[] = [...work.featured, ...work.projects];
-function resolveProjects(slugs: string[]): Project[] {
+function resolveProjects(slugs: string[] = []): Project[] {
   return slugs.map(slug => {
     const project = allProjects.find(p => p.slug === slug);
     if (!project) throw new Error(`Case study "${study.slug}": related project "${slug}" is not in work.json`);
-    return { ...project, href: project.href ?? "/work/" };
+    return project;
   });
 }
+const cardProject = (card: RelatedCard, n: number): Project => ({
+  slug: `${study.slug}-related-${n + 1}`,
+  title: card.title,
+  subtitle: card.subtitle ?? "",
+  tags: card.tags,
+  location: card.location,
+  image: card.image ?? { src: "", alt: "", width: 1, height: 1 },
+});
+const relatedProjects = (col: Extract<GridColumn, { type: "related" }>) =>
+  [...resolveProjects(col.projects), ...(col.cards ?? []).map(cardProject)];
 
 const isEmpty = (column: GridColumn | null): column is null => column === null;
 ---
@@ -54,7 +64,7 @@ const isEmpty = (column: GridColumn | null): column is null => column === null;
         case "image-double":
           return <CaseStudyImageDouble images={block.images} />;
         case "quote":
-          return <Quote text={block.text} name={block.name} role={block.role} />;
+          return <Quote text={block.text} name={block.name} role={block.role} attribution={block.attribution} tone={block.tone} href={block.href} />;
         case "grid-1x2": {
           const [col1, col2] = block.columns;
           return (
@@ -63,7 +73,7 @@ const isEmpty = (column: GridColumn | null): column is null => column === null;
                 <Fragment slot={`column-${n + 1}`}>
                   {col.type === "text-column"
                     ? <TextColumn paragraphs={col.paragraphs} sectionTitle={col.sectionTitle} />
-                    : <Related title={col.title} projects={resolveProjects(col.projects)} />}
+                    : <Related title={col.title} projects={relatedProjects(col)} />}
                 </Fragment>
               ))}
             </GridOneByTwo>

@@ -47,6 +47,17 @@ test.afterEach(async ({}, info) => {
   }));
 });
 
+/* A block is named by its main component (the component set's name, or the
+   component's own), not by its layer name: instances are often renamed in the
+   design file (a Quote called "Outcome statement"). Each block's data-figma
+   in code is that component name. */
+function blockName(n: Node): string {
+  const c = n.componentId ? figmaCache().components[n.componentId] : undefined;
+  if (!c) return n.name;
+  if (c.setId) return figmaCache().setNames?.[c.setId] ?? figmaCache().sets[c.setId]?.name ?? n.name;
+  return c.name;
+}
+
 async function setTheme(page: Page, theme: string) {
   await page.evaluate(async t => {
     if (document.documentElement.dataset.theme === t) return;
@@ -115,7 +126,7 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
           .filter(b => b.shown).map(({ name, index }) => ({ name, index })));
       const figma = figmaBlocks(frame.node);
 
-      const fNames = figma.map(b => b.name), cNames = dom.map(b => b.name);
+      const fNames = figma.map(blockName), cNames = dom.map(b => b.name);
       if (fNames.join("|") !== cNames.join("|")) {
         rows.push({ block: "page", property: "block order", figma: fNames.join(" → "), code: cNames.join(" → ") });
       }
@@ -123,7 +134,8 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
       // Pair each Figma block with the next code block of the same name
       let from = 0;
       for (const block of figma) {
-        const at = dom.findIndex((b, i) => i >= from && b.name === block.name);
+        const name = blockName(block);
+        const at = dom.findIndex((b, i) => i >= from && b.name === name);
         if (at < 0) continue; // already reported in block order
         from = at + 1;
         const index = dom[at].index;
@@ -145,10 +157,10 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
             if (variant) target = withInstanceProps(variant, block);
           }
           if (!target) {
-            const componentName = set?.name ?? component?.name ?? block.name;
+            const componentName = set?.name ?? component?.name ?? name;
             const logged = missing.entries.find(e => e.component === componentName && e.breakpoints.includes(mode.toLowerCase()));
-            if (logged) notes.push(`${block.name}: no ${mode} variant in Figma (logged in the drift log).`);
-            else rows.push({ block: block.name, property: `${mode} variant`, figma: `${componentName} has no ${mode} variant`, code: "not logged in tests/figma/missing-in-figma.json and the drift log" });
+            if (logged) notes.push(`${name}: no ${mode} variant in Figma (logged in the drift log).`);
+            else rows.push({ block: name, property: `${mode} variant`, figma: `${componentName} has no ${mode} variant`, code: "not logged in tests/figma/missing-in-figma.json and the drift log" });
             continue;
           }
         }
@@ -158,10 +170,10 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
         const sectionLike = await page.evaluate(isSectionLike, index);
         const opts = { sectionLike, theme, colours: figmaCache().colours };
         const f = mode === "Desktop" ? measureFigma(target, { ...opts, origin: frame.node }) : measureFigma(target, { ...opts, maxWidth: contentWidth });
-        if (f.unresolved) notes.push(`${block.name}: ${f.unresolved} Figma colour(s) bound to a variable not found in the DC Design System library; used Figma's own value.`);
+        if (f.unresolved) notes.push(`${name}: ${f.unresolved} Figma colour(s) bound to a variable not found in the DC Design System library; used Figma's own value.`);
         const c = await page.evaluate(measureDom, index);
-        if (c.placeholders) notes.push(`${block.name}: ${c.placeholders} image placeholder(s) in code (no image supplied yet) not compared.`);
-        if (block.name === "Contact") {
+        if (c.placeholders) notes.push(`${name}: ${c.placeholders} image placeholder(s) in code (no image supplied yet) not compared.`);
+        if (name === "Contact") {
           // The default state the page shows: which office tab is selected
           const codeTab = await page.evaluate(i => document.querySelectorAll("[data-figma]")[i].querySelector('[role="tab"][aria-selected="true"]')?.textContent?.trim() ?? "", index);
           const findTeam = (n: Node): Node | undefined => n.name === "Team Section" && n.type === "INSTANCE" ? n : n.children?.map(findTeam).find(Boolean);
@@ -171,9 +183,9 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
           const abbrev: Record<string, string> = { "New Zealand": "NZ", Australia: "AU", Singapore: "SG", "Hong Kong": "HK" };
           if (figmaTab && codeTab && abbrev[codeTab] !== figmaTab) rows.push({ block: "Contact", property: "default tab", figma: figmaTab, code: codeTab });
         }
-        rows.push(...diff(block.name, f, c));
+        rows.push(...diff(name, f, c));
         const fam = f.families.filter(x => !c.families.includes(x));
-        if (fam.length) notes.push(`${block.name}: Figma font ${fam.join(", ")}, code ${c.families.join(", ")} (documented stand-in, not compared).`);
+        if (fam.length) notes.push(`${name}: Figma font ${fam.join(", ")}, code ${c.families.join(", ")} (documented stand-in, not compared).`);
       }
       done();
     });
