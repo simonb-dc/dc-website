@@ -143,258 +143,271 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
     const slug = address.split("/")[2];
     const r = { address, slug, status: "", errors: [], warnings: [], fallbacks: [] };
     report.push(r);
-    if (ids.length > 1) { r.errors.push(`duplicate address: ${ids.length} Desktop frames are named ${address} (${ids.join(", ")})`); continue; }
-    const frame = docs[ids[0]];
-    if (!frame) { r.errors.push(`frame ${ids[0]} could not be read`); continue; }
+    try {
+      if (ids.length > 1) { r.errors.push(`duplicate address: ${ids.length} Desktop frames are named ${address} (${ids.join(", ")})`); continue; }
+      const frame = docs[ids[0]];
+      if (!frame) { r.errors.push(`frame ${ids[0]} could not be read`); continue; }
 
-    const texts = []; // every text the page renders, for the placeholder check
-    const say = (where, s) => { const t = clean(s); if (t) texts.push({ where, text: t }); return t; };
-    const textNode = n => n?.type === "TEXT" ? n : null;
-    /** The first visible descendant whose role in its component is `name` (optionally of a type) */
-    const find = (n, name, type) => {
-      let hit = null;
-      walkVisible(n, c => { if (hit) return false; if (role(c) === name && (!type || c.type === type)) { hit = c; return false; } });
-      return hit;
-    };
-    /** The URL when the whole text is one link: on its base style, or one override covering every character */
-    const wholeLink = n => {
-      if (n.style?.hyperlink?.type === "URL") return n.style.hyperlink.url;
-      const ids = n.characterStyleOverrides ?? [];
-      const first = ids[0];
-      if (!first || ids.length < (n.characters ?? "").length || ids.some(i => i !== first)) return null;
-      const link = n.styleOverrideTable?.[first]?.hyperlink;
-      return link?.type === "URL" ? link.url : null;
-    };
-    const linkCheck = (where, n) => {
-      if (!n) return;
-      const partial = Object.values(n.styleOverrideTable ?? {}).some(s => s.hyperlink);
-      if (partial) r.warnings.push(`${where}: a link inside the text is shown as plain text`);
-    };
-    const images = [];
-    /** An image slot: the first visible shape with an image fill, or an empty slot */
-    const readImage = (slotNode, name, title, caption, ratioWidth) => {
-      let shape = null;
-      walkVisible(slotNode, c => { if (shape) return false; if ((c.fills ?? []).some(f => f.type === "IMAGE" && visible(f))) { shape = c; return false; } });
-      if (slotNode.type !== "INSTANCE" && (slotNode.fills ?? []).some(f => f.type === "IMAGE" && visible(f))) shape = slotNode;
-      const fill = shape?.fills.find(f => f.type === "IMAGE" && visible(f));
-      let alt = title || caption || "";
-      if (fill?.imageRef) {
-        if (title) r.fallbacks.push(`alt text "${title}" (caption title) for ${name}`);
-        else if (caption) r.fallbacks.push(`alt text "${caption}" (caption text; no caption title) for ${name}`);
-        else { alt = ""; r.warnings.push(`${name}: no caption to use as alt text (alt left empty)`); }
-        const job = { name, ref: fill.imageRef, shape, fill, src: `/assets/img/case-studies/${slug}/${name}.webp` };
-        images.push(job);
-        return { job, alt };
-      }
-      r.warnings.push(`${name}: the image slot is empty in Figma (grey placeholder)`);
-      return { job: null, alt: "", ratioWidth };
-    };
-    const captioned = (container, name, ratio) => {
-      const title = say(`${name} caption title`, textNode(find(container, "Title", "TEXT"))?.characters);
-      const caption = say(`${name} caption`, textNode(find(container, "Text", "TEXT"))?.characters);
-      const slot = (container.children ?? []).filter(visible).find(c => c.type === "INSTANCE" || (c.fills ?? []).some(f => f.type === "IMAGE")) ?? container;
-      const { job, alt } = readImage(slot, name, title, caption);
-      const image = { src: job ? job.src : "", alt, width: ratio[0], height: ratio[1] };
-      if (title) image.title = title;
-      if (caption) image.caption = caption;
-      return { image, job, slot };
-    };
-    const tagsIn = (n, where) => {
-      const out = [];
-      walkVisible(n, c => {
-        if (c.type !== "TEXT") return;
-        const label = clean(c.characters);
-        if (!label) return;
-        texts.push({ where, text: label });
-        const s = tagSlug[label.toLowerCase()];
-        if (s) { if (!out.includes(s)) out.push(s); } else r.warnings.push(`${where}: tag "${label}" is not in tags.json; left out (not in the Work filter)`);
-      });
-      return out;
-    };
-    const tagInstance = n => {
-      let hit = null;
-      walkVisible(n, c => { if (hit) return false; if (c.type === "INSTANCE" && /tags/i.test(kindOf(c) ?? "")) { hit = c; return false; } });
-      return hit;
-    };
-
-    /* Blocks in order, going into Grid slots for their columns */
-    const blocks = [];
-    let lockup = null;
-    const counters = { single: 0, double: 0, related: 0 };
-    const stack = (frame.children ?? []).filter(visible).sort(byPosition);
-    for (const b of stack) {
-      if (b.type !== "INSTANCE") { r.errors.push(`a ${b.type.toLowerCase()} layer sits between the blocks (only components can be built)`); continue; }
-      const kind = kindOf(b);
-      if (CHROME.has(kind)) continue;
-      if (kind === "Text Lockup") {
-        const eyebrowNode = find(b, "Eyebrow", "TEXT");
-        const tagsNode = tagInstance(b);
-        const lines = [];
-        walkVisible(b, c => {
-          if (c === tagsNode) return false;
-          if (c.type === "TEXT" && c !== eyebrowNode) { const t = say("Text Lockup", c.characters); if (t) lines.push(t); }
-        });
-        const block = { type: "text-lockup", lines };
-        const eyebrow = say("Text Lockup eyebrow", eyebrowNode?.characters);
-        if (eyebrow) block.eyebrow = eyebrow;
-        const t = tagsNode ? tagsIn(tagsNode, "Text Lockup tags") : [];
-        if (t.length) block.tags = t;
-        blocks.push(block);
-        lockup ??= block;
-      } else if (kind === "Case Study Image / Single") {
-        const n = ++counters.single;
-        const { image, slot } = captioned(b, `single-${n}`, [16, 9]);
-        const block = { type: "image-single", image };
-        const bw = b.absoluteBoundingBox?.width ?? 0, sw = slot.absoluteBoundingBox?.width ?? bw;
-        if (sw < bw - 1) block.inset = true;
-        blocks.push(block);
-      } else if (kind === "Case Study Image / Double") {
-        const n = ++counters.double;
-        const cols = (b.children ?? []).filter(visible).sort(byPosition);
-        if (cols.length !== 2) { r.errors.push(`Case Study Image / Double ${n} has ${cols.length} columns, not 2`); continue; }
-        const pair = cols.map((col, i) => captioned(col, `double-${n}-${"ab"[i]}`, [1, 1]).image);
-        blocks.push({ type: "image-double", images: pair });
-      } else if (kind === "Quote") {
-        const q = find(b, "Quote", "TEXT");
-        const a = find(b, "Attribution", "TEXT");
-        const text = say("Quote", q?.characters);
-        if (!text) { r.errors.push("the Quote has no text"); continue; }
-        linkCheck("Quote", q);
-        const block = { type: "quote", text };
-        const attribution = say("Quote attribution", a?.characters);
-        if (attribution) {
-          block.attribution = attribution;
-          const colour = n => JSON.stringify((n?.fills ?? []).find(f => f.type === "SOLID" && visible(f))?.color ?? null);
-          block.tone = colour(a) === colour(q) ? "primary" : "secondary";
-          const url = wholeLink(a);
-          if (url) block.href = url;
-          else linkCheck("Quote attribution", a);
+      const texts = []; // every text the page renders, for the placeholder check
+      const say = (where, s) => { const t = clean(s); if (t) texts.push({ where, text: t }); return t; };
+      const textNode = n => n?.type === "TEXT" ? n : null;
+      /** The first visible descendant whose role in its component is `name` (optionally of a type) */
+      const find = (n, name, type) => {
+        let hit = null;
+        walkVisible(n, c => { if (hit) return false; if (role(c) === name && (!type || c.type === type)) { hit = c; return false; } });
+        return hit;
+      };
+      /** The URL when the whole text is one link: on its base style, or one override covering every character */
+      const wholeLink = n => {
+        if (n.style?.hyperlink?.type === "URL") return n.style.hyperlink.url;
+        const ids = n.characterStyleOverrides ?? [];
+        const first = ids[0];
+        if (!first || ids.length < (n.characters ?? "").length || ids.some(i => i !== first)) return null;
+        const link = n.styleOverrideTable?.[first]?.hyperlink;
+        return link?.type === "URL" ? link.url : null;
+      };
+      const linkCheck = (where, n) => {
+        if (!n) return;
+        const partial = Object.values(n.styleOverrideTable ?? {}).some(s => s.hyperlink);
+        if (partial) r.warnings.push(`${where}: a link inside the text is shown as plain text`);
+      };
+      const images = [];
+      /** An image slot: the first visible shape with an image fill, or an empty slot */
+      const readImage = (slotNode, name, title, caption, ratioWidth) => {
+        let shape = null;
+        walkVisible(slotNode, c => { if (shape) return false; if ((c.fills ?? []).some(f => f.type === "IMAGE" && visible(f))) { shape = c; return false; } });
+        if (slotNode.type !== "INSTANCE" && (slotNode.fills ?? []).some(f => f.type === "IMAGE" && visible(f))) shape = slotNode;
+        const fill = shape?.fills.find(f => f.type === "IMAGE" && visible(f));
+        let alt = title || caption || "";
+        if (fill?.imageRef) {
+          if (title) r.fallbacks.push(`alt text "${title}" (caption title) for ${name}`);
+          else if (caption) r.fallbacks.push(`alt text "${caption}" (caption text; no caption title) for ${name}`);
+          else { alt = ""; r.warnings.push(`${name}: no caption to use as alt text (alt left empty)`); }
+          const job = { name, ref: fill.imageRef, shape, fill, src: `/assets/img/case-studies/${slug}/${name}.webp` };
+          images.push(job);
+          return { job, alt };
         }
-        blocks.push(block);
-      } else if (kind === "Grid 1x2") {
-        const slots = (b.children ?? []).filter(c => visible(c) && c.type === "SLOT").sort(byPosition);
-        if (slots.length !== 2) { r.errors.push(`Grid 1x2 has ${slots.length} slots, not 2`); continue; }
-        const columns = slots.map(slotNode => {
-          const inner = (slotNode.children ?? []).filter(c => visible(c) && c.type === "INSTANCE");
-          if (!inner.length) return null;
-          if (inner.length > 1) r.errors.push(`a Grid 1x2 column holds ${inner.length} components (the site shows one)`);
-          const c = inner[0];
-          const ck = kindOf(c);
-          if (ck === "Text Column") {
-            const col = { type: "text-column", paragraphs: [] };
-            const st = say("Text Column title", find(c, "Section title", "TEXT")?.characters);
-            if (st) col.sectionTitle = st;
-            const content = find(c, "Content");
-            const paras = (content?.children ?? []).filter(visible).sort(byPosition);
-            for (const p of paras) {
-              const titleNode = p.type === "TEXT" ? null : find(p, "Title", "TEXT");
-              const textNode_ = p.type === "TEXT" ? p : find(p, "Text", "TEXT");
-              const title = say("Text Column paragraph title", titleNode?.characters);
-              const text = say("Text Column paragraph", textNode_?.characters);
-              linkCheck("Text Column", textNode_);
-              if (!text && !title) continue;
-              col.paragraphs.push(title ? { title, text } : { text });
-            }
-            return col;
-          }
-          if (ck === "Related") {
-            const col = { type: "related", title: say("Related title", find(c, "Title", "TEXT")?.characters), cards: [] };
-            const cards = [];
-            walkVisible(c, x => { if (x.type === "INSTANCE" && kindOf(x) === "Image and Text") { cards.push(x); return false; } });
-            cards.sort(byPosition).forEach(card => {
-              const i = ++counters.related;
-              const title = say("Related card title", find(card, "Primary", "TEXT")?.characters);
-              const subtitle = say("Related card subtitle", find(card, "Secondary", "TEXT")?.characters);
-              const location = say("Related card location", find(card, "Location", "TEXT")?.characters);
-              const t = tagInstance(card);
-              const entry = { title, tags: t ? tagsIn(t, `Related card "${title}" tags`) : [] };
-              if (subtitle) entry.subtitle = subtitle;
-              if (location) entry.location = location;
-              const { job } = readImage(card, `related-${i}`, null, null);
-              if (job) {
-                entry.image = { src: job.src, alt: title, width: 1, height: 1 };
-                job.card = entry;
-                r.fallbacks.push(`alt text "${title}" (card title) for related-${i}`);
-                // readImage logged a "no caption" warning for cards; cards use their title
-                r.warnings = r.warnings.filter(w => !w.startsWith(`related-${i}: no caption`));
-              }
-              col.cards.push(entry);
-            });
-            return col;
-          }
-          r.errors.push(`a Grid 1x2 column holds "${ck ?? c.name}", which the site has no component for`);
-          return null;
+        r.warnings.push(`${name}: the image slot is empty in Figma (grey placeholder)`);
+        return { job: null, alt: "", ratioWidth };
+      };
+      const captioned = (container, name, ratio) => {
+        const title = say(`${name} caption title`, textNode(find(container, "Title", "TEXT"))?.characters);
+        const caption = say(`${name} caption`, textNode(find(container, "Text", "TEXT"))?.characters);
+        const slot = (container.children ?? []).filter(visible).find(c => c.type === "INSTANCE" || (c.fills ?? []).some(f => f.type === "IMAGE")) ?? container;
+        const { job, alt } = readImage(slot, name, title, caption);
+        const image = { src: job ? job.src : "", alt, width: ratio[0], height: ratio[1] };
+        if (title) image.title = title;
+        if (caption) image.caption = caption;
+        return { image, job, slot };
+      };
+      const tagsIn = (n, where) => {
+        const out = [];
+        walkVisible(n, c => {
+          if (c.type !== "TEXT") return;
+          const label = clean(c.characters);
+          if (!label) return;
+          texts.push({ where, text: label });
+          const s = tagSlug[label.toLowerCase()];
+          if (s) { if (!out.includes(s)) out.push(s); } else r.warnings.push(`${where}: tag "${label}" is not in tags.json; left out (not in the Work filter)`);
         });
-        blocks.push({ type: "grid-1x2", columns });
-      } else {
-        r.errors.push(`block "${kind ?? b.name}" has no component on the site`);
+        return out;
+      };
+      const tagInstance = n => {
+        let hit = null;
+        walkVisible(n, c => { if (hit) return false; if (c.type === "INSTANCE" && /tags/i.test(kindOf(c) ?? "")) { hit = c; return false; } });
+        return hit;
+      };
+
+      /* Blocks in order, going into Grid slots for their columns */
+      const blocks = [];
+      let lockup = null;
+      const counters = { single: 0, double: 0, related: 0 };
+      const stack = (frame.children ?? []).filter(visible).sort(byPosition);
+      for (const b of stack) {
+        if (b.type !== "INSTANCE") { r.errors.push(`a ${b.type.toLowerCase()} layer sits between the blocks (only components can be built)`); continue; }
+        const kind = kindOf(b);
+        if (CHROME.has(kind)) continue;
+        if (kind === "Text Lockup") {
+          const eyebrowNode = find(b, "Eyebrow", "TEXT");
+          const tagsNode = tagInstance(b);
+          const lines = [];
+          walkVisible(b, c => {
+            if (c === tagsNode) return false;
+            if (c.type === "TEXT" && c !== eyebrowNode) { const t = say("Text Lockup", c.characters); if (t) lines.push(t); }
+          });
+          const block = { type: "text-lockup", lines };
+          const eyebrow = say("Text Lockup eyebrow", eyebrowNode?.characters);
+          if (eyebrow) block.eyebrow = eyebrow;
+          const t = tagsNode ? tagsIn(tagsNode, "Text Lockup tags") : [];
+          if (t.length) block.tags = t;
+          blocks.push(block);
+          lockup ??= block;
+        } else if (kind === "Case Study Image / Single") {
+          const n = ++counters.single;
+          const { image, slot } = captioned(b, `single-${n}`, [16, 9]);
+          const block = { type: "image-single", image };
+          const bw = b.absoluteBoundingBox?.width ?? 0, sw = slot.absoluteBoundingBox?.width ?? bw;
+          if (sw < bw - 1) block.inset = true;
+          blocks.push(block);
+        } else if (kind === "Case Study Image / Double") {
+          const n = ++counters.double;
+          const cols = (b.children ?? []).filter(visible).sort(byPosition);
+          if (cols.length !== 2) { r.errors.push(`Case Study Image / Double ${n} has ${cols.length} columns, not 2`); continue; }
+          const pair = cols.map((col, i) => captioned(col, `double-${n}-${"ab"[i]}`, [1, 1]).image);
+          blocks.push({ type: "image-double", images: pair });
+        } else if (kind === "Quote") {
+          const q = find(b, "Quote", "TEXT");
+          const a = find(b, "Attribution", "TEXT");
+          const text = say("Quote", q?.characters);
+          if (!text) { r.errors.push("the Quote has no text"); continue; }
+          linkCheck("Quote", q);
+          const block = { type: "quote", text };
+          const attribution = say("Quote attribution", a?.characters);
+          if (attribution) {
+            block.attribution = attribution;
+            const colour = n => JSON.stringify((n?.fills ?? []).find(f => f.type === "SOLID" && visible(f))?.color ?? null);
+            block.tone = colour(a) === colour(q) ? "primary" : "secondary";
+            const url = wholeLink(a);
+            if (url) block.href = url;
+            else linkCheck("Quote attribution", a);
+          }
+          blocks.push(block);
+        } else if (kind === "Grid 1x2") {
+          const slots = (b.children ?? []).filter(c => visible(c) && c.type === "SLOT").sort(byPosition);
+          if (slots.length !== 2) { r.errors.push(`Grid 1x2 has ${slots.length} slots, not 2`); continue; }
+          const columns = slots.map(slotNode => {
+            const inner = (slotNode.children ?? []).filter(c => visible(c) && c.type === "INSTANCE");
+            if (!inner.length) return null;
+            if (inner.length > 1) r.errors.push(`a Grid 1x2 column holds ${inner.length} components (the site shows one)`);
+            const c = inner[0];
+            const ck = kindOf(c);
+            if (ck === "Text Column") {
+              const col = { type: "text-column", paragraphs: [] };
+              const st = say("Text Column title", find(c, "Section title", "TEXT")?.characters);
+              if (st) col.sectionTitle = st;
+              const content = find(c, "Content");
+              const paras = (content?.children ?? []).filter(visible).sort(byPosition);
+              for (const p of paras) {
+                const titleNode = p.type === "TEXT" ? null : find(p, "Title", "TEXT");
+                const textNode_ = p.type === "TEXT" ? p : find(p, "Text", "TEXT");
+                const title = say("Text Column paragraph title", titleNode?.characters);
+                const text = say("Text Column paragraph", textNode_?.characters);
+                linkCheck("Text Column", textNode_);
+                if (!text && !title) continue;
+                col.paragraphs.push(title ? { title, text } : { text });
+              }
+              return col;
+            }
+            if (ck === "Related") {
+              const col = { type: "related", title: say("Related title", find(c, "Title", "TEXT")?.characters), cards: [] };
+              const cards = [];
+              walkVisible(c, x => { if (x.type === "INSTANCE" && kindOf(x) === "Image and Text") { cards.push(x); return false; } });
+              cards.sort(byPosition).forEach(card => {
+                const i = ++counters.related;
+                const title = say("Related card title", find(card, "Primary", "TEXT")?.characters);
+                const subtitle = say("Related card subtitle", find(card, "Secondary", "TEXT")?.characters);
+                const location = say("Related card location", find(card, "Location", "TEXT")?.characters);
+                const t = tagInstance(card);
+                const entry = { title, tags: t ? tagsIn(t, `Related card "${title}" tags`) : [] };
+                if (subtitle) entry.subtitle = subtitle;
+                if (location) entry.location = location;
+                const { job } = readImage(card, `related-${i}`, null, null);
+                if (job) {
+                  entry.image = { src: job.src, alt: title, width: 1, height: 1 };
+                  job.card = entry;
+                  r.fallbacks.push(`alt text "${title}" (card title) for related-${i}`);
+                  // readImage logged a "no caption" warning for cards; cards use their title
+                  r.warnings = r.warnings.filter(w => !w.startsWith(`related-${i}: no caption`));
+                }
+                col.cards.push(entry);
+              });
+              return col;
+            }
+            r.errors.push(`a Grid 1x2 column holds "${ck ?? c.name}", which the site has no component for`);
+            return null;
+          });
+          blocks.push({ type: "grid-1x2", columns });
+        } else {
+          r.errors.push(`block "${kind ?? b.name}" has no component on the site`);
+        }
       }
-    }
-    if (!lockup?.lines.length) r.errors.push("no Text Lockup with a title");
+      if (!lockup?.lines.length) r.errors.push("no Text Lockup with a title");
 
-    /* Content rules */
-    for (const { where, text } of texts) {
-      const word = text.match(PLACEHOLDER_WORDS)?.[0];
-      if (word) r.errors.push(`placeholder text in ${where}: "${text.length > 60 ? text.slice(0, 57) + "…" : text}"`);
-      else if (PLACEHOLDER_TEXTS.includes(text.toLowerCase())) r.errors.push(`placeholder text in ${where}: "${text}"`);
-    }
-    if (r.errors.length) continue;
-
-    /* Images: the original upload, up to 2560 wide, WebP */
-    await mkdir(join(IMG_DIR, slug), { recursive: true });
-    const keep = new Set();
-    for (const job of images) {
-      const url = imageUrls[job.ref];
-      if (!url) { r.errors.push(`${job.name}: Figma returned no URL for the image`); continue; }
-      const res = await fetch(url);
-      if (!res.ok) { r.errors.push(`${job.name}: image download failed (${res.status})`); continue; }
-      let input = Buffer.from(await res.arrayBuffer());
-      const transformed = job.fill.scaleMode !== "FILL" || job.fill.imageTransform;
-      if (transformed) {
-        /* Cropped or positioned in Figma: export the shape as Figma draws it, at the original's resolution */
-        const meta = await sharp(input).metadata();
-        const w = job.shape.absoluteBoundingBox?.width || 1;
-        const scale = Math.max(1, Math.min(4, Math.min(meta.width ?? w, MAX_WIDTH) / w));
-        const render = await api(`/images/${file}?ids=${encodeURIComponent(job.shape.id)}&format=png&scale=${scale.toFixed(2)}`);
-        const rendered = render.images?.[job.shape.id];
-        if (!rendered) { r.errors.push(`${job.name}: Figma could not export the cropped image`); continue; }
-        input = Buffer.from(await (await fetch(rendered)).arrayBuffer());
-        const how = { FIT: "fitted inside its frame (Fit)", STRETCH: "cropped (Crop)", TILE: "tiled (Tile)" }[job.fill.scaleMode] ?? `positioned (${job.fill.scaleMode})`;
-        r.warnings.push(`${job.name}: ${how} in Figma, so exported as Figma draws it`);
+      /* Content rules */
+      for (const { where, text } of texts) {
+        const word = text.match(PLACEHOLDER_WORDS)?.[0];
+        if (word) r.errors.push(`placeholder text in ${where}: "${text.length > 60 ? text.slice(0, 57) + "…" : text}"`);
+        else if (PLACEHOLDER_TEXTS.includes(text.toLowerCase())) r.errors.push(`placeholder text in ${where}: "${text}"`);
       }
-      const out = await sharp(input).rotate().resize({ width: MAX_WIDTH, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
-      const { width, height } = await sharp(out).metadata();
-      if (width < MIN_WIDTH) r.warnings.push(`${job.name}: ${width}px wide (under ${MIN_WIDTH})`);
-      const path = join(IMG_DIR, slug, `${job.name}.webp`);
-      let old = null;
-      try { old = await readFile(path); } catch { /* new image */ }
-      if (!old || !old.equals(out)) { await writeFile(path, out); changed.push(path); }
-      keep.add(`${job.name}.webp`);
-      job.width = width; job.height = height;
-    }
-    if (r.errors.length) continue;
-    // Real sizes into the data
-    const sized = new Map(images.map(j => [j.src, j]));
-    const size = img => { const j = sized.get(img.src); if (j) { img.width = j.width; img.height = j.height; } };
-    for (const b of blocks) {
-      if (b.type === "image-single") size(b.image);
-      if (b.type === "image-double") b.images.forEach(size);
-      if (b.type === "grid-1x2") b.columns.forEach(c => c?.type === "related" && c.cards.forEach(card => card.image && size(card.image)));
-    }
-    // Images of this page no longer in Figma
-    for (const f of await readdir(join(IMG_DIR, slug))) {
-      if (f.endsWith(".webp") && !keep.has(f)) { await rm(join(IMG_DIR, slug, f)); changed.push(join(IMG_DIR, slug, f)); }
-    }
+      if (r.errors.length) continue;
 
-    const title = lockup.lines[0].replace(/\.\s*$/, "");
-    const intro = lockup.lines[1] ?? "";
-    r.fallbacks.push(`page title "${title} — Dave Clark"`);
-    if (intro) r.fallbacks.push(`description "${intro}" (the intro line)`);
-    else r.warnings.push("no intro line, so no description");
-    const study = { slug, title, intro, tags: lockup.tags ?? [], description: intro, blocks };
-    await writeJson(`case-studies/${slug}`, study);
-    built.push(slug);
-    r.status = before.has(slug) ? "updated" : "new";
+      /* Images: the original upload, up to 2560 wide, WebP. Made in memory first and
+         written only once every image of the page is ready, so a failed page keeps
+         its previous images whole. */
+      const staged = [];
+      for (const job of images) {
+        const url = imageUrls[job.ref];
+        if (!url) { r.errors.push(`${job.name}: Figma returned no URL for the image`); continue; }
+        const res = await fetch(url);
+        if (!res.ok) { r.errors.push(`${job.name}: image download failed (${res.status})`); continue; }
+        let input = Buffer.from(await res.arrayBuffer());
+        const transformed = job.fill.scaleMode !== "FILL" || job.fill.imageTransform;
+        if (transformed) {
+          /* Cropped or positioned in Figma: export the shape as Figma draws it, at the original's resolution */
+          const meta = await sharp(input).metadata();
+          const w = job.shape.absoluteBoundingBox?.width || 1;
+          const scale = Math.max(1, Math.min(4, Math.min(meta.width ?? w, MAX_WIDTH) / w));
+          const render = await api(`/images/${file}?ids=${encodeURIComponent(job.shape.id)}&format=png&scale=${scale.toFixed(2)}`);
+          const rendered = render.images?.[job.shape.id];
+          if (!rendered) { r.errors.push(`${job.name}: Figma could not export the cropped image`); continue; }
+          const rres = await fetch(rendered);
+          if (!rres.ok) { r.errors.push(`${job.name}: exported image download failed (${rres.status})`); continue; }
+          input = Buffer.from(await rres.arrayBuffer());
+          const how = { FIT: "fitted inside its frame (Fit)", STRETCH: "cropped (Crop)", TILE: "tiled (Tile)" }[job.fill.scaleMode] ?? `positioned (${job.fill.scaleMode})`;
+          r.warnings.push(`${job.name}: ${how} in Figma, so exported as Figma draws it`);
+        }
+        const out = await sharp(input).rotate().resize({ width: MAX_WIDTH, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+        const { width, height } = await sharp(out).metadata();
+        if (width < MIN_WIDTH) r.warnings.push(`${job.name}: ${width}px wide (under ${MIN_WIDTH})`);
+        staged.push({ file: `${job.name}.webp`, out });
+        job.width = width; job.height = height;
+      }
+      if (r.errors.length) continue;
+      await mkdir(join(IMG_DIR, slug), { recursive: true });
+      const keep = new Set();
+      for (const { file: name, out } of staged) {
+        const path = join(IMG_DIR, slug, name);
+        let old = null;
+        try { old = await readFile(path); } catch { /* new image */ }
+        if (!old || !old.equals(out)) { await writeFile(path, out); changed.push(path); }
+        keep.add(name);
+      }
+      // Real sizes into the data
+      const sized = new Map(images.map(j => [j.src, j]));
+      const size = img => { const j = sized.get(img.src); if (j) { img.width = j.width; img.height = j.height; } };
+      for (const b of blocks) {
+        if (b.type === "image-single") size(b.image);
+        if (b.type === "image-double") b.images.forEach(size);
+        if (b.type === "grid-1x2") b.columns.forEach(c => c?.type === "related" && c.cards.forEach(card => card.image && size(card.image)));
+      }
+      // Images of this page no longer in Figma
+      for (const f of await readdir(join(IMG_DIR, slug))) {
+        if (f.endsWith(".webp") && !keep.has(f)) { await rm(join(IMG_DIR, slug, f)); changed.push(join(IMG_DIR, slug, f)); }
+      }
+
+      const title = lockup.lines[0].replace(/\.\s*$/, "");
+      const intro = lockup.lines[1] ?? "";
+      r.fallbacks.push(`page title "${title} — Dave Clark"`);
+      if (intro) r.fallbacks.push(`description "${intro}" (the intro line)`);
+      else r.warnings.push("no intro line, so no description");
+      const study = { slug, title, intro, tags: lockup.tags ?? [], description: intro, blocks };
+      await writeJson(`case-studies/${slug}`, study);
+      built.push(slug);
+      r.status = before.has(slug) ? "updated" : "new";
+    } catch (e) {
+      /* Anything unexpected (a Figma or download error) blocks this page only */
+      r.errors.push(`the pull stopped on this page: ${e.message}`);
+    }
   }
 
   /* ---------- Work page links ---------- */
@@ -439,6 +452,9 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
   lines.push(`- Linked: ${links.linked.join("; ") || "none"}`);
   lines.push(`- Cards with no page (no link): ${links.none.join(", ") || "none"}`);
   lines.push(`- Pages with no Work card (still built): ${unlinked.join(", ") || "none"}`);
+  /* A file with no frame of that name in Figma is kept and still built: flagged so it can be removed by hand */
+  const orphans = present.filter(s => !report.some(r => r.slug === s));
+  if (orphans.length) lines.push("", `⚠️ No Figma frame for ${orphans.map(s => `\`/work/${s}/\``).join(", ")}: the previous file is still built. Delete it (and its images) if the page is gone.`);
   const text = lines.join("\n") + "\n";
   console.log(text);
   await writeFile("figma-pull-report.md", text);

@@ -634,7 +634,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .quote__text p{margin:0}
 .quote__role,.quote__by--secondary{color:var(--color-text-secondary)}
 .quote__link{color:inherit;text-decoration:none}
-.quote__link:hover,.quote__link:focus-visible,.quote__link.is-hover{text-decoration:underline}
+.quote__link:hover,.quote__link:focus-visible,.is-hover .quote__link,.quote__link.is-hover{text-decoration:underline}
 
 /* Related: title, then two cards at every breakpoint */
 .related{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-md)}

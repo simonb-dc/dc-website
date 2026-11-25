@@ -29,7 +29,7 @@ const external = !!href && /^https?:/.test(href);
     {attribution && (
       <figcaption class:list={["quote__by t-body-sub", { "quote__by--secondary": tone === "secondary" }]}>
         {href
-          ? <a class="quote__link" href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>{attribution}</a>
+          ? <a class="quote__link" href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>{attribution}{external && <span class="sr-only"> (opens in a new tab)</span>}</a>
           : attribution}
       </figcaption>
     )}
