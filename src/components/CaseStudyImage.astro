@@ -6,8 +6,8 @@ import CaseStudyCaption from "./CaseStudyCaption.astro";
 
 interface Props {
   image: CaptionedImage;
-  /** 5:3 (Single) or 1:1 (Double) */
-  ratio: "wide" | "square";
+  /** 5:3 (Single, as the component), 16:9 (Single on the case study pages, Figma "Image 16x9") or 1:1 (Double) */
+  ratio: "wide" | "video" | "square";
   priority?: boolean;
 }
 const { image, ratio, priority = false } = Astro.props;

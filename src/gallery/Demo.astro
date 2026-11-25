@@ -378,6 +378,8 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
   <Panel label="Ideal content" stack>
     <State entry={entry} name="Default"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={single} /></Mark></State>
     <State entry={entry} name="Default" caption="inset (code option)"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={single} inset /></Mark></State>
+    <State entry={entry} name="Default" caption={`16:9, as on the case study pages (Figma "Image 16x9")`}><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={single} ratio="video" /></Mark></State>
+    <State entry={entry} name="Default" caption="16:9, inset"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={single} ratio="video" inset /></Mark></State>
   </Panel>
   <Panel label="Awkward content" stack>
     <State entry={entry} name="Default" caption="Missing image, long caption"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={awkImg(G.longTitle, G.longText)} /></Mark></State>

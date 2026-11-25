@@ -60,7 +60,7 @@ const isEmpty = (column: GridColumn | null): column is null => column === null;
         case "text-lockup":
           return <TextLockup eyebrow={block.eyebrow} lines={block.lines} tags={block.tags} size="h1" align="left" width="full" level="h1" />;
         case "image-single":
-          return <CaseStudyImageSingle image={block.image} inset={block.inset} priority={i <= 1} />;
+          return <CaseStudyImageSingle image={block.image} inset={block.inset} ratio="video" priority={i <= 1} />;
         case "image-double":
           return <CaseStudyImageDouble images={block.images} />;
         case "quote":
