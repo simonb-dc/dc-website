@@ -1,43 +1,39 @@
 {
   "slug": "tax-traders",
   "title": "Tax Traders",
-  "intro": "Scaled by dolor sit amet.",
+  "intro": "Embracing change.",
   "tags": [
     "brand-strategy",
     "graphic-design",
     "ux-design",
     "digital-design",
-    "web-development",
-    "content-creation",
-    "motion-design"
+    "web-development"
   ],
-  "description": "Refreshing a trusted brand for its next chapter.",
+  "description": "Embracing change.",
   "blocks": [
     {
       "type": "text-lockup",
       "lines": [
-        "Lorem by ipusm.",
-        "Scaled by dolor sit amet."
+        "Tax Traders",
+        "Embracing change."
       ],
       "tags": [
         "brand-strategy",
         "graphic-design",
         "ux-design",
         "digital-design",
-        "web-development",
-        "content-creation",
-        "motion-design"
+        "web-development"
       ]
     },
     {
       "type": "image-single",
       "image": {
-        "src": "/assets/img/case-studies/tax-traders/hero.webp",
-        "alt": "A desktop monitor showing the Tax Traders website. The headline reads \"Pay your tax a better way\" above three cards: choose your preferred payment date, make payments towards your provisional tax, and goodbye penalties, hello better interest.",
+        "src": "/assets/img/case-studies/tax-traders/single-1.webp",
+        "alt": "Pay your tax a better way",
         "width": 1340,
-        "height": 754,
-        "title": "Camera obscura",
-        "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+        "height": 900,
+        "title": "Pay your tax a better way",
+        "caption": "The new Tax Traders brand across the website."
       }
     },
     {
@@ -48,16 +44,16 @@
           "type": "text-column",
           "paragraphs": [
             {
-              "title": "Dolar",
-              "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+              "title": "Embracing change",
+              "text": "In 2012, Tax Traders was conceived by Nicola and Josh Taylor, who soon enlisted the help of Dave Clark to design their first-ever brand. Fast forward to 2024, and the company has evolved into a future-focused organisation with world-class service and market-leading technology. Nicola and Josh needed a new identity that aligned with their current position in the market while reinforcing their thought-leadership status and significant contribution to the tax industry in Aotearoa, New Zealand. And we were more than happy to help them again."
             },
             {
-              "title": "Dolar",
-              "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+              "title": "People first",
+              "text": "Tax Traders dedicate enormous effort and resources to their people and culture, so we ensured the new identity supported this focus. A new photography suite, robust graphic library, and a comprehensive suite of colours help express individuality and flexibility while maintaining consistency. We also ensured the new identity was vibrant and personable, reflecting the diversity and eclectic mix of individuals working at Tax Traders."
             },
             {
-              "title": "Dolar",
-              "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+              "title": "Helping accountants do their best work",
+              "text": "As a robust fintech company, they have a range of collateral and tools available to help their customers and clients. We applied the new brand across these assets to help make things easier to use, simpler to understand, and more beautiful to look at."
             }
           ]
         }
@@ -65,73 +61,73 @@
     },
     {
       "type": "image-single",
-      "inset": true,
       "image": {
-        "src": "/assets/img/case-studies/tax-traders/inset-1.webp",
-        "alt": "Three Tax Traders cards on a dark green background: a woman in a blue shirt on blue, the headline \"The Most Preferred Tax Pool\" beside the Tax Traders logo, and a man in a tweed jacket on maroon.",
+        "src": "/assets/img/case-studies/tax-traders/single-2.webp",
+        "alt": "People first",
         "width": 1339,
-        "height": 753,
-        "title": "Camera obscura",
-        "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
-      }
+        "height": 900,
+        "title": "People first",
+        "caption": "Staff portraits and typography from the new identity."
+      },
+      "inset": true
     },
     {
       "type": "image-double",
       "images": [
         {
-          "src": "/assets/img/case-studies/tax-traders/pair-1-a.webp",
-          "alt": "A collage of tilted Tax Traders brochures and guides, including \"Tax Traders Advantage\", \"Tax pooling and ICA credits\" and \"Tax Traders training suite\".",
+          "src": "/assets/img/case-studies/tax-traders/double-1-a.webp",
+          "alt": "Collateral",
           "width": 662,
-          "height": 662,
-          "title": "Camera obscura",
-          "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+          "height": 800,
+          "title": "Collateral",
+          "caption": "Guides and brochures in the new identity."
         },
         {
-          "src": "/assets/img/case-studies/tax-traders/pair-1-b.webp",
-          "alt": "Four dark blue line icons on a pale blue grid: two arrows in a loop, a bell crossed out, two people, and a calendar.",
+          "src": "/assets/img/case-studies/tax-traders/double-1-b.webp",
+          "alt": "Icons",
           "width": 662,
-          "height": 662,
-          "title": "Camera obscura",
-          "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+          "height": 800,
+          "title": "Icons",
+          "caption": "An icon set drawn for the brand."
         }
       ]
     },
     {
       "type": "image-single",
-      "inset": true,
       "image": {
-        "src": "/assets/img/case-studies/tax-traders/inset-2.webp",
-        "alt": "Three overlapping Tax Traders slides in purple, red and blue. The top slide reads \"Nurturing a caring office culture\"; each is credited to Nicola Taylor, Founder.",
+        "src": "/assets/img/case-studies/tax-traders/single-3.webp",
+        "alt": "A caring office culture",
         "width": 1340,
-        "height": 754,
-        "title": "Camera obscura",
-        "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
-      }
+        "height": 800,
+        "title": "A caring office culture",
+        "caption": "Banners bringing the brand into the workplace."
+      },
+      "inset": true
     },
     {
       "type": "quote",
-      "text": "“The Lorem Ipsum app provides a secure option for people to access dolor sit amet information and services from their mobile phones.”",
-      "name": "Mr Lorem Ipsum",
-      "role": "The Minister for Ddolor sit amet"
+      "text": "The rebrand has made Tax Traders more cohesive, relatable, and better for everyone, from internal stakeholders to external users.",
+      "attribution": "The outcome · Tax Traders",
+      "tone": "secondary"
     },
     {
       "type": "image-double",
       "images": [
         {
-          "src": "/assets/img/case-studies/tax-traders/pair-2-a.webp",
-          "alt": "Coloured Tax Traders tiles on a blue background, each naming a tax type: DWT, ESCT, RWT, PAYE, GST, NRWT, FBT and RSCT.",
+          "src": "/assets/img/case-studies/tax-traders/double-2-a.webp",
+          "alt": "Tax types",
           "width": 662,
-          "height": 662,
-          "title": "Camera obscura",
-          "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+          "height": 800,
+          "title": "Tax types",
+          "caption": "Graphic labels for the tax types Tax Traders handles."
         },
         {
-          "src": "/assets/img/case-studies/tax-traders/pair-2-b.webp",
-          "alt": "A smartphone on a bright blue background showing the Tax Traders mobile site with the headline \"The smarter choice for accountants\".",
+          "src": "/assets/img/case-studies/tax-traders/double-2-b.webp",
+          "alt": "The smarter choice for accountants",
           "width": 900,
           "height": 900,
-          "title": "Camera obscura",
-          "caption": "Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+          "title": "The smarter choice for accountants",
+          "caption": "The Tax Traders website on mobile."
         }
       ]
     },
@@ -140,28 +136,58 @@
       "columns": [
         {
           "type": "text-column",
-          "sectionTitle": "Our role",
           "paragraphs": [
             {
-              "title": "Dolar",
-              "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+              "title": "A bright future",
+              "text": "Tax Traders has ambitious plans for the future, and we’re confident this new identity provides them with the right tools to continue on their path to success."
             },
             {
-              "title": "Dolar",
-              "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+              "title": "Services",
+              "text": "Graphic Design, Digital Design, Web Development, UX Design, Brand Strategy, Motion Design and Content Creation."
             },
             {
-              "title": "Dolar",
-              "text": "Quisque tellus metus, facilisis convallis elit sed, tristique fringilla tellus. Nulla vel nulla et quam varius sodales. Curabitur interdum gravida metus nec mollis. Nam quam nulla, porttitor et purus vel, placerat auctor dolor."
+              "title": "Year",
+              "text": "2024"
             }
-          ]
+          ],
+          "sectionTitle": "Project details"
         },
         {
           "type": "related",
-          "title": "Related work",
-          "projects": [
-            "govt-nz-app",
-            "anz-gomoney"
+          "title": "More work",
+          "cards": [
+            {
+              "title": "Govt.nz App",
+              "tags": [
+                "ux-design",
+                "digital-design",
+                "saas"
+              ],
+              "subtitle": "New Zealand Government",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/tax-traders/related-1.webp",
+                "alt": "Govt.nz App",
+                "width": 2048,
+                "height": 2048
+              }
+            },
+            {
+              "title": "ANZ goMoney",
+              "tags": [
+                "ux-design",
+                "digital-design",
+                "saas"
+              ],
+              "subtitle": "ANZ",
+              "location": "NZ",
+              "image": {
+                "src": "/assets/img/case-studies/tax-traders/related-2.webp",
+                "alt": "ANZ goMoney",
+                "width": 2048,
+                "height": 2048
+              }
+            }
           ]
         }
       ]

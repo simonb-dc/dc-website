@@ -192,12 +192,12 @@ export const sections: GallerySection[] = [
       e("image1x1", "Image 1x1", "1:2416", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, badge: "Closest rendering", note: "No component of its own. The square image of Case Study Image / Double." }),
       e("image3x5", "Image 3x5", "1:2412", [], { notBuilt: true, badge: "Not built in code", note: "Not built in code: no 3:5 image exists. (ImageAndText's wide image is 5:3, landscape.)" }),
       e("image16x9", "Image 16x9", "1:2414", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, badge: "Not built in code", note: "Not built in code: no 16:9 image exists. (Case Study Image / Single is 5:3, as in Figma.)" }),
-      e("imageAndText", "Image and Text", "1:2738", ["ImageAndText", "TagList"], {
+      e("imageAndText", "Image and Text", "1:2738", ["ImageAndText", "TagList", "VideoEmbed"], {
         states: [s("Image Ratio=1:1", "1:2739"), s("Image Ratio=5:3", "1:2749")],
-        note: "Image Ratio=5:3 is the code `wide` card (landscape) from 640px. The location line shows only where Figma's page shows it (Related), from card-display.json.",
+        note: "Image Ratio=5:3 is the code `wide` card (landscape) from 640px. The location line shows only where Figma's page shows it (Related), from card-display.json. With a Video URL the image is a play button (VideoEmbed): no play glyph, as Figma has none; it loads Framerate's player only when pressed.",
       }),
-      e("caseStudyImageSingle", "Case Study Image / Single", "1:3120", ["CaseStudyImageSingle", "CaseStudyImage", "CaseStudyCaption"], {
-        note: "Figma has one variant. The code `inset` option is shown as well.",
+      e("caseStudyImageSingle", "Case Study Image / Single", "1:3120", ["CaseStudyImageSingle", "CaseStudyImage", "CaseStudyCaption", "VideoEmbed"], {
+        note: "Figma has one variant. The code `inset` option is shown as well. With a Video URL the image is the poster of a play button (VideoEmbed).",
       }),
       e("caseStudyImageDouble", "Case Study Image / Double", "1:3125", ["CaseStudyImageDouble", "CaseStudyImage", "CaseStudyCaption"]),
       e("grid1x2", "Grid 1x2", "1:3149", ["GridOneByTwo", "TextColumn"]),
@@ -266,6 +266,8 @@ export const allGalleryComponents = [...new Set([...sections.flatMap(x => x.entr
 
 /* ---------- Awkward-content samples ---------- */
 
+/** Figma's stand-in Video URL (Foxtel's Related cards): a Framerate embed */
+export const sampleVideo = "https://framerate.tv/embed/335940ae-13aa-418a-9fc8-9c9d3c8950db?primary_color=%23ffffff&track_color=%23ffffff&theme=minimal";
 export const longWord = "Pneumonoultramicroscopicsilicovolcanoconiosis-Supercalifragilisticexpialidocious";
 export const longTitle = "An extraordinarily long project title that keeps going and going so that it has to wrap over many lines";
 export const longText = "This is a very long piece of supporting text. It keeps going well past the length anyone would choose on purpose, so that we can see how the component copes when an editor pastes a whole paragraph into a field that was designed for a short line. " + longWord + ".";

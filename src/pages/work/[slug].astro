@@ -43,6 +43,7 @@ const cardProject = (card: RelatedCard, n: number): Project => ({
   subtitle: card.subtitle ?? "",
   tags: card.tags,
   location: card.location,
+  video: card.video,
   image: card.image ?? { src: "", alt: "", width: 1, height: 1 },
 });
 const relatedProjects = (col: Extract<GridColumn, { type: "related" }>) =>

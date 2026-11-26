@@ -17,9 +17,10 @@ Content to confirm or supply.
 - [ ] Studio email addresses (Contact page).
 - [ ] Larger original photos for the case study and office cards.
 - [ ] Higher-resolution Home videos. The hero videos are 720px wide but show at up to 488px (2x needs about 976px); the feature video is 1280px wide but shows at up to 1512px, so it is upscaled even on a standard screen.
-- [ ] Real copy for placeholders: About page "Lorem"/"Dolar" text, Life at Dave Clark descriptions, case study text, "Subtitle" on QT Hotels and Octagon (Work page).
+- [ ] Real copy for placeholders: About page "Lorem"/"Dolar" text, Life at Dave Clark descriptions, "Subtitle" on QT Hotels and Octagon (Work page). (Case study text is done: no case study has placeholder text since the 2026-11-25 pull.)
 - [x] Wider Team photos and bios (53 people). Pulled from Figma (`npm run pull:figma`).
 - [ ] Review all Claude-written alt text. (The Home hero and feature videos are decorative, with no alt text.)
+- [ ] **Real Framerate videos for Foxtel's Related cards.** Both cards ("Mobile walkthrough", "Brand motion") carry the same stand-in Video URL in Figma (`https://framerate.tv/embed/335940ae-…`). Supply each card's own Framerate embed URL in Figma, then re-run the pull. Also check on the preview whether one press starts playback or the player loads paused (the URL has no autoplay option; Framerate's embed options are Figma content).
 - [ ] **Case study alt text.** Figma has no alt text, so the pull uses each image's caption title (Related cards: the card title). The caption sits right under the image, so a screen reader hears the title twice. Supply real alt text per image (a place for it in Figma, or in the CMS later).
 - [x] Home feature image: Figma annotation says "Animated with DC event photos". Now a looping video (`/video/wide-purple.mp4`).
 - [ ] Confirm the four Home videos are the right content for each slot (Kia, Tencent, ANZ cards and the feature band).
@@ -57,7 +58,7 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Work filter empty state.** Figma has no design for "no projects match". Code shows "No projects match this tag yet." in Body, secondary colour (it can't appear today: every tag has projects). Confirm the copy and design.
 - [ ] **Work filter spacing.** Figma's Filter is a fixed 96px frame, so wrapped rows overflow into Work Feature on tablet and mobile. Code uses even `--space-md` padding above and below the pills (compact Section). Confirm, or give the gap below.
 - [x] **Empty form status line.** Takes no space while empty, so the form to "Who you'll hear from" gap matches Figma (64 / 64 / 48; Figma has no status line). It still announces its message to screen readers.
-- [ ] Tax Traders: tags (7 vs 5), Related 'NZ' label and single-image ratio, parked for the pilot. The Related 'NZ' line now shows (confirmed correct for both projects); the Related heading is "Related work" (Figma's Related › Title still reads the placeholder "Title": update it to match).
+- [x] Tax Traders: tags, Related 'NZ' label and heading. Now built from Figma like every case study (2026-11-25 pull): 5 tags, Related "More work" with 'NZ' on both cards, 16:9 Singles.
 - [ ] **Full-width footer line (parked).** Idea: run the footer's top rule edge to edge across the window instead of stopping at the page margins (Figma Footer 1:1294 stops at the margins). Parked by Simon; not built. If wanted later: draw it with `.footer__inner::before` spanning `calc(50% - 50vw)` each side, with `overflow-x: clip` on `.footer`, and update Figma.
 - [ ] **Temp form embed for testing.** The Figma Home page has an orange Figma Sites test placeholder between the feature image and Contact. It is skipped in code. Decide whether a form embed belongs there.
 - [ ] **Carousel arrow hover.** Not in Figma. Code fills the circle on hover; confirm or supply the design.

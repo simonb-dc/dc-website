@@ -1,0 +1,53 @@
+---
+/* A Framerate video, click to play. Used for the image of Image and Text
+   cards and Case Study Image / Single when Figma's "Video URL" property is set.
+
+   Until it is played, the slot shows a poster: the Figma image, or the slot's
+   own fill when Figma has none (Foxtel's cards: --color-text-primary, as the
+   Figma rectangle). The poster is a native button ("Play video: <title>"), so
+   Enter and Space work and screen readers announce it. Figma has no play
+   glyph, so none is drawn (drift log). Nothing loads from framerate.tv until
+   the button is pressed: then the script swaps in Framerate's iframe at the
+   same size, with the attributes from Framerate's embed code, and moves focus
+   to it. With JS off, the poster stays. `class` sizes the poster and the
+   iframe alike (the parent's image classes: ratio and radius). */
+interface Props {
+  /** Framerate embed URL (https://framerate.tv/embed/<id>, options kept) */
+  url: string;
+  /** Card or caption title: the button's name and the iframe's title */
+  title: string;
+  image?: { src: string; width?: number; height?: number };
+  priority?: boolean;
+  class?: string | Record<string, unknown> | (string | Record<string, unknown> | undefined)[];
+}
+const { url, title, image, priority = false, class: media } = Astro.props;
+---
+<button type="button" class="video-embed" aria-label={`Play video: ${title}`} data-video={url} data-title={title}>
+  {image?.src ? (
+  <span class="fade-frame video-embed__frame">
+    <img
+      class:list={[media]} data-fade={priority ? undefined : ""} src={image.src} alt="" width={image.width} height={image.height}
+      loading={priority ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined}
+    >
+  </span>
+  ) : <span class:list={[media, "video-embed__poster"]} aria-hidden="true"></span>}
+</button>
+
+<script>
+  /* Framerate's embed attributes (from its embed code) */
+  const ALLOW = "autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share";
+  document.addEventListener("click", event => {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>("button.video-embed");
+    if (!button?.dataset.video) return;
+    const media = button.querySelector<HTMLElement>("img, .video-embed__poster");
+    const frame = document.createElement("iframe");
+    frame.src = button.dataset.video;
+    frame.title = button.dataset.title || "Video";
+    frame.allow = ALLOW;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allowFullscreen = true;
+    frame.className = `${media?.className.replace(/\bvideo-embed__poster\b|\bis-loaded\b/g, "").trim() ?? ""} video-embed__iframe`;
+    button.replaceWith(frame);
+    frame.focus();
+  });
+</script>

@@ -25,6 +25,8 @@
      is "Title", "Subtitle", "Video unavailable" or "Source pending"), the
      same address on two Desktop frames, a block the site has no component for.
    - warns: an image under 1100px wide, an empty image slot (grey placeholder),
+     a Video URL that isn't a Framerate embed (https://framerate.tv/embed/<id>;
+     left out, so that image or card shows no video),
      a link inside running text (shown as plain text), a tag not in tags.json
      (left out, so it is never in the Work filter).
    Fallbacks, reported: alt text is the caption title; the page title is
@@ -44,6 +46,20 @@ const CARD_OVERRIDES = { "Rest": "rest-superannuation", "QT Hotels - Reds": "red
 const CHROME = new Set(["Nav", "Contact", "Footer", ".Mobile Menu", "Mobile Menu"]);
 const PLACEHOLDER_WORDS = /\b(lorem|ipsum|ipusm|dolor)\b/i;
 const PLACEHOLDER_TEXTS = ["title", "subtitle", "video unavailable", "source pending"];
+
+/** A Framerate embed URL, normalised (lower-case host, no default port), its player options kept; null for anything else */
+export const framerateUrl = value => {
+  let u;
+  try { u = new URL(value); } catch { return null; }
+  return u.protocol === "https:" && u.host === "framerate.tv" && /^\/embed\/[A-Za-z0-9-]+\/?$/.test(u.pathname) && !u.username && !u.password && !u.hash ? u.href : null;
+};
+/** An instance's "Video URL" property: the URL, null for "none" or empty, or { bad } for anything else */
+export const videoOf = n => {
+  const entry = Object.entries(n.componentProperties ?? {}).find(([k]) => k.split("#")[0].trim() === "Video URL");
+  const value = String(entry?.[1].value ?? "").trim();
+  if (!value || value.toLowerCase() === "none") return null;
+  return framerateUrl(value) ?? { bad: value };
+};
 
 /** Titles compared without case, dash style, spacing or a closing full stop */
 export const normTitle = s => s.normalize("NFKC").toLowerCase().replace(/[\u2010-\u2015\u2212-]/g, "-").replace(/\s*-\s*/g, " - ").replace(/\s+/g, " ").replace(/[.\s]+$/, "").trim();
@@ -141,7 +157,7 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
 
   for (const [address, ids] of byAddress) {
     const slug = address.split("/")[2];
-    const r = { address, slug, status: "", errors: [], warnings: [], fallbacks: [] };
+    const r = { address, slug, status: "", errors: [], warnings: [], fallbacks: [], videos: [] };
     report.push(r);
     try {
       if (ids.length > 1) { r.errors.push(`duplicate address: ${ids.length} Desktop frames are named ${address} (${ids.join(", ")})`); continue; }
@@ -170,6 +186,15 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
         if (!n) return;
         const partial = Object.values(n.styleOverrideTable ?? {}).some(s => s.hyperlink);
         if (partial) r.warnings.push(`${where}: a link inside the text is shown as plain text`);
+      };
+      const videos = [];
+      /** The instance's Video URL, if it is a Framerate embed; anything else is reported and left out */
+      const video = (n, where) => {
+        const v = videoOf(n);
+        if (!v) return undefined;
+        if (typeof v === "object") { r.warnings.push(`${where}: Video URL "${v.bad}" is not a Framerate embed URL (https://framerate.tv/embed/<id>); left out`); return undefined; }
+        videos.push(`${where}: ${v}`);
+        return v;
       };
       const images = [];
       /** An image slot: the first visible shape with an image fill, or an empty slot */
@@ -246,6 +271,8 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
           const n = ++counters.single;
           const { image, slot } = captioned(b, `single-${n}`, [16, 9]);
           const block = { type: "image-single", image };
+          const v = video(b, `single-${n}`);
+          if (v) image.video = v;
           const bw = b.absoluteBoundingBox?.width ?? 0, sw = slot.absoluteBoundingBox?.width ?? bw;
           if (sw < bw - 1) block.inset = true;
           blocks.push(block);
@@ -311,6 +338,8 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
                 const entry = { title, tags: t ? tagsIn(t, `Related card "${title}" tags`) : [] };
                 if (subtitle) entry.subtitle = subtitle;
                 if (location) entry.location = location;
+                const v = video(card, `Related card "${title}"`);
+                if (v) entry.video = v;
                 const { job } = readImage(card, `related-${i}`, null, null);
                 if (job) {
                   entry.image = { src: job.src, alt: title, width: 1, height: 1 };
@@ -332,6 +361,7 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
         }
       }
       if (!lockup?.lines.length) r.errors.push("no Text Lockup with a title");
+      r.videos = videos;
 
       /* Content rules */
       for (const { where, text } of texts) {
@@ -442,6 +472,7 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
     lines.push(`- ${head}`);
     for (const e of r.errors) lines.push(`  - fails: ${e}`);
     for (const w of r.warnings) lines.push(`  - warning: ${w}`);
+    for (const v of r.videos) lines.push(`  - video: ${v}`);
     if (!r.errors.length && r.fallbacks.length) {
       const alt = r.fallbacks.filter(f => f.startsWith("alt text")).length;
       const other = r.fallbacks.filter(f => !f.startsWith("alt text"));

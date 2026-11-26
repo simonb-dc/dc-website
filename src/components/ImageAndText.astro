@@ -4,7 +4,7 @@
 
    The image is square (Figma Image Ratio=1:1), except the wide variant (Work
    Feature card A), which is 5:3 from tablet up (Image Ratio=5:3: its subtitle is
-   Large Body Subheader and its title-to-subtitle gap is larger). When the project has an `href` the image, title and
+   Large Body Subheader and its title-to-subtitle gap is larger). When the project has an `href` (and no `video`) the image, title and
    subtitle are one link (its accessible name is the title and subtitle). The
    tags follow as sibling links to the filtered Work page, because links can't
    nest. `data-tags` lists all of the project's tag slugs for the Work filter;
@@ -13,8 +13,14 @@
    The subtitle sits in Figma's "Secondary" row, with the location line at its
    end. `display` says whether this block's cards show the location and tags
    (src/data/card-display.json, pulled from Figma: only Related shows the
-   location today). A project with no image `src` shows a grey placeholder. */
+   location today). A project with no image `src` shows a grey placeholder.
+
+   With a `video` (Figma "Video URL"), the image slot is a VideoEmbed: a play
+   button over the poster (the image, or Figma's fill when there's none). A
+   button can't sit inside a link, so then only the title and subtitle are the
+   link, when the project has an `href`. */
 import TagList from "./TagList.astro";
+import VideoEmbed from "./VideoEmbed.astro";
 import type { CardDisplay, Project } from "../data/types";
 
 interface Props {
@@ -31,13 +37,15 @@ interface Props {
 }
 const { project, wide = false, priority = false, headingLevel = 2, display = { location: false, tags: true }, class: className } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
-const { title, subtitle, tags, image, href, location } = project;
+const { title, subtitle, tags, image, href, location, video } = project;
 const places: Record<string, string> = { NZ: "New Zealand", AUS: "Australia", AU: "Australia", SG: "Singapore", HK: "Hong Kong" };
-const Main = href ? "a" : "div";
+const Main = href && !video ? "a" : "div";
+const Head = href && video ? "a" : "div";
+const media = ["image-text__img", { "image-text__img--wide": wide }];
 ---
 <div class:list={["image-text", { "image-text--wide": wide }, className]} data-tags={tags.join(" ")}>
-  <Main class:list={["image-text__main", { "image-text__link": href }]} href={href}>
-    {image.src ? (
+  <Main class:list={["image-text__main", { "image-text__link": Main === "a" }]} href={Main === "a" ? href : undefined}>
+    {video ? <VideoEmbed url={video} title={title} image={image.src ? image : undefined} priority={priority} class={media} /> : image.src ? (
     <div class="fade-frame">
       <img
         class:list={["image-text__img", { "image-text__img--wide": wide }]}
@@ -46,13 +54,13 @@ const Main = href ? "a" : "div";
       >
     </div>
     ) : <div class:list={["image-text__img", { "image-text__img--wide": wide }, "ph"]} aria-hidden="true"></div>}
-    <div class="image-text__head">
+    <Head class:list={["image-text__head", { "image-text__link": Head === "a" }]} href={Head === "a" ? href : undefined}>
       <Heading class="image-text__title t-large-body"><span class="image-text__name">{title}</span></Heading>
       <div class="image-text__secondary">
         <p class="image-text__subtitle t-large-body">{subtitle}</p>
         {display.location && location && <abbr class="image-text__location t-large-body-sub" title={places[location]}>{location}</abbr>}
       </div>
-    </div>
+    </Head>
   </Main>
   {display.tags && <TagList slugs={tags} max={3} />}
 </div>

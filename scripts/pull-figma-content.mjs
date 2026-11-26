@@ -15,6 +15,8 @@
        missing ones are added; fails if the card can't show Figma's set); and
        src/data/card-display.json, which says per block whether its cards show
        location and tags (from the page instance's Location and Tags settings).
+     And each work card's Video URL property → `video` on the work.json entry
+       (Framerate embed URLs only; "none" or anything else leaves it out, reported).
 
    - Case study pages: every frame named /work/<slug>/ on the Case studies page
      → src/data/case-studies/<slug>.json, their images and `href` on the
@@ -26,7 +28,7 @@
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
-import { pullCaseStudies } from "./pull-case-studies.mjs";
+import { pullCaseStudies, videoOf } from "./pull-case-studies.mjs";
 
 const FILE = "jflBE0QjXmZldgiO0i8i8t";
 const WIDER_TEAM = "1:1533";
@@ -189,8 +191,12 @@ async function pullCards() {
         if (loc) display[block.name].location = true;
         if (labels.length) display[block.name].tags = true;
         for (const e of entry) {
-          const s = seen.get(e) ?? { location: null, tags: null };
+          const s = seen.get(e) ?? { location: null, tags: null, video: null };
           if (loc && !s.location) s.location = loc;
+          const v = videoOf(card);
+          if (v && typeof v === "object") console.warn(`! ${address} ${block.name} "${title}": Video URL "${v.bad}" is not a Framerate embed URL (https://framerate.tv/embed/<id>); left out.`);
+          else if (v && file !== "work") console.warn(`! ${address} ${block.name} "${title}": has a Video URL, but ${file}.json cards don't show video; left out.`);
+          else if (v && !s.video) s.video = v;
           if (labels.length && !s.tags) {
             s.tags = labels.map(l => {
               const slug = slugOf[l.toLowerCase()];
@@ -209,6 +215,10 @@ async function pullCards() {
       const s = seen.get(e);
       if (s?.location) e.location = s.location;
       else delete e.location;
+      if (file === "work") {
+        if (s?.video) e.video = s.video;
+        else delete e.video;
+      }
       if (s?.tags) {
         if (!Array.isArray(e.tags)) {
           console.warn(`! ${file}.json "${e.name ?? e.city}": Figma shows tags, but this entry has no tags field; not written.`);
