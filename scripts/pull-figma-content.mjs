@@ -16,7 +16,9 @@
        src/data/card-display.json, which says per block whether its cards show
        location and tags (from the page instance's Location and Tags settings).
      And each work card's Video URL property → `video` on the work.json entry
-       (Framerate embed URLs only; "none" or anything else leaves it out, reported).
+       (Framerate embed URLs only; "none" or anything else leaves it out, reported;
+       checked with Framerate's oEmbed API: a missing or private video is left
+       out, reported; one that can't be checked stops the pull).
 
    - Case study pages: every frame named /work/<slug>/ on the Case studies page
      → src/data/case-studies/<slug>.json, their images and `href` on the
@@ -28,7 +30,7 @@
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
-import { pullCaseStudies, videoOf } from "./pull-case-studies.mjs";
+import { framerateVideo, pullCaseStudies, videoOf } from "./pull-case-studies.mjs";
 
 const FILE = "jflBE0QjXmZldgiO0i8i8t";
 const WIDER_TEAM = "1:1533";
@@ -208,6 +210,16 @@ async function pullCards() {
         }
       }
     }
+  }
+
+  /* Work card videos, checked with Framerate (see framerateVideo): a missing
+     or private one is left out; one that couldn't be checked stops the pull,
+     so an unchecked video never reaches the site. */
+  for (const [e, s] of seen) {
+    if (!s.video) continue;
+    const status = await framerateVideo(s.video);
+    if (status.gone) { console.warn(`! work.json "${e.title}": Video URL ${s.video}: ${status.gone}; left out.`); s.video = null; }
+    else if (status.unknown) throw new Error(`work.json "${e.title}": Video URL ${s.video} could not be checked with Framerate (${status.unknown}).`);
   }
 
   for (const [file, list] of Object.entries(entries)) {

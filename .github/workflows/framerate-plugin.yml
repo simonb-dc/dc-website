@@ -43,6 +43,8 @@ jobs:
         run: |
           find plugin -type f \( -name '*.php' -o -name '*.js' -o -name '*.json' \) ! -name '*.min.js' | sort | while read -r f; do echo "=================== $f"; cat -n "$f"; done
       - name: Keep the plugin source
+        # The evidence is in the log above; a full artifact store must not fail the job
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: framerate-plugin

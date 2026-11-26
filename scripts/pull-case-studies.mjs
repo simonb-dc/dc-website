@@ -23,10 +23,14 @@
    previous file, if any, is kept); the other pages still are:
    - fails: placeholder text (lorem, ipsum, ipusm, dolor; or a whole text that
      is "Title", "Subtitle", "Video unavailable" or "Source pending"), the
-     same address on two Desktop frames, a block the site has no component for.
+     same address on two Desktop frames, a block the site has no component for,
+     a Video URL that couldn't be checked with Framerate (no answer, or an
+     unexpected one), so an unchecked video never reaches the site.
    - warns: an image under 1100px wide, an empty image slot (grey placeholder),
      a Video URL that isn't a Framerate embed (https://framerate.tv/embed/<id>;
-     left out, so that image or card shows no video),
+     left out, so that image or card shows no video), a Video URL whose video
+     Framerate reports missing or private (left out: otherwise Framerate's own
+     error message would play on the page; see framerateVideo),
      a link inside running text (shown as plain text), a tag not in tags.json
      (left out, so it is never in the Work filter).
    Fallbacks, reported: alt text is the caption title; the page title is
@@ -60,6 +64,45 @@ export const videoOf = n => {
   if (!value || value.toLowerCase() === "none") return null;
   return framerateUrl(value) ?? { bad: value };
 };
+
+/* Framerate's oEmbed endpoint, as its WordPress plugin uses it
+   (framerate 1.0.0, includes/class-oembed.php:292-294, registered for watch
+   URLs at :48). It answers 200 with the video's details, and 404
+   {"error":"Video not found"} for a missing one (checked 2026-11-26). It
+   applies an owner's domain allowlist by the Referer, so the plugin sends its
+   site's address (:235-266); this sends this site's (`site` in astro.config.mjs).
+   The embed page itself answers 200 even for a missing video, so this is the
+   only way to know before the page shows Framerate's own error message. */
+const OEMBED = "https://framerate.tv/api/oembed";
+const SITE = new URL("/", (await import("../astro.config.mjs")).default.site).href;
+const checked = new Map();
+/** Check a Framerate embed URL with Framerate: { ok: true }, { gone: reason }
+    (missing or private: leave the video out) or { unknown: reason } (no
+    answer, or an unexpected one: don't publish on a guess). Cached per video. */
+export function framerateVideo(url, { fetch: get = fetch } = {}) {
+  const id = new URL(url).pathname.split("/")[2];
+  if (!checked.has(id)) checked.set(id, (async () => {
+    const watch = `https://framerate.tv/watch/${id}`;
+    let last = "";
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      let res;
+      try {
+        res = await get(`${OEMBED}?format=json&url=${encodeURIComponent(watch)}`, { headers: { Referer: SITE, Accept: "application/json" } });
+      } catch (e) { last = `no answer (${e.message})`; }
+      if (res) {
+        const body = await res.json().catch(() => null);
+        const why = body?.error ? `: ${body.error}` : "";
+        if (res.ok && typeof body?.html === "string" && body.html.includes(`/embed/${id}`)) return { ok: true, title: body.title };
+        if ([401, 403, 404, 410].includes(res.status)) return { gone: `Framerate answers ${res.status}${why} (missing, private or not allowed on this site)` };
+        last = `Framerate answers ${res.status}${why}`;
+        if (res.status < 500 && res.status !== 429) break;
+      }
+      if (attempt < 3) await new Promise(r => setTimeout(r, 1000 * attempt));
+    }
+    return { unknown: last || "unexpected answer" };
+  })());
+  return checked.get(id);
+}
 
 /** Titles compared without case, dash style, spacing or a closing full stop */
 export const normTitle = s => s.normalize("NFKC").toLowerCase().replace(/[\u2010-\u2015\u2212-]/g, "-").replace(/\s*-\s*/g, " - ").replace(/\s+/g, " ").replace(/[.\s]+$/, "").trim();
@@ -188,13 +231,14 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
         if (partial) r.warnings.push(`${where}: a link inside the text is shown as plain text`);
       };
       const videos = [];
-      /** The instance's Video URL, if it is a Framerate embed; anything else is reported and left out */
-      const video = (n, where) => {
+      /** The instance's Video URL, if it is a Framerate embed, set on `target`
+          (checked with Framerate below); anything else is reported and left out */
+      const video = (n, where, target) => {
         const v = videoOf(n);
-        if (!v) return undefined;
-        if (typeof v === "object") { r.warnings.push(`${where}: Video URL "${v.bad}" is not a Framerate embed URL (https://framerate.tv/embed/<id>); left out`); return undefined; }
-        videos.push(`${where}: ${v}`);
-        return v;
+        if (!v) return;
+        if (typeof v === "object") { r.warnings.push(`${where}: Video URL "${v.bad}" is not a Framerate embed URL (https://framerate.tv/embed/<id>); left out`); return; }
+        target.video = v;
+        videos.push({ where, url: v, target });
       };
       const images = [];
       /** An image slot: the first visible shape with an image fill, or an empty slot */
@@ -271,8 +315,7 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
           const n = ++counters.single;
           const { image, slot } = captioned(b, `single-${n}`, [16, 9]);
           const block = { type: "image-single", image };
-          const v = video(b, `single-${n}`);
-          if (v) image.video = v;
+          video(b, `single-${n}`, image);
           const bw = b.absoluteBoundingBox?.width ?? 0, sw = slot.absoluteBoundingBox?.width ?? bw;
           if (sw < bw - 1) block.inset = true;
           blocks.push(block);
@@ -338,8 +381,7 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
                 const entry = { title, tags: t ? tagsIn(t, `Related card "${title}" tags`) : [] };
                 if (subtitle) entry.subtitle = subtitle;
                 if (location) entry.location = location;
-                const v = video(card, `Related card "${title}"`);
-                if (v) entry.video = v;
+                video(card, `Related card "${title}"`, entry);
                 const { job } = readImage(card, `related-${i}`, null, null);
                 if (job) {
                   entry.image = { src: job.src, alt: title, width: 1, height: 1 };
@@ -361,7 +403,14 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
         }
       }
       if (!lockup?.lines.length) r.errors.push("no Text Lockup with a title");
-      r.videos = videos;
+      /* Every video, checked with Framerate: a missing or private one is left
+         out; one that couldn't be checked fails the page (its previous file stays) */
+      for (const v of videos) {
+        const status = await framerateVideo(v.url);
+        if (status.gone) { delete v.target.video; r.warnings.push(`${v.where}: Video URL ${v.url}: ${status.gone}; left out`); }
+        else if (status.unknown) r.errors.push(`${v.where}: Video URL ${v.url} could not be checked with Framerate (${status.unknown})`);
+      }
+      r.videos = videos.filter(v => v.target.video).map(v => `${v.where}: ${v.url}`);
 
       /* Content rules */
       for (const { where, text } of texts) {

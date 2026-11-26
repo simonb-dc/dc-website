@@ -224,6 +224,52 @@ test("no player interface shows: before the first frame, while playing, on hover
   expect(page.url(), "the click went nowhere").toContain(FOXTEL);
 });
 
+/* Background mode loops (loop=1). The player loops on its own (the inner
+   <video>'s loop flag stays false), so prove it: seek to just before the end
+   and check it wraps round to the start and keeps playing, with no end screen
+   or other interface. */
+test("at the end it loops, with no end screen", async ({ page }, testInfo) => {
+  await withOurHeaders(page);
+  await page.goto(FOXTEL);
+  const slot = page.locator(".video-embed").first();
+  await slot.scrollIntoViewIfNeeded();
+  const frame = await playerFrame(slot);
+  await expect(slot.locator("iframe")).toHaveClass(/is-playing/, { timeout: 30_000 });
+  await expect(async () => {
+    const v = await playerVideo(frame);
+    expect(v.found && v.currentTime > 0.5, "playing").toBe(true);
+  }).toPass({ timeout: 30_000 });
+  const duration = await frame.evaluate(() => {
+    const all = (root: Document | ShadowRoot): HTMLVideoElement[] => [
+      ...root.querySelectorAll("video"),
+      ...[...root.querySelectorAll("*")].flatMap(e => (e.shadowRoot ? all(e.shadowRoot) : [])),
+    ];
+    const v = all(document)[0];
+    v.currentTime = Math.max(0, v.duration - 1.5);
+    return v.duration;
+  });
+  report(testInfo, "video duration (s)", duration);
+  const ends: string[] = [];
+  let wrapped = false;
+  for (let i = 0; i < 40 && !wrapped; i++) {
+    await page.waitForTimeout(250);
+    const v = await playerVideo(frame);
+    const ui = await shownInterface(frame);
+    if (ui.length) ends.push(ui.join(", "));
+    if (v.found && v.currentTime < duration / 2 && v.currentTime > 0 && !v.paused) wrapped = true;
+  }
+  await save(testInfo, "after-the-end", await slot.screenshot());
+  expect(ends, "no interface at the end").toEqual([]);
+  expect(wrapped, "it wrapped round to the start and plays on").toBe(true);
+  await expect(async () => {
+    const a = await playerVideo(frame);
+    await page.waitForTimeout(1000);
+    const b = await playerVideo(frame);
+    if (!a.found || !b.found) throw new Error("the player has no <video>");
+    expect(!b.paused && b.currentTime > a.currentTime, "playing after the loop").toBe(true);
+  }).toPass({ timeout: 15_000 });
+});
+
 /* Framerate has no pause API, so the site never pauses or removes the player.
    Whether Chrome itself pauses a muted video out of view is the browser's
    choice: reported, not failed. Back in view, it must be playing. */
