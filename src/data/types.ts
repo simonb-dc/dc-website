@@ -152,7 +152,7 @@ export interface Project {
   href?: string;
   /** Location line (Figma "Secondary › Location"), pulled from Figma. Shown only where the block shows it (card-display.json). */
   location?: string;
-  /** Framerate embed URL (Figma "Video URL"), pulled from Figma: the image slot plays it on click */
+  /** Framerate embed URL (Figma "Video URL"), pulled from Figma: the image slot plays it as a silent background video */
   video?: string;
 }
 
@@ -185,7 +185,7 @@ export interface CaptionedImage extends Image {
   title?: string;
   /** Caption text, shown in the secondary colour */
   caption?: string;
-  /** Framerate embed URL (Figma "Video URL"): the image is the poster and plays it on click */
+  /** Framerate embed URL (Figma "Video URL"): the image is the poster of a silent background video */
   video?: string;
 }
 
@@ -198,7 +198,7 @@ export interface RelatedCard {
   tags: string[];
   /** Without an image the card shows a grey placeholder */
   image?: Image & { alt: string; width: number; height: number };
-  /** Framerate embed URL (Figma "Video URL"): the image slot plays it on click */
+  /** Framerate embed URL (Figma "Video URL"): the image slot plays it as a silent background video */
   video?: string;
 }
 

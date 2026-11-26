@@ -1,0 +1,52 @@
+# Framerate plugin evidence: downloads Framerate's official WordPress plugin
+# and prints, with file and line, every place its source names an embed URL
+# option (autoplay, muted, loop, background, dnt) or a player messaging API
+# (postMessage, player.js). The background video in VideoEmbed.astro uses
+# these parameters. Run it by hand (Actions tab) to re-check after Framerate
+# updates the plugin; it also runs when this file changes.
+name: Framerate plugin evidence
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/framerate-plugin.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    name: Framerate plugin evidence
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and unzip the plugin
+        run: |
+          curl -fsSL -o framerate.zip https://downloads.wordpress.org/plugin/framerate.zip
+          sha256sum framerate.zip
+          unzip -q framerate.zip -d plugin
+          echo "## Files"; find plugin -type f | sort | while read -r f; do printf '%8s  %s\n' "$(wc -l < "$f")" "$f"; done
+      - name: Plugin identity (header and readme)
+        run: |
+          grep -rnE "^[ \t/*#]*(Plugin Name|Plugin URI|Author|Author URI|Version|Stable tag|Contributors|Description):" plugin || true
+          for f in $(find plugin -iname 'readme.txt'); do echo "=== $f"; cat -n "$f"; done
+      - name: Embed parameters and player API, with file and line
+        run: |
+          cd plugin
+          {
+            echo "## Embed URL parameters and player API (file:line:match)"
+            echo '```'
+            grep -rnoE ".{0,160}(autoplay|muted|loop|background|[^a-z]dnt[^a-z]|disable_tracking|postMessage|addEventListener\(.message|player\.js|framerate\.tv|add_query_arg|http_build_query|\?[a-z_]+=|&[a-z_]+=).{0,160}" . || true
+            echo '```'
+          } | tee ../evidence.md
+          cat ../evidence.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Print every PHP and JS file in full, numbered
+        run: |
+          find plugin -type f \( -name '*.php' -o -name '*.js' -o -name '*.json' \) ! -name '*.min.js' | sort | while read -r f; do echo "=================== $f"; cat -n "$f"; done
+      - name: Keep the plugin source
+        # The evidence is in the log above; a full artifact store must not fail the job
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: framerate-plugin
+          path: plugin/
+          retention-days: 3

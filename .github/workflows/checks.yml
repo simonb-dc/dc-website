@@ -56,6 +56,36 @@ jobs:
             test-results/
           retention-days: 3
 
+  # Framerate's real player on the Foxtel case study (tests/video-player.spec.ts):
+  # plays once revealed, never shows an interface, nothing loads with reduced
+  # motion. Its own job because it depends on framerate.tv, Mux and Google's
+  # Chrome download. Branded Google Chrome: Mux serves H.264, which
+  # Playwright's Chromium can't play. Keeps its screenshots and timings.
+  video-player:
+    name: Framerate player
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm run build
+      - name: Install Google Chrome
+        run: npx playwright install --with-deps chrome
+      - run: npx playwright test tests/video-player.spec.ts
+        env:
+          CI: "true"
+          VIDEO_PLAYER: "1"
+      - name: Keep the screenshots and timings
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-player
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 3
+
   # Compares every page with the Figma design file and fails on any
   # difference (CLAUDE.md → The one rule). Posts one summary comment on the
   # pull request and updates it on each run. Needs the FIGMA_TOKEN secret.

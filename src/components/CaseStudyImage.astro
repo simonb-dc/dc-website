@@ -2,7 +2,8 @@
 /* One image with its caption, shared by Case Study Image / Single and / Double.
    An image with no `src` (Figma's slot is empty) shows a grey placeholder at the same ratio.
    With a `video` (Figma "Video URL", Single only), the image is the poster of a
-   VideoEmbed that plays it on click; its name is the caption title. */
+   VideoEmbed that plays it as a silent background video; the caption title
+   names its frame. */
 import type { CaptionedImage } from "../data/types";
 import CaseStudyCaption from "./CaseStudyCaption.astro";
 import VideoEmbed from "./VideoEmbed.astro";

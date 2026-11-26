@@ -1,19 +1,24 @@
 import { test, expect, type Page } from "@playwright/test";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { STUB_PLAYER, framerateRequests, withOurHeaders } from "./helpers";
 
-/* Framerate videos (VideoEmbed): click to play, Framerate's iframe only after
-   the press, and our headers let it load.
+/* Framerate videos (VideoEmbed): silent background videos. Framerate is
+   stubbed here, so these run everywhere with no network. The real player is
+   tested in tests/video-player.spec.ts (CI only, branded Chrome).
 
-   - "videos in the data" and "plays on press" run everywhere (Framerate is
-     stubbed in the second, so it needs no network).
-   - "Foxtel plays from framerate.tv" runs in CI only: it loads the real player
-     (this sandbox can't reach framerate.tv). It serves our pages with the
-     Content-Security-Policy from vercel.json (astro preview doesn't apply
-     vercel.json headers), so it proves our header allows the frame, and that
-     Framerate itself allows being framed (a blocked frame ends on chrome-error://). */
+   - The site adds Framerate's background-mode parameters to every Figma
+     Video URL and keeps the editor's other options.
+   - The player loads one viewport ahead at opacity 0, and fades in only once
+     the slot is at least 35% visible.
+   - It never takes a pointer, focus or a screen reader, and covers the slot.
+   - With reduced motion, nothing loads. */
 
 const FRAMERATE = /^https:\/\/framerate\.tv\/embed\/[A-Za-z0-9-]+\/?(\?[^#]*)?$/;
 const ALLOW = "autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share";
+/* Framerate's WordPress plugin, includes/class-shortcode.php:82-86 and :339
+   (autoplay, muted, loop, background, each "1"), plus dnt=1. See VideoEmbed.astro. */
+const BACKGROUND = { autoplay: "1", muted: "1", loop: "1", background: "1", dnt: "1" };
+const FOXTEL = "/work/foxtel-group/";
 
 /** Every `video` value in the site's data, with where it is */
 function videosInData() {
@@ -32,28 +37,23 @@ function videosInData() {
   return found;
 }
 
-/** The Content-Security-Policy vercel.json sends on every page */
-function csp() {
-  const config = JSON.parse(readFileSync("vercel.json", "utf8")) as { headers: { source: string; headers: { key: string; value: string }[] }[] };
-  const value = config.headers.filter(h => h.source === "/(.*)").flatMap(h => h.headers).find(h => h.key.toLowerCase() === "content-security-policy")?.value;
-  if (!value) throw new Error('vercel.json sends no Content-Security-Policy on "/(.*)"');
-  return value;
+/** Stub Framerate and record what the page asks of it */
+async function stubbed(page: Page) {
+  const requests = framerateRequests(page);
+  await page.route("https://framerate.tv/**", route => route.fulfill({ contentType: "text/html", body: STUB_PLAYER }));
+  return requests;
 }
 
-/** Serve our own pages with the vercel.json CSP, and record CSP violations */
-async function withOurHeaders(page: Page) {
-  const policy = csp();
-  await page.route(url => url.origin === "http://localhost:4321", async route => {
-    if (route.request().resourceType() !== "document") return route.continue();
-    const response = await route.fetch();
-    await route.fulfill({ response, headers: { ...response.headers(), "content-security-policy": policy } });
-  });
-  await page.addInitScript(() => {
-    (window as unknown as { __csp: string[] }).__csp = [];
-    document.addEventListener("securitypolicyviolation", e => {
-      (window as unknown as { __csp: string[] }).__csp.push(`${e.effectiveDirective} blocked ${e.blockedURI}`);
-    });
-  });
+/** Scroll so `visible` (0 to 1) of the slot's height shows at the bottom of
+    the viewport (negative: that many slot heights below it) */
+async function showSlot(page: Page, index: number, visible: number) {
+  await page.evaluate(([i, v]) => {
+    const slot = document.querySelectorAll(".video-embed")[i];
+    const r = slot.getBoundingClientRect();
+    window.scrollTo(0, window.scrollY + r.top - window.innerHeight + v * r.height);
+  }, [index, visible] as const);
+  // Two frames, so the observers have run
+  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 }
 
 test("videos in the data are Framerate embed URLs", () => {
@@ -61,64 +61,141 @@ test("videos in the data are Framerate embed URLs", () => {
   expect(bad, "every video is https://framerate.tv/embed/<id>").toEqual([]);
 });
 
-test("a video plays on press: Framerate's iframe, named, focused, and nothing loaded before", async ({ page }) => {
-  const requests: string[] = [];
-  page.on("request", r => { if (r.url().includes("framerate.tv")) requests.push(r.url()); });
-  await page.route("https://framerate.tv/**", route => route.fulfill({ contentType: "text/html", body: "<!doctype html><title>Stub player</title>" }));
-  await withOurHeaders(page);
-  await page.goto("/components/");
-  const button = page.locator('[data-gallery-component="VideoEmbed"] button.video-embed').first();
-  await button.scrollIntoViewIfNeeded();
-  const url = await button.getAttribute("data-video");
-  const title = await button.getAttribute("data-title");
-  expect(url).toMatch(FRAMERATE);
-  await expect(button).toHaveAccessibleName(`Play video: ${title}`);
-  expect(requests, "nothing loads from framerate.tv before the press").toEqual([]);
+test("every video gets background mode and dnt=1, keeping the editor's options", async ({ page }) => {
+  await stubbed(page);
+  await page.goto(FOXTEL);
+  const slots = page.locator(".video-embed");
+  const figma = videosInData().filter(v => v.where.startsWith("foxtel-group.json")).map(v => v.url);
+  expect(await slots.count(), "one slot per Foxtel video").toBe(figma.length);
+  for (let i = 0; i < figma.length; i++) {
+    const built = new URL((await slots.nth(i).getAttribute("data-video"))!);
+    const source = new URL(figma[i]);
+    expect(built.origin + built.pathname).toBe(source.origin + source.pathname);
+    for (const [key, value] of Object.entries(BACKGROUND)) expect(built.searchParams.get(key), key).toBe(value);
+    for (const [key, value] of source.searchParams) {
+      if (!(key in BACKGROUND)) expect(built.searchParams.get(key), `the editor's ${key} is kept`).toBe(value);
+    }
+  }
+});
 
-  const size = await button.boundingBox();
-  await button.focus();
-  await page.keyboard.press("Space");
-  const frame = page.locator('[data-gallery-component="VideoEmbed"] iframe.video-embed__iframe').first();
-  await expect(frame).toHaveAttribute("src", url!);
-  await expect(frame).toHaveAttribute("title", title!);
+test("the player loads one viewport ahead and fades in at 35% visible, with no interface", async ({ page }) => {
+  const requests = await stubbed(page);
+  await withOurHeaders(page);
+  await page.goto(FOXTEL);
+  const slot = page.locator(".video-embed").first();
+  const frame = slot.locator("iframe.video-embed__iframe");
+  const opacity = () => frame.evaluate(f => getComputedStyle(f).opacity);
+
+  // At the top of the page the slot is more than one viewport below: nothing
+  const below = await slot.evaluate(s => s.getBoundingClientRect().top / window.innerHeight);
+  expect(below, "the Foxtel video starts more than one viewport below the screen").toBeGreaterThan(2);
+  await page.waitForTimeout(500);
+  await expect(page.locator(".video-embed iframe, .video-embed button, button.video-embed")).toHaveCount(0);
+  expect(requests, "nothing loads from framerate.tv before the scroll nears it").toEqual([]);
+
+  // Within one viewport but still off-screen: the player loads, hidden
+  await showSlot(page, 0, -0.5);
+  await expect(frame).toHaveCount(1);
+  await expect(frame).toHaveAttribute("data-loaded", "");
+  await expect(frame).not.toHaveClass(/is-playing/);
+  expect(await opacity()).toBe("0");
+  expect(requests.length, "the player is requested once it is within one viewport").toBeGreaterThan(0);
+
+  // 20% visible: still hidden
+  await showSlot(page, 0, 0.2);
+  await page.waitForTimeout(300);
+  await expect(frame).not.toHaveClass(/is-playing/);
+  expect(await opacity()).toBe("0");
+
+  // 35% or more: fades in
+  await showSlot(page, 0, 0.6);
+  await expect(frame).toHaveClass(/is-playing/);
+  await expect.poll(opacity).toBe("1");
+
+  // Framerate's iframe, named, with no pointer, focus or screen reader
+  await expect(frame).toHaveAttribute("src", (await slot.getAttribute("data-video"))!);
+  await expect(frame).toHaveAttribute("title", (await slot.getAttribute("data-title"))!);
   await expect(frame).toHaveAttribute("allow", ALLOW);
   await expect(frame).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-  await expect(frame).toHaveAttribute("allowfullscreen", "");
-  await expect(frame).toBeFocused();
-  // Same slot: the iframe takes the poster's size
-  const after = await frame.boundingBox();
-  expect(Math.round(after!.width)).toBe(Math.round(size!.width));
-  expect(Math.round(after!.height)).toBe(Math.round(size!.height));
+  await expect(frame).toHaveAttribute("tabindex", "-1");
+  await expect(frame).toHaveAttribute("aria-hidden", "true");
+  await expect(frame).toHaveAttribute("inert", "");
+  expect(await frame.evaluate(f => getComputedStyle(f).pointerEvents)).toBe("none");
+
+  // Cover crop: 16:9, at least the slot's size, one side equal, centred
+  const s = (await slot.boundingBox())!;
+  const f = (await frame.boundingBox())!;
+  expect(f.width).toBeGreaterThanOrEqual(s.width - 0.5);
+  expect(f.height).toBeGreaterThanOrEqual(s.height - 0.5);
+  expect(Math.abs(f.width / f.height - 16 / 9)).toBeLessThan(0.01);
+  expect(Math.min(Math.abs(f.width - s.width), Math.abs(f.height - s.height))).toBeLessThanOrEqual(1);
+  expect(Math.abs(f.x + f.width / 2 - (s.x + s.width / 2))).toBeLessThanOrEqual(1);
+  expect(Math.abs(f.y + f.height / 2 - (s.y + s.height / 2))).toBeLessThanOrEqual(1);
+  // The slot clips it, with the slot's radius
+  expect(await slot.evaluate(el => getComputedStyle(el).overflow)).toBe("hidden");
+
+  // Hover and click land on the poster, never the player
+  const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName, [s.x + s.width / 2, s.y + s.height / 2]);
+  expect(hit).not.toBe("IFRAME");
+
+  // Tab through the whole page: focus never enters the player
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.locator("body").focus();
+  const tabbed: string[] = [];
+  for (let i = 0; i < 200; i++) {
+    await page.keyboard.press("Tab");
+    tabbed.push(await page.evaluate(() => document.activeElement?.tagName ?? ""));
+  }
+  expect(tabbed, "Tab never focuses a Framerate player").not.toContain("IFRAME");
   expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
 });
 
-test("Foxtel plays from framerate.tv, allowed by our headers", async ({ page }) => {
-  test.skip(!process.env.CI, "Needs framerate.tv, which only CI can reach");
-  expect(existsSync("src/data/case-studies/foxtel-group.json"), "the Foxtel case study is built").toBe(true);
-  const refused: string[] = [];
-  page.on("console", m => { if (/refused to (frame|display)|frame-ancestors|x-frame-options/i.test(m.text())) refused.push(m.text()); });
-  await withOurHeaders(page);
-  await page.goto("/work/foxtel-group/");
+test("a player that can't reach framerate.tv is removed and the poster stays", async ({ page }) => {
+  // Offline: the iframe still fires load (for Chrome's error page)
+  await page.route("https://framerate.tv/**", route => route.abort("internetdisconnected"));
+  await page.goto(FOXTEL);
+  const slot = page.locator(".video-embed").first();
+  await showSlot(page, 0, -0.5);
+  await showSlot(page, 0, 1);
+  await expect(page.locator(".video-embed__layer")).toHaveCount(0);
+  await page.waitForTimeout(500);
+  await expect(slot.locator("iframe")).toHaveCount(0);
+  await expect(slot.locator(".video-embed__poster")).toBeVisible();
+});
 
-  const button = page.locator("button.video-embed").first();
-  await expect(button, "Foxtel has a video").toBeVisible();
-  const url = (await button.getAttribute("data-video"))!;
-  expect(url).toMatch(FRAMERATE);
-  await button.scrollIntoViewIfNeeded();
-  await button.focus();
-  const response = page.waitForResponse(r => r.url().startsWith("https://framerate.tv/embed/") && r.request().resourceType() === "document");
-  await page.keyboard.press("Enter");
-  const res = await response;
-  const headers = res.headers();
-  console.log(`framerate.tv ${res.status()}; x-frame-options: ${headers["x-frame-options"] ?? "none"}; content-security-policy: ${headers["content-security-policy"] ?? "none"}`);
-  expect(res.status(), "framerate.tv answers").toBeLessThan(400);
+test.describe("reduced motion", () => {
+  test("on at load: poster only, nothing loads", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const requests = await stubbed(page);
+    await page.goto(FOXTEL);
+    await showSlot(page, 0, 1);
+    await page.waitForTimeout(1000);
+    await expect(page.locator(".video-embed__layer")).toHaveCount(0);
+    expect(requests).toEqual([]);
+  });
 
-  const iframe = page.locator("iframe.video-embed__iframe").first();
-  await expect(iframe).toBeFocused();
-  const frame = await (await iframe.elementHandle())!.contentFrame();
-  await frame!.waitForLoadState("load");
-  expect(frame!.url(), "the frame shows framerate.tv, not a blocked-frame error page").toMatch(/^https:\/\/framerate\.tv\/embed\//);
-  const violations = await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
-  expect(violations, "no Content-Security-Policy violations (a redirect off framerate.tv shows here)").toEqual([]);
-  expect(refused, "the browser didn't refuse the frame").toEqual([]);
+  test("switched on live: the player is removed, and returns when switched off", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await stubbed(page);
+    await page.goto(FOXTEL);
+    await showSlot(page, 0, 1);
+    const frame = page.locator(".video-embed").first().locator("iframe.video-embed__iframe");
+    await expect(frame).toHaveClass(/is-playing/);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator(".video-embed__layer")).toHaveCount(0);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await expect(frame).toHaveClass(/is-playing/);
+  });
+});
+
+test("the gallery shows the poster only (motion off) and loads nothing; a poster image keeps its alt text", async ({ page }) => {
+  const requests = await stubbed(page);
+  await page.goto("/components/");
+  const single = page.locator('[data-gallery-component="VideoEmbed"] .cs-figure .video-embed img').first();
+  expect(await single.getAttribute("alt"), "a Case Study Image / Single with a video keeps its image's alt text").toBeTruthy();
+  const slot = page.locator('[data-gallery-component="VideoEmbed"] .video-embed').first();
+  await slot.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  await expect(page.locator(".video-embed__layer")).toHaveCount(0);
+  expect(requests).toEqual([]);
 });

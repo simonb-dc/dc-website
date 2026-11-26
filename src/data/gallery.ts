@@ -194,10 +194,10 @@ export const sections: GallerySection[] = [
       e("image16x9", "Image 16x9", "1:2414", ["CaseStudyImage", "CaseStudyCaption"], { notBuilt: true, badge: "Not built in code", note: "Not built in code: no 16:9 image exists. (Case Study Image / Single is 5:3, as in Figma.)" }),
       e("imageAndText", "Image and Text", "1:2738", ["ImageAndText", "TagList", "VideoEmbed"], {
         states: [s("Image Ratio=1:1", "1:2739"), s("Image Ratio=5:3", "1:2749")],
-        note: "Image Ratio=5:3 is the code `wide` card (landscape) from 640px. The location line shows only where Figma's page shows it (Related), from card-display.json. With a Video URL the image is a play button (VideoEmbed): no play glyph, as Figma has none; it loads Framerate's player only when pressed.",
+        note: "Image Ratio=5:3 is the code `wide` card (landscape) from 640px. The location line shows only where Figma's page shows it (Related), from card-display.json. With a Video URL the image is a silent background video (VideoEmbed): Framerate's player in background mode loads one screen ahead and fades in over the poster once 35% visible, with no controls, no pointer events and no focus. Nothing loads with reduced motion on, and not here (the gallery has motion off), so the poster shows.",
       }),
       e("caseStudyImageSingle", "Case Study Image / Single", "1:3120", ["CaseStudyImageSingle", "CaseStudyImage", "CaseStudyCaption", "VideoEmbed"], {
-        note: "Figma has one variant. The code `inset` option is shown as well. With a Video URL the image is the poster of a play button (VideoEmbed).",
+        note: "Figma has one variant. The code `inset` option is shown as well. With a Video URL the image is the poster of a silent background video (VideoEmbed; on pages only, motion is off here).",
       }),
       e("caseStudyImageDouble", "Case Study Image / Double", "1:3125", ["CaseStudyImageDouble", "CaseStudyImage", "CaseStudyCaption"]),
       e("grid1x2", "Grid 1x2", "1:3149", ["GridOneByTwo", "TextColumn"]),
