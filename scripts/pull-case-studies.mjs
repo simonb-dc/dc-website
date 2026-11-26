@@ -47,11 +47,11 @@ const CHROME = new Set(["Nav", "Contact", "Footer", ".Mobile Menu", "Mobile Menu
 const PLACEHOLDER_WORDS = /\b(lorem|ipsum|ipusm|dolor)\b/i;
 const PLACEHOLDER_TEXTS = ["title", "subtitle", "video unavailable", "source pending"];
 
-/** A Framerate embed URL, kept as given (with its player options); null for anything else */
+/** A Framerate embed URL, normalised (lower-case host, no default port), its player options kept; null for anything else */
 export const framerateUrl = value => {
   let u;
   try { u = new URL(value); } catch { return null; }
-  return u.protocol === "https:" && u.host === "framerate.tv" && /^\/embed\/[A-Za-z0-9-]+\/?$/.test(u.pathname) && !u.username && !u.password && !u.hash ? value : null;
+  return u.protocol === "https:" && u.host === "framerate.tv" && /^\/embed\/[A-Za-z0-9-]+\/?$/.test(u.pathname) && !u.username && !u.password && !u.hash ? u.href : null;
 };
 /** An instance's "Video URL" property: the URL, null for "none" or empty, or { bad } for anything else */
 export const videoOf = n => {

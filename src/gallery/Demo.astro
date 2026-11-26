@@ -385,7 +385,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
   <Panel label="Awkward content" stack>
     <State entry={entry} name="Default" caption="Missing image, long caption"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={awkImg(G.longTitle, G.longText)} /></Mark></State>
     <State entry={entry} name="Default" caption="inset, missing image, no caption"><Mark c="CaseStudyImageSingle"><CaseStudyImageSingle image={awkImg()} inset /></Mark></State>
-    <State entry={entry} name="Default" caption="Video URL, no image: poster in Figma's fill"><Mark c="VideoEmbed"><CaseStudyImageSingle image={{ ...awkImg(G.longTitle), video: G.sampleVideo }} ratio="video" /></Mark></State>
+    <State entry={entry} name="Default" caption="Video URL, no image: poster in --color-text-primary (Figma has no value for a Single; drift log 37)"><Mark c="VideoEmbed"><CaseStudyImageSingle image={{ ...awkImg(G.longTitle), video: G.sampleVideo }} ratio="video" /></Mark></State>
   </Panel>
 </>)}
 
@@ -428,7 +428,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
     <State entry={entry} name="Image Ratio=1:1" caption="1 tag, long subtitle with location"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={{ ...awk(["saas"]), location: "AUS" }} display={{ location: true, tags: true }} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=1:1" caption="8 tags (card shows 3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=5:3" caption="code `wide`, 8 tags"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} wide /></Mark></div></State>
-    <State entry={entry} name="Image Ratio=1:1" caption="Video URL, no image (as Foxtel's cards): poster in Figma's fill; linked card, so only the title links"><div class="g-card"><Mark c="VideoEmbed"><ImageAndText project={{ ...awk(["motion-design"]), href: "/work/", video: G.sampleVideo }} display={{ location: true, tags: true }} /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=1:1" caption="Video URL, no image (as Foxtel's cards): poster in Figma's fill (Text/Primary); linked card, so only the title links"><div class="g-card"><Mark c="VideoEmbed"><ImageAndText project={{ ...awk(["motion-design"]), href: "/work/", video: G.sampleVideo }} display={{ location: true, tags: true }} /></Mark></div></State>
   </Panel>
 </>)}
 

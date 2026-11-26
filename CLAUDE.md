@@ -91,7 +91,7 @@ or added yet. Do not add one unless asked.
 - `.claude/settings.json` — sets the main model (Sonnet) and the advisor (Opus) for every session.
 - `.github/workflows/` — the pull request checks, the screenshot-update workflow, "Clean up artifacts" (run by hand: deletes workflow artifacts older than a given number of days, default 1, and reports the space freed; report artifacts are kept 3 days) and "Pull content from Figma" (run by hand from the Actions tab: runs `npm run pull:figma` and opens a pull request into the branch it ran from; needs the "Allow GitHub Actions to create and approve pull requests" setting).
 - `astro.config.mjs` — Astro settings (static output).
-- `vercel.json` — tells Vercel to build with Astro and serve `dist/`, sends a noindex header for `/components/`, and a `Content-Security-Policy: frame-src 'self' https://framerate.tv` on every page (Framerate videos; `'self'` for the gallery's preview frame).
+- `vercel.json` — tells Vercel to build with Astro and serve `dist/`, sends a noindex header for `/components/`, and a `Content-Security-Policy: frame-src 'self' https://framerate.tv https://vercel.live` on every page (Framerate videos; `'self'` for the gallery's preview frame; `vercel.live` for the Vercel toolbar and comments on previews).
 
 ## Design rules
 - Breakpoints: mobile from 320px (base), tablet from 640px, desktop from 1280px. Mobile first. Do not add breakpoints.
@@ -242,7 +242,7 @@ light/dark theme, set with the Light / Dark switch in the gallery bar.
 - WebP, resized for their largest display size at 2x. Carousel images 1000px wide, header 2000px wide, portraits 400px, Wider Team photos 448px (2x the 224px slot).
 - Content photos get `data-fade` and a grey frame (`.fade-frame`). Logos, SVGs, script-swapped images and priority (above-the-fold, `fetchpriority="high"`) images don't, except the page header photos (Header on About and Services, the Profile portrait): they use `data-fade="fast"`, whose grey frame shows from first paint whatever the motion setting (JS on; not shown with JS off), holds the photo's size and drops once the photo is in, and the photo fades in over `--motion-duration-fast`. The Home hero photos stay as they are.
 - Every informative image needs meaningful alt text. Decorative images get `alt=""`.
-- Framerate videos (case study Singles and cards with a Figma "Video URL"): click to play, via `VideoEmbed`. The poster is the Figma image, or the fill Figma gives the empty slot; it keeps the slot's Figma ratio. Never Vimeo or another host.
+- Framerate videos (case study Singles and cards with a Figma "Video URL"): click to play, via `VideoEmbed`. The poster is the Figma image, or with none `--color-text-primary` (Figma's fill on Foxtel's empty card slots; drift log row 37); it keeps the slot's Figma ratio. Never Vimeo or another host.
 - Videos (Home hero cards and feature band): MP4 in `public/video/`, copied as supplied, never re-encoded. Each has a `poster` still (WebP in `public/assets/img/home/`), `autoplay muted loop playsinline preload="metadata"`, `width`/`height` and `aria-hidden="true"` (decorative). No `data-fade`. `settle()` reloads every video without autoplay, so tests and screenshots see the poster.
 - Never reference temporary Figma asset URLs in code. Download assets into `public/assets/img/`.
 
