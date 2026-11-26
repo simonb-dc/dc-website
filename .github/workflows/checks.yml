@@ -41,9 +41,21 @@ jobs:
       - uses: actions/checkout@v4
       - run: npm ci
       - run: npm run build
+      # Branded Google Chrome for tests/video-player.spec.ts: Framerate's
+      # videos come from Mux as H.264, which Playwright's Chromium can't play.
+      - name: Install Google Chrome
+        run: npx playwright install --with-deps chrome
       - run: npx playwright test
         env:
           CI: "true"
+      - name: Keep the Framerate player screenshots and timings
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-player
+          path: test-results/video-player-*/
+          retention-days: 3
       - name: Keep the report (with diff images) when something fails
         if: failure()
         # A full artifact store must not fail the check: the tests decide

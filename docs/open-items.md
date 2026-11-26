@@ -20,7 +20,7 @@ Content to confirm or supply.
 - [ ] Real copy for placeholders: About page "Lorem"/"Dolar" text, Life at Dave Clark descriptions, "Subtitle" on QT Hotels and Octagon (Work page). (Case study text is done: no case study has placeholder text since the 2026-11-25 pull.)
 - [x] Wider Team photos and bios (53 people). Pulled from Figma (`npm run pull:figma`).
 - [ ] Review all Claude-written alt text. (The Home hero and feature videos are decorative, with no alt text.)
-- [ ] **Real Framerate videos for Foxtel's Related cards.** Both cards ("Mobile walkthrough", "Brand motion") carry the same stand-in Video URL in Figma (`https://framerate.tv/embed/335940ae-…`). Supply each card's own Framerate embed URL in Figma, then re-run the pull. Also check on the preview whether one press starts playback or the player loads paused (the URL has no autoplay option; Framerate's embed options are Figma content).
+- [ ] **Real Framerate videos for Foxtel's Related cards.** Both cards ("Mobile walkthrough", "Brand motion") carry the same stand-in Video URL in Figma (`https://framerate.tv/embed/335940ae-…`). Supply each card's own Framerate embed URL in Figma, then re-run the pull. (They now play as silent background videos; the site adds the background-mode options, so the Figma URL needs none.)
 - [ ] **Case study alt text.** Figma has no alt text, so the pull uses each image's caption title (Related cards: the card title). The caption sits right under the image, so a screen reader hears the title twice. Supply real alt text per image (a place for it in Figma, or in the CMS later).
 - [x] Home feature image: Figma annotation says "Animated with DC event photos". Now a looping video (`/video/wide-purple.mp4`).
 - [ ] Confirm the four Home videos are the right content for each slot (Kia, Tencent, ANZ cards and the feature band).
@@ -80,6 +80,9 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Motion: theme cross-fade.** Uses the View Transitions API; Firefox before 144 and older Safari switch instantly.
 - [ ] **Motion: Largest Contentful Paint.** The Home hero headline and cards stay hidden until the reveal runs, which may delay Largest Contentful Paint by up to about 300ms (estimated). Confirm this is acceptable.
 - [ ] **Motion: no Figma spec.** Figma has no prototype or motion spec to compare against. Review the motion on the Vercel preview.
+- [ ] **Framerate background videos: WCAG 2.2.2 (Pause, Stop, Hide), Level A.** Case study videos (Foxtel's Related cards today) now autoplay and loop with no pause, stop or hide control, as asked (2026-11-26: "no interface, ever"). Confirm the accepted risk for the Home videos (below) also covers these. They are muted and decorative (`aria-hidden`, `inert`); with reduced motion on or JavaScript off nothing loads, and only the poster shows. Off-screen they keep playing: Framerate's player has no pause API.
+- [ ] **Framerate videos on iPhone.** Not verified in CI (no Safari there). iPhone Safari, especially in Low Power Mode (which blocks autoplay), may show Framerate's paused first frame instead of a playing video. Check on a real iPhone on the Vercel preview.
+- [ ] **Framerate watch links.** Framerate's WordPress plugin takes watch links (`/watch/<id>`, `/watch/<user>/<slug>`, `/watch/<slug>`) and turns them into embed URLs through framerate.tv's oEmbed API. The Figma pull still accepts only `https://framerate.tv/embed/<id>` (anything else is a warning and left out). Allow watch links in Figma too (the pull would then call framerate.tv's oEmbed API)?
 
 ## Accepted risks
 

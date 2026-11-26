@@ -512,11 +512,17 @@ legend{padding:0;margin-bottom:var(--space-sm)}
    classes it carries, so the slot keeps Figma's ratio and radius before and
    after playing. No play glyph: Figma has none (drift log). The poster with no
    Figma image is drawn with the fill Figma gives that slot (Foxtel's cards). */
-.video-embed{display:block;width:100%;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:pointer;border-radius:var(--layout-corner-radius)}
-.video-embed:focus-visible{outline-offset:var(--space-5xs)}
+.video-embed{position:relative;display:block;width:100%;overflow:hidden;isolation:isolate;border-radius:var(--layout-corner-radius)}
 .video-embed__frame{display:block}
 .video-embed__poster{display:block;background:var(--color-text-primary)}
-.video-embed__iframe{display:block;width:100%;height:auto;border:0}
+/* Framerate's player (VideoEmbed script) sits over the poster. The player
+   draws the 16:9 video contained in its frame, so the frame is cover-cropped:
+   16:9, at least as wide and as tall as the slot, centred, clipped by the slot.
+   No pointer events, so hover and click never reach the player. Hidden until
+   it fades in (see MOTION). */
+.video-embed__layer{position:absolute;inset:0;container-type:size;pointer-events:none}
+.video-embed__iframe{position:absolute;top:50%;left:50%;width:max(100cqw, 100cqh * 16 / 9);height:max(100cqh, 100cqw * 9 / 16);translate:-50% -50%;border:0;pointer-events:none;opacity:0}
+.video-embed__iframe.is-playing{opacity:1}
 
 /* Image and Text (Figma card): image, then title, subtitle and tags.
    Gaps are the Figma component's, per Image Ratio. 1:1 (square, the default):
@@ -759,6 +765,10 @@ legend{padding:0;margin-bottom:var(--space-sm)}
     transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
   .motion-ready main img[data-fade]:not(.is-loaded){opacity:0}
   .motion-ready main img[data-fade].fade-skip{transition:none}
+  /* Framerate background video (VideoEmbed): fades in over its poster once
+     revealed and loaded, as a content photo does. It only ever loads with
+     motion allowed, so this needs no .motion-ready. */
+  .video-embed__iframe{transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
   /* Page header photos (Header, Profile: data-fade="fast"). With JS on, the grey
      shows from first paint whatever the motion setting, so the frame is never
      empty while the photo loads, and drops once it is in (motion.js marks it

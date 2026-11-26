@@ -15,10 +15,10 @@
    (src/data/card-display.json, pulled from Figma: only Related shows the
    location today). A project with no image `src` shows a grey placeholder.
 
-   With a `video` (Figma "Video URL"), the image slot is a VideoEmbed: a play
-   button over the poster (the image, or Figma's fill when there's none). A
-   button can't sit inside a link, so then only the title and subtitle are the
-   link, when the project has an `href`. */
+   With a `video` (Figma "Video URL"), the image slot is a VideoEmbed: a silent
+   background video over the poster (the image, or Figma's fill when there's
+   none). Its player is an iframe, which can't sit inside a link, so then only
+   the title and subtitle are the link, when the project has an `href`. */
 import TagList from "./TagList.astro";
 import VideoEmbed from "./VideoEmbed.astro";
 import type { CardDisplay, Project } from "../data/types";
