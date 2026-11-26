@@ -150,6 +150,19 @@ test("the player loads one viewport ahead and fades in at 35% visible, with no i
   expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
 });
 
+test("a player that can't reach framerate.tv is removed and the poster stays", async ({ page }) => {
+  // Offline: the iframe still fires load (for Chrome's error page)
+  await page.route("https://framerate.tv/**", route => route.abort("internetdisconnected"));
+  await page.goto(FOXTEL);
+  const slot = page.locator(".video-embed").first();
+  await showSlot(page, 0, -0.5);
+  await showSlot(page, 0, 1);
+  await expect(page.locator(".video-embed__layer")).toHaveCount(0);
+  await page.waitForTimeout(500);
+  await expect(slot.locator("iframe")).toHaveCount(0);
+  await expect(slot.locator(".video-embed__poster")).toBeVisible();
+});
+
 test.describe("reduced motion", () => {
   test("on at load: poster only, nothing loads", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -175,9 +188,11 @@ test.describe("reduced motion", () => {
   });
 });
 
-test("the gallery shows the poster only (motion off) and loads nothing", async ({ page }) => {
+test("the gallery shows the poster only (motion off) and loads nothing; a poster image keeps its alt text", async ({ page }) => {
   const requests = await stubbed(page);
   await page.goto("/components/");
+  const single = page.locator('[data-gallery-component="VideoEmbed"] .cs-figure .video-embed img').first();
+  expect(await single.getAttribute("alt"), "a Case Study Image / Single with a video keeps its image's alt text").toBeTruthy();
   const slot = page.locator('[data-gallery-component="VideoEmbed"] .video-embed').first();
   await slot.scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);

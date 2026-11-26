@@ -3,29 +3,30 @@
    and Text cards and Case Study Image / Single when Figma's "Video URL"
    property is set.
 
-   The slot shows a poster: the Figma image, or the slot's own fill when Figma
-   has none (Foxtel's cards: --color-text-primary, as the Figma rectangle).
-   Nothing loads from framerate.tv until the slot is within one viewport of the
-   screen: then the script adds Framerate's player behind the poster's frame,
-   at opacity 0, so it loads and starts off-screen. It fades in once the slot
-   is at least 35% visible and the player has loaded. It then keeps playing:
-   Framerate's player has no API to pause it from the page (its WordPress
-   plugin has no postMessage or player.js code), so off-screen it plays on.
+   The slot shows a poster: the Figma image (with its alt text), or the slot's
+   own fill when Figma has none (Foxtel's cards: --color-text-primary, as the
+   Figma rectangle). Nothing loads from framerate.tv until the slot is within
+   one viewport of the screen: then the script adds Framerate's player over
+   the poster at opacity 0, so it loads and starts off-screen. It fades in once
+   the slot is at least 35% visible, the player has loaded and framerate.tv was
+   reached (an iframe fires load for an error page too; if framerate.tv can't
+   be reached, the player is removed and the poster stays). It then keeps
+   playing: Framerate's player has no API to pause it from the page (its
+   WordPress plugin has no postMessage or player.js code).
 
    No interface, ever: background mode is chromeless, and the frame takes no
-   pointer events, no focus (tabindex -1, inert) and is hidden from screen
-   readers (aria-hidden; the poster is decorative too, the card or caption
-   names it). The player draws the 16:9 video contained in its frame, so the
-   frame is cover-cropped to the slot's Figma ratio (site.css). With reduced
-   motion on, JS off, or motion off (the gallery), only the poster shows and
-   nothing loads. `class` sizes the poster (the parent's image classes: ratio
-   and radius). */
+   pointer events or focus (tabindex -1, inert) and is hidden from screen
+   readers (aria-hidden). The player draws the 16:9 video contained in its
+   frame, so the frame is cover-cropped to the slot's Figma ratio (site.css).
+   With reduced motion on, JS off, or motion off (the gallery), only the
+   poster shows and nothing loads. `class` sizes the poster (the parent's
+   image classes: ratio and radius). */
 interface Props {
   /** Framerate embed URL (https://framerate.tv/embed/<id>, options kept) */
   url: string;
   /** Card or caption title: the iframe's title */
   title: string;
-  image?: { src: string; width?: number; height?: number };
+  image?: { src: string; alt?: string; width?: number; height?: number };
   priority?: boolean;
   class?: string | Record<string, unknown> | (string | Record<string, unknown> | undefined)[];
 }
@@ -47,7 +48,7 @@ for (const [key, value] of Object.entries(BACKGROUND)) src.searchParams.set(key,
   {image?.src ? (
   <span class="fade-frame video-embed__frame">
     <img
-      class:list={[media]} data-fade={priority ? undefined : ""} src={image.src} alt="" width={image.width} height={image.height}
+      class:list={[media]} data-fade={priority ? undefined : ""} src={image.src} alt={image.alt ?? ""} width={image.width} height={image.height}
       loading={priority ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined}
     >
   </span>
@@ -61,10 +62,11 @@ for (const [key, value] of Object.entries(BACKGROUND)) src.searchParams.set(key,
   const still = () => reduce.matches || document.documentElement.dataset.motion === "off" || !("IntersectionObserver" in window);
   const slots = () => [...document.querySelectorAll<HTMLElement>(".video-embed[data-video]")];
 
-  /* Fade the player in once the slot is revealed and the player has loaded */
+  /* Fade the player in once the slot is revealed, the player has loaded and
+     framerate.tv was reached */
   const fade = (slot: HTMLElement) => {
     const frame = slot.querySelector<HTMLIFrameElement>(".video-embed__iframe");
-    if (frame && "loaded" in frame.dataset && "revealed" in slot.dataset) frame.classList.add("is-playing");
+    if (frame && "loaded" in frame.dataset && "reached" in frame.dataset && "revealed" in slot.dataset) frame.classList.add("is-playing");
   };
 
   const insert = (slot: HTMLElement) => {
@@ -83,6 +85,13 @@ for (const [key, value] of Object.entries(BACKGROUND)) src.searchParams.set(key,
     frame.src = slot.dataset.video!;
     layer.append(frame);
     slot.append(layer);
+    /* An iframe fires load for an error page too (offline, blocked, no
+       answer), and its content can't be read from here. So ask the network:
+       if framerate.tv can't be reached, remove the player and keep the
+       poster. (framerate.tv answers 200 even for a missing video, so an HTTP
+       status would say nothing more.) */
+    fetch(frame.src, { mode: "no-cors", credentials: "omit" })
+      .then(() => { frame.dataset.reached = ""; fade(slot); }, () => layer.remove());
   };
 
   let near: IntersectionObserver | undefined;

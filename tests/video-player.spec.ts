@@ -4,7 +4,8 @@ import { framerateRequests, playerVideo, withOurHeaders } from "./helpers";
 
 /* Framerate's real player on the Foxtel case study, the page with videos
    (Related: two cards, square slots). CI only: this sandbox can't reach
-   framerate.tv's video host (Mux). Branded Chrome, because Playwright's
+   framerate.tv's video host (Mux), so it runs only in the "Framerate player"
+   job of the Checks workflow (VIDEO_PLAYER=1). Branded Chrome, because Playwright's
    Chromium has no H.264, which Mux serves. Our pages are served with the
    vercel.json Content-Security-Policy, so this also proves our header lets the
    player load.
@@ -17,7 +18,7 @@ import { framerateRequests, playerVideo, withOurHeaders } from "./helpers";
    time from inserting the player to its first frame. */
 
 test.use({ channel: "chrome" });
-test.skip(!process.env.CI, "Needs framerate.tv and Mux, which only CI can reach");
+test.skip(!process.env.VIDEO_PLAYER, 'Runs in the "Framerate player" CI job: needs framerate.tv, Mux and Google Chrome');
 test.setTimeout(120_000);
 
 const FOXTEL = "/work/foxtel-group/";
@@ -33,7 +34,8 @@ async function shownInterface(frame: Frame) {
     const ui = /^(media-[a-z-]*(button|bar|range|display|indicator|menu)[a-z-]*|button|a|input|select|textarea)$/i;
     const shown = (e: Element) => {
       const r = e.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+      // Bigger than 2px: screen-reader-only text (1px, clipped) is not seen
+      return r.width > 2 && r.height > 2 && e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
     };
     const found = all(document).filter(e => (ui.test(e.tagName) || e.matches('[role="button"], [role="slider"], [role="dialog"]')) && shown(e))
       .map(e => `${e.tagName.toLowerCase()}${e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).join(".") : ""}`);
@@ -120,8 +122,8 @@ for (const width of [1280, 640, 375]) {
     report(testInfo, "insert to first frame (ms)", ms ?? "never");
     await expect(slot.locator("iframe"), "faded in").toHaveClass(/is-playing/, { timeout: 30_000 });
     expect(frame.url(), "the frame shows framerate.tv, not a blocked-frame error page").toMatch(/^https:\/\/framerate\.tv\/embed\//);
-    const url = new URL(frame.url());
-    for (const key of ["autoplay", "muted", "loop", "background", "dnt"]) expect(url.searchParams.get(key), key).toBe("1");
+    const src = new URL((await slot.locator("iframe").getAttribute("src"))!);
+    for (const key of ["autoplay", "muted", "loop", "background", "dnt"]) expect(src.searchParams.get(key), key).toBe("1");
 
     let last = await playerVideo(frame);
     report(testInfo, "video", last);
@@ -131,8 +133,7 @@ for (const width of [1280, 640, 375]) {
       await page.waitForTimeout(1000);
       const b = await slot.screenshot();
       last = await playerVideo(frame);
-      expect(last.found, "the player has a <video>").toBe(true);
-      if (!before.found || !last.found) return;
+      if (!before.found || !last.found) throw new Error("the player has no <video> yet");
       expect(last.paused, "playing").toBe(false);
       expect(last.muted, "muted").toBe(true);
       expect(last.currentTime, "time moves on").toBeGreaterThan(before.currentTime);
@@ -159,13 +160,19 @@ test("no player interface shows: before the first frame, while playing, on hover
   const frame = await playerFrame(slot);
   const seen: string[] = [];
   let shot = 0;
+  let shownAt: number | null = null;
   const ms = await startTime(page, frame, async () => {
     const visible = Number(await iframe.evaluate(f => getComputedStyle(f).opacity)) > 0;
+    if (visible && shownAt === null) shownAt = await page.evaluate(() => performance.now());
     const ui = await shownInterface(frame).catch(() => [] as string[]);
     if (ui.length) seen.push(`${visible ? "VISIBLE" : "hidden (opacity 0)"}: ${ui.join(", ")}`);
     if (shot++ % 3 === 0) await save(testInfo, `pre-play-${String(shot).padStart(3, "0")}${visible ? "" : "-hidden"}`, await slot.screenshot());
   });
   report(testInfo, "insert to first frame (ms), jump scroll", ms ?? "never");
+  /* How long the player showed (fading in) before its first frame: what it
+     paints then is in the pre-play screenshots */
+  const firstFrameAt = await page.evaluate(() => performance.now());
+  report(testInfo, "player visible before its first frame (ms, about)", shownAt === null ? 0 : Math.round(firstFrameAt - shownAt));
   report(testInfo, "player interface before the first frame", seen.length ? seen : "none");
   expect(ms, "the video starts").not.toBeNull();
   expect(seen.filter(s => s.startsWith("VISIBLE")), "no player interface shows while the player is visible").toEqual([]);
@@ -187,7 +194,8 @@ test("no player interface shows: before the first frame, while playing, on hover
       ...root.querySelectorAll("video"),
       ...[...root.querySelectorAll("*")].flatMap(e => (e.shadowRoot ? all(e.shadowRoot) : [])),
     ];
-    all(document).forEach(v => v.pause());
+    // Hold it paused, even if the player tries to play again
+    all(document).forEach(v => { v.addEventListener("play", () => v.pause()); v.pause(); });
   });
   // A steady frame first: two shots 1s apart that match
   let still: Buffer = Buffer.alloc(0);
@@ -216,22 +224,33 @@ test("no player interface shows: before the first frame, while playing, on hover
   expect(page.url(), "the click went nowhere").toContain(FOXTEL);
 });
 
-test("off-screen it keeps playing (Framerate has no pause API)", async ({ page }, testInfo) => {
+/* Framerate has no pause API, so the site never pauses or removes the player.
+   Whether Chrome itself pauses a muted video out of view is the browser's
+   choice: reported, not failed. Back in view, it must be playing. */
+test("off-screen the site keeps the player; back in view it is playing", async ({ page }, testInfo) => {
   await withOurHeaders(page);
   await page.goto(FOXTEL);
   const slot = page.locator(".video-embed").first();
+  const iframe = slot.locator("iframe.video-embed__iframe");
   await slot.scrollIntoViewIfNeeded();
   const frame = await playerFrame(slot);
-  await expect(slot.locator("iframe")).toHaveClass(/is-playing/, { timeout: 30_000 });
+  await expect(iframe).toHaveClass(/is-playing/, { timeout: 30_000 });
   await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(slot.locator("iframe"), "the player stays").toHaveCount(1);
+  await page.waitForTimeout(3000);
+  await expect(iframe, "the player stays").toHaveCount(1);
+  await expect(iframe).toHaveClass(/is-playing/);
+  const a = await playerVideo(frame);
+  await page.waitForTimeout(1000);
+  const b = await playerVideo(frame);
+  report(testInfo, "off-screen", a.found && b.found ? (!b.paused && b.currentTime > a.currentTime ? "playing" : "paused by the browser") : "no <video>");
+  await slot.scrollIntoViewIfNeeded();
   await expect(async () => {
-    const a = await playerVideo(frame);
+    const c = await playerVideo(frame);
     await page.waitForTimeout(1000);
-    const b = await playerVideo(frame);
-    expect(a.found && b.found && !b.paused && b.currentTime > a.currentTime, "still playing off-screen").toBe(true);
+    const d = await playerVideo(frame);
+    if (!c.found || !d.found) throw new Error("the player has no <video>");
+    expect(!d.paused && d.currentTime > c.currentTime, "playing again in view").toBe(true);
   }).toPass({ timeout: 30_000 });
-  report(testInfo, "off-screen", await playerVideo(frame));
 });
 
 test("reduced motion: nothing loads from framerate.tv", async ({ page }) => {
