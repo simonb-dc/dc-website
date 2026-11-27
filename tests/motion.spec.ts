@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 /* Motion safety checks: content is never left hidden, and nothing is armed
    when it should not be. See CLAUDE.md → Accessibility. */
@@ -90,21 +90,36 @@ test("a photo that fails to load still shows", async ({ page }) => {
   await expect(img).toHaveCSS("opacity", "1");
 });
 
+/* Home videos (Hero cards and the feature band): no src in the HTML; motion.js
+   gives each its src and plays it when it scrolls into view, pauses it when it
+   leaves, and never loads one below 640 wide, on Save-Data or 2g/3g, or with
+   reduced motion. Only requests, src and paused are checked: Playwright's
+   Chromium can't decode the H.264 files, so playback time isn't. */
+const videoRequests = (page: Page) => {
+  const urls: string[] = [];
+  page.on("request", r => { if (r.url().includes("/video/")) urls.push(r.url().split("/").pop()!); });
+  return urls;
+};
+async function scrollThrough(page: Page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 200) {
+      window.scrollTo(0, y);
+      await new Promise(r => setTimeout(r, 50));
+    }
+  });
+  await page.waitForTimeout(500);
+}
+const videoState = (page: Page) => page.locator("main video")
+  .evaluateAll(els => els.map(v => ({ src: v.getAttribute("src"), paused: (v as HTMLVideoElement).paused })));
+
 test.describe("Home videos: reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
-  test("every video is paused", async ({ page }) => {
+  test("nothing loads or plays, even when scrolled to", async ({ page }) => {
+    const urls = videoRequests(page);
     await page.goto("/");
-    await page.waitForTimeout(500);
-    const playing = await page.locator("main video")
-      .evaluateAll(els => els.filter(v => !(v as HTMLVideoElement).paused).length);
-    expect(playing).toBe(0);
-  });
-  test("the feature video stays paused when scrolled into view", async ({ page }) => {
-    await page.goto("/");
-    const feature = page.locator("main video.home-feature");
-    await feature.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(500);
-    expect(await feature.evaluate(v => (v as HTMLVideoElement).paused)).toBe(true);
+    await scrollThrough(page);
+    expect(urls).toEqual([]);
+    expect(await videoState(page)).toEqual(Array(4).fill({ src: null, paused: true }));
   });
 });
 
@@ -120,16 +135,65 @@ test("Home videos follow the reduced motion setting live", async ({ page }) => {
   await expect.poll(paused).toEqual([false, false, false]);
 });
 
-test("Home videos are decorative, muted, looping and have a poster", async ({ page }) => {
+test("Home videos are decorative, muted, looping, have a poster and no src in the HTML", async ({ page }) => {
   await page.goto("/");
   const videos = page.locator("main video");
   expect(await videos.count()).toBe(4);
-  for (const attr of ["autoplay", "muted", "loop", "playsinline", "poster"]) {
+  for (const attr of ["data-src", "muted", "loop", "playsinline", "poster"]) {
     await expect(page.locator(`main video:not([${attr}])`)).toHaveCount(0);
   }
-  await expect(page.locator('main video:not([preload="metadata"])')).toHaveCount(0);
+  await expect(page.locator('main video:not([preload="none"])')).toHaveCount(0);
   await expect(page.locator('main video:not([aria-hidden="true"])')).toHaveCount(0);
+  await expect(page.locator("main video[autoplay]")).toHaveCount(0);
+  const html = await (await page.request.get("/")).text();
+  expect(html.match(/<video[^>]*>/g)!.filter(tag => /\ssrc=/.test(tag))).toEqual([]);
 });
+
+test("Home videos: each loads and plays only once it scrolls into view, and pauses when it leaves", async ({ page }) => {
+  const urls = videoRequests(page);
+  await page.goto("/");
+  // At the top of a 1280 x 720 screen: the three hero videos only (a video can take several range requests)
+  await expect.poll(() => [...new Set(urls)].sort()).toEqual(["video_6a63b2c7.mp4", "video_89c4e95d.mp4", "video_e9f82615.mp4"]);
+  const feature = page.locator("main video.home-feature");
+  expect(await feature.getAttribute("src")).toBeNull();
+  await feature.evaluate(v => v.scrollIntoView({ block: "center" }));
+  await expect.poll(() => feature.evaluate(v => (v as HTMLVideoElement).paused)).toBe(false);
+  expect(await feature.getAttribute("src")).toBe("/video/wide-purple.mp4");
+  expect(urls).toContain("wide-purple.mp4");
+  // The hero videos are off-screen now: paused
+  await expect.poll(() => page.locator("main .hero__photo").evaluateAll(els => els.map(v => (v as HTMLVideoElement).paused))).toEqual([true, true, true]);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect.poll(() => feature.evaluate(v => (v as HTMLVideoElement).paused)).toBe(true);
+});
+
+test.describe("Home videos: phone width", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test("below 640 nothing downloads: posters only, even after scrolling the whole page", async ({ page }) => {
+    const urls = videoRequests(page);
+    await page.goto("/");
+    await scrollThrough(page);
+    expect(urls).toEqual([]);
+    expect(await videoState(page)).toEqual(Array(4).fill({ src: null, paused: true }));
+  });
+});
+
+for (const connection of [
+  { saveData: true, effectiveType: "4g" },
+  { saveData: false, effectiveType: "3g" },
+  { saveData: false, effectiveType: "2g" },
+  { saveData: false, effectiveType: "slow-2g" },
+]) {
+  test(`Home videos: nothing downloads with saveData ${connection.saveData} on ${connection.effectiveType}`, async ({ page }) => {
+    await page.addInitScript(c => {
+      Object.defineProperty(Navigator.prototype, "connection", { configurable: true, get: () => ({ ...c, addEventListener() {} }) });
+    }, connection);
+    const urls = videoRequests(page);
+    await page.goto("/");
+    await scrollThrough(page);
+    expect(urls).toEqual([]);
+    expect(await videoState(page)).toEqual(Array(4).fill({ src: null, paused: true }));
+  });
+}
 
 /* Page header photos (Header on About/Services, Profile on leader pages):
    grey frame (--color-surface-subtle) from first paint at the photo's final

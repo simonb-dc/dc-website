@@ -154,7 +154,13 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
               const p = variantProps(v.name);
               return p[key] === mode && Object.entries(own).every(([k, val]) => k === key || p[k] === val);
             });
-            if (variant) target = withInstanceProps(variant, block);
+            if (variant) {
+              // The page's own variant, so the page's text colour overrides carry over (see withInstanceProps)
+              const main = set.node.children?.find(v => v.id === block.componentId);
+              const carried: string[] = [];
+              target = withInstanceProps(variant, block, main, carried);
+              notes.push(...carried.map(n => `${name}: ${n}`));
+            }
           }
           if (!target) {
             const componentName = set?.name ?? component?.name ?? name;

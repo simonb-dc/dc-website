@@ -5,7 +5,6 @@
     { "component": "Header", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
     { "component": "Text Lockup", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
     { "component": "Text Column", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Facts", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
     { "component": "Quote", "breakpoints": ["tablet"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
     { "component": "Accordion + Image", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
     { "component": "Wider Team", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
