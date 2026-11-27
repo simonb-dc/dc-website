@@ -26,3 +26,48 @@ const { eyebrow, items, text, idPrefix = "" } = Astro.props;
   </div>
   <p class="what-we-do__text t-h2">{text}</p>
 </Section>
+
+<script>
+  /* Touch screens (Figma What We Do TOUCH BEHAVIOUR, 27 Nov 2026): the pill
+     shows for the word nearest the vertical centre of the screen, one at a
+     time (.is-current; the fade is in site.css). Only while the screen has no
+     hover (followed live); mouse screens keep hover. Not in the gallery
+     (data-motion="off"), so its forced states stay as drawn.
+     One IntersectionObserver per block, no scroll listeners: its root is
+     everything above the screen's vertical centre (the top half, stretched
+     far up past the top of the screen), and each word row (the rows touch,
+     1em each) is watched at ratios 0 and 1. A row's ratio is how much of it
+     is above the centre line, so the observer fires whenever the line crosses
+     a row's edge, including a jump straight past the words in either
+     direction (back to top, anchor links). Each time, the row nearest the
+     centre line is picked. */
+  const touch = matchMedia("(hover: none)");
+  const off = document.documentElement.dataset.motion === "off";
+  document.querySelectorAll<HTMLElement>(".what-we-do").forEach(block => {
+    if (off || !("IntersectionObserver" in window)) return;
+    const rows = [...block.querySelectorAll<HTMLElement>(".what-we-do__item")];
+    let io: IntersectionObserver | null = null;
+    const mark = (centre: number) => {
+      let best: HTMLElement | null = null, bestDistance = Infinity;
+      for (const row of rows) {
+        const r = row.getBoundingClientRect();
+        const distance = centre < r.top ? r.top - centre : centre > r.bottom ? centre - r.bottom : 0;
+        if (distance < bestDistance) { best = row; bestDistance = distance; }
+      }
+      rows.forEach(row => row.classList.toggle("is-current", row === best));
+    };
+    const sync = () => {
+      if (touch.matches && !io) {
+        io = new IntersectionObserver(entries => mark(entries[0].rootBounds?.bottom ?? window.innerHeight / 2),
+          { rootMargin: "100000px 0px -50% 0px", threshold: [0, 1] });
+        rows.forEach(row => io!.observe(row));
+      } else if (!touch.matches && io) {
+        io.disconnect();
+        io = null;
+        rows.forEach(row => row.classList.remove("is-current"));
+      }
+    };
+    sync();
+    touch.addEventListener("change", sync);
+  });
+</script>

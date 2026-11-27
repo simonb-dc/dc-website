@@ -116,3 +116,21 @@ for (const { name, path } of pages) {
     });
   }
 }
+
+/* Profile (Figma Tablet variant, 1:2143): the supporting image overlaps the
+   portrait's bottom-left by 16 on Tablet. Between 640 and 1279 wide it must
+   never pass the screen's edge or make the page scroll sideways. */
+test("Profile: the supporting image stays on screen from 640 to 1279 wide", async ({ page }) => {
+  await page.goto("/andy-brown/");
+  for (const width of [640, 641, 703, 704, 800, 960, 1100, 1279]) {
+    await page.setViewportSize({ width, height: 900 });
+    const m = await page.evaluate(() => {
+      const r = document.querySelector(".profile__support")!.getBoundingClientRect();
+      return { left: r.left, right: r.right, width: r.width, inner: window.innerWidth, scroll: document.documentElement.scrollWidth };
+    });
+    expect.soft(m.width, `${width}px: the supporting image shows`).toBeGreaterThan(0);
+    expect.soft(m.left, `${width}px: left edge on screen`).toBeGreaterThanOrEqual(0);
+    expect.soft(m.right, `${width}px: right edge on screen`).toBeLessThanOrEqual(m.inner);
+    expect.soft(m.scroll, `${width}px: no sideways scroll`).toBeLessThanOrEqual(m.inner);
+  }
+});

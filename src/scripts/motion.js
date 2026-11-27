@@ -5,31 +5,54 @@
    Content photos (`main img[data-fade]`) also fade in once loaded: they get
    .is-loaded straight away if already complete (no fade), otherwise on load
    (after decode, at most 300ms) or error, so a broken image still shows its alt text.
-   Looping videos (`video[autoplay]`) are paused while reduced motion is on
-   (checked whenever one tries to play, and live if the setting changes). A
-   video stopped before it starts shows its poster; one stopped mid-play holds
-   its current frame. This runs before the reduced-motion early return below.
+   Home videos (`video[data-src]`: Hero cards and the feature band) have no
+   src in the HTML, so nothing downloads until this script decides. Each one
+   gets its src and plays when it scrolls into view, and pauses when it
+   leaves. It is never loaded (the poster shows) below 640 wide, with
+   Save-Data on, on a slow-2g/2g/3g connection, or with reduced motion on; a
+   playing video pauses if one of those turns on (all followed live). A video
+   stopped mid-play holds its current frame. Without JS, posters only. This
+   runs before the reduced-motion early return below. A video with no
+   data-src is left alone (tests take videos out this way).
    Note: Sections added to the page later (after setup) must be observed too,
    or they stay hidden. */
 (function () {
   var root = document.documentElement;
   try {
-    /* Reduced motion: stop autoplaying videos. Capture-phase `play` catches
-       autoplay whenever it fires, including before this script has run to the end. */
-    if (window.matchMedia) {
+    /* Home videos: load and play in view, poster only where that would cost too much (see above). */
+    /* Its own try: a failure here leaves the posters and never stops the reveal below. */
+    try { if (window.matchMedia && "IntersectionObserver" in window) {
       var rm = matchMedia("(prefers-reduced-motion: reduce)");
-      var vids = function () { return document.querySelectorAll("video[autoplay]"); };
-      document.addEventListener("play", function (e) {
-        if (rm.matches && e.target && e.target.tagName === "VIDEO" && e.target.hasAttribute("autoplay")) e.target.pause();
-      }, true);
-      var onRm = function () {
-        vids().forEach(function (v) {
-          if (rm.matches) v.pause();
-          else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        });
+      var wide = matchMedia("(min-width: 640px)"); // the Tablet breakpoint
+      var conn = navigator.connection;
+      var allowed = function () {
+        return wide.matches && !rm.matches &&
+          !(conn && (conn.saveData || /^(slow-2g|2g|3g)$/.test(conn.effectiveType || "")));
       };
-      if (rm.addEventListener) rm.addEventListener("change", onRm);
-    }
+      var inView = [];
+      var run = function (v) {
+        if (!v.hasAttribute("data-src")) return;
+        if (inView.indexOf(v) >= 0 && allowed()) {
+          if (!v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-src"));
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) v.pause();
+      };
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var i = inView.indexOf(e.target);
+          if (e.isIntersecting && i < 0) inView.push(e.target);
+          if (!e.isIntersecting && i >= 0) inView.splice(i, 1);
+          run(e.target);
+        });
+      });
+      var all = function () { document.querySelectorAll("video[data-src]").forEach(run); };
+      var watch = function (mq) { if (mq.addEventListener) mq.addEventListener("change", all); };
+      watch(rm); watch(wide);
+      if (conn && conn.addEventListener) conn.addEventListener("change", all);
+      var observe = function () { document.querySelectorAll("video[data-src]").forEach(function (v) { vio.observe(v); }); };
+      if (document.readyState !== "loading") observe();
+      else document.addEventListener("DOMContentLoaded", observe);
+    } } catch (err) {}
     if (!root.classList) return;
     /* Capturing listener added now, so no image load/error is missed. It runs
        whatever the motion setting, so a header photo's grey frame (shown with

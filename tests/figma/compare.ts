@@ -514,14 +514,36 @@ export function figmaBlocks(frame: Node): Node[] {
    doesn't draw. The same goes one level down: the cards inside a block (Staff
    Grid's cards have Location, Tags and Email off on the About page) take the
    settings of the page's matching card, found by layer path, else by position
-   among the cards with the same properties. */
-export function withInstanceProps(variant: Node, instance: Node): Node {
+   among the cards with the same properties.
+
+   Text colours the page instance overrides follow it too, as Figma keeps them
+   when you swap an instance's variant (Breakpoint=Desktop to Mobile): a text
+   layer whose colours on the page differ from its own main component (`main`,
+   the variant the page uses) takes the page's colours in the variant's text
+   layer at the same layer path (same names, as Figma matches them). Home's
+   Facts sets all its text to primary where the component draws the body in
+   secondary. Only colours move (the base fill and the fills in the text's
+   override table); sizes and line heights stay the variant's. An override
+   with no text layer at that path in the variant is reported in `notes`. */
+export function withInstanceProps(variant: Node, instance: Node, main?: Node, notes?: string[]): Node {
   type Props = NonNullable<Node["componentProperties"]>;
   const signature = (n: Node) => Object.keys(n.componentProperties ?? {}).sort().join("|");
   const byPath = new Map<string, Node>();
   const bySignature = new Map<string, Node[]>();
   /** Layer path keys, numbered when two siblings share a path */
   const keyer = () => { const used = new Map<string, number>(); return (path: string) => { const i = (used.get(path) ?? 0) + 1; used.set(path, i); return i > 1 ? `${path}#${i}` : path; }; };
+  /** Every text layer under a node, with its path key, in layer order */
+  const texts = (root: Node) => {
+    const out: { key: string; node: Node }[] = [];
+    const k = keyer();
+    const walk = (n: Node, path: string) => n.children?.forEach(c => {
+      const key = k(`${path}/${c.name}`);
+      if (c.type === "TEXT") out.push({ key, node: c });
+      walk(c, key);
+    });
+    walk(root, "");
+    return out;
+  };
   const pageKey = keyer();
   const collect = (n: Node, path: string) => {
     for (const c of n.children ?? []) {
@@ -534,6 +556,20 @@ export function withInstanceProps(variant: Node, instance: Node): Node {
     }
   };
   collect(instance, "");
+
+  /* The page's text colour overrides, keyed by the variant text layer they land on */
+  const recolour = new Map<string, Node>();
+  if (main) {
+    const own = new Map(texts(main).map(t => [t.key, t.node]));
+    const target = new Set(texts(variant).map(t => t.key));
+    for (const t of texts(instance)) {
+      const was = own.get(t.key);
+      if (!was || textColours(t.node) === textColours(was)) continue;
+      if (target.has(t.key)) recolour.set(t.key, t.node);
+      else notes?.push(`${variant.name}: no text layer at "${t.key}" for the page's text colour override.`);
+    }
+  }
+
   const variantKey = keyer();
   const taken = new Map<string, number>();
   const apply = (n: Node, props: Props, path: string): Node => {
@@ -550,11 +586,24 @@ export function withInstanceProps(variant: Node, instance: Node): Node {
         const match = byPath.get(key) ?? bySignature.get(sig)?.[i];
         if (match?.componentProperties) scope = { ...props, ...match.componentProperties };
       }
-      return apply(c, scope, key);
+      const out = apply(c, scope, key);
+      const page = c.type === "TEXT" ? recolour.get(key) : undefined;
+      if (!page) return out;
+      const table: NonNullable<Node["styleOverrideTable"]> = {};
+      for (const [k, ov] of Object.entries(c.styleOverrideTable ?? {})) { const { fills: _drop, ...rest } = ov; table[k] = rest; }
+      for (const [k, ov] of Object.entries(page.styleOverrideTable ?? {})) if (ov.fills) table[`page:${k}`] = { fills: ov.fills };
+      return { ...out, fills: page.fills, styleOverrideTable: table };
     });
     return { ...n, visible, children };
   };
   return apply(variant, instance.componentProperties ?? {}, "");
+}
+
+/** A text layer's colours (its fill and the fills in its override table), as a sorted list, for comparing two layers */
+function textColours(n: Node): string {
+  const key = (p: Paint) => JSON.stringify([p.type, p.visible ?? true, p.opacity ?? 1, p.color ?? null, p.boundVariables?.color?.id ?? null]);
+  const paints = [...(n.fills ?? []), ...Object.values(n.styleOverrideTable ?? {}).flatMap(ov => ov.fills ?? [])];
+  return JSON.stringify([...new Set(paints.map(key))].sort());
 }
 
 /** "Breakpoint=Desktop, Service=Design" → { Breakpoint: "Desktop", Service: "Design" } */

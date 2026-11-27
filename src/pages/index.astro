@@ -36,7 +36,7 @@ const team: Person[] = teamData;
     <WhatWeDo {...home.whatWeDo} />
     <Facts facts={home.facts} />
     <Section width="full" rhythm="feature" flush="both" data-figma="Feature Image">
-      <video class="home-feature" src={home.feature.src} poster={home.feature.poster} width={home.feature.width} height={home.feature.height} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <video class="home-feature" data-src={home.feature.src} poster={home.feature.poster} width={home.feature.width} height={home.feature.height} muted loop playsinline preload="none" aria-hidden="true"></video>
     </Section>
     <Contact team={team} />
   </main>

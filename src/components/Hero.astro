@@ -4,7 +4,10 @@
    block with no padding, as in Figma: What we do's own padding is the space below
    the cards. Each card has the client's logo tile (Figma "Logo Container") sitting
    flush against its left edge, centred top to bottom (Figma Client Cards, 192:608).
-   Each card sits in a container whose padding offsets it (Figma "Container"). */
+   Each card sits in a container whose padding offsets it (Figma "Container").
+   The videos carry data-src, not src: motion.js loads and plays each one only
+   when it scrolls into view, and never below 640 wide, on Save-Data or a 2g/3g
+   connection, or with reduced motion (the poster shows instead). */
 import Section from "./Section.astro";
 import type { HomeContent } from "../data/types";
 
@@ -26,15 +29,14 @@ const { title, intro, cards } = Astro.props;
        <div class="hero__card">
         <video
           class="hero__photo"
-          src={card.video.src}
+          data-src={card.video.src}
           poster={card.video.poster}
           width={card.video.width}
           height={card.video.height}
-          autoplay
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="none"
           aria-hidden="true"
         ></video>
         {card.logo.themed ? (

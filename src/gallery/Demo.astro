@@ -249,6 +249,11 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
   </Panel>
 </>)}
 
+{k === "whatWeDo" && (<>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default" caption="Current width"><Mark c="WhatWeDo"><WhatWeDo {...home.whatWeDo} idPrefix={px("i")} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long eyebrow and statement"><Mark c="WhatWeDo"><WhatWeDo {...home.whatWeDo} eyebrow={G.longTitle} text={G.longText} idPrefix={px("a")} /></Mark></State></Panel>
+</>)}
+
 {k === "facts" && (<>
   <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Facts"><Facts facts={about.facts} secondary /></Mark></State></Panel>
   <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long numbers, labels and text, unbroken word"><Mark c="Facts"><Facts facts={G.awkwardFacts} /></Mark></State></Panel>
