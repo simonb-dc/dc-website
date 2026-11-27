@@ -8,7 +8,7 @@ import type { Node, Paint } from "./figma/figma-api";
    the variant, as Figma keeps them when you swap a variant. These fixtures are
    shaped like Figma's Facts (534:15402): the component draws the body text in
    a secondary colour; Home overrides it to primary, About to the library's
-   secondary. No Figma token needed. */
+   secondary. Layers are matched by path (names), as Figma does. No Figma token needed. */
 
 const colours: ColourTable = {
   "VariableID:primary": { dark: "#EEEEEE" },
@@ -66,15 +66,10 @@ test("without the page's main component, nothing carries over (as before)", () =
   expect(Object.keys(sets["text colours"]).sort()).toEqual(["#999999", "#EEEEEE"]);
 });
 
-test("a renamed text layer in the variant is matched by position", () => {
+test("a text layer renamed in the variant doesn't take the override (Figma matches by name); it is reported", () => {
   const renamed = facts("534:15392", 40, { ...component, name: "Description" });
-  const sets = measure(withInstanceProps(renamed, instance({ fills: [bound("primary")] }), desktop));
-  expect(Object.keys(sets["text colours"])).toEqual(["#EEEEEE"]);
-});
-
-test("an override with no text layer to land on is reported", () => {
-  const short: Node = { ...mobile, children: [{ ...mobile.children![0], children: [mobile.children![0].children![0]] }] };
   const notes: string[] = [];
-  withInstanceProps(short, instance({ fills: [bound("primary")] }), desktop, notes);
-  expect(notes).toEqual(['Breakpoint: no text layer for the page\'s text colour override on "/Statistic/Our team".']);
+  const sets = measure(withInstanceProps(renamed, instance({ fills: [bound("primary")] }), desktop, notes));
+  expect(Object.keys(sets["text colours"]).sort()).toEqual(["#999999", "#EEEEEE"]);
+  expect(notes).toEqual(['Breakpoint: no text layer at "/Statistic/Our team" for the page\'s text colour override.']);
 });

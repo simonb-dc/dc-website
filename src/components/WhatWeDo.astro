@@ -33,11 +33,14 @@ const { eyebrow, items, text, idPrefix = "" } = Astro.props;
      time (.is-current; the fade is in site.css). Only while the screen has no
      hover (followed live); mouse screens keep hover. Not in the gallery
      (data-motion="off"), so its forced states stay as drawn.
-     One IntersectionObserver per block, no scroll listeners: its root is the
-     top half of the screen, and each word row (the rows touch, 1em each) is
-     watched at ratios 0 and 1, so the observer fires whenever the centre line
-     crosses a row's edge, fast flings included. Each time, the row nearest
-     the centre line is picked. */
+     One IntersectionObserver per block, no scroll listeners: its root is
+     everything above the screen's vertical centre (the top half, stretched
+     far up past the top of the screen), and each word row (the rows touch,
+     1em each) is watched at ratios 0 and 1. A row's ratio is how much of it
+     is above the centre line, so the observer fires whenever the line crosses
+     a row's edge, including a jump straight past the words in either
+     direction (back to top, anchor links). Each time, the row nearest the
+     centre line is picked. */
   const touch = matchMedia("(hover: none)");
   const off = document.documentElement.dataset.motion === "off";
   document.querySelectorAll<HTMLElement>(".what-we-do").forEach(block => {
@@ -56,7 +59,7 @@ const { eyebrow, items, text, idPrefix = "" } = Astro.props;
     const sync = () => {
       if (touch.matches && !io) {
         io = new IntersectionObserver(entries => mark(entries[0].rootBounds?.bottom ?? window.innerHeight / 2),
-          { rootMargin: "0px 0px -50% 0px", threshold: [0, 1] });
+          { rootMargin: "100000px 0px -50% 0px", threshold: [0, 1] });
         rows.forEach(row => io!.observe(row));
       } else if (!touch.matches && io) {
         io.disconnect();

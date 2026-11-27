@@ -519,12 +519,12 @@ export function figmaBlocks(frame: Node): Node[] {
    Text colours the page instance overrides follow it too, as Figma keeps them
    when you swap an instance's variant (Breakpoint=Desktop to Mobile): a text
    layer whose colours on the page differ from its own main component (`main`,
-   the variant the page uses) takes the page's colours in the variant, matched
-   by layer path, else by position among the text layers. Home's Facts sets
-   all its text to primary where the component draws the body in secondary.
-   Only colours move (the base fill and the fills in the text's override
-   table); sizes and line heights stay the variant's. An override with no text
-   layer to land on is reported in `notes`. */
+   the variant the page uses) takes the page's colours in the variant's text
+   layer at the same layer path (same names, as Figma matches them). Home's
+   Facts sets all its text to primary where the component draws the body in
+   secondary. Only colours move (the base fill and the fills in the text's
+   override table); sizes and line heights stay the variant's. An override
+   with no text layer at that path in the variant is reported in `notes`. */
 export function withInstanceProps(variant: Node, instance: Node, main?: Node, notes?: string[]): Node {
   type Props = NonNullable<Node["componentProperties"]>;
   const signature = (n: Node) => Object.keys(n.componentProperties ?? {}).sort().join("|");
@@ -560,18 +560,14 @@ export function withInstanceProps(variant: Node, instance: Node, main?: Node, no
   /* The page's text colour overrides, keyed by the variant text layer they land on */
   const recolour = new Map<string, Node>();
   if (main) {
-    const page = texts(instance), own = texts(main), target = texts(variant);
-    const ownByKey = new Map(own.map(t => [t.key, t.node]));
-    const targetKeys = new Set(target.map(t => t.key));
-    const fromPath = page.filter(t => targetKeys.has(t.key)).map(t => t.key);
-    page.forEach((t, i) => {
-      const was = ownByKey.get(t.key) ?? own[i]?.node;
-      if (!was || textColours(t.node) === textColours(was)) return;
-      // By path, else the variant text layer in the same position (if no path claims it)
-      const at = targetKeys.has(t.key) ? t.key : target[i] && !fromPath.includes(target[i].key) ? target[i].key : undefined;
-      if (at) recolour.set(at, t.node);
-      else notes?.push(`${variant.name}: no text layer for the page's text colour override on "${t.key}".`);
-    });
+    const own = new Map(texts(main).map(t => [t.key, t.node]));
+    const target = new Set(texts(variant).map(t => t.key));
+    for (const t of texts(instance)) {
+      const was = own.get(t.key);
+      if (!was || textColours(t.node) === textColours(was)) continue;
+      if (target.has(t.key)) recolour.set(t.key, t.node);
+      else notes?.push(`${variant.name}: no text layer at "${t.key}" for the page's text colour override.`);
+    }
   }
 
   const variantKey = keyer();

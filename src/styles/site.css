@@ -368,14 +368,14 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .facts{margin:0}
 /* Row padding and gap from Figma Facts (534:15402): Spacing/xs top and gap, Spacing/md bottom, at every breakpoint.
    Mobile (Breakpoint=Mobile, 534:15392): each number stacks above its text. Tablet and
-   Desktop: number and text in two equal columns. The numbers are trimmed to cap height,
-   as in Figma, so rows are not taller than the design (browsers without text-box ignore it). */
+   Desktop: number and text in two equal columns. The numbers are not trimmed: Figma's
+   number boxes are the Facts size at line height 1 (80 / 60 / 40), so Desktop rows are
+   24 + 80 + 48 = 152, as on the Home and About frames. */
 .fact{display:flex;flex-direction:column;gap:var(--space-xs);border-top:1px solid var(--color-border-default);padding:var(--space-xs) 0 var(--space-md)}
-.fact__value{text-box:trim-both cap alphabetic}
 .fact__value,.fact__text{min-width:0;margin:0}
 .fact__text{display:flex;flex-direction:column}
 @media (min-width:640px){
-  .fact{flex-direction:row}
+  .fact{flex-direction:row;align-items:flex-start} /* Figma: items-start */
   .fact__value,.fact__text{flex:1 1 0}
 }
 .facts--secondary .fact__body{color:var(--color-text-secondary)} /* Figma About Statistic Description: label primary, text secondary (Home: all primary) */
@@ -446,8 +446,9 @@ legend{padding:0;margin-bottom:var(--space-sm)}
    image's bottom-left, as in Figma: tablet 16 left (--base-4, Figma Tablet
    x -16 since 27 Nov 2026) and 32 down (--space-md); desktop 56 both ways
    (--space-md + --space-4xs). From 640 to 1279 the 590 column is centred
-   with at least 25px either side, so the image never passes the screen's
-   left edge (at least 9px clear; checked by tests/layout.spec.ts). */
+   with at least 24px either side (25 with overlay scrollbars), so the image
+   never passes the screen's left edge (at least 8px clear; checked by
+   tests/layout.spec.ts). */
 .profile{position:relative;gap:var(--space-xl)}
 .profile__back{position:absolute;top:0;left:0}
 .profile__top{position:relative;display:flex;flex-direction:column;gap:var(--space-lg)}
