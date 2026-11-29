@@ -106,6 +106,8 @@ const prop = (n, name) => {
   const entry = Object.entries(n.componentProperties ?? {}).find(([k]) => k.split("#")[0] === name);
   return entry?.[1].value;
 };
+/** A subtitle that is or contains Figma's placeholder "Subtitle" (Tax Traders' reads "…next chapterSubtitle") */
+const placeholderSubtitle = t => /subtitle/i.test(t);
 /** The text of the first visible text layer named `name` */
 const findText = (n, name) => findAll(n, c => c.type === "TEXT" && c.name === name)[0]?.characters?.trim() ?? "";
 /** The first visible layer with a visible image fill */
@@ -234,7 +236,7 @@ async function pullCards() {
           const subtitle = findText(card, "Secondary");
           const fresh = newWorkCard({ title, subtitle, pages });
           if (!fresh) throw new Error(`${address} ${block.name}: card "${title}" isn't in work.json, and no case study page has that title, so it can't be added (its link would be broken). Add a /work/<slug>/ frame titled "${title}" on the Case studies page, or fix the card title.`);
-          if (!subtitle || subtitle.toLowerCase() === "subtitle") throw new Error(`${address} ${block.name}: new card "${title}" has no subtitle in Figma${subtitle ? ` (it reads "${subtitle}")` : ""}.`);
+          if (!subtitle || placeholderSubtitle(subtitle)) throw new Error(`${address} ${block.name}: new card "${title}" has no subtitle in Figma${subtitle ? ` (it reads "${subtitle}")` : ""}.`);
           const clash = entries.work.find(e => e.slug === fresh.slug || e.href === fresh.href);
           if (clash) throw new Error(`${address} ${block.name}: new card "${title}" would be a second card for /work/${fresh.slug}/ ("${clash.title}" in work.json already has that ${clash.slug === fresh.slug ? "slug" : "link"}). Renamed card? Make the titles match in Figma and work.json.`);
           const list = files.work.projects;
@@ -257,8 +259,8 @@ async function pullCards() {
              Image Grid); a placeholder or empty one keeps the current text */
           if (address === "/work/" && file === "work" && !s.subtitle) {
             const sub = findText(card, "Secondary");
-            if (sub && sub.toLowerCase() !== "subtitle") s.subtitle = sub;
-            else console.warn(`! ${address} ${block.name} "${title}": subtitle ${sub ? `is the placeholder "${sub}"` : "is empty"} in Figma; the current one is kept.`);
+            if (sub && !placeholderSubtitle(sub)) s.subtitle = sub;
+            else console.warn(`! ${address} ${block.name} "${title}": subtitle ${sub ? `has the placeholder "Subtitle" ("${sub}")` : "is empty"} in Figma; the current one is kept.`);
           }
           const v = videoOf(card);
           if (v && typeof v === "object") console.warn(`! ${address} ${block.name} "${title}": Video URL "${v.bad}" is not a Framerate embed URL (https://framerate.tv/embed/<id>); left out.`);
