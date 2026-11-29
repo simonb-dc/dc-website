@@ -18,7 +18,7 @@ const { current } = Astro.props;
         ))}
       </ul>
       <button class="theme-toggle" type="button" aria-label="Switch to light mode" data-theme-toggle>
-        <span class="theme-toggle__dot theme-toggle__dot--light" aria-hidden="true"></span><span class="theme-toggle__dot theme-toggle__dot--dark" aria-hidden="true"></span>
+        <span class="theme-toggle__dots"><span class="theme-toggle__dot theme-toggle__dot--light" aria-hidden="true"></span><span class="theme-toggle__dot theme-toggle__dot--dark" aria-hidden="true"></span></span>
       </button>
       <a class="cta t-body" href="/contact/" aria-current={current === "contact" ? "page" : undefined}><span class="cta__label">Get in touch →</span></a>
     </nav>

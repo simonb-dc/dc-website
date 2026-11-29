@@ -146,6 +146,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:var(--base-1);padding:var(--base-4);border-radius:var(--layout-corner-radius-full);background:transparent;cursor:pointer}
 /* In the desktop bar the padding overlaps the gaps, so the dots sit the nav's own gap from their neighbours */
 .nav__links .theme-toggle{margin-inline:calc(-1 * var(--base-4))}
+/* From 640 the dots sit in Figma's "Theme switch" frame, which has top padding
+   Spacing/5xs, so they sit 2px below the Nav's centre line (Mobile has none).
+   The negative margin takes the frame's extra height back off, so the tap
+   target stays 56x42 and centred. */
+.theme-toggle__dots{display:inline-flex;gap:var(--base-1);padding-top:var(--space-5xs);margin-block:calc(var(--space-5xs) / -2)}
 .theme-toggle__dot{width:10px;height:10px;border-radius:var(--layout-corner-radius-full);border:1px solid var(--color-text-primary);background:transparent;
   transition:background-color var(--motion-duration-fast) var(--motion-ease-out)}
 :root:not([data-theme="dark"]) .theme-toggle__dot--light,
