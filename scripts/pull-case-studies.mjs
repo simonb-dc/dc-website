@@ -106,6 +106,23 @@ export function framerateVideo(url, { fetch: get = fetch } = {}) {
 
 /** Titles compared without case, dash style, spacing or a closing full stop */
 export const normTitle = s => s.normalize("NFKC").toLowerCase().replace(/[\u2010-\u2015\u2212-]/g, "-").replace(/\s*-\s*/g, " - ").replace(/\s+/g, " ").replace(/[.\s]+$/, "").trim();
+
+/** The case study page a Work card links to: its override, else the page with
+    the card's title. `pages` maps normTitle(page title) → slug. Null when there
+    is no such page. */
+export const pageForCard = (title, pages) => {
+  const slug = CARD_OVERRIDES[title] ?? pages.get(normTitle(title));
+  return slug && [...pages.values()].includes(slug) ? slug : null;
+};
+
+/** A Work card Figma shows that work.json doesn't have yet. It is added only
+    when a case study page has its title, so a new card's link can't break;
+    null otherwise (the pull then stops). Its image is filled in by the caller. */
+export function newWorkCard({ title, subtitle, pages }) {
+  const slug = pageForCard(title, pages);
+  if (!slug) return null;
+  return { slug, title, subtitle, tags: [], image: { src: `/assets/img/work/${slug}.webp`, alt: title, width: 0, height: 0 }, href: `/work/${slug}/` };
+}
 const clean = s => (s ?? "").replace(/[\u2028\u2029]/g, "\n").replace(/[\u200B-\u200D\uFEFF]/g, "").replace(/\r/g, "").trim();
 const visible = n => n.visible !== false;
 const lastId = id => id.split(";").pop();
@@ -500,8 +517,8 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
   const links = { linked: [], none: [] };
   const used = new Set();
   for (const p of [...work.featured, ...work.projects]) {
-    const target = CARD_OVERRIDES[p.title] ?? pageTitles.get(normTitle(p.title));
-    if (target && present.includes(target)) {
+    const target = pageForCard(p.title, pageTitles);
+    if (target) {
       p.href = `/work/${target}/`;
       used.add(target);
       links.linked.push(`${p.title} → /work/${target}/${CARD_OVERRIDES[p.title] ? " (override)" : ""}`);
