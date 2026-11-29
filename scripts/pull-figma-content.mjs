@@ -208,6 +208,8 @@ async function pullCards() {
   }
   /** New cards: entry, the Figma card (for its image) */
   const added = [];
+  /** Work card subtitles changed from Figma, for the report */
+  const subtitles = [];
 
   const ids = Object.values(PAGES).join(",");
   const res = await api(`/files/${FILE}/nodes?ids=${encodeURIComponent(ids)}`);
@@ -249,8 +251,15 @@ async function pullCards() {
         if (loc) display[block.name].location = true;
         if (labels.length) display[block.name].tags = true;
         for (const e of entry) {
-          const s = seen.get(e) ?? { location: null, tags: null, video: null };
+          const s = seen.get(e) ?? { location: null, tags: null, video: null, subtitle: null };
           if (loc && !s.location) s.location = loc;
+          /* Subtitles come from the Work page's own cards (Work Feature and
+             Image Grid); a placeholder or empty one keeps the current text */
+          if (address === "/work/" && file === "work" && !s.subtitle) {
+            const sub = findText(card, "Secondary");
+            if (sub && sub.toLowerCase() !== "subtitle") s.subtitle = sub;
+            else console.warn(`! ${address} ${block.name} "${title}": subtitle ${sub ? `is the placeholder "${sub}"` : "is empty"} in Figma; the current one is kept.`);
+          }
           const v = videoOf(card);
           if (v && typeof v === "object") console.warn(`! ${address} ${block.name} "${title}": Video URL "${v.bad}" is not a Framerate embed URL (https://framerate.tv/embed/<id>); left out.`);
           else if (v && file !== "work") console.warn(`! ${address} ${block.name} "${title}": has a Video URL, but ${file}.json cards don't show video; left out.`);
@@ -288,6 +297,10 @@ async function pullCards() {
       if (s?.location) e.location = s.location;
       else delete e.location;
       if (file === "work") {
+        if (s?.subtitle && e.subtitle !== s.subtitle) {
+          subtitles.push(`${e.title}: "${e.subtitle}" → "${s.subtitle}"`);
+          e.subtitle = s.subtitle;
+        }
         if (s?.video) e.video = s.video;
         else delete e.video;
       }
@@ -320,8 +333,10 @@ async function pullCards() {
 
   /* New cards go in the report (and so the pull request): their alt text is a
      fallback that someone should replace with a description of the image */
-  if (added.length) {
-    const lines = ["", "### New Work cards", ""];
+  if (added.length || subtitles.length) {
+    const lines = [];
+    if (subtitles.length) lines.push("", "### Work card subtitles", "", ...subtitles.map(t => `- ${t}`));
+    if (added.length) lines.push("", "### New Work cards", "");
     for (const { entry: e } of added) lines.push(`- ${e.title} → \`${e.href}\` (image \`${e.image.src}\`, ${e.image.width}×${e.image.height}; tags ${e.tags.join(", ") || "none"}). Alt text is the card title: replace it with a description in work.json.`);
     const text = lines.join("\n") + "\n";
     console.log(text);

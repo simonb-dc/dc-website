@@ -17,12 +17,11 @@ Content to confirm or supply.
 - [ ] Studio email addresses (Contact page).
 - [ ] Larger original photos for the case study and office cards.
 - [ ] Higher-resolution Home videos. The hero videos are 720px wide but show at up to 488px (2x needs about 976px); the feature video is 1280px wide but shows at up to 1512px, so it is upscaled even on a standard screen.
-- [ ] Real copy for placeholders: About page "Lorem"/"Dolar" text, Life at Dave Clark descriptions, "Subtitle" on QT Hotels and Octagon (Work page). (Case study text is done: no case study has placeholder text since the 2026-11-25 pull.)
+- [ ] Real copy for placeholders: About page "Lorem"/"Dolar" text, Life at Dave Clark descriptions. (Work card subtitles are done: pulled from Figma since 29 Nov 2026.) (Case study text is done: no case study has placeholder text since the 2026-11-25 pull.)
 - [x] Wider Team photos and bios (53 people). Pulled from Figma (`npm run pull:figma`).
 - [ ] Review all Claude-written alt text. (The Home hero and feature videos are decorative, with no alt text.)
 - [ ] **Real Framerate videos for Foxtel's Related cards.** Both cards ("Mobile walkthrough", "Brand motion") carry the same stand-in Video URL in Figma (`https://framerate.tv/embed/335940ae-…`). Supply each card's own Framerate embed URL in Figma, then re-run the pull. (They now play as silent background videos; the site adds the background-mode options, so the Figma URL needs none.)
 - [ ] **Alt text for Work cards added by the pull** (Forsyth Barr, Auckland Rugby League, and any later ones). Figma has no alt text, so the pull uses the card title, which sits right under the image (a screen reader hears it twice). Supply a description per image; the pull lists new cards in its report.
-- [ ] **Work filter tags for pulled cards.** A new card gets only the 3 tags its Figma card shows, so the Work filter misses its case study's other tags (Forsyth Barr's page also has Brand Strategy and Digital Design). Adding them would change which 3 the card shows (always the first 3 in `tags.json` order). Decide: keep card tags only, or show more on the card in Figma.
 - [ ] **Case study alt text.** Figma has no alt text, so the pull uses each image's caption title (Related cards: the card title). The caption sits right under the image, so a screen reader hears the title twice. Supply real alt text per image (a place for it in Figma, or in the CMS later).
 - [x] Home feature image: Figma annotation says "Animated with DC event photos". Now a looping video (`/video/wide-purple.mp4`).
 - [ ] Confirm the four Home videos are the right content for each slot (Kia, Tencent, ANZ cards and the feature band).

@@ -7,7 +7,7 @@
    Large Body Subheader and its title-to-subtitle gap is larger). When the project has an `href` (and no `video`) the image, title and
    subtitle are one link (its accessible name is the title and subtitle). The
    tags follow as sibling links to the filtered Work page, because links can't
-   nest. `data-tags` lists all of the project's tag slugs for the Work filter;
+   nest. `data-tags` lists the project's tag slugs plus its case study page's (filterTags) for the Work filter;
    the card shows the first 3.
 
    The subtitle sits in Figma's "Secondary" row, with the location line at its
@@ -22,6 +22,7 @@
 import TagList from "./TagList.astro";
 import VideoEmbed from "./VideoEmbed.astro";
 import type { CardDisplay, Project } from "../data/types";
+import { filterTags } from "../data/case-studies";
 
 interface Props {
   project: Project;
@@ -43,7 +44,7 @@ const Main = href && !video ? "a" : "div";
 const Head = href && video ? "a" : "div";
 const media = ["image-text__img", { "image-text__img--wide": wide }];
 ---
-<div class:list={["image-text", { "image-text--wide": wide }, className]} data-tags={tags.join(" ")}>
+<div class:list={["image-text", { "image-text--wide": wide }, className]} data-tags={filterTags(project).join(" ")}>
   <Main class:list={["image-text__main", { "image-text__link": Main === "a" }]} href={Main === "a" ? href : undefined}>
     {video ? <VideoEmbed url={video} title={title} image={image.src ? image : undefined} priority={priority} class={media} /> : image.src ? (
     <div class="fade-frame">
