@@ -1,0 +1,71 @@
+{
+  "slug": "tencent",
+  "title": "Tencent",
+  "intro": "A premium experience for an international market.",
+  "tags": [
+    "ux-design",
+    "digital-design",
+    "web-development"
+  ],
+  "description": "A premium experience for an international market.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Tencent",
+        "A premium experience for an international market."
+      ],
+      "tags": [
+        "ux-design",
+        "digital-design",
+        "web-development"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/tencent/single-1.webp",
+        "alt": "Tencent",
+        "width": 2560,
+        "height": 1440,
+        "title": "Tencent",
+        "caption": "Global website for a technology leader"
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Challenge",
+              "text": "Tencent is a well-known company across all of Asia, but their recognition in broader markets was lacking. They came to us wanting a website that caters to a more international audience which would set them up for future growth, and highlight their global leadership in the ever-evolving tech space."
+            },
+            {
+              "title": "Approach",
+              "text": "With the sheer scale of content, copy, and stakeholders we had a lot to juggle and needed to make sure we ticked all our boxes, and didn’t miss anything along the way. We started with a comprehensive content and audience audit to determine the best way to structure Tencent’s diverse business. From there we developed a design system which makes their site easy to navigate, and places emphasis on the people and products of Tencent."
+            },
+            {
+              "title": "Outcome",
+              "text": "We delivered a site that gives Tencent the platform they need to continue pushing the boundaries of their industry. With customisable modules, templates and easy to use guidelines, future updates and ongoing maintenance will be a breeze."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/tencent/single-2.webp",
+        "alt": "Tencent",
+        "width": 2557,
+        "height": 1439,
+        "title": "Tencent",
+        "caption": "Global website for a technology leader"
+      },
+      "inset": true
+    }
+  ]
+}

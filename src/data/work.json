@@ -21,7 +21,8 @@
         "width": 1400,
         "height": 840
       },
-      "location": "NZ"
+      "location": "NZ",
+      "href": "/work/govt-nz-app/"
     },
     {
       "slug": "tencent",
@@ -37,7 +38,8 @@
         "alt": "A laptop on a concrete plinth showing the Tencent website, with a woman in a city street and the headline \"We build technologies that change the future\"",
         "width": 1400,
         "height": 1400
-      }
+      },
+      "href": "/work/tencent/"
     },
     {
       "slug": "tax-traders",
@@ -288,6 +290,40 @@
         "height": 800
       },
       "href": "/work/z-espress/"
+    },
+    {
+      "slug": "forsyth-barr",
+      "title": "Forsyth Barr",
+      "subtitle": "Next generation investment",
+      "tags": [
+        "ux-design",
+        "web-development",
+        "saas"
+      ],
+      "image": {
+        "src": "/assets/img/work/forsyth-barr.webp",
+        "alt": "Forsyth Barr",
+        "width": 800,
+        "height": 800
+      },
+      "href": "/work/forsyth-barr/"
+    },
+    {
+      "slug": "auckland-rugby-league",
+      "title": "Auckland Rugby League",
+      "subtitle": "A brand for the future",
+      "tags": [
+        "graphic-design",
+        "content-creation",
+        "motion-design"
+      ],
+      "image": {
+        "src": "/assets/img/work/auckland-rugby-league.webp",
+        "alt": "Auckland Rugby League",
+        "width": 800,
+        "height": 800
+      },
+      "href": "/work/auckland-rugby-league/"
     }
   ]
 }
