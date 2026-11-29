@@ -169,7 +169,7 @@ export interface WorkContent {
   header: HeaderContent;
   /** The four projects in Work Feature, in order A, B, C, D */
   featured: Project[];
-  /** The projects in Image Grid, in order 01 to 12 */
+  /** The projects in Image Grid, in Figma order (01, 02, …) */
   projects: Project[];
 }
 
