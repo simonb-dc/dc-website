@@ -46,7 +46,7 @@ jobs:
           BASE: ${{ github.ref_name }}
           BRANCH: figma-content/${{ github.run_id }}
         run: |
-          git add -A src/data public/assets/img/team public/assets/img/case-studies
+          git add -A src/data public/assets/img/team public/assets/img/case-studies public/assets/img/work
           if git diff --cached --quiet; then
             echo "The site already matches Figma. Nothing to commit." >> "$GITHUB_STEP_SUMMARY"
             exit 0

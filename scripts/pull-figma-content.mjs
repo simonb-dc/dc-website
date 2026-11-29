@@ -25,12 +25,19 @@
        matching work.json projects (see pull-case-studies.mjs, which also
        writes the per-page report to figma-pull-report.md).
 
+   - New Work cards: an Image Grid card on /work/ that work.json doesn't have
+     is added when a case study page has its title (newWorkCard), at its Figma
+     position, linked to that page: title, subtitle (Secondary), Figma's tags,
+     and its image (800 wide, cover-cropped to the slot) → public/assets/img/work/<slug>.webp.
+     Alt text is the card title (listed in figma-pull-report.md to replace).
+
    `--only=team`, `--only=case-studies` or `--only=cards` runs one part. Writes a data file only when its content changes. Fails on a tag label that
-   isn't in tags.json, or a card that matches no entry. */
+   isn't in tags.json, or a card that matches no entry and can't be added
+   (no case study page with its title, or not in the Work page's Image Grid). */
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
-import { framerateVideo, pullCaseStudies, videoOf } from "./pull-case-studies.mjs";
+import { framerateVideo, newWorkCard, normTitle, pullCaseStudies, videoOf } from "./pull-case-studies.mjs";
 
 const FILE = "jflBE0QjXmZldgiO0i8i8t";
 const WIDER_TEAM = "1:1533";
@@ -47,6 +54,9 @@ const BLOCKS = {
 const DATA = "src/data";
 const TEAM_IMG = "public/assets/img/team";
 const PHOTO_SIZE = 448;
+const WORK_IMG = "public/assets/img/work";
+/** New Image Grid card images: 800 wide, as the other grid cards (2x the slot, rounded up) */
+const CARD_WIDTH = 800;
 
 const token = process.env.FIGMA_TOKEN;
 if (!token) { console.error("FIGMA_TOKEN is not set."); process.exit(1); }
@@ -95,6 +105,25 @@ function findAll(n, test, out = []) {
 const prop = (n, name) => {
   const entry = Object.entries(n.componentProperties ?? {}).find(([k]) => k.split("#")[0] === name);
   return entry?.[1].value;
+};
+/** A subtitle that is or contains Figma's placeholder "Subtitle" (Tax Traders' reads "…next chapterSubtitle") */
+const placeholderSubtitle = t => /subtitle/i.test(t);
+/** The text of the first visible text layer named `name` */
+const findText = (n, name) => findAll(n, c => c.type === "TEXT" && c.name === name)[0]?.characters?.trim() ?? "";
+/** The first visible layer with a visible image fill */
+function findImageShape(n) {
+  for (const c of n.children ?? []) {
+    if (!visible(c)) continue;
+    if ((c.fills ?? []).some(f => f.type === "IMAGE" && f.visible !== false)) return c;
+    const deeper = findImageShape(c);
+    if (deeper) return deeper;
+  }
+  return null;
+}
+/** Reading order: top to bottom, then left to right */
+const byPosition = (a, b) => {
+  const pa = a.absoluteBoundingBox ?? { x: 0, y: 0 }, pb = b.absoluteBoundingBox ?? { x: 0, y: 0 };
+  return Math.round(pa.y) - Math.round(pb.y) || Math.round(pa.x) - Math.round(pb.x);
 };
 /** A card: an instance with Location and Tags settings (Figma "Image and Text") */
 const isCard = n => n.type === "INSTANCE" && prop(n, "Location") !== undefined && prop(n, "Tags") !== undefined;
@@ -172,6 +201,18 @@ async function pullCards() {
   const seen = new Map();
   const display = Object.fromEntries(Object.keys(BLOCKS).map(b => [b, { location: false, tags: false }]));
 
+  /* Case study pages by title (pullCaseStudies has written them by now), for
+     new Work cards: a card is only added when a page has its title. */
+  const pages = new Map();
+  for (const f of (await readdir(join(DATA, "case-studies"))).filter(f => f.endsWith(".json"))) {
+    const study = JSON.parse(await readFile(join(DATA, "case-studies", f), "utf8"));
+    pages.set(normTitle(study.title), f.replace(/\.json$/, ""));
+  }
+  /** New cards: entry, the Figma card (for its image) */
+  const added = [];
+  /** Work card subtitles changed from Figma, for the report */
+  const subtitles = [];
+
   const ids = Object.values(PAGES).join(",");
   const res = await api(`/files/${FILE}/nodes?ids=${encodeURIComponent(ids)}`);
   for (const [address, id] of Object.entries(PAGES)) {
@@ -180,21 +221,47 @@ async function pullCards() {
     const blocks = findAll(frame, n => n.type === "INSTANCE" && n.name in BLOCKS);
     for (const block of blocks) {
       const { file, match } = BLOCKS[block.name];
-      for (const card of findAll(block, isCard)) {
+      // In Figma's reading order (layer order isn't), so a new card goes after the one before it
+      const cards = findAll(block, isCard).sort(byPosition);
+      let previous = null;
+      for (const card of cards) {
         const title = find(card, "Primary")?.characters?.trim();
         if (!title) continue;
         // Placeholder cells (title "Title") aren't content
         if (title === "Title") continue;
-        const entry = entries[file].filter(e => e[match]?.trim().toLowerCase() === title.toLowerCase());
-        if (!entry.length) throw new Error(`${address} ${block.name}: card "${title}" matches nothing in ${file}.json.`);
+        let entry = entries[file].filter(e => e[match] && normTitle(e[match]) === normTitle(title));
+        if (!entry.length && address === "/work/" && block.name === "Image Grid") {
+          /* A card the site doesn't have yet: added when a case study page has
+             its title (so its link works), after the card before it in Figma */
+          const subtitle = findText(card, "Secondary");
+          const fresh = newWorkCard({ title, subtitle, pages });
+          if (!fresh) throw new Error(`${address} ${block.name}: card "${title}" isn't in work.json, and no case study page has that title, so it can't be added (its link would be broken). Add a /work/<slug>/ frame titled "${title}" on the Case studies page, or fix the card title.`);
+          if (!subtitle || placeholderSubtitle(subtitle)) throw new Error(`${address} ${block.name}: new card "${title}" has no subtitle in Figma${subtitle ? ` (it reads "${subtitle}")` : ""}.`);
+          const clash = entries.work.find(e => e.slug === fresh.slug || e.href === fresh.href);
+          if (clash) throw new Error(`${address} ${block.name}: new card "${title}" would be a second card for /work/${fresh.slug}/ ("${clash.title}" in work.json already has that ${clash.slug === fresh.slug ? "slug" : "link"}). Renamed card? Make the titles match in Figma and work.json.`);
+          const list = files.work.projects;
+          list.splice(previous && list.includes(previous) ? list.indexOf(previous) + 1 : 0, 0, fresh);
+          entries.work.push(fresh);
+          added.push({ entry: fresh, card });
+          entry = [fresh];
+        }
+        if (!entry.length) throw new Error(`${address} ${block.name}: card "${title}" matches nothing in ${file}.json.${file === "work" ? " New cards are only added in the Work page's Image Grid." : ""}`);
+        previous = (block.name === "Image Grid" && entry.find(e => files.work.projects.includes(e))) || entry[0];
         const loc = prop(card, "Location") ? find(card, "Location")?.characters?.trim() : null;
         const tagNode = prop(card, "Tags") ? find(card, ".Tags") : null;
         const labels = tagNode ? findAll(tagNode, n => n.type === "TEXT").map(n => n.characters.trim()).filter(Boolean) : [];
         if (loc) display[block.name].location = true;
         if (labels.length) display[block.name].tags = true;
         for (const e of entry) {
-          const s = seen.get(e) ?? { location: null, tags: null, video: null };
+          const s = seen.get(e) ?? { location: null, tags: null, video: null, subtitle: null };
           if (loc && !s.location) s.location = loc;
+          /* Subtitles come from the Work page's own cards (Work Feature and
+             Image Grid); a placeholder or empty one keeps the current text */
+          if (address === "/work/" && file === "work" && !s.subtitle) {
+            const sub = findText(card, "Secondary");
+            if (sub && !placeholderSubtitle(sub)) s.subtitle = sub;
+            else console.warn(`! ${address} ${block.name} "${title}": subtitle ${sub ? `has the placeholder "Subtitle" ("${sub}")` : "is empty"} in Figma; the current one is kept.`);
+          }
           const v = videoOf(card);
           if (v && typeof v === "object") console.warn(`! ${address} ${block.name} "${title}": Video URL "${v.bad}" is not a Framerate embed URL (https://framerate.tv/embed/<id>); left out.`);
           else if (v && file !== "work") console.warn(`! ${address} ${block.name} "${title}": has a Video URL, but ${file}.json cards don't show video; left out.`);
@@ -222,12 +289,20 @@ async function pullCards() {
     else if (status.unknown) throw new Error(`work.json "${e.title}": Video URL ${s.video} could not be checked with Framerate (${status.unknown}).`);
   }
 
+  for (const { entry } of added) {
+    if (!seen.get(entry)?.tags?.length) throw new Error(`/work/ Image Grid: new card "${entry.title}" shows no tags in Figma, so it would never appear in the Work filter. Turn on its tags in Figma.`);
+  }
+
   for (const [file, list] of Object.entries(entries)) {
     for (const e of list) {
       const s = seen.get(e);
       if (s?.location) e.location = s.location;
       else delete e.location;
       if (file === "work") {
+        if (s?.subtitle && e.subtitle !== s.subtitle) {
+          subtitles.push(`${e.title}: "${e.subtitle}" → "${s.subtitle}"`);
+          e.subtitle = s.subtitle;
+        }
         if (s?.video) e.video = s.video;
         else delete e.video;
       }
@@ -241,6 +316,7 @@ async function pullCards() {
            tags must be exactly those; add any that are missing, and fail when
            Figma shows a set the site can't (a later tag shown, an earlier one not). */
         const sorted = list => [...new Set(list)].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+        if (added.some(a => a.entry === e)) e.tags = sorted(s.tags);
         const merged = sorted([...e.tags, ...s.tags]);
         const shown = merged.slice(0, 3);
         const same = shown.length === s.tags.length && s.tags.every(t => shown.includes(t));
@@ -249,17 +325,86 @@ async function pullCards() {
       }
     }
   }
+  // Last, so nothing above can fail after the images are written
+  await addCardImages(added);
   await writeJson("work", files.work);
   await writeJson("leadership", files.leadership);
   await writeJson("offices", files.offices);
   await writeJson("card-display", display);
   console.log("Card display:", JSON.stringify(display));
+
+  /* New cards go in the report (and so the pull request): their alt text is a
+     fallback that someone should replace with a description of the image */
+  if (added.length || subtitles.length) {
+    const lines = [];
+    if (subtitles.length) lines.push("", "### Work card subtitles", "", ...subtitles.map(t => `- ${t}`));
+    if (added.length) lines.push("", "### New Work cards", "");
+    for (const { entry: e } of added) lines.push(`- ${e.title} → \`${e.href}\` (image \`${e.image.src}\`, ${e.image.width}×${e.image.height}; tags ${e.tags.join(", ") || "none"}). Alt text is the card title: replace it with a description in work.json.`);
+    const text = lines.join("\n") + "\n";
+    console.log(text);
+    // This run's case study report, if it wrote one (a cards-only run starts a new report)
+    let report = "";
+    if (caseStudiesRan) {
+      report = await readFile("figma-pull-report.md", "utf8");
+      // Those pages have a Work card now
+      const slugs = new Set(added.map(a => a.entry.slug));
+      report = report.replace(/^- Pages with no Work card \(still built\): (.*)$/m, (_, list) => {
+        const left = list.split(", ").filter(x => x !== "none" && !slugs.has(x));
+        return `- Pages with no Work card (still built): ${left.join(", ") || "none"}`;
+      });
+    }
+    await writeFile("figma-pull-report.md", report + text);
+  }
+}
+
+/* New card images: the card's image fill, cover-cropped to the slot's shape
+   at CARD_WIDTH. A fill that is cropped or positioned in Figma is exported as
+   Figma draws it instead. Made in memory first, written only when all are ready. */
+async function addCardImages(added) {
+  if (!added.length) return;
+  const urls = (await api(`/files/${FILE}/images`)).meta.images ?? {};
+  const staged = [];
+  for (const { entry, card } of added) {
+    const shape = findImageShape(card);
+    if (!shape) throw new Error(`/work/ Image Grid: new card "${entry.title}" has no image in Figma.`);
+    const fill = shape.fills.find(f => f.type === "IMAGE" && f.visible !== false);
+    const box = shape.absoluteBoundingBox ?? { width: 1, height: 1 };
+    const width = CARD_WIDTH;
+    const height = Math.round(CARD_WIDTH * box.height / box.width);
+    let input;
+    if (fill.scaleMode === "FILL" && !fill.imageTransform) {
+      if (!urls[fill.imageRef]) throw new Error(`"${entry.title}": Figma returned no URL for the card image.`);
+      const res = await fetch(urls[fill.imageRef]);
+      if (!res.ok) throw new Error(`"${entry.title}": card image download failed (${res.status}).`);
+      input = Buffer.from(await res.arrayBuffer());
+    } else {
+      const render = await api(`/images/${FILE}?ids=${encodeURIComponent(shape.id)}&format=png&scale=${(width / box.width).toFixed(2)}`);
+      const url = render.images?.[shape.id];
+      if (!url) throw new Error(`"${entry.title}": Figma could not export the card image.`);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`"${entry.title}": exported card image download failed (${res.status}).`);
+      input = Buffer.from(await res.arrayBuffer());
+      console.warn(`! "${entry.title}": card image is cropped or positioned in Figma (${fill.scaleMode}), so exported as Figma draws it.`);
+    }
+    const out = await sharp(input).rotate().resize(width, height, { fit: "cover", position: "centre" }).webp({ quality: 80 }).toBuffer();
+    staged.push({ entry, out, width, height });
+  }
+  await mkdir(WORK_IMG, { recursive: true });
+  for (const { entry, out, width, height } of staged) {
+    const path = join("public", entry.image.src);
+    let old = null;
+    try { old = await readFile(path); } catch { /* new image */ }
+    if (!old || !old.equals(out)) { await writeFile(path, out); changed.push(path); }
+    entry.image.width = width;
+    entry.image.height = height;
+  }
 }
 
 // `--only=team`, `--only=case-studies` or `--only=cards` runs one part.
 // Case studies run before cards: both write work.json, and each reads it fresh.
 const only = process.argv.find(a => a.startsWith("--only="))?.slice(7);
+let caseStudiesRan = false;
 if (!only || only === "team") await pullWiderTeam();
-if (!only || only === "case-studies") await pullCaseStudies({ api, file: FILE, readJson, writeJson, changed });
+if (!only || only === "case-studies") { await pullCaseStudies({ api, file: FILE, readJson, writeJson, changed }); caseStudiesRan = true; }
 if (!only || only === "cards") await pullCards();
 console.log(changed.length ? `Changed:\n  ${changed.join("\n  ")}` : "No changes: the site already matches Figma.");

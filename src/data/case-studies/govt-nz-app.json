@@ -1,0 +1,63 @@
+{
+  "slug": "govt-nz-app",
+  "title": "Govt.nz app",
+  "intro": "Building a central digital touchpoint for New Zealand government services.",
+  "tags": [
+    "ux-design",
+    "digital-design",
+    "saas"
+  ],
+  "description": "Building a central digital touchpoint for New Zealand government services.",
+  "blocks": [
+    {
+      "type": "text-lockup",
+      "lines": [
+        "Govt.nz app",
+        "Building a central digital touchpoint for New Zealand government services."
+      ],
+      "tags": [
+        "ux-design",
+        "digital-design",
+        "saas"
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/govt-nz-app/single-1.webp",
+        "alt": "Department of Internal Affairs",
+        "width": 2560,
+        "height": 1707,
+        "title": "Department of Internal Affairs",
+        "caption": "Government services app for the Department of Internal Affairs"
+      }
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "text-column",
+          "paragraphs": [
+            {
+              "title": "Department of Internal Affairs",
+              "text": "We’re designing and building the Govt.nz app for the New Zealand Department of Internal Affairs. This major project will bring multiple government services together in one central touchpoint, alongside a new digital identification system, making it easier for New Zealanders to access government services through a single app."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image-single",
+      "image": {
+        "src": "/assets/img/case-studies/govt-nz-app/single-2.webp",
+        "alt": "Department of Internal Affairs",
+        "width": 2560,
+        "height": 1440,
+        "title": "Department of Internal Affairs",
+        "caption": "Government services app for the Department of Internal Affairs"
+      },
+      "inset": true
+    }
+  ]
+}
