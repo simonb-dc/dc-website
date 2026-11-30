@@ -70,9 +70,9 @@ Not yet decided by Simon. Do not settle these in code.
 - [x] **Video posters.** Kept as built (Simon, 30 Nov): each poster is the first frame of its video.
 - [ ] **Mobile crop.** Portrait 2:3 hero videos are cropped to the 4:3 mobile cards, losing about half their height; confirm or supply landscape cuts. The 16:9 band video is similarly cropped to 2.23:1.
 - [x] **Video download size.** Done (PR #51): each video loads only as it scrolls into view, and none loads below 640 wide, with Save-Data, on a slow connection or with reduced motion.
-- [x] **Video fast start.** Done (Simon, 30 Nov): all four MP4s remuxed with `ffmpeg -c copy -movflags +faststart`, so the index is at the front; no re-encode (the video data is bit-identical, checked with ffprobe).
+- [x] **Video fast start.** Done (Simon, 30 Nov): all four MP4s remuxed with `ffmpeg -c copy -map 0 -map_metadata 0 -movflags +faststart`, so the index is at the front; no re-encode (the video stream is bit-identical, checked with ffprobe; only the container header changed).
 - [x] **Videos with JavaScript off.** Done (PR #51): with JavaScript off no video loads; only the poster shows.
-- [x] **Home hero first card priority.** Done (Simon, 30 Nov): the Kia poster (likely the Largest Contentful Paint image) is preloaded with `fetchpriority="high"`.
+- [x] **Home hero first card priority.** Done (Simon, 30 Nov): the Kia poster (the Largest Contentful Paint image on mobile; from 640 it is the headline) is preloaded with `fetchpriority="high"`.
 - [ ] **Home tablet offset.** Figma tablet shows the middle hero card offset by 64px; code uses `--space-lg` (48 at tablet). Pre-existing, not changed here.
 - [x] **Motion: Home hero sequence.** Kept as built (Simon): title, intro, then the photo cards as step 3.
 - [x] **Motion: colour hovers.** Kept as built (Simon): tag, arrow, office email and Wider Team hovers animate colour at 150ms.
