@@ -28,6 +28,9 @@ const home: HomeContent = {
 const team: Person[] = teamData;
 ---
 <BaseLayout title="Dave Clark" description={home.hero.intro}>
+  <!-- The first hero card's poster (Kia) is the Largest Contentful Paint image on mobile (the headline is from 640).
+       A poster can't take fetchpriority, so it is preloaded with high priority (Simon, 30 Nov). -->
+  <link slot="head" rel="preload" as="image" href={home.hero.cards[0].video.poster} fetchpriority="high">
   <Nav current="home" />
   <MobileMenu current="home" />
 

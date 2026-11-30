@@ -149,6 +149,26 @@ test("Home videos are decorative, muted, looping, have a poster and no src in th
   expect(html.match(/<video[^>]*>/g)!.filter(tag => /\ssrc=/.test(tag))).toEqual([]);
 });
 
+for (const width of [1280, 375]) {
+  test(`Home: the Kia poster is preloaded with high priority and fetched once (${width})`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    const posterRequests: string[] = [];
+    page.on("request", r => { if (r.url().includes("kia-poster.webp")) posterRequests.push(r.url()); });
+    const warnings: string[] = [];
+    page.on("console", m => { if (/preload/i.test(m.text())) warnings.push(m.text()); });
+    await page.goto("/");
+    const preload = page.locator('head link[rel="preload"][as="image"]');
+    await expect(preload).toHaveCount(1);
+    await expect(preload).toHaveAttribute("href", "/assets/img/home/kia-poster.webp");
+    await expect(preload).toHaveAttribute("fetchpriority", "high");
+    await expect(page.locator("main .hero__photo").first()).toHaveAttribute("poster", "/assets/img/home/kia-poster.webp");
+    // Chrome warns about an unused preload a few seconds after load
+    await page.waitForTimeout(4000);
+    expect(posterRequests).toHaveLength(1);
+    expect(warnings).toEqual([]);
+  });
+}
+
 test("Home videos: each loads and plays only once it scrolls into view, and pauses when it leaves", async ({ page }) => {
   const urls = videoRequests(page);
   await page.goto("/");

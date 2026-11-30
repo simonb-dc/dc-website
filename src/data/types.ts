@@ -261,7 +261,7 @@ export interface OfficesContent {
 /** The three services; picks each What we do pill's colour tokens */
 export type ServiceKey = "design" | "engineer" | "activate";
 
-/** A decorative looping video (MP4, H.264, muted) with a still `poster`. Not re-encoded by the site. */
+/** A decorative looping video (MP4, H.264, muted) with a still `poster`. Never re-encoded (remuxed for fast start, video stream unchanged). */
 export interface Video {
   /** Under /video/ */
   src: string;
