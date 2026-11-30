@@ -37,13 +37,13 @@ Content to confirm or supply.
 Not yet decided by Simon. Do not settle these in code.
 
 - [ ] **Responsive image sizes (`srcset`).** Mobile downloads the same 1000px images as desktop. Not urgent; a later improvement: `srcset` / Astro image pipeline.
-- [ ] **Image fade-in duration.** Content photos fade in over 300ms (`--motion-duration-medium`) once loaded. Confirm, or change to 600ms to match the section reveal. Page header photos (Header, Profile portrait) fade over 150ms (`--motion-duration-fast`), as Simon asked.
+- [x] **Image fade-in duration.** Kept as built (Simon, 30 Nov): content photos fade in over 300ms (`--motion-duration-medium`) once loaded. Page header photos (Header, Profile portrait) fade over 150ms (`--motion-duration-fast`), as Simon asked.
 - [x] **Image cache.** `vercel.json` caches `/assets/img/` for one day (`max-age=86400`, `stale-while-revalidate=604800`). A replaced image file with the same name may show the old one for up to a day. Confirm.
 - [ ] **Theme switch and default theme.** The light/dark switch is now in the top nav (next to "Get in touch" from 640, next to "Menu" on mobile). Its look is a minor call by Claude, from the hidden two-dot indicator in the Figma Nav: filled dot = theme in use (light left, dark right). Please confirm or supply a design; the 10px dots have no token (the gap is `--space-5xs`, 4px, as bound in Figma). The default theme is undecided; dark is the default for now.
 - [ ] **Services heading break on tablet.** Figma keeps the line break after "building" on tablet (640) as well as desktop, so the build does too; mobile wraps naturally. Your review said desktop only: should tablet wrap naturally as well?
 - [ ] **`flush` in the Figma library.** Code has a new Section option, `flush` (top or bottom), used on Home below the hero and above the feature image (Figma butts these blocks together). Please add it to the Section component and the Layout rules page in the DC Design System library, or say how these should be handled instead.
 - [x] **Case study inset image above 1280.** Kept as built (Simon): the inset image is the content width less `--space-lg` each side (Figma 1088 at 1280), so it grows above 1280 (1384 at 1920).
-- [ ] **Theme switch hover.** Hovering the switch fills both dots. Figma has no hover for the indicator: confirm or supply one.
+- [x] **Theme switch hover.** Kept as built (Simon, 30 Nov): hovering the switch fills both dots (Figma has no hover for the indicator).
 - [ ] **Carousel implementation.** How carousels should work is undecided. Ask before changing how the existing carousels work.
 - [x] **`--space-2xs` and `--space-3xs` token quirk.** Fixed: the Figma library swapped the names (3xs = 12 / 8 / 8, 2xs = 16 / 12 / 8); `tokens.css` regenerated and every use swapped, with no visual change.
 - [ ] **Matter web licence.** Inter is a temporary stand-in until the licence is confirmed.
@@ -53,30 +53,30 @@ Not yet decided by Simon. Do not settle these in code.
 - [x] **Logo link to Home.** Done: the Nav, Mobile Menu and Footer logos all link to `/`.
 - [x] **Section rhythm for `Spacing/3xl`.** Simon chose the token: Home "What we do" and the gap below the hero use `--space-3xl` (160 / 160 / 80) via `data-spacing="3xl"` in `site.css`, not a Section rhythm. 
 - [ ] **Library: Section rhythm for `Spacing/3xl`.** Add a Section rhythm giving 160 / 160 / 80 to the Section component in the DC Design System library (Home "What we do" sets it directly until then).
-- [x] **`Spacing/3xl` = 160 at tablet also changes the Footer and profile pages.** Confirmed by Simon: Figma is 160 / 160 / 80 and `tokens.css` matches; `CLAUDE.md` and the drift log are fixed. `--space-3xl` is also the Footer inner gap (`site.css`, `.footer__inner`, all pages) and the profile support image size (`.profile__support`, 8 profile pages). Both go from 128 to 160 at 640. The tablet Footer (1:1338) and andy-brown profile (1:1777) frames in DC-Website still read 128; that is a Figma fix (see "Figma mistakes to fix" in the drift log).
+- [x] **`Spacing/3xl` = 160 at tablet also changes the Footer and profile pages.** Confirmed by Simon: Figma is 160 / 160 / 80 and `tokens.css` matches; `CLAUDE.md` and the drift log are fixed. `--space-3xl` is also the Footer inner gap (`site.css`, `.footer__inner`, all pages) and the profile support image size (`.profile__support`, 8 profile pages). Both go from 128 to 160 at 640. The tablet Footer (1:1338) and andy-brown profile (1:1777) frames in DC-Website now read 160 too (Simon, 30 Nov).
 - [ ] **Space above the Footer: Layout rules page vs Page template vs page frames.** The Layout rules page (text 15:2) says the last section has no bottom padding; the Page template (59:10839) keeps its rhythm (Standard 64 / 48 / 32); the real page frames differ again. Gap from last content to the footer line in the page frames (desktop / tablet / mobile): pages ending in Contact 96 / 64 / 48 (Contact has no bottom padding); Work (Image Grid) 192 / 128 / 96; Contact page (Offices) 144 / 96 / 72. Code now matches each frame: a last section keeps its padding by default, Contact is `flush="bottom"` except on the Contact page, Offices has 48 / 32 / 24 below (`data-pad-bottom="md"`). Please make the library consistent (Section component, Layout rules, Page template).
 - [x] **Kia logo tile.** Done: the tile uses `--color-icon-primary` and the mark `--color-icon-inverse`, as bound in Figma, so both flip with the theme. The Tencent and ANZ tiles are fixed brand colours with white marks in Figma and code.
-- [ ] **Work filter empty state.** Figma has no design for "no projects match". Code shows "No projects match this tag yet." in Body, secondary colour (it can't appear today: every tag has projects). Confirm the copy and design.
+- [x] **Work filter empty state.** Kept as built (Simon, 30 Nov): "No projects match this tag yet." in Body, secondary colour (Figma has no design for it; it can't appear today: every tag has projects).
 - [ ] **Work filter spacing.** Figma's Filter is a fixed 96px frame, so wrapped rows overflow into Work Feature on tablet and mobile. Code uses even `--space-md` padding above and below the pills (compact Section). Confirm, or give the gap below.
 - [x] **Empty form status line.** Takes no space while empty, so the form to "Who you'll hear from" gap matches Figma (64 / 64 / 48; Figma has no status line). It still announces its message to screen readers.
 - [x] Tax Traders: tags, Related 'NZ' label and heading. Now built from Figma like every case study (2026-11-25 pull): 5 tags, Related "More work" with 'NZ' on both cards, 16:9 Singles.
 - [ ] **Full-width footer line (parked).** Idea: run the footer's top rule edge to edge across the window instead of stopping at the page margins (Figma Footer 1:1294 stops at the margins). Parked by Simon; not built. If wanted later: draw it with `.footer__inner::before` spanning `calc(50% - 50vw)` each side, with `overflow-x: clip` on `.footer`, and update Figma.
 - [ ] **Temp form embed for testing.** The Figma Home page has an orange Figma Sites test placeholder between the feature image and Contact. It is skipped in code. Decide whether a form embed belongs there.
-- [ ] **Carousel arrow hover.** Not in Figma. Code fills the circle on hover; confirm or supply the design.
+- [x] **Carousel arrow hover.** Kept as built (Simon, 30 Nov): the circle fills on hover (not in Figma).
 - [x] **Team Member open state.** Figma now has Open=true (`282:2636`), which underlines the name as code does.
 - [ ] **Engineer pill contrast.** White on the Engineer pink is about 3.5:1, below the 4.5:1 minimum. Built as designed; needs a brand decision (a darker pink or a different text colour).
 - [x] **Pause control (WCAG 2.2.2).** Closed: no controls, by design (Simon). Logged as an accepted risk below.
 - [ ] **Video cache.** `/video/` has the same one-day cache as images; a replaced file with the same name may show the old one for a day.
-- [ ] **Video posters.** Posters are the first frame of each video; confirm or supply stills.
+- [x] **Video posters.** Kept as built (Simon, 30 Nov): each poster is the first frame of its video.
 - [ ] **Mobile crop.** Portrait 2:3 hero videos are cropped to the 4:3 mobile cards, losing about half their height; confirm or supply landscape cuts. The 16:9 band video is similarly cropped to 2.23:1.
-- [ ] **Video download size.** `autoplay` overrides `preload="metadata"`, so every visitor downloads all four videos (about 3.9 MB) on load, including the off-screen feature video, mobile visitors and visitors with reduced motion on. Keep, or load the feature video only as it nears the screen and skip downloads with reduced motion on?
-- [ ] **Video fast start.** All four MP4s keep their index at the end of the file, so playback starts only once more of the file has arrived. `ffmpeg -c copy -movflags +faststart` would move it to the front without re-encoding, but it changes the files, which were to be used as supplied. Allow it?
-- [ ] **Videos with JavaScript off.** The reduced-motion pause needs JavaScript; with it off the videos autoplay even with reduced motion on.
-- [ ] **Home hero first card priority.** The Kia poster is likely the Largest Contentful Paint image but is no longer fetched with high priority (the photo used `fetchpriority="high"`). A preload could be added.
+- [x] **Video download size.** Done (PR #51): each video loads only as it scrolls into view, and none loads below 640 wide, with Save-Data, on a slow connection or with reduced motion.
+- [x] **Video fast start.** Done (Simon, 30 Nov): all four MP4s remuxed with `ffmpeg -c copy -movflags +faststart`, so the index is at the front; no re-encode (the video data is bit-identical, checked with ffprobe).
+- [x] **Videos with JavaScript off.** Done (PR #51): with JavaScript off no video loads; only the poster shows.
+- [x] **Home hero first card priority.** Done (Simon, 30 Nov): the Kia poster (likely the Largest Contentful Paint image) is preloaded with `fetchpriority="high"`.
 - [ ] **Home tablet offset.** Figma tablet shows the middle hero card offset by 64px; code uses `--space-lg` (48 at tablet). Pre-existing, not changed here.
 - [x] **Motion: Home hero sequence.** Kept as built (Simon): title, intro, then the photo cards as step 3.
 - [x] **Motion: colour hovers.** Kept as built (Simon): tag, arrow, office email and Wider Team hovers animate colour at 150ms.
-- [ ] **Motion: accordion.** Content fades in, height opens instantly, closing is instant. Confirm.
+- [x] **Motion: accordion.** Kept as built (Simon, 30 Nov): content fades in, height opens instantly, closing is instant.
 - [ ] **Motion: carousel.** Arrows and arrow keys now take 300ms; swipe speed follows the finger and the browser.
 - [ ] **Motion: theme cross-fade.** Uses the View Transitions API; Firefox before 144 and older Safari switch instantly.
 - [ ] **Motion: Largest Contentful Paint.** The Home hero headline and cards stay hidden until the reveal runs, which may delay Largest Contentful Paint by up to about 300ms (estimated). Confirm this is acceptable.
