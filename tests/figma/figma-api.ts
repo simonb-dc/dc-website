@@ -10,7 +10,7 @@
      Mobile values) and the collections' modes (to tell light from dark). */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { figmaBlocks, hex, type ColourTable } from "./compare";
+import { BREAKPOINTS, figmaBlocks, hex, type ColourTable, type SizeTable } from "./compare";
 
 export const DESIGN_FILE = "jflBE0QjXmZldgiO0i8i8t";
 export const LIBRARY_FILE = "Cqgnv95u1nRFuvZmxSLy0S";
@@ -35,9 +35,19 @@ export type Node = {
   componentProperties?: Record<string, { type: string; value: unknown }>;
   /** Layers inside a component: which component property drives which field (e.g. visible → "Title#740:0") */
   componentPropertyReferences?: Record<string, string>;
+  /** Variables bound on the layer itself. On a text layer, fontSize holds one alias per text run, and is
+     bound on top of the text style (Image and Text's Primary: Large Body with its size bound to Components/Card/title-type) */
+  boundVariables?: { fontSize?: Alias | Alias[] };
 };
+export type Alias = { type?: string; id: string };
 export type Paint = { type: string; visible?: boolean; opacity?: number; color?: { r: number; g: number; b: number; a: number }; boundVariables?: { color?: { id: string } } };
-export type TypeStyle = { fontFamily?: string; fontSize?: number; fontWeight?: number; lineHeightPx?: number; letterSpacing?: number };
+export type TypeStyle = {
+  fontFamily?: string; fontSize?: number; fontWeight?: number; lineHeightPx?: number; letterSpacing?: number;
+  /** "PIXELS" or a percentage of the font size ("FONT_SIZE_%", "INTRINSIC_%") */
+  lineHeightUnit?: string; lineHeightPercentFontSize?: number;
+  /** The variables bound in the style (or the run's override) */
+  boundVariables?: { fontSize?: Alias | Alias[] };
+};
 
 export type Frame = { address: string; id: string; theme: string; node: Node };
 /** theme: light or dark per variant id, from the variable modes on it and its parents */
@@ -53,6 +63,8 @@ export type Cache = {
   responsive: ResponsiveVar[] | null;
   /** Library colour variables resolved per theme, for colours bound in Figma */
   colours: ColourTable;
+  /** Number variables resolved per breakpoint, for font sizes bound in Figma */
+  sizes: SizeTable;
   errors: string[];
   warnings: string[];
 };
@@ -235,6 +247,38 @@ export function colourTable(local: LocalVariables): ColourTable {
   return table;
 }
 
+/* Every number variable resolved for Desktop, Tablet and Mobile: a variable in
+   the Responsive collection takes that breakpoint's mode (matched by name, as in
+   responsiveVars), any other its collection's default mode; aliases are followed
+   the same way. Keyed by variable key (how other files refer to it) and by id.
+   Used for a font size bound to a variable, which Figma draws in the mode the
+   frame is in, so the check reads it in the breakpoint it compares. */
+export function sizeTable(local: LocalVariables): SizeTable {
+  const { variables, variableCollections } = local.meta;
+  const byId = Object.fromEntries(Object.values(variables).map(v => [v.id, v]));
+  const modeOf = (collectionId: string, breakpoint: string) => {
+    const c = variableCollections[collectionId];
+    if (c?.name !== "Responsive") return c?.defaultModeId;
+    return c.modes.find(m => m.name.toLowerCase().includes(breakpoint.toLowerCase()))?.modeId;
+  };
+  const resolve = (id: string, breakpoint: string, seen = 0): number | undefined => {
+    const v = byId[id] ?? variables[id];
+    const mode = v && modeOf(v.variableCollectionId, breakpoint);
+    if (!v || !mode || seen > 10) return undefined;
+    const value = v.valuesByMode[mode] as number | { type?: string; id?: string } | undefined;
+    if (typeof value === "number") return value;
+    return value?.type === "VARIABLE_ALIAS" ? resolve(value.id!, breakpoint, seen + 1) : undefined;
+  };
+  const table: SizeTable = {};
+  for (const v of Object.values(variables)) {
+    if (v.resolvedType !== "FLOAT") continue;
+    const entry = Object.fromEntries(BREAKPOINTS.map(b => [b, resolve(v.id, b)]).filter(([, n]) => n !== undefined));
+    table[v.id] = entry;
+    if (v.key) table[v.key] = entry;
+  }
+  return table;
+}
+
 export async function fetchFigma(): Promise<Cache> {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -294,7 +338,8 @@ export async function fetchFigma(): Promise<Cache> {
   }
 
   const setNames: Record<string, string> = Object.fromEntries(Object.entries(framesRes.componentSets).map(([id, c]) => [id, c.name]));
-  return { frames, components, setNames, sets, responsive: local ? responsiveVars(local, errors) : null, colours: { ...(designLocal ? colourTable(designLocal) : {}), ...(local ? colourTable(local) : {}) }, errors, warnings };
+  return { frames, components, setNames, sets, responsive: local ? responsiveVars(local, errors) : null, colours: { ...(designLocal ? colourTable(designLocal) : {}), ...(local ? colourTable(local) : {}) },
+    sizes: { ...(designLocal ? sizeTable(designLocal) : {}), ...(local ? sizeTable(local) : {}) }, errors, warnings };
 }
 
 export function writeCache(cache: Cache) {

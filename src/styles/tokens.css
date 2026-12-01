@@ -104,12 +104,13 @@
   --type-h2: 26px;
   --type-h3: 22px;
   --type-h4: 18px;
-  --type-large-body: 20px;
+  --type-large-body: 18px;
   --type-body: 16px;
   --type-small-body: 12px;
   --c-button-services-spacing-vertical: var(--base-1);
   --c-button-services-spacing-horizontal: var(--base-3);
   --c-button-services-type: 12px;
+  --c-card-title-type: 16px;
   --c-contact-avatar-size: var(--base-24);
   --c-contact-card-size: var(--base-72);
   --c-contact-form: 1080px;
@@ -169,6 +170,7 @@
     --c-button-services-spacing-vertical: var(--base-2);
     --c-button-services-spacing-horizontal: var(--base-4);
     --c-button-services-type: 16px;
+    --c-card-title-type: 18px;
     --c-contact-avatar-size: var(--base-40);
     --c-contact-card-size: var(--base-96);
     --c-contact-form: 960px;
@@ -211,9 +213,11 @@
     --type-h2: 40px;
     --type-h3: 26px;
     --type-h4: 20px;
+    --type-large-body: 20px;
     --c-button-services-spacing-vertical: var(--base-3);
     --c-button-services-spacing-horizontal: var(--base-6);
     --c-button-services-type: 16px;
+    --c-card-title-type: 20px;
     --c-contact-avatar-size: var(--base-48);
     --c-contact-card-size: var(--base-120);
     --c-contact-form: 800px;

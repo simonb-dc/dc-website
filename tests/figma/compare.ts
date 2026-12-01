@@ -13,6 +13,11 @@
    strokes alike), spacing (paddings and fixed gaps) and corner radii. Each
    value carries where it came from (Figma layer, code element).
 
+   A font size bound to a variable (on the text layer, on top of its text
+   style, or in the style itself) is read from the variable in the breakpoint
+   being compared (Desktop, Tablet, Mobile), and the line height and letter
+   spacing follow it (both are a percentage of the size in the DC text styles).
+
    Text styles are compared where both sides have the element: a Figma style
    with no counterpart in code is a "missing element"; a code style with none
    in Figma is "not in Figma".
@@ -22,7 +27,7 @@
    (a centred row of tag pills: its width follows the font), font family (Inter stands in for Matter; see CLAUDE.md),
    colours hidden under a photo or video, and image placeholders (.ph: no image
    supplied yet). */
-import type { Node, Paint, TypeStyle } from "./figma-api";
+import type { Alias, Node, Paint, TypeStyle } from "./figma-api";
 
 /** value → where it was first seen */
 export type ValueSet = Record<string, string>;
@@ -42,6 +47,8 @@ export type Measure = {
   families: string[];
   /** Figma colours bound to a variable that the library table could not resolve */
   unresolved?: number;
+  /** Figma font sizes bound to a variable that the library table could not resolve */
+  unresolvedSizes?: number;
   /** Code image placeholders (.ph) skipped */
   placeholders?: number;
 };
@@ -50,6 +57,10 @@ export type SetName = (typeof SET_NAMES)[number];
 export type Row = { block: string; property: string; figma: string; code: string };
 /** Library colour variables, by variable key and by id: hex per theme */
 export type ColourTable = Record<string, { light?: string; dark?: string }>;
+export const BREAKPOINTS = ["Desktop", "Tablet", "Mobile"] as const;
+export type Breakpoint = (typeof BREAKPOINTS)[number];
+/** Library number variables, by variable key and by id: value per breakpoint */
+export type SizeTable = Record<string, Partial<Record<Breakpoint, number>>>;
 
 /** Half-pixel rounding: the comparison tolerance */
 export const r = (n: number) => Math.round(n * 2) / 2;
@@ -71,10 +82,16 @@ export function addLabel(existing: string | undefined, from: string) {
 }
 
 /** "VariableID:<key>/<id>" (from a library) or "VariableID:<id>" (local) → table entry */
-function lookup(colours: ColourTable, id: string) {
+function lookup<T>(table: Record<string, T>, id: string): T | undefined {
   const body = id.replace(/^VariableID:/, "");
   const key = body.includes("/") ? body.split("/")[0] : null;
-  return (key && colours[key]) || colours[id] || colours[`VariableID:${body.split("/").pop()}`];
+  return (key && table[key]) || table[id] || table[`VariableID:${body.split("/").pop()}`];
+}
+
+/** One alias for a text layer: a list (one per text run) counts only when every run uses the same variable */
+function oneAlias(a: Alias | Alias[] | undefined): Alias | undefined {
+  if (!Array.isArray(a)) return a;
+  return a.length && a.every(x => x.id === a[0].id) ? a[0] : undefined;
 }
 
 const SHAPES = ["VECTOR", "ELLIPSE", "LINE", "BOOLEAN_OPERATION", "STAR", "POLYGON", "REGULAR_POLYGON"];
@@ -106,6 +123,9 @@ export type FigmaOptions = {
   /** The page's theme: bound colours are resolved in this mode */
   theme: string;
   colours: ColourTable;
+  /** The breakpoint compared: bound font sizes are resolved in this mode */
+  mode?: Breakpoint;
+  sizes?: SizeTable;
 };
 
 /* Figma side. */
@@ -114,7 +134,22 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
   const sets: Record<SetName, ValueSet> = Object.fromEntries(SET_NAMES.map(n => [n, {}])) as never;
   const add = (set: SetName, value: string, from: string) => { sets[set][value] = addLabel(sets[set][value], from); };
   const families = new Set<string>();
-  let unresolved = 0;
+  let unresolved = 0, unresolvedSizes = 0;
+  /* A text style with its bound font size read in this breakpoint. The size
+     Figma reports is the one drawn on its canvas, which may be another mode. */
+  const sized = (s: TypeStyle, alias: Alias | undefined): TypeStyle => {
+    if (!alias || !o.mode || !o.sizes) return s;
+    const size = lookup(o.sizes, alias.id)?.[o.mode];
+    if (size === undefined) { unresolvedSizes++; return s; }
+    if (!s.fontSize || size === s.fontSize) return { ...s, fontSize: size };
+    /* REST reports letter spacing in px only; every DC text style sets it as a
+       percentage of the size (-2% or -4%), so it scales with the size */
+    const k = size / s.fontSize;
+    const lineHeightPx = s.lineHeightUnit === "PIXELS" ? s.lineHeightPx
+      : s.lineHeightPercentFontSize !== undefined ? size * s.lineHeightPercentFontSize / 100
+      : s.lineHeightPx !== undefined ? s.lineHeightPx * k : undefined;
+    return { ...s, fontSize: size, lineHeightPx, letterSpacing: s.letterSpacing !== undefined ? s.letterSpacing * k : undefined };
+  };
   const colour = (p: Paint): string | null => {
     if (p.type !== "SOLID" || p.visible === false || !p.color || p.opacity === 0) return null;
     const bound = p.boundVariables?.color?.id;
@@ -139,11 +174,15 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
     if (clip && b && !overlaps(b, clip)) return; // entirely outside a clipping parent
     const from = parent ? `${parent.name} › ${n.name}` : n.name;
     if (n.type === "TEXT" && n.style) {
-      add("text styles", styleKey(n.style), from);
+      // Bound on the layer (on top of the text style) wins over the style's own binding
+      const alias = oneAlias(n.boundVariables?.fontSize) ?? oneAlias(n.style.boundVariables?.fontSize);
+      add("text styles", styleKey(sized(n.style, alias)), from);
       if (n.style.fontFamily) families.add(n.style.fontFamily);
       colours(n.fills).forEach(c => add("text colours", c, from));
       for (const ov of Object.values(n.styleOverrideTable ?? {})) {
-        add("text styles", styleKey({ ...n.style, ...ov }), from);
+        // A run with its own size keeps it unless it binds its own variable
+        const own = oneAlias(ov.boundVariables?.fontSize) ?? (ov.fontSize === undefined ? alias : undefined);
+        add("text styles", styleKey(sized({ ...n.style, ...ov }, own)), from);
         colours(ov.fills).forEach(c => add("text colours", c, from));
       }
     } else if (["FRAME", "INSTANCE", "COMPONENT", "RECTANGLE", ...SHAPES].includes(n.type) && b) {
@@ -177,7 +216,7 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
   };
   walk(node, null, null);
 
-  const sized = o.maxWidth === undefined || (node.layoutSizingHorizontal === "FIXED" && box.width <= o.maxWidth);
+  const fixedSize = o.maxWidth === undefined || (node.layoutSizingHorizontal === "FIXED" && box.width <= o.maxWidth);
   const ox = o.origin?.absoluteBoundingBox!.x;
   // Rhythm: the block's own padding, or its nested Section's when it has none
   const own = (node.paddingTop ?? 0) > 0 || (node.paddingBottom ?? 0) > 0;
@@ -220,17 +259,17 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
   const right = kids.length ? Math.max(...kids.map(k => k.x + k.width)) : box.x + box.width;
   return {
     x: !o.sectionLike && ox !== undefined ? r(box.x - ox) : null,
-    width: !o.sectionLike && sized ? r(box.width) : null,
+    width: !o.sectionLike && fixedSize ? r(box.width) : null,
     contentX: o.sectionLike && ox !== undefined && !hugs ? r(left - ox) : null,
-    contentWidth: o.sectionLike && sized && !hugs ? r(right - left) : null,
-    height: sized && node.layoutSizingVertical === "FIXED" ? r(box.height) : null,
+    contentWidth: o.sectionLike && fixedSize && !hugs ? r(right - left) : null,
+    height: fixedSize && node.layoutSizingVertical === "FIXED" ? r(box.height) : null,
     paddingTop: rhythm.paddingTop ?? 0, paddingBottom: rhythm.paddingBottom ?? 0,
     paddingLeft: o.sectionLike ? null : node.paddingLeft ?? 0,
     paddingRight: o.sectionLike ? null : node.paddingRight ?? 0,
     gap: auto && spacer.primaryAxisAlignItems !== "SPACE_BETWEEN" ? spacer.itemSpacing ?? 0 : null,
     axis: spacer.layoutMode === "HORIZONTAL" ? "row" : "column",
     radius: radiusKey(node.cornerRadius ?? 0, box.width, box.height),
-    sets, families: [...families], unresolved,
+    sets, families: [...families], unresolved, unresolvedSizes,
   };
 }
 
@@ -492,7 +531,9 @@ export function diff(block: string, figma: Measure, code: Measure): Row[] {
 
 /* The blocks of a page frame, in order: its visible instances, going into
    plain frames (such as Services "Content Carousels") and into slots of an
-   instance (such as Grid 1x2 columns). Hidden layers (.Mobile Menu) are skipped. */
+   instance (such as Grid 1x2 columns). Hidden layers (.Mobile Menu) and hidden
+   slots (a Grid 1x2 with "Show Column 1" off, as on Govt.nz app and Tencent)
+   are skipped, as the content pull skips them (scripts/pull-case-studies.mjs). */
 export function figmaBlocks(frame: Node): Node[] {
   const out: Node[] = [];
   const walk = (n: Node) => {
@@ -500,7 +541,7 @@ export function figmaBlocks(frame: Node): Node[] {
       if (c.visible === false) continue;
       if (c.type === "INSTANCE") {
         out.push(c);
-        (c.children ?? []).filter(s => s.type === "SLOT").forEach(walk);
+        (c.children ?? []).filter(s => s.type === "SLOT" && s.visible !== false).forEach(walk);
       } else if (["FRAME", "GROUP", "SECTION", "SLOT"].includes(c.type)) walk(c);
     }
   };
