@@ -492,15 +492,24 @@ export function diff(block: string, figma: Measure, code: Measure): Row[] {
 
 /* The blocks of a page frame, in order: its visible instances, going into
    plain frames (such as Services "Content Carousels") and into slots of an
-   instance (such as Grid 1x2 columns). Hidden layers (.Mobile Menu) are skipped. */
+   instance (such as Grid 1x2 columns). Hidden layers (.Mobile Menu) are skipped,
+   and so is a slot the instance hides (Grid 1x2's Column 1 on the "More work"
+   blocks of /work/govt-nz-app/ and /work/tencent/), whether hidden directly or
+   through a boolean component property, as withInstanceProps reads it. */
 export function figmaBlocks(frame: Node): Node[] {
   const out: Node[] = [];
+  const shown = (slot: Node, instance: Node) => {
+    if (slot.visible === false) return false;
+    const ref = slot.componentPropertyReferences?.visible;
+    const p = ref ? instance.componentProperties?.[ref] : undefined;
+    return !(p?.type === "BOOLEAN" && p.value === false);
+  };
   const walk = (n: Node) => {
     for (const c of n.children ?? []) {
       if (c.visible === false) continue;
       if (c.type === "INSTANCE") {
         out.push(c);
-        (c.children ?? []).filter(s => s.type === "SLOT").forEach(walk);
+        (c.children ?? []).filter(s => s.type === "SLOT" && shown(s, c)).forEach(walk);
       } else if (["FRAME", "GROUP", "SECTION", "SLOT"].includes(c.type)) walk(c);
     }
   };

@@ -228,6 +228,7 @@ Values are Desktop / Tablet / Mobile.
   Checked: block order, x, width, padding, gap, radius, fixed heights, and the text styles, text colours, fills, border colours, spacing and radii used inside each block.
   Not checked: text content, copy-driven heights, font family (Inter stands in for Matter).
   Blocks are named by their main component (component set name, else component name), not the instance's layer name, which is often renamed.
+  What a hidden slot holds is not a block (Grid 1x2's hidden Column 1 on the More work blocks; hidden directly or through a boolean component property; tested without a token by `tests/figma-blocks.spec.ts`).
   Each block carries `data-figma="<Figma component name>"` (on its Section or root element); a new block needs one.
   A component with no Tablet or Mobile variant passes only if it is in `tests/figma/missing-in-figma.json` and on its drift log line.
   The job posts one summary comment on the pull request and updates it on each run. Check name: `Figma match`.
