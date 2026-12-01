@@ -548,6 +548,8 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .image-text__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
 .image-text__head{display:flex;flex-direction:column;gap:var(--space-5xs);color:inherit;text-decoration:none}
 .image-text__name{position:relative}
+/* Title and subtitle keep the Large Body style, but Figma binds their size to Components/Card/title-type (20 / 18 / 16); Location stays Large Body */
+.image-text__title,.image-text__subtitle{font-size:var(--c-card-title-type)}
 .image-text__subtitle{color:var(--color-text-secondary)}
 .image-text__link:focus-visible{outline-offset:var(--space-5xs);border-radius:var(--layout-corner-radius)}
 @media (min-width:640px){

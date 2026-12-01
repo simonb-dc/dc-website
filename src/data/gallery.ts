@@ -254,7 +254,7 @@ export const rules: Record<string, string> = {
   grid1x2: "Section rhythm standard (--space-lg). Two-up: 2 / 2 / 1 columns.",
   grid1x3: "Section rhythm standard (--space-lg). Text columns: 3 / 3 / 1 (columns wrap below 192).",
   imageGrid: "Section rhythm feature (--space-xl). Card grid: 4 / 3 / 2 columns.",
-  imageAndText: "Card title and details in Large Body / Large Body Subheader; tags in Small Body. Image --layout-corner-radius.",
+  imageAndText: "Card title and subtitle in Large Body with the size bound to --c-card-title-type (20 / 18 / 16); location in Large Body Subheader; tags in Small Body. Image --layout-corner-radius.",
   serviceDesign: "Service names in a Display style (Giga or Mega).",
   serviceEngineer: "Service names in a Display style (Giga or Mega).",
   serviceActivate: "Service names in a Display style (Giga or Mega).",

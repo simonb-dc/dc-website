@@ -175,7 +175,7 @@ Values are Desktop / Tablet / Mobile.
 - Section title: H2 — Leadership, Our studios, Life at Dave Clark, Quote.
 - Lead / subtitle: H3 — hero intro, office subtitle, profile name.
 - Eyebrow and intro line: H4 — Header eyebrow and intro, Text Lockup eyebrow, accordion titles.
-- Card text: Large Body, Large Body Subheader — card titles and details in grids.
+- Card text: Large Body, Large Body Subheader — card titles and details in grids. Image and Text (Work and More work) cards keep Large Body for their title and subtitle but take the size from `--c-card-title-type` (20 / 18 / 16), as Figma binds it on top of the style.
 - Body: Body — paragraphs, nav, buttons, labels, fact descriptions.
 - List rows: Body Subheader — Wider Team rows, quote attribution.
 - Small print: Small Body — tags, captions, footer legal, bios.
@@ -225,6 +225,7 @@ Values are Desktop / Tablet / Mobile.
   At 640 and 320 each block is compared with its component's Tablet and Mobile variant (`Breakpoint` or `Responsive` property).
   At all three, every Responsive variable in the DC Design System library must equal the CSS custom property with its code name.
   A variant follows the page instance's settings, including those of the cards inside it (Staff Grid's cards have Location and Tags off on the About page), and the page instance's text colour overrides, as Figma keeps them when you swap a variant (Home's Facts sets all its text to primary; matched by layer path, as Figma does; colours only; tested without a token by `tests/figma-overrides.spec.ts`), and the body of a closed `<details>` counts as hidden (Figma's hidden "Expanded Content").
+  A font size bound to a variable (in the text style, or on the text layer on top of its style, as on the Image and Text card) is read from the library variable in the breakpoint compared (Desktop / Tablet / Mobile), and the line height and letter spacing follow it (`tests/figma-bound-size.spec.ts` tests this without a token).
   Checked: block order, x, width, padding, gap, radius, fixed heights, and the text styles, text colours, fills, border colours, spacing and radii used inside each block.
   Not checked: text content, copy-driven heights, font family (Inter stands in for Matter).
   Blocks are named by their main component (component set name, else component name), not the instance's layer name, which is often renamed.

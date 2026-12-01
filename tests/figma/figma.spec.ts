@@ -174,8 +174,9 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
         await setTheme(page, theme);
         const contentWidth = width - 2 * (mode === "Tablet" ? 24 : 20); // screen margins (Layout rules)
         const sectionLike = await page.evaluate(isSectionLike, index);
-        const opts = { sectionLike, theme, colours: figmaCache().colours };
+        const opts = { sectionLike, theme, colours: figmaCache().colours, mode, sizes: figmaCache().sizes };
         const f = mode === "Desktop" ? measureFigma(target, { ...opts, origin: frame.node }) : measureFigma(target, { ...opts, maxWidth: contentWidth });
+        if (f.unresolvedSizes) notes.push(`${name}: ${f.unresolvedSizes} Figma font size(s) bound to a variable not found in the DC Design System library; used Figma's own value.`);
         if (f.unresolved) notes.push(`${name}: ${f.unresolved} Figma colour(s) bound to a variable not found in the DC Design System library; used Figma's own value.`);
         const c = await page.evaluate(measureDom, index);
         if (c.placeholders) notes.push(`${name}: ${c.placeholders} image placeholder(s) in code (no image supplied yet) not compared.`);
