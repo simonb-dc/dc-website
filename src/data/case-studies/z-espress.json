@@ -152,35 +152,13 @@
         },
         {
           "type": "related",
-          "title": "Brand details",
+          "title": "More work",
           "cards": [
             {
-              "title": "Fresh signals",
-              "tags": [
-                "graphic-design"
-              ],
-              "subtitle": "Product stickers",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/z-espress/related-1.webp",
-                "alt": "Fresh signals",
-                "width": 900,
-                "height": 900
-              }
+              "page": "anz-internal-brand"
             },
             {
-              "title": "Kiwi character",
-              "tags": [
-                "graphic-design"
-              ],
-              "subtitle": "Illustrated packaging",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/z-espress/related-2.webp",
-                "alt": "Kiwi character",
-                "width": 1100,
-                "height": 1359
-              }
+              "page": "rest-superannuation"
             }
           ]
         }

@@ -66,6 +66,25 @@
         "caption": "Global website for a technology leader"
       },
       "inset": true
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "related",
+          "title": "More work",
+          "cards": [
+            {
+              "page": "foxtel-group"
+            },
+            {
+              "page": "kia-website"
+            }
+          ]
+        }
+      ],
+      "hidden": 1
     }
   ]
 }

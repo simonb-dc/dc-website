@@ -58,6 +58,25 @@
         "caption": "Government services app for the Department of Internal Affairs"
       },
       "inset": true
+    },
+    {
+      "type": "grid-1x2",
+      "columns": [
+        null,
+        {
+          "type": "related",
+          "title": "More work",
+          "cards": [
+            {
+              "page": "anz-gomoney"
+            },
+            {
+              "page": "kia-website"
+            }
+          ]
+        }
+      ],
+      "hidden": 1
     }
   ]
 }

@@ -150,35 +150,13 @@
         },
         {
           "type": "related",
-          "title": "Brand in use",
+          "title": "More work",
           "cards": [
             {
-              "title": "Presentations",
-              "tags": [
-                "graphic-design"
-              ],
-              "subtitle": "Worldline",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/worldline/related-1.webp",
-                "alt": "Presentations",
-                "width": 1104,
-                "height": 1104
-              }
+              "page": "auckland-rugby-league"
             },
             {
-              "title": "Tailored imagery",
-              "tags": [
-                "graphic-design"
-              ],
-              "subtitle": "Worldline",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/worldline/related-2.webp",
-                "alt": "Tailored imagery",
-                "width": 900,
-                "height": 900
-              }
+              "page": "z-espress"
             }
           ]
         }

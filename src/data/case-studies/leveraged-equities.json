@@ -150,39 +150,13 @@
         },
         {
           "type": "related",
-          "title": "Digital applications",
+          "title": "More work",
           "cards": [
             {
-              "title": "Mobile experience",
-              "tags": [
-                "digital-design",
-                "web-development",
-                "graphic-design"
-              ],
-              "subtitle": "Leveraged Equities",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/leveraged-equities/related-1.webp",
-                "alt": "Mobile experience",
-                "width": 1100,
-                "height": 1211
-              }
+              "page": "anz-agency-partnership"
             },
             {
-              "title": "Website interface",
-              "tags": [
-                "digital-design",
-                "web-development",
-                "graphic-design"
-              ],
-              "subtitle": "Leveraged Equities",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/leveraged-equities/related-2.webp",
-                "alt": "Website interface",
-                "width": 1102,
-                "height": 1102
-              }
+              "page": "tax-traders"
             }
           ]
         }

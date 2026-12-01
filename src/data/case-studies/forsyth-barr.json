@@ -154,38 +154,13 @@
         },
         {
           "type": "related",
-          "title": "Brand meets digital",
+          "title": "More work",
           "cards": [
             {
-              "title": "Publication design",
-              "tags": [
-                "brand-strategy",
-                "graphic-design"
-              ],
-              "subtitle": "Brand refresh",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/forsyth-barr/related-1.webp",
-                "alt": "Publication design",
-                "width": 662,
-                "height": 583
-              }
+              "page": "govt-nz-app"
             },
             {
-              "title": "Mobile experience",
-              "tags": [
-                "ux-design",
-                "digital-design",
-                "saas"
-              ],
-              "subtitle": "Responsive design",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/forsyth-barr/related-2.webp",
-                "alt": "Mobile experience",
-                "width": 1100,
-                "height": 1148
-              }
+              "page": "anz-gomoney"
             }
           ]
         }
