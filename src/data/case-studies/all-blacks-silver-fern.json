@@ -149,36 +149,13 @@
         },
         {
           "type": "related",
-          "title": "Explore the story",
+          "title": "More work",
           "cards": [
             {
-              "title": "Watch Dave Clark",
-              "tags": [
-                "motion-design"
-              ],
-              "subtitle": "The making of an icon",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/all-blacks-silver-fern/related-1.webp",
-                "alt": "Watch Dave Clark",
-                "width": 1104,
-                "height": 1104
-              }
+              "page": "leveraged-equities"
             },
             {
-              "title": "Read the case study",
-              "tags": [
-                "graphic-design",
-                "brand-strategy"
-              ],
-              "subtitle": "All Blacks Silver Fern",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/all-blacks-silver-fern/related-2.webp",
-                "alt": "Read the case study",
-                "width": 1104,
-                "height": 1104
-              }
+              "page": "anz-internal-brand"
             }
           ]
         }

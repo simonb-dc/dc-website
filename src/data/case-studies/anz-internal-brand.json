@@ -150,33 +150,13 @@
         },
         {
           "type": "related",
-          "title": "In everyday use",
+          "title": "More work",
           "cards": [
             {
-              "title": "Staff communications",
-              "tags": [
-                "content-creation"
-              ],
-              "subtitle": "ANZ Internal Brand",
-              "image": {
-                "src": "/assets/img/case-studies/anz-internal-brand/related-1.webp",
-                "alt": "Staff communications",
-                "width": 1100,
-                "height": 1296
-              }
+              "page": "reds"
             },
             {
-              "title": "Employee experience",
-              "tags": [
-                "content-creation"
-              ],
-              "subtitle": "ANZ Internal Brand",
-              "image": {
-                "src": "/assets/img/case-studies/anz-internal-brand/related-2.webp",
-                "alt": "Employee experience",
-                "width": 1868,
-                "height": 1216
-              }
+              "page": "all-blacks-silver-fern"
             }
           ]
         }

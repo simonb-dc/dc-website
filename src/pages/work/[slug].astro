@@ -13,9 +13,8 @@ import TextColumn from "../../components/TextColumn.astro";
 import Related from "../../components/Related.astro";
 import Contact from "../../components/Contact.astro";
 import Footer from "../../components/Footer.astro";
-import type { CaseStudy, GridColumn, Person, Project, RelatedCard, WorkContent } from "../../data/types";
-import { caseStudies } from "../../data/case-studies";
-import workData from "../../data/work.json";
+import type { CaseStudy, GridColumn, Person } from "../../data/types";
+import { caseStudies, relatedProjects } from "../../data/case-studies";
 import teamData from "../../data/team.json";
 
 export function getStaticPaths() {
@@ -24,30 +23,6 @@ export function getStaticPaths() {
 
 const { study } = Astro.props as { study: CaseStudy };
 const team: Person[] = teamData;
-const work: WorkContent = workData;
-
-/* Related cards either name work.json projects by slug (linked to the project's case
-   study when it has one; an unknown slug fails the build) or are cards pulled with the
-   page from Figma (no link; no image shows the grey placeholder). */
-const allProjects: Project[] = [...work.featured, ...work.projects];
-function resolveProjects(slugs: string[] = []): Project[] {
-  return slugs.map(slug => {
-    const project = allProjects.find(p => p.slug === slug);
-    if (!project) throw new Error(`Case study "${study.slug}": related project "${slug}" is not in work.json`);
-    return project;
-  });
-}
-const cardProject = (card: RelatedCard, n: number): Project => ({
-  slug: `${study.slug}-related-${n + 1}`,
-  title: card.title,
-  subtitle: card.subtitle ?? "",
-  tags: card.tags,
-  location: card.location,
-  video: card.video,
-  image: card.image ?? { src: "", alt: "", width: 1, height: 1 },
-});
-const relatedProjects = (col: Extract<GridColumn, { type: "related" }>) =>
-  [...resolveProjects(col.projects), ...(col.cards ?? []).map(cardProject)];
 
 const isEmpty = (column: GridColumn | null): column is null => column === null;
 ---
@@ -69,12 +44,12 @@ const isEmpty = (column: GridColumn | null): column is null => column === null;
         case "grid-1x2": {
           const [col1, col2] = block.columns;
           return (
-            <GridOneByTwo empty1={isEmpty(col1)} empty2={isEmpty(col2)}>
-              {[col1, col2].map((col, n) => col && (
+            <GridOneByTwo empty1={isEmpty(col1)} empty2={isEmpty(col2)} hidden={block.hidden}>
+              {[col1, col2].map((col, n) => col && block.hidden !== n + 1 && (
                 <Fragment slot={`column-${n + 1}`}>
                   {col.type === "text-column"
                     ? <TextColumn paragraphs={col.paragraphs} sectionTitle={col.sectionTitle} />
-                    : <Related title={col.title} projects={relatedProjects(col)} />}
+                    : <Related title={col.title} projects={relatedProjects(col, study.slug)} />}
                 </Fragment>
               ))}
             </GridOneByTwo>

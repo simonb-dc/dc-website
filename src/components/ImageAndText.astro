@@ -1,6 +1,7 @@
 ---
 /* Figma "Image and Text": image with title, subtitle and tags, used for cards.
-   Used by Work Feature (the four featured projects) and Image Grid.
+   Used by Work Feature (the four featured projects), Image Grid and Related
+   ("More work" on case study pages).
 
    The image is square (Figma Image Ratio=1:1), except the wide variant (Work
    Feature card A), which is 5:3 from tablet up (Image Ratio=5:3: its subtitle is
@@ -12,7 +13,7 @@
 
    The subtitle sits in Figma's "Secondary" row, with the location line at its
    end. `display` says whether this block's cards show the location and tags
-   (src/data/card-display.json, pulled from Figma: only Related shows the
+   (src/data/card-display.json, pulled from Figma: no block shows the
    location today). A project with no image `src` shows a grey placeholder.
 
    With a `video` (Figma "Video URL"), the image slot is a VideoEmbed: a silent

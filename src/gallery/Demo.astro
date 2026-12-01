@@ -42,7 +42,7 @@ import * as G from "../data/gallery";
 import { tags as allTags } from "../data/tags";
 import type { AboutContent, CaptionedImage, GridColumn, Project, HomeContent, Leader, OfficesContent, Person, Service, TeamMember as Member, WorkContent } from "../data/types";
 import aboutData from "../data/about.json";
-import { caseStudies } from "../data/case-studies";
+import { caseStudies, relatedProjects as moreWorkCards } from "../data/case-studies";
 import homeData from "../data/home.json";
 import leadershipData from "../data/leadership.json";
 import officesData from "../data/offices.json";
@@ -70,9 +70,14 @@ const firstDouble = blocks.find(b => b.type === "image-double");
 const firstQuote = blocks.find(b => b.type === "quote");
 /* A quote with a single attribution line (as most case studies have), linked if one is */
 const lineQuote = blocks.find(b => b.type === "quote" && b.attribution && b.href) ?? blocks.find(b => b.type === "quote" && b.attribution);
-/* Related cards pulled with a case study (no link), as Project for the card */
-const pulledRelated = blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related" && !!c.cards?.length);
-const pulledCards = (pulledRelated?.cards ?? []).slice(0, 2).map((c, i): Project => ({ slug: `card-${i}`, title: c.title, subtitle: c.subtitle ?? "", tags: c.tags, location: c.location, video: c.video, image: c.image ?? { src: "", alt: "", width: 1, height: 1 } }));
+/* A case study's "More work" cards (pulled from Figma), as the page draws them: linked Work cards */
+const pulledStudy = caseStudies.find(st => st.blocks.some(b => b.type === "grid-1x2" && b.columns.some(c => c?.type === "related")));
+const pulledRelated = pulledStudy?.blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related");
+const pulledCards: Project[] = pulledStudy && pulledRelated ? moreWorkCards(pulledRelated, pulledStudy.slug) : [];
+/* A case study whose More work sits in a Grid 1x2 with a hidden column (Govt.nz app, Tencent) */
+const hiddenStudy = caseStudies.find(st => st.blocks.some(b => b.type === "grid-1x2" && b.hidden));
+const hiddenRelated = hiddenStudy?.blocks.flatMap(b => (b.type === "grid-1x2" && b.hidden ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related");
+const hiddenCards: Project[] = hiddenStudy && hiddenRelated ? moreWorkCards(hiddenRelated, hiddenStudy.slug) : relatedProjects;
 const related = blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related");
 const single = (firstSingle as { image: CaptionedImage }).image;
 const double = (firstDouble as { images: [CaptionedImage, CaptionedImage] }).images;
@@ -354,13 +359,16 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 {k === "related" && (<>
   <Panel label="Ideal content" stack>
     <State entry={entry} name="Default"><Mark c="Section"><Section width="full" rhythm="standard"><Mark c="Related"><Related title={related?.title ?? "Related"} projects={relatedProjects} /></Mark></Section></Mark></State>
-    {pulledCards.length > 0 && <State entry={entry} name="Default" caption="Cards pulled with a case study (no link)"><Mark c="Section"><Section width="full" rhythm="standard"><Mark c="Related"><Related title={pulledRelated?.title ?? "Related"} projects={pulledCards} /></Mark></Section></Mark></State>}
+    {pulledCards.length > 0 && <State entry={entry} name="Default" caption={`"More work" on /work/${pulledStudy?.slug}/ (linked Work cards)`}><Mark c="Section"><Section width="full" rhythm="standard"><Mark c="Related"><Related title={pulledRelated?.title ?? "Related"} projects={pulledCards} /></Mark></Section></Mark></State>}
   </Panel>
   <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long title, missing images, 0 and 8 tags"><Mark c="Section"><Section width="full" rhythm="standard"><Mark c="Related"><Related title={G.longTitle} projects={[awk([]), awk(G.allTagSlugs)]} /></Mark></Section></Mark></State></Panel>
 </>)}
 
 {k === "relatedCaseStudies" && (<>
-  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="GridOneByTwo"><GridOneByTwo empty1><Fragment slot="column-2"><Mark c="Related"><Related title={related?.title ?? "Related"} projects={relatedProjects} /></Mark></Fragment></GridOneByTwo></Mark></State></Panel>
+  <Panel label="Ideal content" stack>
+    <State entry={entry} name="Default"><Mark c="GridOneByTwo"><GridOneByTwo empty1><Fragment slot="column-2"><Mark c="Related"><Related title={related?.title ?? "Related"} projects={relatedProjects} /></Mark></Fragment></GridOneByTwo></Mark></State>
+    <State entry={entry} name="Default" caption={`Column 1 hidden (/work/${hiddenStudy?.slug ?? "…"}/): Related takes the full width`}><Mark c="GridOneByTwo"><GridOneByTwo hidden={1}><Fragment slot="column-2"><Mark c="Related"><Related title={hiddenRelated?.title ?? "Related"} projects={hiddenCards} /></Mark></Fragment></GridOneByTwo></Mark></State>
+  </Panel>
   <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long title, missing images, 1 and 8 tags"><Mark c="GridOneByTwo"><GridOneByTwo empty1><Fragment slot="column-2"><Mark c="Related"><Related title={G.longWord} projects={[awk(["saas"]), awk(G.allTagSlugs)]} /></Mark></Fragment></GridOneByTwo></Mark></State></Panel>
 </>)}
 
@@ -404,6 +412,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
   <Panel label="Awkward content" stack>
     <State entry={entry} name="Default" caption="Long text in both columns"><Mark c="GridOneByTwo"><GridOneByTwo><TextColumn slot="column-1" paragraphs={[{ title: G.longWord, text: G.longText }]} sectionTitle={G.longTitle} /><TextColumn slot="column-2" paragraphs={[{ title: G.longTitle, text: G.longWord }]} /></GridOneByTwo></Mark></State>
     <State entry={entry} name="Default" caption="First column empty (empty1)"><Mark c="GridOneByTwo"><GridOneByTwo empty1><TextColumn slot="column-2" paragraphs={about.columns[0]} /></GridOneByTwo></Mark></State>
+    <State entry={entry} name="Default" caption="First column hidden (hidden=1): the other takes the full width"><Mark c="GridOneByTwo"><GridOneByTwo hidden={1}><TextColumn slot="column-2" paragraphs={about.columns[0]} /></GridOneByTwo></Mark></State>
   </Panel>
 </>)}
 
@@ -433,7 +442,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
     <State entry={entry} name="Image Ratio=1:1" caption="1 tag, long subtitle with location"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={{ ...awk(["saas"]), location: "AUS" }} display={{ location: true, tags: true }} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=1:1" caption="8 tags (card shows 3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=5:3" caption="code `wide`, 8 tags"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} wide /></Mark></div></State>
-    <State entry={entry} name="Image Ratio=1:1" caption="Video URL, no image (as Foxtel's cards): poster in Figma's fill (Text/Primary) until the video fades in; linked card, so only the title links"><div class="g-card"><Mark c="VideoEmbed"><ImageAndText project={{ ...awk(["motion-design"]), href: "/work/", video: G.sampleVideo }} display={{ location: true, tags: true }} /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=1:1" caption="Video URL, no image: poster in Text/Primary until the video fades in (drift log row 37); linked card, so only the title links"><div class="g-card"><Mark c="VideoEmbed"><ImageAndText project={{ ...awk(["motion-design"]), href: "/work/", video: G.sampleVideo }} /></Mark></div></State>
   </Panel>
 </>)}
 

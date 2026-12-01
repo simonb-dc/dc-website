@@ -2,8 +2,8 @@ import { test, expect, type Frame, type Locator, type Page, type TestInfo } from
 import { writeFile } from "node:fs/promises";
 import { framerateRequests, playerVideo, withOurHeaders } from "./helpers";
 
-/* Framerate's real player on the Foxtel case study, the page with videos
-   (Related: two cards, square slots). CI only: this sandbox can't reach
+/* Framerate's real player on the Govt.nz app case study, the page with a
+   video (its second Case Study Image / Single, 16:9; Figma's stand-in URL). CI only: this sandbox can't reach
    framerate.tv's video host (Mux), so it runs only in the "Framerate player"
    job of the Checks workflow (VIDEO_PLAYER=1). Branded Chrome, because Playwright's
    Chromium has no H.264, which Mux serves. Our pages are served with the
@@ -21,7 +21,7 @@ test.use({ channel: "chrome" });
 test.skip(!process.env.VIDEO_PLAYER, 'Runs in the "Framerate player" CI job: needs framerate.tv, Mux and Google Chrome');
 test.setTimeout(120_000);
 
-const FOXTEL = "/work/foxtel-group/";
+const PAGE = "/work/govt-nz-app/";
 
 /** Anything of the player's interface that is showing in the frame: Mux
     player controls, buttons, links, sliders, the loading indicator, or text */
@@ -98,7 +98,7 @@ function report(testInfo: TestInfo, type: string, value: unknown) {
 test("nothing loads from framerate.tv before scrolling", async ({ page }) => {
   const requests = framerateRequests(page);
   await withOurHeaders(page);
-  await page.goto(FOXTEL);
+  await page.goto(PAGE);
   await page.waitForLoadState("load");
   const below = await page.locator(".video-embed").first().evaluate(s => s.getBoundingClientRect().top / window.innerHeight);
   expect(below, "the video starts more than one viewport below the screen").toBeGreaterThan(2);
@@ -114,7 +114,7 @@ for (const width of [1280, 640, 375]) {
     page.on("console", m => { if (/refused to (frame|display)|frame-ancestors|x-frame-options/i.test(m.text())) refused.push(m.text()); });
     await timeInserts(page);
     await withOurHeaders(page);
-    await page.goto(FOXTEL);
+    await page.goto(PAGE);
     const slot = page.locator(".video-embed").first();
     await slot.scrollIntoViewIfNeeded();
     const frame = await playerFrame(slot);
@@ -150,7 +150,7 @@ for (const width of [1280, 640, 375]) {
 test("no player interface shows: before the first frame, while playing, on hover or click", async ({ page }, testInfo) => {
   await timeInserts(page);
   await withOurHeaders(page);
-  await page.goto(FOXTEL);
+  await page.goto(PAGE);
   const slot = page.locator(".video-embed").first();
   const iframe = slot.locator("iframe.video-embed__iframe");
 
@@ -221,7 +221,7 @@ test("no player interface shows: before the first frame, while playing, on hover
   expect(Buffer.compare(click, still), "clicking changes nothing").toBe(0);
   expect(await frame.evaluate(() => (window as unknown as { __pointer: number }).__pointer), "no pointer event reaches the player").toBe(0);
   expect(await shownInterface(frame), "no player interface after hover and click").toEqual([]);
-  expect(page.url(), "the click went nowhere").toContain(FOXTEL);
+  expect(page.url(), "the click went nowhere").toContain(PAGE);
 });
 
 /* Background mode loops (loop=1). The player loops on its own (the inner
@@ -230,7 +230,7 @@ test("no player interface shows: before the first frame, while playing, on hover
    or other interface. */
 test("at the end it loops, with no end screen", async ({ page }, testInfo) => {
   await withOurHeaders(page);
-  await page.goto(FOXTEL);
+  await page.goto(PAGE);
   const slot = page.locator(".video-embed").first();
   await slot.scrollIntoViewIfNeeded();
   const frame = await playerFrame(slot);
@@ -275,7 +275,7 @@ test("at the end it loops, with no end screen", async ({ page }, testInfo) => {
    choice: reported, not failed. Back in view, it must be playing. */
 test("off-screen the site keeps the player; back in view it is playing", async ({ page }, testInfo) => {
   await withOurHeaders(page);
-  await page.goto(FOXTEL);
+  await page.goto(PAGE);
   const slot = page.locator(".video-embed").first();
   const iframe = slot.locator("iframe.video-embed__iframe");
   await slot.scrollIntoViewIfNeeded();
@@ -303,7 +303,7 @@ test("reduced motion: nothing loads from framerate.tv", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const requests = framerateRequests(page);
   await withOurHeaders(page);
-  await page.goto(FOXTEL);
+  await page.goto(PAGE);
   await page.evaluate(async () => {
     for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight / 2) {
       window.scrollTo(0, y);

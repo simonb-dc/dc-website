@@ -524,7 +524,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 /* Video (VideoEmbed): the poster is the play button, sized by the image
    classes it carries, so the slot keeps Figma's ratio and radius before and
    after playing. No play glyph: Figma has none (drift log). The poster with no
-   Figma image is drawn with the fill Figma gives that slot (Foxtel's cards). */
+   Figma image is drawn with the fill Figma gives that slot (Foxtel's former Related cards; none now, drift log row 37). */
 .video-embed{position:relative;display:block;width:100%;overflow:hidden;isolation:isolate;border-radius:var(--layout-corner-radius)}
 .video-embed__frame{display:block}
 .video-embed__poster{display:block;background:var(--color-text-primary)}
@@ -640,7 +640,8 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 
 /* Grid 1x2: stacked below 1280, side by side from 1280, --space-lg apart either way
    (Figma Desktop binds --space-lg for both the column and the wrap gap).
-   An empty column is hidden below 1280 and keeps its half on desktop. */
+   An empty column is hidden below 1280 and keeps its half on desktop. A hidden
+   column (Figma's slot hidden) isn't rendered, so the one column fills the row. */
 .grid-1x2{gap:var(--space-lg)}
 .grid-1x2__col{min-width:0;display:flex}
 .grid-1x2__col--empty{display:none}

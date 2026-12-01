@@ -154,37 +154,13 @@
         },
         {
           "type": "related",
-          "title": "More Rest work",
+          "title": "More work",
           "cards": [
             {
-              "title": "Publication detail",
-              "tags": [
-                "graphic-design",
-                "brand-strategy",
-                "content-creation"
-              ],
-              "subtitle": "Brand in practice",
-              "image": {
-                "src": "/assets/img/case-studies/rest-superannuation/related-1.webp",
-                "alt": "Publication detail",
-                "width": 2000,
-                "height": 1157
-              }
+              "page": "worldline"
             },
             {
-              "title": "Mobile content",
-              "tags": [
-                "digital-design",
-                "content-creation",
-                "brand-strategy"
-              ],
-              "subtitle": "Member messaging",
-              "image": {
-                "src": "/assets/img/case-studies/rest-superannuation/related-2.webp",
-                "alt": "Mobile content",
-                "width": 1100,
-                "height": 1650
-              }
+              "page": "z-espress"
             }
           ]
         }

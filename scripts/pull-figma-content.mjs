@@ -37,7 +37,7 @@
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
-import { framerateVideo, newWorkCard, normTitle, pullCaseStudies, videoOf } from "./pull-case-studies.mjs";
+import { framerateVideo, newWorkCard, normTitle, pageForCard, pullCaseStudies, videoOf } from "./pull-case-studies.mjs";
 
 const FILE = "jflBE0QjXmZldgiO0i8i8t";
 const WIDER_TEAM = "1:1533";
@@ -229,7 +229,11 @@ async function pullCards() {
         if (!title) continue;
         // Placeholder cells (title "Title") aren't content
         if (title === "Title") continue;
-        let entry = entries[file].filter(e => e[match] && normTitle(e[match]) === normTitle(title));
+        /* More work (Related) cards match a case study page as the case study
+           pull does (pageForCard: title rules and overrides), then its Work card */
+        let entry = block.name === "Related"
+          ? entries.work.filter(e => { const page = pageForCard(title, pages); return page && e.href === `/work/${page}/`; })
+          : entries[file].filter(e => e[match] && normTitle(e[match]) === normTitle(title));
         if (!entry.length && address === "/work/" && block.name === "Image Grid") {
           /* A card the site doesn't have yet: added when a case study page has
              its title (so its link works), after the card before it in Figma */
@@ -265,7 +269,9 @@ async function pullCards() {
           const v = videoOf(card);
           if (v && typeof v === "object") console.warn(`! ${address} ${block.name} "${title}": Video URL "${v.bad}" is not a Framerate embed URL (https://framerate.tv/embed/<id>); left out.`);
           else if (v && file !== "work") console.warn(`! ${address} ${block.name} "${title}": has a Video URL, but ${file}.json cards don't show video; left out.`);
-          else if (v && !s.video) s.video = v;
+          /* Only the Work page's own cards set a project's video: a More work
+             card's Video URL is that card's (kept with its case study page) */
+          else if (v && !s.video && address === "/work/") s.video = v;
           if (labels.length && !s.tags) {
             s.tags = labels.map(l => {
               const slug = slugOf[l.toLowerCase()];

@@ -154,36 +154,13 @@
         },
         {
           "type": "related",
-          "title": "Across formats",
+          "title": "More work",
           "cards": [
             {
-              "title": "Investor collateral",
-              "tags": [
-                "brand-strategy",
-                "graphic-design"
-              ],
-              "subtitle": "Brand in print",
-              "image": {
-                "src": "/assets/img/case-studies/octagon/related-1.webp",
-                "alt": "Investor collateral",
-                "width": 2000,
-                "height": 1357
-              }
+              "page": "tax-traders"
             },
             {
-              "title": "Fund information",
-              "tags": [
-                "ux-design",
-                "digital-design",
-                "web-development"
-              ],
-              "subtitle": "Responsive web",
-              "image": {
-                "src": "/assets/img/case-studies/octagon/related-2.webp",
-                "alt": "Fund information",
-                "width": 1104,
-                "height": 1104
-              }
+              "page": "forsyth-barr"
             }
           ]
         }
