@@ -161,7 +161,7 @@ export const sections: GallerySection[] = [
       e("workFeature", "Work Feature", "1:3031", ["WorkFeature", "ImageAndText"], { states: resp("1:3032", "1:3039", "1:3046", false, "Breakpoint"), note: TOOLBAR }),
       e("related", "Related", "1:2038", ["Related", "ImageAndText"]),
       e("relatedCaseStudies", "Related Case Studies", "1:3154", ["Related", "GridOneByTwo", "ImageAndText"], {
-        note: "No separate code component: the code Related block is used for both Figma components. Here it sits in one half of Grid 1x2, as on case study pages (Figma frame is 1452 wide, 24px gap).",
+        note: "No separate code component: the code Related block is used for both Figma components. Here it sits in one half of Grid 1x2, as on case study pages (Figma frame is 1452 wide, 24px gap), or across the full width where Figma hides Column 1 (Govt.nz app, Tencent). On case study pages its two cards are Work cards linked to other case studies (\"More work\").",
       }),
     ],
   },
@@ -268,7 +268,7 @@ export const allGalleryComponents = [...new Set([...sections.flatMap(x => x.entr
 
 /* ---------- Awkward-content samples ---------- */
 
-/** Figma's stand-in Video URL (Foxtel's Related cards): a Framerate embed */
+/** Figma's stand-in Video URL (first used on Foxtel's Related cards): a Framerate embed */
 export const sampleVideo = "https://framerate.tv/embed/335940ae-13aa-418a-9fc8-9c9d3c8950db?primary_color=%23ffffff&track_color=%23ffffff&theme=minimal";
 export const longWord = "Pneumonoultramicroscopicsilicovolcanoconiosis-Supercalifragilisticexpialidocious";
 export const longTitle = "An extraordinarily long project title that keeps going and going so that it has to wrap over many lines";

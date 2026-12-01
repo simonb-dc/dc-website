@@ -16,8 +16,18 @@
    - Images: each image's original upload, as WebP up to 2560px wide, in
      public/assets/img/case-studies/<slug>/.
 
+   - "More work" (Related, in a Grid 1x2): its two Image and Text cards are
+     project cards, read like Work cards: each card's title is matched to a
+     case study page with the Work page's title rules and overrides
+     (pageForCard), and stored as { page, video? } (the card's own Video URL).
+     No image is exported: the page draws the linked page's Work card.
+   - Grid 1x2: a hidden slot (Figma's Column 1 hidden) is `hidden` on the block.
+
    → src/data/case-studies/<slug>.json, and `href` on the matching work.json
      projects (a card links to the page with the same title).
+
+   Read, then check, then write: every frame is read and checked first; nothing
+   is written until the More work rules have run.
 
    Content rules, reported per page. A failing page is not written (its
    previous file, if any, is kept); the other pages still are:
@@ -25,14 +35,20 @@
      is "Title", "Subtitle", "Video unavailable" or "Source pending"), the
      same address on two Desktop frames, a block the site has no component for,
      a Video URL that couldn't be checked with Framerate (no answer, or an
-     unexpected one), so an unchecked video never reaches the site.
+     unexpected one), so an unchecked video never reaches the site; a More
+     work card that matches no page, links to its own page, or links to the
+     same page as the other card (relatedCards).
+   - stops the whole pull (nothing written): the pages' first More work cards
+     don't form one loop through every case study page (relatedLoop). The loop
+     is printed in figma-pull-report.md.
    - warns: an image under 1100px wide, an empty image slot (grey placeholder),
      a Video URL that isn't a Framerate embed (https://framerate.tv/embed/<id>;
      left out, so that image or card shows no video), a Video URL whose video
      Framerate reports missing or private (left out: otherwise Framerate's own
      error message would play on the page; see framerateVideo),
      a link inside running text (shown as plain text), a tag not in tags.json
-     (left out, so it is never in the Work filter).
+     (left out, so it is never in the Work filter), a More work card whose
+     Figma tags aren't the 3 its Work card shows, or whose page has no Work card.
    Fallbacks, reported: alt text is the caption title; the page title is
    "<title> — Dave Clark" and its description is the intro line. */
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
@@ -123,6 +139,57 @@ export function newWorkCard({ title, subtitle, pages }) {
   if (!slug) return null;
   return { slug, title, subtitle, tags: [], image: { src: `/assets/img/work/${slug}.webp`, alt: title, width: 0, height: 0 }, href: `/work/${slug}/` };
 }
+/** A "More work" (Related) block's cards: each card's title matched to a case
+    study page as Work cards are (pageForCard: title rules and overrides).
+    `titles` are the cards in reading order, `from` the page they sit on.
+    Returns the linked page slugs (null for no match) and the content-rule errors:
+    a card that matches no page, links to its own page, or links to the same
+    page as the other card. */
+export function relatedCards(from, titles, pages) {
+  const links = titles.map(t => pageForCard(t ?? "", pages));
+  const errors = [];
+  titles.forEach((t, i) => {
+    if (!links[i]) errors.push(`More work card "${t ?? ""}" matches no case study page`);
+    else if (links[i] === from) errors.push(`More work card "${t}" links to its own page (/work/${from}/)`);
+  });
+  for (let i = 0; i < links.length; i++) {
+    for (let j = i + 1; j < links.length; j++) {
+      if (links[i] && links[i] === links[j] && links[i] !== from) errors.push(`both More work cards ("${titles[i]}", "${titles[j]}") link to /work/${links[i]}/`);
+    }
+  }
+  return { links, errors };
+}
+
+/** The "More work" loop: `firsts` maps every case study page to the page its
+    first More work card links to (null: none). Following the first cards from
+    any page must visit every page once and come back to the start.
+    Returns { loop: [start, …, start] } or { error }. Starts at the first slug
+    alphabetically, so the printed loop is stable. */
+export function relatedLoop(firsts) {
+  const slugs = Object.keys(firsts).sort();
+  if (!slugs.length) return { error: "no case study pages" };
+  const start = slugs[0];
+  const loop = [start];
+  const seen = new Set([start]);
+  let at = start;
+  for (;;) {
+    const next = firsts[at];
+    if (!next) return { error: `/work/${at}/ has no first More work card linking to a case study page (after ${loop.join(" → ")})` };
+    if (!(next in firsts)) return { error: `/work/${at}/'s first More work card links to /work/${next}/, which isn't a case study page` };
+    loop.push(next);
+    if (next === start) break;
+    if (seen.has(next)) {
+      const missed = slugs.filter(x => !seen.has(x));
+      return { error: `the first cards go round a smaller loop, ${loop.slice(loop.indexOf(next)).join(" → ")}, that never returns to ${start}${missed.length ? ` or reaches ${missed.join(", ")}` : ""}` };
+    }
+    seen.add(next);
+    at = next;
+  }
+  const missed = slugs.filter(x => !seen.has(x));
+  if (missed.length) return { error: `the loop ${loop.join(" → ")} misses ${missed.join(", ")}` };
+  return { loop };
+}
+
 const clean = s => (s ?? "").replace(/[\u2028\u2029]/g, "\n").replace(/[\u200B-\u200D\uFEFF]/g, "").replace(/\r/g, "").trim();
 const visible = n => n.visible !== false;
 const lastId = id => id.split(";").pop();
@@ -213,11 +280,13 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
 
   /* ---------- Per page ---------- */
   const built = [];
+  /** Pages read and checked, written only once the More work rules pass */
+  const ready = [];
   const before = new Set((await readdir(OUT_DIR).catch(() => [])).filter(f => f.endsWith(".json")).map(f => f.replace(/\.json$/, "")));
 
   for (const [address, ids] of byAddress) {
     const slug = address.split("/")[2];
-    const r = { address, slug, status: "", errors: [], warnings: [], fallbacks: [], videos: [] };
+    const r = { address, slug, status: "", errors: [], warnings: [], fallbacks: [], videos: [], related: [] };
     report.push(r);
     try {
       if (ids.length > 1) { r.errors.push(`duplicate address: ${ids.length} Desktop frames are named ${address} (${ids.join(", ")})`); continue; }
@@ -307,7 +376,8 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
       /* Blocks in order, going into Grid slots for their columns */
       const blocks = [];
       let lockup = null;
-      const counters = { single: 0, double: 0, related: 0 };
+      const counters = { single: 0, double: 0 };
+      const related = [];
       const stack = (frame.children ?? []).filter(visible).sort(byPosition);
       for (const b of stack) {
         if (b.type !== "INSTANCE") { r.errors.push(`a ${b.type.toLowerCase()} layer sits between the blocks (only components can be built)`); continue; }
@@ -360,9 +430,15 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
           }
           blocks.push(block);
         } else if (kind === "Grid 1x2") {
-          const slots = (b.children ?? []).filter(c => visible(c) && c.type === "SLOT").sort(byPosition);
+          /* Both slots, hidden or not, as Column 1 and Column 2 (a hidden slot sits
+             where the other one does, so its position can't order them) */
+          const colNo = n => Number(/column\s*(\d)/i.exec(role(n) ?? n.name)?.[1] ?? 0);
+          const slots = (b.children ?? []).filter(c => c.type === "SLOT").sort((x, y) => colNo(x) - colNo(y) || byPosition(x, y));
           if (slots.length !== 2) { r.errors.push(`Grid 1x2 has ${slots.length} slots, not 2`); continue; }
+          if (slots.every(x => !visible(x))) { r.errors.push("Grid 1x2 has both columns hidden"); continue; }
+          const hiddenCol = slots.findIndex(x => !visible(x));
           const columns = slots.map(slotNode => {
+            if (!visible(slotNode)) return null;
             const inner = (slotNode.children ?? []).filter(c => visible(c) && c.type === "INSTANCE");
             if (!inner.length) return null;
             if (inner.length > 1) r.errors.push(`a Grid 1x2 column holds ${inner.length} components (the site shows one)`);
@@ -386,35 +462,29 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
               return col;
             }
             if (ck === "Related") {
+              /* "More work": project cards, read like Work cards. Each card's
+                 title is matched to a case study page after every frame is read
+                 (relatedCards); the card's own Video URL is kept. No image: the
+                 page draws the linked page's Work card. */
               const col = { type: "related", title: say("Related title", find(c, "Title", "TEXT")?.characters), cards: [] };
               const cards = [];
               walkVisible(c, x => { if (x.type === "INSTANCE" && kindOf(x) === "Image and Text") { cards.push(x); return false; } });
-              cards.sort(byPosition).forEach(card => {
-                const i = ++counters.related;
-                const title = say("Related card title", find(card, "Primary", "TEXT")?.characters);
-                const subtitle = say("Related card subtitle", find(card, "Secondary", "TEXT")?.characters);
-                const location = say("Related card location", find(card, "Location", "TEXT")?.characters);
+              const items = cards.sort(byPosition).map(card => {
+                const title = say("More work card title", find(card, "Primary", "TEXT")?.characters);
                 const t = tagInstance(card);
-                const entry = { title, tags: t ? tagsIn(t, `Related card "${title}" tags`) : [] };
-                if (subtitle) entry.subtitle = subtitle;
-                if (location) entry.location = location;
-                video(card, `Related card "${title}"`, entry);
-                const { job } = readImage(card, `related-${i}`, null, null);
-                if (job) {
-                  entry.image = { src: job.src, alt: title, width: 1, height: 1 };
-                  job.card = entry;
-                  r.fallbacks.push(`alt text "${title}" (card title) for related-${i}`);
-                  // readImage logged a "no caption" warning for cards; cards use their title
-                  r.warnings = r.warnings.filter(w => !w.startsWith(`related-${i}: no caption`));
-                }
-                col.cards.push(entry);
+                const entry = {};
+                video(card, `More work card "${title}"`, entry);
+                return { title, tags: t ? tagsIn(t, `More work card "${title}" tags`) : [], entry };
               });
+              related.push({ col, items });
               return col;
             }
             r.errors.push(`a Grid 1x2 column holds "${ck ?? c.name}", which the site has no component for`);
             return null;
           });
-          blocks.push({ type: "grid-1x2", columns });
+          const grid = { type: "grid-1x2", columns };
+          if (hiddenCol >= 0) grid.hidden = hiddenCol + 1;
+          blocks.push(grid);
         } else {
           r.errors.push(`block "${kind ?? b.name}" has no component on the site`);
         }
@@ -469,6 +539,71 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
         job.width = width; job.height = height;
       }
       if (r.errors.length) continue;
+      // Real sizes into the data
+      const sized = new Map(images.map(j => [j.src, j]));
+      const size = img => { const j = sized.get(img.src); if (j) { img.width = j.width; img.height = j.height; } };
+      for (const b of blocks) {
+        if (b.type === "image-single") size(b.image);
+        if (b.type === "image-double") b.images.forEach(size);
+      }
+
+      const title = lockup.lines[0].replace(/\.\s*$/, "");
+      const intro = lockup.lines[1] ?? "";
+      r.fallbacks.push(`page title "${title} — Dave Clark"`);
+      if (intro) r.fallbacks.push(`description "${intro}" (the intro line)`);
+      else r.warnings.push("no intro line, so no description");
+      const study = { slug, title, intro, tags: lockup.tags ?? [], description: intro, blocks };
+      ready.push({ r, slug, study, staged, related });
+    } catch (e) {
+      /* Anything unexpected (a Figma or download error) blocks this page only */
+      r.errors.push(`the pull stopped on this page: ${e.message}`);
+    }
+  }
+
+  /* ---------- More work: link each card to its page ---------- */
+  /* The pages the site will have: every page read from Figma, by its Figma
+     title, and any previous file with no frame (still built) */
+  const previous = {};
+  for (const s of before) previous[s] = JSON.parse(await readFile(join(OUT_DIR, `${s}.json`), "utf8"));
+  const titles = new Map();
+  for (const { study } of ready) titles.set(normTitle(study.title), study.slug);
+  for (const s of before) if (!ready.some(p => p.slug === s) && !titles.has(normTitle(previous[s].title))) titles.set(normTitle(previous[s].title), s);
+  const work = await readJson("work");
+  const order = tags.map(t => t.slug);
+  for (const p of ready) {
+    for (const { col, items } of p.related) {
+      const { links, errors } = relatedCards(p.slug, items.map(x => x.title), titles);
+      p.r.errors.push(...errors);
+      col.cards = items.map((x, i) => (x.entry.video ? { page: links[i], video: x.entry.video } : { page: links[i] }));
+      items.forEach((x, i) => {
+        if (!links[i]) return;
+        p.r.related.push(`"${x.title}" → /work/${links[i]}/${CARD_OVERRIDES[x.title] ? " (override)" : ""}`);
+        /* The card is drawn as that page's Work card, which shows the first 3 of its tags */
+        const card = [...work.featured, ...work.projects].find(w => w.href === `/work/${links[i]}/`);
+        if (!card) { p.r.warnings.push(`More work card "${x.title}": no Work card links to /work/${links[i]}/ yet, so the page can't draw it (the build fails until one does)`); return; }
+        const shown = [...new Set(card.tags)].sort((a, b) => order.indexOf(a) - order.indexOf(b)).slice(0, 3);
+        if (x.tags.length && (x.tags.length !== shown.length || x.tags.some(t => !shown.includes(t)))) {
+          p.r.warnings.push(`More work card "${x.title}": Figma shows tags ${x.tags.join(", ")}; the card shows its Work card's ${shown.join(", ")}`);
+        }
+      });
+    }
+  }
+  const publish = ready.filter(p => !p.r.errors.length);
+
+  /* ---------- More work loop ---------- */
+  /* Every page the site will build: this run's, else the previous file kept */
+  const site = {};
+  for (const s of before) site[s] = previous[s];
+  for (const p of publish) site[p.slug] = p.study;
+  const firstCard = study => {
+    const cols = study.blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).filter(c => c?.type === "related");
+    return cols.at(-1)?.cards?.[0]?.page ?? null;
+  };
+  const loop = relatedLoop(Object.fromEntries(Object.entries(site).map(([s, study]) => [s, firstCard(study)])));
+
+  /* ---------- Write ---------- */
+  if (!loop.error) {
+    for (const { r, slug, study, staged } of publish) {
       await mkdir(join(IMG_DIR, slug), { recursive: true });
       const keep = new Set();
       for (const { file: name, out } of staged) {
@@ -478,31 +613,13 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
         if (!old || !old.equals(out)) { await writeFile(path, out); changed.push(path); }
         keep.add(name);
       }
-      // Real sizes into the data
-      const sized = new Map(images.map(j => [j.src, j]));
-      const size = img => { const j = sized.get(img.src); if (j) { img.width = j.width; img.height = j.height; } };
-      for (const b of blocks) {
-        if (b.type === "image-single") size(b.image);
-        if (b.type === "image-double") b.images.forEach(size);
-        if (b.type === "grid-1x2") b.columns.forEach(c => c?.type === "related" && c.cards.forEach(card => card.image && size(card.image)));
-      }
-      // Images of this page no longer in Figma
+      // Images of this page no longer in Figma (and the old More work card images)
       for (const f of await readdir(join(IMG_DIR, slug))) {
         if (f.endsWith(".webp") && !keep.has(f)) { await rm(join(IMG_DIR, slug, f)); changed.push(join(IMG_DIR, slug, f)); }
       }
-
-      const title = lockup.lines[0].replace(/\.\s*$/, "");
-      const intro = lockup.lines[1] ?? "";
-      r.fallbacks.push(`page title "${title} — Dave Clark"`);
-      if (intro) r.fallbacks.push(`description "${intro}" (the intro line)`);
-      else r.warnings.push("no intro line, so no description");
-      const study = { slug, title, intro, tags: lockup.tags ?? [], description: intro, blocks };
       await writeJson(`case-studies/${slug}`, study);
       built.push(slug);
       r.status = before.has(slug) ? "updated" : "new";
-    } catch (e) {
-      /* Anything unexpected (a Figma or download error) blocks this page only */
-      r.errors.push(`the pull stopped on this page: ${e.message}`);
     }
   }
 
@@ -513,7 +630,6 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
     const study = JSON.parse(await readFile(join(OUT_DIR, `${s}.json`), "utf8"));
     pageTitles.set(normTitle(study.title), s);
   }
-  const work = await readJson("work");
   const links = { linked: [], none: [] };
   const used = new Set();
   for (const p of [...work.featured, ...work.projects]) {
@@ -527,24 +643,30 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
       links.none.push(p.title);
     }
   }
-  await writeJson("work", work);
+  if (!loop.error) await writeJson("work", work);
   const unlinked = present.filter(s => !used.has(s));
 
   /* ---------- Report ---------- */
   const lines = ["## Case studies from Figma", ""];
   for (const r of report.sort((a, b) => a.slug.localeCompare(b.slug))) {
     const kept = r.errors.length && present.includes(r.slug);
-    const head = r.errors.length ? `⛔ \`${r.address}\` blocked${kept ? " (previous file kept)" : ""}` : `✅ \`${r.address}\` ${r.status === "new" ? "built" : "written"}`;
+    const head = r.errors.length ? `⛔ \`${r.address}\` blocked${kept ? " (previous file kept)" : ""}`
+      : loop.error ? `⏸ \`${r.address}\` passed, but not written (More work loop, below)`
+      : `✅ \`${r.address}\` ${r.status === "new" ? "built" : "written"}`;
     lines.push(`- ${head}`);
     for (const e of r.errors) lines.push(`  - fails: ${e}`);
     for (const w of r.warnings) lines.push(`  - warning: ${w}`);
     for (const v of r.videos) lines.push(`  - video: ${v}`);
+    if (r.related.length) lines.push(`  - more work: ${r.related.join("; ")}`);
     if (!r.errors.length && r.fallbacks.length) {
       const alt = r.fallbacks.filter(f => f.startsWith("alt text")).length;
       const other = r.fallbacks.filter(f => !f.startsWith("alt text"));
       lines.push(`  - fallbacks: ${[alt ? `alt text from captions/card titles (${alt} images)` : "", ...other].filter(Boolean).join("; ")}`);
     }
   }
+  lines.push("", "### More work loop", "");
+  if (loop.error) lines.push(`⛔ The first More work cards don't form one loop through every case study: ${loop.error}. Nothing was written. Fix the cards in Figma and run the pull again.`);
+  else lines.push(`Each page's first More work card leads to the next, through all ${loop.loop.length - 1} pages:`, "", loop.loop.map(s => `\`${s}\``).join(" → "));
   lines.push("", "### Work page links", "");
   lines.push(`- Linked: ${links.linked.join("; ") || "none"}`);
   lines.push(`- Cards with no page (no link): ${links.none.join(", ") || "none"}`);
@@ -555,5 +677,6 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
   const text = lines.join("\n") + "\n";
   console.log(text);
   await writeFile("figma-pull-report.md", text);
+  if (loop.error) throw new Error(`More work loop: ${loop.error}. Nothing was written (see figma-pull-report.md).`);
   return { built, report };
 }

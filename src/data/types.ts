@@ -189,24 +189,20 @@ export interface CaptionedImage extends Image {
   video?: string;
 }
 
-/** A card in a case study's Related block, pulled from Figma with the page (not a work.json project). No link. */
+/** A card in a case study's Related block ("More work"): a link to another
+    case study page, drawn as that page's Work card (work.json). Pulled from Figma. */
 export interface RelatedCard {
-  title: string;
-  subtitle?: string;
-  location?: string;
-  /** Tag slugs from tags.json */
-  tags: string[];
-  /** Without an image the card shows a grey placeholder */
-  image?: Image & { alt: string; width: number; height: number };
-  /** Framerate embed URL (Figma "Video URL"): the image slot plays it as a silent background video */
+  /** The case study page it links to (/work/<page>/), matched by the Figma card's title */
+  page: string;
+  /** The Figma card's own Video URL (Framerate embed): the image slot plays it as a silent background video */
   video?: string;
 }
 
 /** A column in a Grid 1x2 block */
 export type GridColumn =
   | { type: "text-column"; sectionTitle?: string; paragraphs: Paragraph[] }
-  /** Cards are either `projects` (slugs from work.json, resolved at build time) or `cards` pulled with the page */
-  | { type: "related"; title: string; projects?: string[]; cards?: RelatedCard[] };
+  /** Two cards, each linking to another case study page (relatedProjects resolves them to Work cards) */
+  | { type: "related"; title: string; cards: RelatedCard[] };
 
 /** One content block of a case study. The page renders the blocks in order. */
 export type CaseStudyBlock =
@@ -217,8 +213,9 @@ export type CaseStudyBlock =
   /** Attribution is either `name` and `role` (shown "name, role", role in the secondary colour) or one
       `attribution` line in `tone` (default secondary), linked when `href` is set. Line breaks in `text` are kept. */
   | { type: "quote"; text: string; name?: string; role?: string; attribution?: string; tone?: "primary" | "secondary"; href?: string }
-  /** A null column is empty: it still takes its half on desktop and is hidden below 1280 */
-  | { type: "grid-1x2"; columns: [GridColumn | null, GridColumn | null] };
+  /** A null column is empty: it still takes its half on desktop and is hidden below 1280.
+      `hidden` is a column Figma hides (the slot itself): it is left out and the other column takes the full width. */
+  | { type: "grid-1x2"; columns: [GridColumn | null, GridColumn | null]; hidden?: 1 | 2 };
 
 export interface CaseStudy {
   /** The page is /work/<slug>/ */

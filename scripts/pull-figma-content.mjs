@@ -265,7 +265,9 @@ async function pullCards() {
           const v = videoOf(card);
           if (v && typeof v === "object") console.warn(`! ${address} ${block.name} "${title}": Video URL "${v.bad}" is not a Framerate embed URL (https://framerate.tv/embed/<id>); left out.`);
           else if (v && file !== "work") console.warn(`! ${address} ${block.name} "${title}": has a Video URL, but ${file}.json cards don't show video; left out.`);
-          else if (v && !s.video) s.video = v;
+          /* Only the Work page's own cards set a project's video: a More work
+             card's Video URL is that card's (kept with its case study page) */
+          else if (v && !s.video && address === "/work/") s.video = v;
           if (labels.length && !s.tags) {
             s.tags = labels.map(l => {
               const slug = slugOf[l.toLowerCase()];

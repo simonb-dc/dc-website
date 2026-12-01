@@ -1,7 +1,10 @@
 ---
-/* Figma "Related": title and two project cards (Image and Text) that link to
-   other projects. Two columns at every breakpoint. The cards show their
-   location line and tags, as in Figma (card-display.json). */
+/* Figma "Related" ("More work" on case study pages): title and two project
+   cards (Image and Text), drawn exactly like Work cards: each links to its case
+   study page, shows up to 3 tags and plays its Video URL where it has one
+   (relatedProjects in src/data/case-studies.ts). Two columns at every
+   breakpoint. Whether the cards show their location line and tags follows
+   Figma (card-display.json). */
 import ImageAndText from "./ImageAndText.astro";
 import type { CardDisplayContent, Project } from "../data/types";
 import cardDisplay from "../data/card-display.json";
