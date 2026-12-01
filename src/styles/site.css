@@ -98,11 +98,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .link{position:relative;display:inline-block;padding-top:var(--space-6xs)}
 .link::after,.staff__name::after,.image-text__name::after{content:"";position:absolute;left:0;right:0;top:calc(100% + var(--space-6xs));height:1px;background:currentColor;
   opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
-.link:hover::after,.link:focus-visible::after,
-.staff__link:hover .staff__name::after,.staff__link:focus-visible .staff__name::after,
-.image-text__link:hover .image-text__name::after,.image-text__link:focus-visible .image-text__name::after,
+/* Every :hover rule sits in @media (hover:hover): on touch screens (iOS Safari) a tap leaves
+   :hover stuck on until the next tap elsewhere, so the hover look would stay on. */
+.link:focus-visible::after,.staff__link:focus-visible .staff__name::after,.image-text__link:focus-visible .image-text__name::after,
 /* .is-hover forces a hover state for the component gallery (/components/): on the element or on any ancestor */
 .is-hover .link::after,.link.is-hover::after,.is-hover .staff__name::after,.is-hover .image-text__name::after{opacity:1}
+@media (hover:hover){.link:hover::after,.staff__link:hover .staff__name::after,.image-text__link:hover .image-text__name::after{opacity:1}}
 
 /* ============================================================
    NAV
@@ -126,11 +127,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cta__label{position:relative;display:inline-block;transition:translate var(--motion-duration-fast) var(--motion-ease-out)}
 .cta__label::after{content:"";position:absolute;left:0;right:0;top:calc(100% + var(--space-6xs));height:1px;background:var(--color-icon-inverse);
   opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
-.cta:hover .cta__label::after,.cta:focus-visible .cta__label::after,
+.cta:focus-visible .cta__label::after,
 .is-hover .cta__label::after,.cta.is-hover .cta__label::after{opacity:1}
+@media (hover:hover){.cta:hover .cta__label::after{opacity:1}}
 /* CTA hover: the label lifts 2px */
-.cta:hover .cta__label,.cta:focus-visible .cta__label,
+.cta:focus-visible .cta__label,
 .is-hover .cta__label,.cta.is-hover .cta__label{translate:0 calc(-1 * var(--space-6xs))}
+@media (hover:hover){.cta:hover .cta__label{translate:0 calc(-1 * var(--space-6xs))}}
 /* Menu / Close pill (Figma "Mobile Menu Buttons"): 12/16 padding, 4 gap */
 .menu-btn{display:inline-flex;align-items:center;gap:var(--space-5xs);padding:var(--base-3) var(--base-4);border-radius:var(--layout-corner-radius-full);background:var(--color-text-primary);color:var(--color-text-inverse)}
 /* The switch's own padding gives the 16px gap to Menu (Figma) */
@@ -156,14 +159,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   transition:background-color var(--motion-duration-fast) var(--motion-ease-out)}
 :root:not([data-theme="dark"]) .theme-toggle__dot--light,
 :root[data-theme="dark"] .theme-toggle__dot--dark{background:var(--color-text-primary)}
-.theme-toggle:hover .theme-toggle__dot,.theme-toggle.is-hover .theme-toggle__dot{background:var(--color-text-primary)}
+.theme-toggle.is-hover .theme-toggle__dot{background:var(--color-text-primary)}
+@media (hover:hover){.theme-toggle:hover .theme-toggle__dot{background:var(--color-text-primary)}}
 .theme-toggle:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
 @media (forced-colors:active){
   .theme-toggle__dot{forced-color-adjust:none;border-color:ButtonText}
   :root:not([data-theme="dark"]) .theme-toggle__dot--light,
   :root[data-theme="dark"] .theme-toggle__dot--dark{background:ButtonText}
-  .theme-toggle:hover .theme-toggle__dot{background:ButtonText}
 }
+@media (forced-colors:active) and (hover:hover){.theme-toggle:hover .theme-toggle__dot{background:ButtonText}}
 
 /* Mobile menu */
 .menu{position:fixed;inset:0;z-index:40;background:var(--color-surface-page);display:flex;flex-direction:column;overflow-y:auto;
@@ -178,8 +182,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .menu__link{position:relative;display:inline-block;padding-bottom:calc(var(--space-4xs) + var(--space-5xs))}
 .menu__link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--space-5xs);background:var(--color-text-primary);
   opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
-.menu__link:hover::after,.menu__link:focus-visible::after,
+.menu__link:focus-visible::after,
 .is-hover .menu__link::after,.menu__link.is-hover::after{opacity:1}
+@media (hover:hover){.menu__link:hover::after{opacity:1}}
 
 /* ============================================================
    HEADER
@@ -227,7 +232,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tag{display:inline-block;border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius-full);padding:var(--space-4xs) var(--space-xs);
   background:transparent;color:var(--color-text-primary);text-decoration:none;white-space:nowrap;cursor:pointer;
   transition:border-color var(--motion-duration-fast) var(--motion-ease-out),background-color var(--motion-duration-fast) var(--motion-ease-out),color var(--motion-duration-fast) var(--motion-ease-out)}
-.tag:hover,.is-hover .tag,.tag.is-hover{border-color:var(--color-text-primary)}
+.is-hover .tag,.tag.is-hover{border-color:var(--color-text-primary)}
+@media (hover:hover){.tag:hover{border-color:var(--color-text-primary)}}
 .tag:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
 .tag[aria-pressed="true"]{background:var(--color-text-primary);border-color:var(--color-text-primary);color:var(--color-text-inverse)}
 
@@ -255,7 +261,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .carousel__arrows{display:flex;gap:var(--space-4xs);flex-shrink:0}
 .arrow{width:40px;height:40px;border-radius:var(--layout-corner-radius-full);border:1px solid var(--color-icon-primary);
   display:inline-flex;align-items:center;justify-content:center;transition:background var(--motion-duration-fast) var(--motion-ease-out),color var(--motion-duration-fast) var(--motion-ease-out)}
-.arrow:hover,.arrow:focus-visible,.is-hover .arrow,.arrow.is-hover{background:var(--color-text-primary);color:var(--color-text-inverse)}
+.arrow:focus-visible,.is-hover .arrow,.arrow.is-hover{background:var(--color-text-primary);color:var(--color-text-inverse)}
+@media (hover:hover){.arrow:hover{background:var(--color-text-primary);color:var(--color-text-inverse)}}
 .arrow svg{width:16px;height:16px}
 @media (prefers-reduced-motion:reduce){
   .carousel__track{scroll-behavior:auto}
@@ -435,7 +442,8 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .office__city{margin:0;color:var(--color-text-primary)}
 .office__address{font-style:normal;white-space:pre-line;color:var(--color-text-secondary)}
 .office__email{align-self:flex-start;color:var(--color-text-secondary);text-decoration:underline;transition:color var(--motion-duration-fast) var(--motion-ease-out)}
-.office__email:hover,.office__email:focus-visible,.is-hover .office__email,.office__email.is-hover{color:var(--color-text-primary)}
+.office__email:focus-visible,.is-hover .office__email,.office__email.is-hover{color:var(--color-text-primary)}
+@media (hover:hover){.office__email:hover{color:var(--color-text-primary)}}
 @media (max-width:639.98px){
   .office__text .office__address{font-size:var(--c-card-title-type);font-weight:400;line-height:1.2}
 }
@@ -496,7 +504,8 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .wider__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--base-112)),1fr));column-gap:var(--space-sm);align-items:start}
 .member__header{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:var(--space-4xs) var(--space-xs);padding-block:var(--space-xs);
   border-top:1px solid var(--color-border-default);transition:border-color var(--motion-duration-fast) var(--motion-ease-out)}
-.member__header:hover,.member__header:focus-visible,.is-hover .member__header,.member__header.is-hover{border-top-color:var(--color-icon-primary)}
+.member__header:focus-visible,.is-hover .member__header,.member__header.is-hover{border-top-color:var(--color-icon-primary)}
+@media (hover:hover){.member__header:hover{border-top-color:var(--color-icon-primary)}}
 .member__header::-webkit-details-marker{display:none}
 .member__name{flex:1 1 0;min-width:1px}
 .member__meta{flex:1 1 0;min-width:var(--space-2xl);display:flex;gap:var(--space-xs);color:var(--color-text-secondary)}
@@ -669,7 +678,8 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .quote__text p{margin:0}
 .quote__role,.quote__by--secondary{color:var(--color-text-secondary)}
 .quote__link{color:inherit;text-decoration:none}
-.quote__link:hover,.quote__link:focus-visible,.is-hover .quote__link,.quote__link.is-hover{text-decoration:underline}
+.quote__link:focus-visible,.is-hover .quote__link,.quote__link.is-hover{text-decoration:underline}
+@media (hover:hover){.quote__link:hover{text-decoration:underline}}
 
 /* Related: title, then two cards at every breakpoint */
 .related{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-md)}
@@ -695,11 +705,14 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 .hero__cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-sm)}
 .hero__item{padding-right:var(--space-xl)}
 .hero__item:nth-child(2){padding-right:0;padding-left:var(--space-xl)}
-.hero__card{display:grid;aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:var(--layout-corner-radius);background:var(--color-surface-subtle)}
+/* isolation + the tile's z-index: Safari (WebKit) paints the <video>, even poster only, in its own
+   layer above later siblings, which hid the logo tile's background (the masked Kia mark, also its
+   own layer, still showed). The tile now stacks above the video in the card's own stacking order. */
+.hero__card{display:grid;aspect-ratio:4/3;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--layout-corner-radius);background:var(--color-surface-subtle)}
 .hero__photo,.hero__logo{grid-area:1/1;min-width:0;min-height:0}
 .hero__photo{width:100%;height:100%;object-fit:cover}
 /* Logo tile (Figma "Logo Container"): the client's colour (from home.json) behind the logo */
-.hero__logo{display:block;align-self:center;justify-self:start;width:var(--base-16);height:var(--base-16)}
+.hero__logo{position:relative;z-index:1;display:block;align-self:center;justify-self:start;width:var(--base-16);height:var(--base-16)}
 .hero__logo-img{display:block;width:100%;height:100%}
 /* Kia (Figma): tile bound to Icon/Primary, mark to Icon/Inverse, so both flip with the theme */
 .hero__logo--themed{background:var(--color-icon-primary)}

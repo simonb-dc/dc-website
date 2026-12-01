@@ -21,9 +21,15 @@ export default defineConfig({
     toHaveScreenshot: { maxDiffPixels: 100, animations: "disabled", caret: "hide" },
   },
   use: {
-    ...devices["Desktop Chrome"],
     baseURL: "http://localhost:4321",
   },
+  projects: [
+    // A project's testIgnore replaces the top-level one, so figma/** is repeated here.
+    { name: "chromium", use: { ...devices["Desktop Chrome"] }, testIgnore: ["figma/**", /\.webkit\.spec\.ts$/] },
+    // Safari-only rendering checks (iPhone emulation). Only *.webkit.spec.ts runs here, so no
+    // screenshot test shares the snapshot path above. CI's Playwright image includes WebKit.
+    { name: "webkit-iphone", use: { ...devices["iPhone 13"] }, testMatch: /\.webkit\.spec\.ts$/ },
+  ],
   webServer: {
     command: "npm run preview -- --port 4321 --ignore-lock",
     url: "http://localhost:4321/services/",
