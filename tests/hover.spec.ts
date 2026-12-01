@@ -12,18 +12,20 @@ test("every :hover rule in the site styles is inside @media (hover: hover)", asy
   await page.goto("/");
   const unguarded = await page.evaluate(() => {
     const out: string[] = [];
+    let found = 0;
     const walk = (rules: CSSRuleList, guarded: boolean) => {
       for (const r of rules) {
         if (r instanceof CSSMediaRule) walk(r.cssRules, guarded || /\(\s*hover\s*:\s*hover\s*\)/.test(r.conditionText));
-        else if (r instanceof CSSStyleRule && r.selectorText.includes(":hover") && !guarded) out.push(r.selectorText);
+        else if (r instanceof CSSStyleRule && r.selectorText.includes(":hover")) { found++; if (!guarded) out.push(r.selectorText); }
       }
     };
     for (const sheet of document.styleSheets) {
       try { walk(sheet.cssRules, false); } catch { /* cross-origin sheet */ }
     }
-    return out;
+    return { out, found };
   });
-  expect(unguarded).toEqual([]);
+  expect(unguarded.found, "the site's :hover rules were read").toBeGreaterThan(0);
+  expect(unguarded.out).toEqual([]);
 });
 
 test.describe("touch screen", () => {

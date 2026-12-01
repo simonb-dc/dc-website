@@ -1,4 +1,9 @@
-import { defineConfig, devices } from "@playwright/test";
+import { defineConfig, devices, webkit } from "@playwright/test";
+import { existsSync } from "node:fs";
+
+// WebKit can't be downloaded in cloud sessions (network policy), so locally the Safari project only
+// runs where WebKit is installed. In CI it always runs, so a missing browser fails there.
+const withWebKit = !!process.env.CI || existsSync(webkit.executablePath());
 
 /* Layout and screenshot tests. They run against the built site (`npm run build`),
    served by `astro preview`. See CLAUDE.md → Layout rules → Automatic checks. */
@@ -28,7 +33,7 @@ export default defineConfig({
     { name: "chromium", use: { ...devices["Desktop Chrome"] }, testIgnore: ["figma/**", /\.webkit\.spec\.ts$/] },
     // Safari-only rendering checks (iPhone emulation). Only *.webkit.spec.ts runs here, so no
     // screenshot test shares the snapshot path above. CI's Playwright image includes WebKit.
-    { name: "webkit-iphone", use: { ...devices["iPhone 13"] }, testMatch: /\.webkit\.spec\.ts$/ },
+    ...(withWebKit ? [{ name: "webkit-iphone", use: { ...devices["iPhone 13"], viewport: { width: 375, height: 812 } }, testMatch: /\.webkit\.spec\.ts$/ }] : []),
   ],
   webServer: {
     command: "npm run preview -- --port 4321 --ignore-lock",
