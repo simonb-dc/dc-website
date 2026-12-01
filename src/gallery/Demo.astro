@@ -74,6 +74,10 @@ const lineQuote = blocks.find(b => b.type === "quote" && b.attribution && b.href
 const pulledStudy = caseStudies.find(st => st.blocks.some(b => b.type === "grid-1x2" && b.columns.some(c => c?.type === "related")));
 const pulledRelated = pulledStudy?.blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related");
 const pulledCards: Project[] = pulledStudy && pulledRelated ? moreWorkCards(pulledRelated, pulledStudy.slug) : [];
+/* A case study whose More work sits in a Grid 1x2 with a hidden column (Govt.nz app, Tencent) */
+const hiddenStudy = caseStudies.find(st => st.blocks.some(b => b.type === "grid-1x2" && b.hidden));
+const hiddenRelated = hiddenStudy?.blocks.flatMap(b => (b.type === "grid-1x2" && b.hidden ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related");
+const hiddenCards: Project[] = hiddenStudy && hiddenRelated ? moreWorkCards(hiddenRelated, hiddenStudy.slug) : relatedProjects;
 const related = blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related");
 const single = (firstSingle as { image: CaptionedImage }).image;
 const double = (firstDouble as { images: [CaptionedImage, CaptionedImage] }).images;
@@ -363,7 +367,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 {k === "relatedCaseStudies" && (<>
   <Panel label="Ideal content" stack>
     <State entry={entry} name="Default"><Mark c="GridOneByTwo"><GridOneByTwo empty1><Fragment slot="column-2"><Mark c="Related"><Related title={related?.title ?? "Related"} projects={relatedProjects} /></Mark></Fragment></GridOneByTwo></Mark></State>
-    <State entry={entry} name="Default" caption="Column 1 hidden (Govt.nz app, Tencent): Related takes the full width"><Mark c="GridOneByTwo"><GridOneByTwo hidden={1}><Fragment slot="column-2"><Mark c="Related"><Related title={related?.title ?? "Related"} projects={pulledCards.length ? pulledCards : relatedProjects} /></Mark></Fragment></GridOneByTwo></Mark></State>
+    <State entry={entry} name="Default" caption={`Column 1 hidden (/work/${hiddenStudy?.slug ?? "…"}/): Related takes the full width`}><Mark c="GridOneByTwo"><GridOneByTwo hidden={1}><Fragment slot="column-2"><Mark c="Related"><Related title={hiddenRelated?.title ?? "Related"} projects={hiddenCards} /></Mark></Fragment></GridOneByTwo></Mark></State>
   </Panel>
   <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long title, missing images, 1 and 8 tags"><Mark c="GridOneByTwo"><GridOneByTwo empty1><Fragment slot="column-2"><Mark c="Related"><Related title={G.longWord} projects={[awk(["saas"]), awk(G.allTagSlugs)]} /></Mark></Fragment></GridOneByTwo></Mark></State></Panel>
 </>)}
@@ -438,7 +442,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
     <State entry={entry} name="Image Ratio=1:1" caption="1 tag, long subtitle with location"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={{ ...awk(["saas"]), location: "AUS" }} display={{ location: true, tags: true }} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=1:1" caption="8 tags (card shows 3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=5:3" caption="code `wide`, 8 tags"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} wide /></Mark></div></State>
-    <State entry={entry} name="Image Ratio=1:1" caption="Video URL, no image (as Foxtel's cards): poster in Figma's fill (Text/Primary) until the video fades in; linked card, so only the title links"><div class="g-card"><Mark c="VideoEmbed"><ImageAndText project={{ ...awk(["motion-design"]), href: "/work/", video: G.sampleVideo }} display={{ location: true, tags: true }} /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=1:1" caption="Video URL, no image: poster in Text/Primary until the video fades in (drift log row 37); linked card, so only the title links"><div class="g-card"><Mark c="VideoEmbed"><ImageAndText project={{ ...awk(["motion-design"]), href: "/work/", video: G.sampleVideo }} /></Mark></div></State>
   </Panel>
 </>)}
 

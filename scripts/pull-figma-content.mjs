@@ -37,7 +37,7 @@
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
-import { framerateVideo, newWorkCard, normTitle, pullCaseStudies, videoOf } from "./pull-case-studies.mjs";
+import { framerateVideo, newWorkCard, normTitle, pageForCard, pullCaseStudies, videoOf } from "./pull-case-studies.mjs";
 
 const FILE = "jflBE0QjXmZldgiO0i8i8t";
 const WIDER_TEAM = "1:1533";
@@ -229,7 +229,11 @@ async function pullCards() {
         if (!title) continue;
         // Placeholder cells (title "Title") aren't content
         if (title === "Title") continue;
-        let entry = entries[file].filter(e => e[match] && normTitle(e[match]) === normTitle(title));
+        /* More work (Related) cards match a case study page as the case study
+           pull does (pageForCard: title rules and overrides), then its Work card */
+        let entry = block.name === "Related"
+          ? entries.work.filter(e => { const page = pageForCard(title, pages); return page && e.href === `/work/${page}/`; })
+          : entries[file].filter(e => e[match] && normTitle(e[match]) === normTitle(title));
         if (!entry.length && address === "/work/" && block.name === "Image Grid") {
           /* A card the site doesn't have yet: added when a case study page has
              its title (so its link works), after the card before it in Figma */

@@ -524,7 +524,7 @@ legend{padding:0;margin-bottom:var(--space-sm)}
 /* Video (VideoEmbed): the poster is the play button, sized by the image
    classes it carries, so the slot keeps Figma's ratio and radius before and
    after playing. No play glyph: Figma has none (drift log). The poster with no
-   Figma image is drawn with the fill Figma gives that slot (Foxtel's cards). */
+   Figma image is drawn with the fill Figma gives that slot (Foxtel's former Related cards; none now, drift log row 37). */
 .video-embed{position:relative;display:block;width:100%;overflow:hidden;isolation:isolate;border-radius:var(--layout-corner-radius)}
 .video-embed__frame{display:block}
 .video-embed__poster{display:block;background:var(--color-text-primary)}

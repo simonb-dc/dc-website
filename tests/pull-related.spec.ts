@@ -34,6 +34,11 @@ test("two cards that link to the same page block the page", () => {
   expect(relatedCards("octagon", ["Rest", "Rest Superannuation"], pages).errors).toEqual(['both More work cards ("Rest", "Rest Superannuation") link to /work/rest-superannuation/']);
 });
 
+test("a More work block without exactly two cards blocks the page", () => {
+  expect(relatedCards("octagon", ["Tax Traders"], pages).errors).toEqual(["the More work block holds 1 cards, not 2"]);
+  expect(relatedCards("octagon", ["Tax Traders", "Rest", "Govt.nz app"], pages).errors).toEqual(["the More work block holds 3 cards, not 2"]);
+});
+
 test("first cards that form one loop pass, and the loop is printed from the first slug", () => {
   expect(relatedLoop({ octagon: "tax-traders", "tax-traders": "reds", reds: "octagon" })).toEqual({ loop: ["octagon", "tax-traders", "reds", "octagon"] });
 });

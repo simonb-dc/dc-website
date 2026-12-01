@@ -144,10 +144,11 @@ export function newWorkCard({ title, subtitle, pages }) {
     `titles` are the cards in reading order, `from` the page they sit on.
     Returns the linked page slugs (null for no match) and the content-rule errors:
     a card that matches no page, links to its own page, or links to the same
-    page as the other card. */
+    page as the other card. A block must hold two cards (the page draws two). */
 export function relatedCards(from, titles, pages) {
   const links = titles.map(t => pageForCard(t ?? "", pages));
   const errors = [];
+  if (titles.length !== 2) errors.push(`the More work block holds ${titles.length} cards, not 2`);
   titles.forEach((t, i) => {
     if (!links[i]) errors.push(`More work card "${t ?? ""}" matches no case study page`);
     else if (links[i] === from) errors.push(`More work card "${t}" links to its own page (/work/${from}/)`);
@@ -588,7 +589,19 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
       });
     }
   }
-  const publish = ready.filter(p => !p.r.errors.length);
+  /* A card must link to a page the site will have: one written now, or a
+     previous file kept. A page blocked above (with no previous file) drops out,
+     so check again until nothing changes. */
+  let publish = ready.filter(p => !p.r.errors.length);
+  for (let again = true; again;) {
+    const onSite = new Set([...before, ...publish.map(p => p.slug)]);
+    again = false;
+    for (const p of publish) {
+      const missing = p.related.flatMap(({ col }) => col.cards.map(c => c.page)).filter(pg => pg && !onSite.has(pg));
+      if (missing.length) { p.r.errors.push(`More work links to ${[...new Set(missing)].map(m => `/work/${m}/`).join(", ")}, which is blocked and has no previous file`); again = true; }
+    }
+    publish = publish.filter(p => !p.r.errors.length);
+  }
 
   /* ---------- More work loop ---------- */
   /* Every page the site will build: this run's, else the previous file kept */
@@ -661,11 +674,11 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
     if (!r.errors.length && r.fallbacks.length) {
       const alt = r.fallbacks.filter(f => f.startsWith("alt text")).length;
       const other = r.fallbacks.filter(f => !f.startsWith("alt text"));
-      lines.push(`  - fallbacks: ${[alt ? `alt text from captions/card titles (${alt} images)` : "", ...other].filter(Boolean).join("; ")}`);
+      lines.push(`  - fallbacks: ${[alt ? `alt text from captions (${alt} images)` : "", ...other].filter(Boolean).join("; ")}`);
     }
   }
   lines.push("", "### More work loop", "");
-  if (loop.error) lines.push(`⛔ The first More work cards don't form one loop through every case study: ${loop.error}. Nothing was written. Fix the cards in Figma and run the pull again.`);
+  if (loop.error) lines.push(`⛔ The first More work cards don't form one loop through every case study: ${loop.error}. No case study file was written. Fix the cards in Figma and run the pull again.`);
   else lines.push(`Each page's first More work card leads to the next, through all ${loop.loop.length - 1} pages:`, "", loop.loop.map(s => `\`${s}\``).join(" → "));
   lines.push("", "### Work page links", "");
   lines.push(`- Linked: ${links.linked.join("; ") || "none"}`);
@@ -677,6 +690,6 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
   const text = lines.join("\n") + "\n";
   console.log(text);
   await writeFile("figma-pull-report.md", text);
-  if (loop.error) throw new Error(`More work loop: ${loop.error}. Nothing was written (see figma-pull-report.md).`);
+  if (loop.error) throw new Error(`More work loop: ${loop.error}. No case study file was written (see figma-pull-report.md).`);
   return { built, report };
 }
