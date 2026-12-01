@@ -74,6 +74,7 @@ const lineQuote = blocks.find(b => b.type === "quote" && b.attribution && b.href
 const pulledStudy = caseStudies.find(st => st.blocks.some(b => b.type === "grid-1x2" && b.columns.some(c => c?.type === "related")));
 const pulledRelated = pulledStudy?.blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related");
 const pulledCards: Project[] = pulledStudy && pulledRelated ? moreWorkCards(pulledRelated, pulledStudy.slug) : [];
+const relatedProjects = work.featured.slice(0, 2);
 /* A case study whose More work sits in a Grid 1x2 with a hidden column (Govt.nz app, Tencent) */
 const hiddenStudy = caseStudies.find(st => st.blocks.some(b => b.type === "grid-1x2" && b.hidden));
 const hiddenRelated = hiddenStudy?.blocks.flatMap(b => (b.type === "grid-1x2" && b.hidden ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related");
@@ -81,7 +82,6 @@ const hiddenCards: Project[] = hiddenStudy && hiddenRelated ? moreWorkCards(hidd
 const related = blocks.flatMap(b => (b.type === "grid-1x2" ? b.columns : [])).find((c): c is Extract<GridColumn, { type: "related" }> => c?.type === "related");
 const single = (firstSingle as { image: CaptionedImage }).image;
 const double = (firstDouble as { images: [CaptionedImage, CaptionedImage] }).images;
-const relatedProjects = work.featured.slice(0, 2);
 const lockupLines = ["Creative intelligence.", "Technical conviction."];
 const awk = G.awkwardProject;
 const awkImg = (title?: string, caption?: string): CaptionedImage => ({ src: "", alt: "Missing image", width: 1340, height: 754, title, caption });
