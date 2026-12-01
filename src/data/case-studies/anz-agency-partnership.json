@@ -154,38 +154,13 @@
         },
         {
           "type": "related",
-          "title": "Brand in use",
+          "title": "More work",
           "cards": [
             {
-              "title": "Digital",
-              "tags": [
-                "ux-design",
-                "digital-design",
-                "saas"
-              ],
-              "subtitle": "Mobile experience",
-              "location": "ANZ",
-              "image": {
-                "src": "/assets/img/case-studies/anz-agency-partnership/related-1.webp",
-                "alt": "Digital",
-                "width": 1100,
-                "height": 1361
-              }
+              "page": "octagon"
             },
             {
-              "title": "Guidelines",
-              "tags": [
-                "brand-strategy",
-                "digital-design"
-              ],
-              "subtitle": "Online brand platform",
-              "location": "ANZ",
-              "image": {
-                "src": "/assets/img/case-studies/anz-agency-partnership/related-2.webp",
-                "alt": "Guidelines",
-                "width": 1104,
-                "height": 1104
-              }
+              "page": "tax-traders"
             }
           ]
         }

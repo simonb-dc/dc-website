@@ -12,7 +12,7 @@
     "tags": true
   },
   "Related": {
-    "location": true,
+    "location": false,
     "tags": true
   },
   "Offices": {

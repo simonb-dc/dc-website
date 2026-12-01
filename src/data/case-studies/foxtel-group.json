@@ -152,25 +152,13 @@
         },
         {
           "type": "related",
-          "title": "Project motion",
+          "title": "More work",
           "cards": [
             {
-              "title": "Mobile walkthrough",
-              "tags": [
-                "digital-design"
-              ],
-              "subtitle": "Foxtel Group",
-              "location": "AU",
-              "video": "https://framerate.tv/embed/335940ae-13aa-418a-9fc8-9c9d3c8950db?primary_color=%23ffffff&track_color=%23ffffff&theme=minimal"
+              "page": "rest-superannuation"
             },
             {
-              "title": "Brand motion",
-              "tags": [
-                "motion-design"
-              ],
-              "subtitle": "Foxtel Group",
-              "location": "AU",
-              "video": "https://framerate.tv/embed/335940ae-13aa-418a-9fc8-9c9d3c8950db?primary_color=%23ffffff&track_color=%23ffffff&theme=minimal"
+              "page": "kia-website"
             }
           ]
         }

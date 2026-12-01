@@ -150,37 +150,13 @@
         },
         {
           "type": "related",
-          "title": "Game-page details",
+          "title": "More work",
           "cards": [
             {
-              "title": "Game icons",
-              "tags": [
-                "digital-design",
-                "web-development",
-                "ux-design"
-              ],
-              "subtitle": "Portfolio details",
-              "image": {
-                "src": "/assets/img/case-studies/level-infinite/related-1.webp",
-                "alt": "Game icons",
-                "width": 900,
-                "height": 900
-              }
+              "page": "tencent"
             },
             {
-              "title": "Honor of Kings",
-              "tags": [
-                "digital-design",
-                "web-development",
-                "ux-design"
-              ],
-              "subtitle": "Desktop game page",
-              "image": {
-                "src": "/assets/img/case-studies/level-infinite/related-2.webp",
-                "alt": "Honor of Kings",
-                "width": 900,
-                "height": 900
-              }
+              "page": "foxtel-group"
             }
           ]
         }

@@ -150,35 +150,13 @@
         },
         {
           "type": "related",
-          "title": "Brand in use",
+          "title": "More work",
           "cards": [
             {
-              "title": "Reds identity",
-              "tags": [
-                "brand-strategy"
-              ],
-              "subtitle": "Brand toolkit",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/reds/related-1.webp",
-                "alt": "Reds identity",
-                "width": 2000,
-                "height": 1158
-              }
+              "page": "all-blacks-silver-fern"
             },
             {
-              "title": "Reds collateral",
-              "tags": [
-                "graphic-design"
-              ],
-              "subtitle": "Print & content",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/reds/related-2.webp",
-                "alt": "Reds collateral",
-                "width": 1100,
-                "height": 1211
-              }
+              "page": "z-espress"
             }
           ]
         }

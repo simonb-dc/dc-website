@@ -157,36 +157,10 @@
           "title": "More work",
           "cards": [
             {
-              "title": "Govt.nz App",
-              "tags": [
-                "ux-design",
-                "digital-design",
-                "saas"
-              ],
-              "subtitle": "New Zealand Government",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/tax-traders/related-1.webp",
-                "alt": "Govt.nz App",
-                "width": 2048,
-                "height": 2048
-              }
+              "page": "forsyth-barr"
             },
             {
-              "title": "ANZ goMoney",
-              "tags": [
-                "ux-design",
-                "digital-design",
-                "saas"
-              ],
-              "subtitle": "ANZ",
-              "location": "NZ",
-              "image": {
-                "src": "/assets/img/case-studies/tax-traders/related-2.webp",
-                "alt": "ANZ goMoney",
-                "width": 2048,
-                "height": 2048
-              }
+              "page": "anz-agency-partnership"
             }
           ]
         }
