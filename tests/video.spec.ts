@@ -18,7 +18,7 @@ const ALLOW = "autoplay; fullscreen; picture-in-picture; clipboard-write; encryp
 /* Framerate's WordPress plugin, includes/class-shortcode.php:82-86 and :339
    (autoplay, muted, loop, background, each "1"), plus dnt=1. See VideoEmbed.astro. */
 const BACKGROUND = { autoplay: "1", muted: "1", loop: "1", background: "1", dnt: "1" };
-const FOXTEL = "/work/foxtel-group/";
+const PAGE = "/work/govt-nz-app/";
 
 /** Every `video` value in the site's data, with where it is */
 function videosInData() {
@@ -63,10 +63,10 @@ test("videos in the data are Framerate embed URLs", () => {
 
 test("every video gets background mode and dnt=1, keeping the editor's options", async ({ page }) => {
   await stubbed(page);
-  await page.goto(FOXTEL);
+  await page.goto(PAGE);
   const slots = page.locator(".video-embed");
-  const figma = videosInData().filter(v => v.where.startsWith("foxtel-group.json")).map(v => v.url);
-  expect(await slots.count(), "one slot per Foxtel video").toBe(figma.length);
+  const figma = videosInData().filter(v => v.where.startsWith("govt-nz-app.json")).map(v => v.url);
+  expect(await slots.count(), "one slot per Govt.nz app video").toBe(figma.length);
   for (let i = 0; i < figma.length; i++) {
     const built = new URL((await slots.nth(i).getAttribute("data-video"))!);
     const source = new URL(figma[i]);
@@ -81,14 +81,14 @@ test("every video gets background mode and dnt=1, keeping the editor's options",
 test("the player loads one viewport ahead and fades in at 35% visible, with no interface", async ({ page }) => {
   const requests = await stubbed(page);
   await withOurHeaders(page);
-  await page.goto(FOXTEL);
+  await page.goto(PAGE);
   const slot = page.locator(".video-embed").first();
   const frame = slot.locator("iframe.video-embed__iframe");
   const opacity = () => frame.evaluate(f => getComputedStyle(f).opacity);
 
   // At the top of the page the slot is more than one viewport below: nothing
   const below = await slot.evaluate(s => s.getBoundingClientRect().top / window.innerHeight);
-  expect(below, "the Foxtel video starts more than one viewport below the screen").toBeGreaterThan(2);
+  expect(below, "the Govt.nz app video starts more than two viewports below the screen").toBeGreaterThan(2);
   await page.waitForTimeout(500);
   await expect(page.locator(".video-embed iframe, .video-embed button, button.video-embed")).toHaveCount(0);
   expect(requests, "nothing loads from framerate.tv before the scroll nears it").toEqual([]);
@@ -153,21 +153,22 @@ test("the player loads one viewport ahead and fades in at 35% visible, with no i
 test("a player that can't reach framerate.tv is removed and the poster stays", async ({ page }) => {
   // Offline: the iframe still fires load (for Chrome's error page)
   await page.route("https://framerate.tv/**", route => route.abort("internetdisconnected"));
-  await page.goto(FOXTEL);
+  await page.goto(PAGE);
   const slot = page.locator(".video-embed").first();
   await showSlot(page, 0, -0.5);
   await showSlot(page, 0, 1);
   await expect(page.locator(".video-embed__layer")).toHaveCount(0);
   await page.waitForTimeout(500);
   await expect(slot.locator("iframe")).toHaveCount(0);
-  await expect(slot.locator(".video-embed__poster")).toBeVisible();
+  // The poster: the Figma image, or the slot fill when there is none
+  await expect(slot.locator(".video-embed__frame img, .video-embed__poster").first()).toBeVisible();
 });
 
 test.describe("reduced motion", () => {
   test("on at load: poster only, nothing loads", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const requests = await stubbed(page);
-    await page.goto(FOXTEL);
+    await page.goto(PAGE);
     await showSlot(page, 0, 1);
     await page.waitForTimeout(1000);
     await expect(page.locator(".video-embed__layer")).toHaveCount(0);
@@ -177,7 +178,7 @@ test.describe("reduced motion", () => {
   test("switched on live: the player is removed, and returns when switched off", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await stubbed(page);
-    await page.goto(FOXTEL);
+    await page.goto(PAGE);
     await showSlot(page, 0, 1);
     const frame = page.locator(".video-embed").first().locator("iframe.video-embed__iframe");
     await expect(frame).toHaveClass(/is-playing/);

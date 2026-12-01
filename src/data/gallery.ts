@@ -268,7 +268,7 @@ export const allGalleryComponents = [...new Set([...sections.flatMap(x => x.entr
 
 /* ---------- Awkward-content samples ---------- */
 
-/** Figma's stand-in Video URL (first used on Foxtel's Related cards): a Framerate embed */
+/** Figma's stand-in Video URL (on the Govt.nz app case study's second image): a Framerate embed */
 export const sampleVideo = "https://framerate.tv/embed/335940ae-13aa-418a-9fc8-9c9d3c8950db?primary_color=%23ffffff&track_color=%23ffffff&theme=minimal";
 export const longWord = "Pneumonoultramicroscopicsilicovolcanoconiosis-Supercalifragilisticexpialidocious";
 export const longTitle = "An extraordinarily long project title that keeps going and going so that it has to wrap over many lines";
