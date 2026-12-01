@@ -142,6 +142,8 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
     const size = lookup(o.sizes, alias.id)?.[o.mode];
     if (size === undefined) { unresolvedSizes++; return s; }
     if (!s.fontSize || size === s.fontSize) return { ...s, fontSize: size };
+    /* REST reports letter spacing in px only; every DC text style sets it as a
+       percentage of the size (-2% or -4%), so it scales with the size */
     const k = size / s.fontSize;
     const lineHeightPx = s.lineHeightUnit === "PIXELS" ? s.lineHeightPx
       : s.lineHeightPercentFontSize !== undefined ? size * s.lineHeightPercentFontSize / 100

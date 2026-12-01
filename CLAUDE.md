@@ -175,7 +175,7 @@ Values are Desktop / Tablet / Mobile.
 - Section title: H2 — Leadership, Our studios, Life at Dave Clark, Quote.
 - Lead / subtitle: H3 — hero intro, office subtitle, profile name.
 - Eyebrow and intro line: H4 — Header eyebrow and intro, Text Lockup eyebrow, accordion titles.
-- Card text: Large Body, Large Body Subheader — card titles and details in grids. Image and Text (Work and More work) cards keep Large Body for their title and subtitle but take the size from `--c-card-title-type` (20 / 18 / 16), as Figma binds it on top of the style.
+- Card text: Large Body, Large Body Subheader — card titles and details in grids. Image and Text cards (Work, More work, and the Staff Grid and Offices cards, which are Image and Text instances in Figma) keep their text style for the title and subtitle (Primary, Secondary) but take the size from `--c-card-title-type` (20 / 18 / 16), as Figma binds it on top of the style; Location and the office email stay Large Body.
 - Body: Body — paragraphs, nav, buttons, labels, fact descriptions.
 - List rows: Body Subheader — Wider Team rows, quote attribution.
 - Small print: Small Body — tags, captions, footer legal, bios.
