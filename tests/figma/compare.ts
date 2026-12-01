@@ -531,7 +531,9 @@ export function diff(block: string, figma: Measure, code: Measure): Row[] {
 
 /* The blocks of a page frame, in order: its visible instances, going into
    plain frames (such as Services "Content Carousels") and into slots of an
-   instance (such as Grid 1x2 columns). Hidden layers (.Mobile Menu) are skipped. */
+   instance (such as Grid 1x2 columns). Hidden layers (.Mobile Menu) and hidden
+   slots (a Grid 1x2 with "Show Column 1" off, as on Govt.nz app and Tencent)
+   are skipped, as the content pull skips them (scripts/pull-case-studies.mjs). */
 export function figmaBlocks(frame: Node): Node[] {
   const out: Node[] = [];
   const walk = (n: Node) => {
@@ -539,7 +541,7 @@ export function figmaBlocks(frame: Node): Node[] {
       if (c.visible === false) continue;
       if (c.type === "INSTANCE") {
         out.push(c);
-        (c.children ?? []).filter(s => s.type === "SLOT").forEach(walk);
+        (c.children ?? []).filter(s => s.type === "SLOT" && s.visible !== false).forEach(walk);
       } else if (["FRAME", "GROUP", "SECTION", "SLOT"].includes(c.type)) walk(c);
     }
   };

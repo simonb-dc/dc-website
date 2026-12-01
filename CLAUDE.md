@@ -228,6 +228,7 @@ Values are Desktop / Tablet / Mobile.
   A font size bound to a variable (in the text style, or on the text layer on top of its style, as on the Image and Text card) is read from the library variable in the breakpoint compared (Desktop / Tablet / Mobile), and the line height and letter spacing follow it (`tests/figma-bound-size.spec.ts` tests this without a token).
   Checked: block order, x, width, padding, gap, radius, fixed heights, and the text styles, text colours, fills, border colours, spacing and radii used inside each block.
   Not checked: text content, copy-driven heights, font family (Inter stands in for Matter).
+  A slot or layer Figma hides isn't a block (a Grid 1x2 with "Show Column 1" off, as on Govt.nz app and Tencent), as the content pull reads it (`tests/figma-blocks.spec.ts`).
   Blocks are named by their main component (component set name, else component name), not the instance's layer name, which is often renamed.
   Each block carries `data-figma="<Figma component name>"` (on its Section or root element); a new block needs one.
   A component with no Tablet or Mobile variant passes only if it is in `tests/figma/missing-in-figma.json` and on its drift log line.
