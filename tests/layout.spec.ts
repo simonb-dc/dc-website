@@ -180,10 +180,11 @@ for (const a of adapts) {
   });
 }
 
-/* Grid 1x2 with an empty column (Tax Traders): the other column keeps its
-   half (the right) while both fit at Spacing/8xl, and takes the full width
-   at the top of the block once stacked (no empty row above it). */
-test("Grid 1x2 with an empty column: the content keeps its half, or the full width at the top once stacked", async ({ page }) => {
+/* Grid 1x2 with an empty column (Tax Traders): the empty column is 128 tall,
+   as Figma draws the empty slot. The other column keeps its half (the right)
+   while both fit at Spacing/8xl; stacked, it takes the full width 128 plus
+   the row gap below the top (176 at 640, 160 at 320, as Figma's previews). */
+test("Grid 1x2 with an empty column: the content keeps its half, or sits below the empty slot once stacked", async ({ page }) => {
   await page.goto("/work/tax-traders/");
   for (const width of [320, 375, 640, 671, 672, 1000, 1279, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
@@ -196,7 +197,7 @@ test("Grid 1x2 with an empty column: the content keeps its half, or the full wid
     const min = minWidth["8xl"][frameAt(width)];
     const both = 2 * min + m.gap <= m.content;
     const half = (m.content - m.gap) / 2;
-    expect.soft(Math.round(m.top), `${width}px: content at the top of the block`).toBe(0);
+    expect.soft(Math.round(m.top), `${width}px: content top`).toBe(both ? 0 : 128 + m.gap);
     expect.soft(Math.round(m.x), `${width}px: content x`).toBe(both ? Math.round(half + m.gap) : 0);
     expect.soft(Math.round(m.w), `${width}px: content width`).toBe(Math.round(both ? half : m.content));
   }

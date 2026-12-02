@@ -640,21 +640,14 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
 
 /* Grid 1x2 adapts by design (Figma): a wrapping row, each column at least
    Spacing/8xl (320 / 288 / 192), --space-lg apart both ways, so the columns
-   sit side by side once both fit. A hidden column (Figma's slot hidden) isn't
-   rendered, so the one column fills the row.
-   With an empty column (--empty): two tracks of at least Spacing/8xl once
-   both fit (as the wrapping row), else one. Both columns sit in the first
-   row, the empty one in the first track and the other in the last, so the
-   content keeps its half side by side and takes the full width once stacked,
-   with no empty row above it. Figma's previews draw the empty slot 128 tall
-   there (its empty-slot size: no padding, min height Spacing/xs); drift log. */
+   sit side by side once both fit. An empty column is 128 tall, as Figma draws
+   the empty slot (unbound in Figma, so the primitive with that value; logged
+   in docs/open-items.md): side by side it keeps its half, stacked it leaves
+   128 and the row gap above the other column. A hidden column (Figma's slot
+   hidden) isn't rendered, so the one column fills the row. */
 .grid-1x2{flex-direction:row;flex-wrap:wrap;gap:var(--space-lg)}
 .grid-1x2__col{flex:1 1 var(--space-8xl);min-width:min(100%,var(--space-8xl));display:flex}
-.grid-1x2--empty{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(var(--space-8xl),(100% - var(--space-lg)) / 2)),1fr))}
-.grid-1x2--empty > .grid-1x2__col{grid-row:1;min-width:0}
-.grid-1x2--empty > .grid-1x2__col:first-child{grid-column:1}
-.grid-1x2--empty > .grid-1x2__col:last-child{grid-column:-2 / -1}
-.grid-1x2__col--empty{pointer-events:none}
+.grid-1x2__col--empty{display:block;align-self:flex-start;height:var(--base-32)}
 
 /* Quote: the block's gap is the Section's own, Spacing/md. Left-aligned on
    mobile, centred from 640. The figure's gap is Spacing/xl on Mobile (48) and
