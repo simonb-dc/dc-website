@@ -1,4 +1,9 @@
 ---
+/* Figma ".Mobile Menu": the top bar repeats the mobile Nav (logo; the theme
+   switch and the Close pill in "Icon Group + Menu", 16 apart), then the
+   links in Mega. The Close icon is Figma's .Icon Close: an 8x8 cross, 1px
+   stroke, in a 16 box. The theme switch shares Nav's script, so every
+   switch on the page stays in step. */
 import Logo from "./Logo.astro";
 import { menuLinks, type NavPage } from "./navLinks";
 
@@ -12,10 +17,15 @@ const { current, contained = false } = Astro.props;
 <div class="menu" id="menu" data-open="false" role={contained ? "group" : "dialog"} aria-modal={contained ? undefined : "true"} aria-label="Menu">
   <div class="menu__top">
     <a href="/" class="logo" aria-label="Dave Clark home"><Logo /></a>
-    <button class="menu-btn t-body" type="button" data-menu-close>
-      Close
-      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5"/></svg>
-    </button>
+    <div class="menu__actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" data-theme-toggle>
+        <span class="theme-toggle__dot theme-toggle__dot--light" aria-hidden="true"></span><span class="theme-toggle__dot theme-toggle__dot--dark" aria-hidden="true"></span>
+      </button>
+      <button class="menu-btn t-body" type="button" data-menu-close>
+        Close
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+    </div>
   </div>
   <ul>
     {menuLinks.map(l => (

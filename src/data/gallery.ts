@@ -72,7 +72,7 @@ export const sections: GallerySection[] = [
         note: "Shared style, not a separate component: the .menu-btn style, written out in Nav (Menu) and MobileMenu (Close). Shown as the same markup.",
       }),
       e("mobileMenu", ".Mobile Menu", "1:2262", ["MobileMenu", "Logo"], {
-        note: "Shown open inside a contained box, as a static picture: in the gallery the Menu and Close buttons do nothing and it is not a dialog. On a real page it is fixed and covers the screen.",
+        note: "Shown open inside a contained box, as a static picture: in the gallery the Menu and Close buttons do nothing and it is not a dialog. On a real page it is fixed and covers the screen. The top bar has the theme switch beside Close, as the mobile Nav does (Figma, 2 Dec); it works here like the gallery bar's Light / Dark switch.",
       }),
       e("menuLinks", ".Menu Links", "1:2270", [], {
         states: [s("Property 1=default", "1:2271"), s("Property 1=hover", "1:2274")], notBuilt: true,
