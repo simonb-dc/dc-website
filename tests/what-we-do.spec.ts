@@ -5,7 +5,7 @@ import { test, expect, type Page } from "@playwright/test";
    the vertical centre of the screen, one at a time, fading over Motion 300
    ease-out. Mouse screens keep hover. Script in WhatWeDo.astro, styles in site.css. */
 
-const opacities = (page: Page) => page.locator(".what-we-do__pill").evaluateAll(els => els.map(e => getComputedStyle(e).opacity));
+const opacities = (page: Page) => page.locator(".what-we-do__pill-wrap").evaluateAll(els => els.map(e => getComputedStyle(e).opacity));
 /** Scroll so the middle of a word's row sits on the vertical centre of the screen */
 async function centre(page: Page, key: "design" | "engineer" | "activate") {
   await page.evaluate(k => {
@@ -21,7 +21,7 @@ test.describe("touch screen", () => {
   test("the pill shows for the word nearest the centre of the screen, one at a time", async ({ page }) => {
     await page.goto("/");
     expect(await page.evaluate(() => matchMedia("(hover: none)").matches), "touch emulation gives (hover: none)").toBe(true);
-    expect(await page.locator(".what-we-do__pill").first().evaluate(e => getComputedStyle(e).transitionDuration)).toBe("0.3s");
+    expect(await page.locator(".what-we-do__pill-wrap").first().evaluate(e => getComputedStyle(e).transitionDuration)).toBe("0.3s");
     await centre(page, "engineer");
     await expect.poll(() => opacities(page)).toEqual(["0", "1", "0"]);
     await centre(page, "design");
@@ -81,7 +81,7 @@ test.describe("touch screen", () => {
     test.use({ reducedMotion: "reduce" });
     test("the pill still follows the centre, without a fade", async ({ page }) => {
       await page.goto("/");
-      expect(await page.locator(".what-we-do__pill").first().evaluate(e => getComputedStyle(e).transitionDuration)).toBe("0s");
+      expect(await page.locator(".what-we-do__pill-wrap").first().evaluate(e => getComputedStyle(e).transitionDuration)).toBe("0s");
       await centre(page, "engineer");
       await expect.poll(() => opacities(page)).toEqual(["0", "1", "0"]);
     });
@@ -101,7 +101,7 @@ test("mouse: hovering a word shows its pill as before; scrolling marks nothing",
   await page.waitForTimeout(300);
   await expect(page.locator(".what-we-do__item.is-current")).toHaveCount(0);
   expect(await opacities(page)).toEqual(["0", "0", "0"]);
-  expect(await page.locator(".what-we-do__pill").first().evaluate(e => getComputedStyle(e).transitionDuration)).toBe("0.15s");
+  expect(await page.locator(".what-we-do__pill-wrap").first().evaluate(e => getComputedStyle(e).transitionDuration)).toBe("0.15s");
   await page.locator(".what-we-do__link").nth(1).hover();
   await expect.poll(() => opacities(page)).toEqual(["0", "1", "0"]);
 });

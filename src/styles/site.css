@@ -295,11 +295,13 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
 .option span::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--color-border-default)}
 .option input:checked + span::before{background:var(--color-text-primary)}
 .option input:focus-visible + span{outline:2px solid var(--color-text-primary);outline-offset:2px}
-.details{height:220px;border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius);display:flex;flex-direction:column}
-.details textarea{resize:none}
+/* Figma Project Details (2 Dec): hugs its content, padded like the fields; the prompt, then the button
+   Spacing/2xl (128 / 96 / 64) below it. The textarea covers the prompt line and that gap, so all of it takes the cursor. */
+.details{border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius);display:flex;flex-direction:column;align-items:flex-start;padding:var(--field-pad)}
+.details textarea{flex:none;resize:none;align-self:stretch;padding:0 0 var(--space-2xl);height:calc(1.1em + var(--space-2xl))}
 /* "Start the conversation" (Figma Project Details › Button): 13 / 17 padding and a 10 gap,
    unbound in Figma (no token has these values; logged in docs/figma-drift-log.md) */
-.details .cta{margin:0 var(--base-3) var(--base-3);align-self:flex-start;padding:13px 17px;gap:10px;border:0;cursor:pointer}
+.details .cta{margin:0;padding:13px 17px;gap:10px;border:0;cursor:pointer}
 .form__note{color:var(--color-text-secondary);min-height:1.2em}
 /* Empty status line takes no space (Figma has none); it stays in the accessibility tree so aria-live still announces */
 .form__note:empty{position:absolute}
@@ -724,24 +726,25 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
 /* Services pill (Figma 1:1454, 1:1460, 1:1466), shown on hover and keyboard focus. As in Figma, the
    ".Services Button" frame (.what-we-do__pill-wrap) is centred on the word's row both ways and holds the
    pill below a Spacing/xs top padding (24 / 16 / 12), so the pill sits half that below the row's centre. */
-.what-we-do__pill-wrap{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;padding-top:var(--space-xs);pointer-events:none}
-.what-we-do__pill{display:block;white-space:nowrap;opacity:0;
+/* The frame fades in and out as a whole (Figma shows it only in the hover state) */
+.what-we-do__pill-wrap{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;padding-top:var(--space-xs);pointer-events:none;
+  opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
+.what-we-do__pill{display:block;white-space:nowrap;
   padding:var(--c-button-services-spacing-vertical) var(--c-button-services-spacing-horizontal);border-radius:var(--layout-corner-radius-full);
-  font-size:var(--c-button-services-type);
-  transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
+  font-size:var(--c-button-services-type)}
 .what-we-do__pill--design{background:var(--color-service-design);color:var(--color-service-on-design)}
 .what-we-do__pill--engineer{background:var(--color-service-engineer);color:var(--color-service-on-engineer)}
 .what-we-do__pill--activate{background:var(--color-service-activate);color:var(--color-service-on-activate)}
-.what-we-do__link:focus-visible .what-we-do__pill,
-.is-hover .what-we-do__pill,.what-we-do__link.is-hover .what-we-do__pill{opacity:1}
-@media (hover:hover){.what-we-do__link:hover .what-we-do__pill{opacity:1}}
+.what-we-do__link:focus-visible .what-we-do__pill-wrap,
+.is-hover .what-we-do__pill-wrap,.what-we-do__link.is-hover .what-we-do__pill-wrap{opacity:1}
+@media (hover:hover){.what-we-do__link:hover .what-we-do__pill-wrap{opacity:1}}
 /* Touch screens (Figma What We Do TOUCH BEHAVIOUR, 27 Nov 2026): hovering never shows the pill; the script in
    WhatWeDo.astro marks the word nearest the screen's vertical centre (.is-current) and its pill fades in, one at
    a time, over Motion 300 ease-out (instant with reduced motion: the durations are 0 then). Keyboard focus takes over. */
 @media (hover:none){
-  .what-we-do__pill{transition-duration:var(--motion-duration-medium)}
-  .what-we-do__item.is-current .what-we-do__pill{opacity:1}
-  .what-we-do__list:has(.what-we-do__link:focus-visible) .what-we-do__link:not(:focus-visible) .what-we-do__pill{opacity:0}
+  .what-we-do__pill-wrap{transition-duration:var(--motion-duration-medium)}
+  .what-we-do__item.is-current .what-we-do__pill-wrap{opacity:1}
+  .what-we-do__list:has(.what-we-do__link:focus-visible) .what-we-do__link:not(:focus-visible) .what-we-do__pill-wrap{opacity:0}
 }
 .what-we-do__text{margin:0;color:var(--color-text-secondary)}
 
