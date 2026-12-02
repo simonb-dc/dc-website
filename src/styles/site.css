@@ -464,7 +464,7 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
 .profile__frame{display:flex;flex-direction:column;gap:var(--space-sm)}
 .profile__top{position:relative;display:flex;flex-direction:column;gap:var(--space-lg)}
 .profile__top::before{content:"";height:var(--base-6)}
-.profile__img{display:block;width:100%;aspect-ratio:1;border-radius:var(--layout-corner-radius)}
+.profile__img{display:block;width:var(--space-8xl);aspect-ratio:1;border-radius:var(--layout-corner-radius)} /* Figma: Spacing/8xl (320 / 288 / 192) at every breakpoint */
 .profile__img img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .profile__support{display:none;position:absolute;border-radius:var(--layout-corner-radius)}
 .profile__support img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
@@ -480,7 +480,6 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
   .profile__frame{gap:0}
   .profile__top{display:grid;grid-template-columns:var(--space-8xl) minmax(0,1fr);gap:0 var(--screen-gutter);align-items:start}
   .profile__top::before{content:none}
-  .profile__img{width:var(--space-8xl)}
   .profile__support{display:block;width:var(--space-3xl);height:var(--space-3xl);left:calc(-1 * var(--base-4));bottom:calc(-1 * var(--space-md))}
   .profile__text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--screen-gutter)}
   .profile__bio{grid-column:2;gap:var(--space-sm)}
