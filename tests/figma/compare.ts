@@ -249,21 +249,25 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
      it as the element's own background, which the code side doesn't count either. */
   const background = (c: Node, parent: Node) => parent === node && !c.children?.length && !hasImage(c)
     && c.layoutPositioning === "ABSOLUTE" && covers(c.absoluteBoundingBox, parent.absoluteBoundingBox);
-  const leafNodes = (n: Node): Node[] => (n.children ?? [])
+  const leafPairs = (n: Node): [Node, Node][] => (n.children ?? [])
     .filter(c => c.visible !== false && c.absoluteBoundingBox && c.absoluteBoundingBox.width > 0 && !background(c, n))
-    .flatMap(c => (plain(c) ? leafNodes(c) : [c]));
-  const leafs = leafNodes(node);
+    .flatMap(c => (plain(c) ? leafPairs(c) : [[c, n] as [Node, Node]]));
+  const pairs = leafPairs(node);
+  const leafs = pairs.map(([c]) => c);
   const kids = leafs.map(c => c.absoluteBoundingBox!);
-  /* Content that only hugs its text (Filter: a centred, wrapping row of tag
-     pills) is as wide as the copy set in the font, and Inter stands in for
-     Matter, so its x and width follow the font like a copy-driven height: not compared. */
+  /* Content that only hugs its text (Filter: a wrapping row of tag pills) is
+     as wide as the copy set in the font, and Inter stands in for Matter, so
+     its width follows the font like a copy-driven height: not compared. Its x
+     is compared only when its rows start at the left (Filter since 2 Dec);
+     a centred or right-aligned row's x follows the font too. */
   const hugs = leafs.length > 0 && leafs.every(c => c.layoutSizingHorizontal === "HUG");
+  const leftAligned = pairs.every(([, p]) => p.layoutMode !== "HORIZONTAL" || !p.primaryAxisAlignItems || p.primaryAxisAlignItems === "MIN");
   const left = kids.length ? Math.min(...kids.map(k => k.x)) : box.x;
   const right = kids.length ? Math.max(...kids.map(k => k.x + k.width)) : box.x + box.width;
   return {
     x: !o.sectionLike && ox !== undefined ? r(box.x - ox) : null,
     width: !o.sectionLike && fixedSize ? r(box.width) : null,
-    contentX: o.sectionLike && ox !== undefined && !hugs ? r(left - ox) : null,
+    contentX: o.sectionLike && ox !== undefined && (!hugs || leftAligned) ? r(left - ox) : null,
     contentWidth: o.sectionLike && fixedSize && !hugs ? r(right - left) : null,
     height: fixedSize && node.layoutSizingVertical === "FIXED" ? r(box.height) : null,
     paddingTop: rhythm.paddingTop ?? 0, paddingBottom: rhythm.paddingBottom ?? 0,

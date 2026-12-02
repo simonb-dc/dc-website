@@ -230,7 +230,7 @@ export const rules: Record<string, string> = {
   tags: "Tags in Small Body, --space-4xs (8) between them. Pills use --layout-corner-radius-full.",
   tag: "Small Body. Pills are --layout-corner-radius-full.",
   arrows: "Round buttons are --layout-corner-radius-full.",
-  filter: "Tags and small items: --space-4xs (8) apart.",
+  filter: "Tags and small items: --space-4xs (8) apart. Rows start at the left edge at every breakpoint (Figma, 2 Dec).",
   hero: "Section rhythm feature (--space-xl: 96 / 64 / 48). Home headline in a Display style; intro in H3. Hero text and image --space-lg apart.",
   header: "Section rhythm standard (--space-lg: 64 / 48 / 32). Title in H1; eyebrow and intro in H4.",
   textLockup: "Section rhythm statement (--space-2xl: 128 / 96 / 64). Statement in a Display style; eyebrow in H4.",
