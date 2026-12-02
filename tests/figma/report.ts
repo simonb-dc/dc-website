@@ -42,7 +42,7 @@ export default function report() {
   else if (!unique) out.push(`## Figma match: ✅ the site matches Figma (${results.length} checks)`, "");
   else out.push(`## Figma match: ❌ ${unique} difference${unique === 1 ? "" : "s"} in ${failing} of ${results.length} checks`, "");
   if (results.length) out.push(
-    "Compared with the [DC-Website Figma file](https://www.figma.com/design/jflBE0QjXmZldgiO0i8i8t): pages at 1280 against their Desktop frame, blocks at 640 and 320 against their component's Tablet and Mobile variants, and the Responsive variables at all three. Figma wins: change the code to match (CLAUDE.md → The one rule). Values in brackets say where each value came from (Figma layer › layer, or code element).",
+    "Compared with the [DC-Website Figma file](https://www.figma.com/design/jflBE0QjXmZldgiO0i8i8t): each page at 1280, 640 and 320 against its Figma page component and its Tablet and Mobile preview instances, and the Responsive variables at all three. Figma wins: change the code to match (CLAUDE.md → The one rule). Values in brackets say where each value came from (Figma layer › layer, or code element).",
     "",
   );
   const table = (rows: string[]) => ["| Block | Property | Figma | Code |", "|---|---|---|---|", ...rows, ""];

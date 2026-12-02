@@ -2,20 +2,23 @@
    Runs once per test run (global-setup.ts) and writes everything the tests
    need to .figma-cache/figma.json, so the tests themselves make no requests.
 
-   - Webpage frames: every FRAME whose name starts with "/" on any page of the
-     design file, including frames inside Figma sections (walked level by level).
-   - Component sets used by those frames, with their variants and the
-     variable modes set on them or their parents (for light/dark).
+   - Pages: every COMPONENT named by its address ("/", "/work/octagon/") on any
+     page of the design file except Archive (going into sections), with its two
+     preview INSTANCES at 640 (Tablet) and 320 (Mobile) beside it
+     (scripts/figma-pages.mjs). The component is the Desktop page; each
+     instance is the whole page at that breakpoint, its blocks already swapped
+     to their Tablet / Mobile variants and its variables in that mode.
+   - The component names of every block in them (main component or set name).
    - The library's variables: the Responsive collection (Desktop / Tablet /
-     Mobile values) and the collections' modes (to tell light from dark). */
+     Mobile values), colours and sizes per mode, and the collections' modes (to
+     tell light from dark, and a preview's breakpoint). */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { BREAKPOINTS, figmaBlocks, hex, type ColourTable, type SizeTable } from "./compare";
+import { findPages } from "../../scripts/figma-pages.mjs";
+import { BREAKPOINTS, hex, type Breakpoint, type ColourTable, type SizeTable } from "./compare";
 
 export const DESIGN_FILE = "jflBE0QjXmZldgiO0i8i8t";
 export const LIBRARY_FILE = "Cqgnv95u1nRFuvZmxSLy0S";
-/* Two /contact/ frames exist in Figma; the drift log records that code follows this one. */
-export const PINNED: Record<string, string> = { "/contact/": "1:1929" };
 export const CACHE = ".figma-cache/figma.json";
 
 export type Node = {
@@ -49,17 +52,16 @@ export type TypeStyle = {
   boundVariables?: { fontSize?: Alias | Alias[] };
 };
 
+/** One page at one breakpoint: the page component (Desktop) or a preview instance (Tablet, Mobile) */
 export type Frame = { address: string; id: string; theme: string; node: Node };
-/** theme: light or dark per variant id, from the variable modes on it and its parents */
-export type ComponentSet = { id: string; name: string; themes: Record<string, string>; node: Node };
 export type ResponsiveVar = { name: string; cssVar: string | null; values: Record<string, number | string | null> };
 export type Cache = {
-  frames: Record<string, Frame>;
+  /** address → the page at each breakpoint */
+  frames: Record<string, Partial<Record<Breakpoint, Frame>>>;
   /** component id → its name and component set id (if it is a variant) */
   components: Record<string, { name: string; setId?: string }>;
-  /** component set id → its name (every set used by the frames, read or not) */
+  /** component set id → its name */
   setNames: Record<string, string>;
-  sets: Record<string, ComponentSet>;
   responsive: ResponsiveVar[] | null;
   /** Library colour variables resolved per theme, for colours bound in Figma */
   colours: ColourTable;
@@ -86,67 +88,11 @@ async function get<T>(path: string): Promise<T> {
   }
 }
 
-type NodesResponse = { nodes: Record<string, { document: Node; components?: Record<string, { name: string; componentSetId?: string }> } | null> };
 type FileResponse = {
   document: Node;
   components?: Record<string, { name: string; componentSetId?: string; remote?: boolean }>;
   componentSets?: Record<string, { key: string; name: string; remote?: boolean }>;
 };
-
-/* Batched GET /nodes (ids in groups, to keep URLs short). */
-async function nodes(file: string, ids: string[], depth?: number) {
-  const out: NodesResponse["nodes"] = {};
-  for (let i = 0; i < ids.length; i += 40) {
-    const q = `ids=${encodeURIComponent(ids.slice(i, i + 40).join(","))}${depth ? `&depth=${depth}` : ""}`;
-    Object.assign(out, (await get<NodesResponse>(`/files/${file}/nodes?${q}`)).nodes);
-  }
-  return out;
-}
-
-/* Walk every page except "Archive" (archived frames aren't the live design),
-   going into sections (any depth), collecting top-level frames whose name
-   starts with "/". depth=2 on the file is not enough: it misses frames that
-   sit inside sections. */
-async function findPageFrames(errors: string[], warnings: string[]) {
-  const top = await get<FileResponse>(`/files/${DESIGN_FILE}?depth=1`);
-  const found: { address: string; id: string; width: number }[] = [];
-  let queue = (top.document.children ?? []).filter(p => !/^archive$/i.test(p.name.trim())).map(p => p.id);
-  while (queue.length) {
-    const res = await nodes(DESIGN_FILE, queue, 1);
-    queue = [];
-    for (const entry of Object.values(res)) {
-      for (const child of entry?.document.children ?? []) {
-        if (child.type === "SECTION") queue.push(child.id);
-        else if (child.type === "FRAME" && child.name.startsWith("/")) found.push({ address: child.name.trim(), id: child.id, width: child.absoluteBoundingBox?.width ?? 0 });
-      }
-    }
-  }
-  const byAddress = new Map<string, string[]>();
-  for (const f of found) byAddress.set(f.address, [...(byAddress.get(f.address) ?? []), f.id]);
-  const width = (id: string) => found.find(f => f.id === id)?.width ?? 0;
-  const chosen: Record<string, string> = {};
-  for (const [address, ids] of byAddress) {
-    if (ids.length === 1) { chosen[address] = ids[0]; continue; }
-    const pin = PINNED[address];
-    /* A page drawn at each breakpoint (Desktop 1280, plus Tablet and Mobile page
-       frames under the same address, as /work/tax-traders/ is) is one page: the
-       Desktop frame is the one 1280 or wider. Blocks at 640 and 320 are still
-       compared with their component's variants. */
-    const desktop = ids.filter(id => width(id) >= 1280);
-    if (!pin && desktop.length === 1) {
-      chosen[address] = desktop[0];
-      warnings.push(`${address}: ${ids.length} frames share the address; using the Desktop frame ${desktop[0]} (the others are narrower breakpoint frames).`);
-      continue;
-    }
-    if (pin && ids.includes(pin)) {
-      chosen[address] = pin;
-      warnings.push(`Figma has ${ids.length} frames named ${address} (${ids.join(", ")}). Using ${pin}, as recorded in the drift log. Delete the other frame in Figma.`);
-    } else {
-      errors.push(`Figma has ${ids.length} frames named ${address} (${ids.join(", ")}). Each address must be used once.`);
-    }
-  }
-  return chosen;
-}
 
 /* GET /files?ids= returns the requested nodes with their parents, so the
    variable modes set on a parent (page, section) can be read. */
@@ -178,13 +124,16 @@ function modeNamer(local: LocalVariables | null, published: PublishedVariables |
     const pub = published && Object.values(published.meta.variableCollections).find(p => p.id === c.id);
     if (pub) byCollection.set(pub.subscribed_id, modes);
   }
-  return (modes: Record<string, string>): string | null => {
-    for (const [collection, modeId] of Object.entries(modes)) {
-      const known = byCollection.get(collection) ?? [...byCollection.entries()].find(([id]) => collection.endsWith(id) || id.endsWith(collection))?.[1];
-      const name = known?.get(modeId) ?? known?.get(modeId.split("/").pop()!);
-      if (name && /^(light|dark)$/i.test(name)) return name.toLowerCase();
-    }
-    return null;
+  const names = (modes: Record<string, string>) => Object.entries(modes).map(([collection, modeId]) => {
+    const known = byCollection.get(collection) ?? [...byCollection.entries()].find(([id]) => collection.endsWith(id) || id.endsWith(collection))?.[1];
+    return known?.get(modeId) ?? known?.get(modeId.split("/").pop()!) ?? "";
+  });
+  return {
+    /** light or dark */
+    theme: (modes: Record<string, string>): string | null => names(modes).find(n => /^(light|dark)$/i.test(n))?.toLowerCase() ?? null,
+    /** Desktop, Tablet or Mobile (the Responsive collection's mode, matched by name) */
+    breakpoint: (modes: Record<string, string>): string | null =>
+      names(modes).map(n => BREAKPOINTS.find(b => n.toLowerCase().includes(b.toLowerCase()))).find(Boolean) ?? null,
   };
 }
 
@@ -293,52 +242,32 @@ export async function fetchFigma(): Promise<Cache> {
   } catch (e) {
     errors.push(`Could not read the DC Design System variables (${(e as Error).message}). The Figma variables API needs an Enterprise plan and a token that can open the library file.`);
   }
-  const modeName = modeNamer(local, published);
+  const modes = modeNamer(local, published);
   // Colour variables local to the design file (not in the library), such as the Quote attribution's
   const designLocal = await get<LocalVariables>(`/files/${DESIGN_FILE}/variables/local`).catch(() => null);
 
-  const frameIds = await findPageFrames(errors, warnings);
-  const framesRes = await withAncestors(DESIGN_FILE, Object.values(frameIds));
-  const frames: Record<string, Frame> = {};
-  for (const [address, id] of Object.entries(frameIds)) {
-    const f = framesRes.found[id];
-    if (!f) { errors.push(`Frame ${address} (${id}) could not be read.`); continue; }
-    const theme = modeName(f.modes);
-    if (!theme) warnings.push(`${address}: no light/dark mode found on the frame or its parents; assuming dark (the site default).`);
-    frames[address] = { address, id, theme: theme ?? "dark", node: f.node };
-  }
-
-  /* Component sets used by the page blocks, local to the design file or
-     published from a library. */
-  const components: Cache["components"] = {};
-  for (const [id, c] of Object.entries(framesRes.components)) components[id] = { name: c.name, setId: c.componentSetId };
-  const sets: Record<string, ComponentSet> = {};
-  const toSet = (id: string, f: { node: Node; modes: Record<string, string> }): ComponentSet => ({
-    id, name: f.node.name, node: f.node,
-    themes: Object.fromEntries((f.node.children ?? []).map(v => [v.id, modeName({ ...f.modes, ...(v.explicitVariableModes ?? {}) }) ?? "dark"])),
-  });
-  // Only the page blocks' sets: nested components (such as Client Logo) aren't compared on their own
-  const blockComponents = Object.values(frames).flatMap(f => figmaBlocks(f.node)).map(b => b.componentId).filter((c): c is string => !!c);
-  const setIds = [...new Set(blockComponents.map(c => components[c]?.setId).filter((s): s is string => !!s))];
-  const localIds = setIds.filter(id => !framesRes.componentSets[id]?.remote);
-  if (localIds.length) {
-    const res = await withAncestors(DESIGN_FILE, localIds);
-    for (const [id, f] of Object.entries(res.found)) sets[id] = toSet(id, f);
-  }
-  for (const id of setIds.filter(id => framesRes.componentSets[id]?.remote)) {
-    try {
-      const meta = await get<{ meta: { file_key: string; node_id: string } }>(`/component_sets/${framesRes.componentSets[id].key}`);
-      const res = await withAncestors(meta.meta.file_key, [meta.meta.node_id]);
-      const f = res.found[meta.meta.node_id];
-      if (f) sets[id] = toSet(id, f);
-    } catch (e) {
-      const scope = (e as { status?: number }).status === 403 ? " The token also needs the library_assets:read scope to read published component sets." : "";
-      errors.push(`Component set ${framesRes.componentSets[id].name} could not be read: ${(e as Error).message}${scope}`);
+  const found = await findPages(get, DESIGN_FILE, { needPreviews: true, modeName: local ? modes.breakpoint : undefined });
+  errors.push(...found.errors);
+  warnings.push(...found.warnings);
+  const ids = Object.values(found.pages).flatMap(p => [p.id, p.Tablet, p.Mobile].filter((id): id is string => !!id));
+  const read = await withAncestors(DESIGN_FILE, ids);
+  const frames: Cache["frames"] = {};
+  for (const [address, p] of Object.entries(found.pages)) {
+    frames[address] = {};
+    for (const [mode, id] of [["Desktop", p.id], ["Tablet", p.Tablet], ["Mobile", p.Mobile]] as const) {
+      if (!id) continue;
+      const f = read.found[id];
+      if (!f) { errors.push(`${address} ${mode} (${id}) could not be read.`); continue; }
+      const theme = modes.theme(f.modes);
+      if (!theme) warnings.push(`${address} ${mode}: no light/dark mode found on it or its parents; assuming dark (the site default).`);
+      frames[address][mode] = { address, id, theme: theme ?? "dark", node: f.node };
     }
   }
 
-  const setNames: Record<string, string> = Object.fromEntries(Object.entries(framesRes.componentSets).map(([id, c]) => [id, c.name]));
-  return { frames, components, setNames, sets, responsive: local ? responsiveVars(local, errors) : null, colours: { ...(designLocal ? colourTable(designLocal) : {}), ...(local ? colourTable(local) : {}) },
+  const components: Cache["components"] = {};
+  for (const [id, c] of Object.entries(read.components)) components[id] = { name: c.name, setId: c.componentSetId };
+  const setNames: Record<string, string> = Object.fromEntries(Object.entries(read.componentSets).map(([id, c]) => [id, c.name]));
+  return { frames, components, setNames, responsive: local ? responsiveVars(local, errors) : null, colours: { ...(designLocal ? colourTable(designLocal) : {}), ...(local ? colourTable(local) : {}) },
     sizes: { ...(designLocal ? sizeTable(designLocal) : {}), ...(local ? sizeTable(local) : {}) }, errors, warnings };
 }
 
