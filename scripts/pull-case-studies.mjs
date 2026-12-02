@@ -1,10 +1,12 @@
 /* Case study pages, pulled from the DC-Website Figma file (part of
    `npm run pull:figma`; run alone with `--only=case-studies`).
 
-   Source: every frame named /work/<slug>/ on the "Case studies" page (also
-   inside sections). Each frame is a stack of component instances: Nav, Text
-   Lockup, Case Study Image / Single and / Double, Quote, Grid 1x2 (with Text
-   Column and Related in its slots), Contact, Footer.
+   Source: every page component named /work/<slug>/ on the "Case studies"
+   page (also inside sections; the 640 and 320 instances beside each are
+   previews and are never read: see figma-pages.mjs). Each page is a stack
+   of component instances: Nav, Text Lockup, Case Study Image / Single and
+   / Double, Quote, Grid 1x2 (with Text Column and Related in its slots),
+   Contact, Footer.
 
    - Blocks are identified by their main component (the component set's name,
      or the component's), never by the instance's layer name: layer names vary
@@ -33,7 +35,7 @@
    previous file, if any, is kept); the other pages still are:
    - fails: placeholder text (lorem, ipsum, ipusm, dolor; or a whole text that
      is "Title", "Subtitle", "Video unavailable" or "Source pending"), the
-     same address on two Desktop frames, a block the site has no component for,
+     same address on two page components, a block the site has no component for,
      a Video URL that couldn't be checked with Framerate (no answer, or an
      unexpected one), so an unchecked video never reaches the site; a More
      work card that matches no page, links to its own page, or links to the
@@ -51,9 +53,10 @@
      Figma tags aren't the 3 its Work card shows, or whose page has no Work card.
    Fallbacks, reported: alt text is the caption title; the page title is
    "<title> — Dave Clark" and its description is the intro line. */
-import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
+import { findPages } from "./figma-pages.mjs";
 
 const PAGE_NAME = "Case studies";
 const OUT_DIR = "src/data/case-studies";
@@ -207,31 +210,29 @@ function walkVisible(n, fn) {
   }
 }
 
-export async function pullCaseStudies({ api, file, readJson, writeJson, changed }) {
+export async function pullCaseStudies({ api, file, readJson, writeJson, changed, io }) {
   const tags = await readJson("tags");
   const tagSlug = Object.fromEntries(tags.map(t => [t.label.toLowerCase(), t.slug]));
   const report = [];
 
-  /* ---------- Find the frames ---------- */
-  const top = await api(`/files/${file}?depth=1`);
-  const page = top.document.children.find(p => p.name.trim().toLowerCase() === PAGE_NAME.toLowerCase());
-  if (!page) throw new Error(`The Figma file has no page named "${PAGE_NAME}".`);
-  const frames = [];
-  let queue = [page.id];
-  while (queue.length) {
-    const res = await api(`/files/${file}/nodes?ids=${encodeURIComponent(queue.join(","))}&depth=1`);
-    queue = [];
-    for (const entry of Object.values(res.nodes)) {
-      for (const c of entry?.document.children ?? []) {
-        if (c.type === "SECTION") queue.push(c.id);
-        else if (c.type === "FRAME" && /^\/work\/[^/]+\/$/.test(c.name.trim()) && (c.absoluteBoundingBox?.width ?? 0) >= 1280) {
-          frames.push({ address: c.name.trim(), id: c.id });
-        }
-      }
-    }
-  }
+  /* ---------- Find the pages ---------- */
+  /* Each page is a COMPONENT named /work/<slug>/ at 1280; its 640 and 320
+     instances are previews and never read (figma-pages.mjs). */
+  const found = await findPages(api, file, { pageFilter: name => name.trim().toLowerCase() === PAGE_NAME.toLowerCase() });
+  if (!Object.keys(found.pages).length && !found.errors.length) throw new Error(`The Figma file has no page named "${PAGE_NAME}", or it holds no page components.`);
+  found.warnings.forEach(w => console.warn(`! ${w}`));
   const byAddress = new Map();
-  for (const f of frames) byAddress.set(f.address, [...(byAddress.get(f.address) ?? []), f.id]);
+  for (const [address, page] of Object.entries(found.pages)) {
+    if (!/^\/work\/[^/]+\/$/.test(address)) continue;
+    if (page.width < 1280) { console.warn(`! ${address}: the page component is ${page.width} wide (under 1280); skipped.`); continue; }
+    byAddress.set(address, [page.id]);
+  }
+  /* Two components with one address: that page is reported and not written */
+  for (const e of found.errors) {
+    const address = e.match(/named (\/work\/[^/]+\/) \(/)?.[1];
+    if (address && /page components named/.test(e)) byAddress.set(address, (e.match(/\(([^)]+)\)/)?.[1] ?? "").split(", "));
+    else throw new Error(e);
+  }
 
   /* ---------- Read the frames and their main components ---------- */
   const unique = [...byAddress].filter(([, ids]) => ids.length === 1).map(([address, [id]]) => ({ address, id }));
@@ -290,7 +291,7 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
     const r = { address, slug, status: "", errors: [], warnings: [], fallbacks: [], videos: [], related: [] };
     report.push(r);
     try {
-      if (ids.length > 1) { r.errors.push(`duplicate address: ${ids.length} Desktop frames are named ${address} (${ids.join(", ")})`); continue; }
+      if (ids.length > 1) { r.errors.push(`duplicate address: ${ids.length} page components are named ${address} (${ids.join(", ")})`); continue; }
       const frame = docs[ids[0]];
       if (!frame) { r.errors.push(`frame ${ids[0]} could not be read`); continue; }
 
@@ -617,18 +618,18 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
   /* ---------- Write ---------- */
   if (!loop.error) {
     for (const { r, slug, study, staged } of publish) {
-      await mkdir(join(IMG_DIR, slug), { recursive: true });
+      await io.mkdir(join(IMG_DIR, slug));
       const keep = new Set();
       for (const { file: name, out } of staged) {
         const path = join(IMG_DIR, slug, name);
         let old = null;
         try { old = await readFile(path); } catch { /* new image */ }
-        if (!old || !old.equals(out)) { await writeFile(path, out); changed.push(path); }
+        if (!old || !old.equals(out)) { await io.writeFile(path, out); changed.push(path); }
         keep.add(name);
       }
       // Images of this page no longer in Figma (and the old More work card images)
       for (const f of await readdir(join(IMG_DIR, slug))) {
-        if (f.endsWith(".webp") && !keep.has(f)) { await rm(join(IMG_DIR, slug, f)); changed.push(join(IMG_DIR, slug, f)); }
+        if (f.endsWith(".webp") && !keep.has(f)) { await io.rm(join(IMG_DIR, slug, f)); changed.push(join(IMG_DIR, slug, f)); }
       }
       await writeJson(`case-studies/${slug}`, study);
       built.push(slug);
@@ -665,7 +666,7 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
     const kept = r.errors.length && present.includes(r.slug);
     const head = r.errors.length ? `⛔ \`${r.address}\` blocked${kept ? " (previous file kept)" : ""}`
       : loop.error ? `⏸ \`${r.address}\` passed, but not written (More work loop, below)`
-      : `✅ \`${r.address}\` ${r.status === "new" ? "built" : "written"}`;
+      : `✅ \`${r.address}\` ${io.dry ? "read and checked (dry run)" : r.status === "new" ? "built" : "written"}`;
     lines.push(`- ${head}`);
     for (const e of r.errors) lines.push(`  - fails: ${e}`);
     for (const w of r.warnings) lines.push(`  - warning: ${w}`);
@@ -689,7 +690,7 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed 
   if (orphans.length) lines.push("", `⚠️ No Figma frame for ${orphans.map(s => `\`/work/${s}/\``).join(", ")}: the previous file is still built. Delete it (and its images) if the page is gone.`);
   const text = lines.join("\n") + "\n";
   console.log(text);
-  await writeFile("figma-pull-report.md", text);
+  await io.writeFile("figma-pull-report.md", text);
   if (loop.error) throw new Error(`More work loop: ${loop.error}. No case study file was written (see figma-pull-report.md).`);
   return { built, report };
 }

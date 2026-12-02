@@ -3,7 +3,10 @@
    from Figma" GitHub Action runs this and opens a pull request with the result.
 
    What it reads (Figma is the source of truth for this content):
-   - Wider Team on /about-us/ (node 1:1533): each visible ".Team Member"'s Name,
+   Pages: each page is a COMPONENT named by its address (1280); the 640 and
+   320 instances beside it are previews and are never read (figma-pages.mjs).
+
+   - Wider Team on /about-us/ (the Wider Team block in its page component): each visible ".Team Member"'s Name,
      Role, Location, Bio (property "Bio#322:0") and photo (the "Image" layer's
      image fill, centre-cropped to a 448px square WebP: 2x the 224px slot).
      → src/data/wider-team.json and public/assets/img/team/<slug>.webp
@@ -20,7 +23,7 @@
        checked with Framerate's oEmbed API: a missing or private video is left
        out, reported; one that can't be checked stops the pull).
 
-   - Case study pages: every frame named /work/<slug>/ on the Case studies page
+   - Case study pages: every page component named /work/<slug>/ on the Case studies page
      → src/data/case-studies/<slug>.json, their images and `href` on the
        matching work.json projects (see pull-case-studies.mjs, which also
        writes the per-page report to figma-pull-report.md).
@@ -31,18 +34,19 @@
      and its image (800 wide, cover-cropped to the slot) → public/assets/img/work/<slug>.webp.
      Alt text is the card title (listed in figma-pull-report.md to replace).
 
-   `--only=team`, `--only=case-studies` or `--only=cards` runs one part. Writes a data file only when its content changes. Fails on a tag label that
+   `--only=team`, `--only=case-studies` or `--only=cards` runs one part.
+   `--dry-run` reads and checks everything and lists what would change, writing nothing. Writes a data file only when its content changes. Fails on a tag label that
    isn't in tags.json, or a card that matches no entry and can't be added
    (no case study page with its title, or not in the Work page's Image Grid). */
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 import { framerateVideo, newWorkCard, normTitle, pageForCard, pullCaseStudies, videoOf } from "./pull-case-studies.mjs";
+import { findPages } from "./figma-pages.mjs";
 
 const FILE = "jflBE0QjXmZldgiO0i8i8t";
-const WIDER_TEAM = "1:1533";
-/** Page frames that hold the card blocks */
-const PAGES = { "/about-us/": "1:1520", "/work/": "1:1681", "/work/tax-traders/": "1:1704", "/contact/": "1:1929" };
+/** Pages whose card blocks are read (their page components, found by address: see figma-pages.mjs) */
+const CARD_PAGES = ["/about-us/", "/work/", "/work/tax-traders/", "/contact/"];
 /** Card blocks: Figma layer name → the data file whose entries its cards show, and the entry field that matches the card title */
 const BLOCKS = {
   "Staff Grid": { file: "leadership", match: "name" },
@@ -70,6 +74,16 @@ async function api(path) {
   }
 }
 
+/* `--dry-run`: everything is read and checked, nothing is written. Every
+   write goes through io, which then only lists what would change. */
+const DRY = process.argv.includes("--dry-run");
+const io = {
+  dry: DRY,
+  writeFile: (path, data) => (DRY ? undefined : writeFile(path, data)),
+  rm: path => (DRY ? undefined : rm(path)),
+  mkdir: path => (DRY ? undefined : mkdir(path, { recursive: true })),
+};
+
 const readJson = async name => JSON.parse(await readFile(join(DATA, `${name}.json`), "utf8"));
 const changed = [];
 async function writeJson(name, value) {
@@ -77,8 +91,24 @@ async function writeJson(name, value) {
   let before = null;
   try { before = JSON.parse(await readFile(path, "utf8")); } catch { /* new file */ }
   if (JSON.stringify(before) === JSON.stringify(value)) return;
-  await writeFile(path, JSON.stringify(value, null, 2) + "\n");
+  await io.writeFile(path, JSON.stringify(value, null, 2) + "\n");
   changed.push(path);
+}
+
+/* The page components (never their 640 / 320 preview instances), by address, read once */
+let pagesFound;
+async function pageIds() {
+  if (!pagesFound) {
+    pagesFound = await findPages(api, FILE);
+    pagesFound.warnings.forEach(w => console.warn(`! ${w}`));
+    const relevant = pagesFound.errors.filter(e => CARD_PAGES.some(a => e.includes(` ${a} `) || e.includes(` ${a}.`)));
+    if (relevant.length) throw new Error(relevant.join("\n"));
+  }
+  return Object.fromEntries(CARD_PAGES.map(a => {
+    const page = pagesFound.pages[a];
+    if (!page) throw new Error(`Figma has no page component named ${a}.`);
+    return [a, page.id];
+  }));
 }
 
 /* ---------- Figma tree helpers ---------- */
@@ -131,8 +161,11 @@ const slugify = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().r
 
 /* ---------- Wider Team ---------- */
 async function pullWiderTeam() {
-  const res = await api(`/files/${FILE}/nodes?ids=${encodeURIComponent(WIDER_TEAM)}`);
-  const root = res.nodes[WIDER_TEAM].document;
+  const about = (await pageIds())["/about-us/"];
+  const res = await api(`/files/${FILE}/nodes?ids=${encodeURIComponent(about)}`);
+  const blocks = findAll(res.nodes[about].document, n => n.type === "INSTANCE" && n.name === "Wider Team");
+  if (blocks.length !== 1) throw new Error(`/about-us/ has ${blocks.length} visible Wider Team blocks in Figma; expected 1.`);
+  const root = blocks[0];
   const rows = findAll(root, n => n.name === ".Team Member");
   const fills = (await api(`/files/${FILE}/images`)).meta.images;
   const people = [];
@@ -163,8 +196,8 @@ async function pullWiderTeam() {
   const dupes = people.map(p => slugify(p.name)).filter((s, i, a) => a.indexOf(s) !== i);
   if (dupes.length) throw new Error(`Two Wider Team people share a name: ${dupes.join(", ")}`);
 
-  await mkdir(TEAM_IMG, { recursive: true });
-  const before = new Set((await readdir(TEAM_IMG)).filter(f => f.endsWith(".webp")));
+  await io.mkdir(TEAM_IMG);
+  const before = new Set((await readdir(TEAM_IMG).catch(() => [])).filter(f => f.endsWith(".webp")));
   for (let i = 0; i < photos.length; i += 6) {
     await Promise.all(photos.slice(i, i + 6).map(async ({ slug, url }) => {
       const res = await fetch(url);
@@ -176,12 +209,12 @@ async function pullWiderTeam() {
       const path = join(TEAM_IMG, `${slug}.webp`);
       let old = null;
       try { old = await readFile(path); } catch { /* new photo */ }
-      if (!old || !old.equals(out)) { await writeFile(path, out); changed.push(path); }
+      if (!old || !old.equals(out)) { await io.writeFile(path, out); changed.push(path); }
       before.delete(`${slug}.webp`);
     }));
   }
   // Photos of people no longer in Figma
-  for (const stale of before) { await rm(join(TEAM_IMG, stale)); changed.push(join(TEAM_IMG, stale)); }
+  for (const stale of before) { await io.rm(join(TEAM_IMG, stale)); changed.push(join(TEAM_IMG, stale)); }
   await writeJson("wider-team", people);
   console.log(`Wider Team: ${people.length} people, ${photos.length} photos.`);
 }
@@ -213,11 +246,12 @@ async function pullCards() {
   /** Work card subtitles changed from Figma, for the report */
   const subtitles = [];
 
+  const PAGES = await pageIds();
   const ids = Object.values(PAGES).join(",");
   const res = await api(`/files/${FILE}/nodes?ids=${encodeURIComponent(ids)}`);
   for (const [address, id] of Object.entries(PAGES)) {
     const frame = res.nodes[id]?.document;
-    if (!frame) throw new Error(`Figma has no frame ${id} (${address}).`);
+    if (!frame) throw new Error(`Figma page component ${id} (${address}) could not be read.`);
     const blocks = findAll(frame, n => n.type === "INSTANCE" && n.name in BLOCKS);
     for (const block of blocks) {
       const { file, match } = BLOCKS[block.name];
@@ -351,7 +385,7 @@ async function pullCards() {
     // This run's case study report, if it wrote one (a cards-only run starts a new report)
     let report = "";
     if (caseStudiesRan) {
-      report = await readFile("figma-pull-report.md", "utf8");
+      report = await readFile("figma-pull-report.md", "utf8").catch(() => "");
       // Those pages have a Work card now
       const slugs = new Set(added.map(a => a.entry.slug));
       report = report.replace(/^- Pages with no Work card \(still built\): (.*)$/m, (_, list) => {
@@ -359,7 +393,7 @@ async function pullCards() {
         return `- Pages with no Work card (still built): ${left.join(", ") || "none"}`;
       });
     }
-    await writeFile("figma-pull-report.md", report + text);
+    await io.writeFile("figma-pull-report.md", report + text);
   }
 }
 
@@ -395,12 +429,12 @@ async function addCardImages(added) {
     const out = await sharp(input).rotate().resize(width, height, { fit: "cover", position: "centre" }).webp({ quality: 80 }).toBuffer();
     staged.push({ entry, out, width, height });
   }
-  await mkdir(WORK_IMG, { recursive: true });
+  await io.mkdir(WORK_IMG);
   for (const { entry, out, width, height } of staged) {
     const path = join("public", entry.image.src);
     let old = null;
     try { old = await readFile(path); } catch { /* new image */ }
-    if (!old || !old.equals(out)) { await writeFile(path, out); changed.push(path); }
+    if (!old || !old.equals(out)) { await io.writeFile(path, out); changed.push(path); }
     entry.image.width = width;
     entry.image.height = height;
   }
@@ -411,6 +445,7 @@ async function addCardImages(added) {
 const only = process.argv.find(a => a.startsWith("--only="))?.slice(7);
 let caseStudiesRan = false;
 if (!only || only === "team") await pullWiderTeam();
-if (!only || only === "case-studies") { await pullCaseStudies({ api, file: FILE, readJson, writeJson, changed }); caseStudiesRan = true; }
+if (!only || only === "case-studies") { await pullCaseStudies({ api, file: FILE, readJson, writeJson, changed, io }); caseStudiesRan = true; }
 if (!only || only === "cards") await pullCards();
-console.log(changed.length ? `Changed:\n  ${changed.join("\n  ")}` : "No changes: the site already matches Figma.");
+const verb = DRY ? "Would change (dry run: nothing written)" : "Changed";
+console.log(changed.length ? `${verb}:\n  ${changed.join("\n  ")}` : `No changes: the site already matches Figma.${DRY ? " (dry run)" : ""}`);
