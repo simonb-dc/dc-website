@@ -235,7 +235,7 @@ export const rules: Record<string, string> = {
   header: "Section rhythm standard (--space-lg: 64 / 48 / 32). Title in H1; eyebrow and intro in H4.",
   textLockup: "Section rhythm statement (--space-2xl: 128 / 96 / 64). Statement in a Display style; eyebrow in H4.",
   whatWeDo: "Section width large; padding --space-3xl (160 / 160 / 80), set directly. Eyebrow in Large Body Subheader, words in Giga, statement in H2.",
-  facts: "Section rhythm standard (--space-lg). Numbers in Facts; descriptions in Body. Each row: number and text --space-xs apart, side by side on Desktop and Tablet, stacked on Mobile.",
+  facts: "Section rhythm standard (--space-lg). Numbers in Facts; title, description and link in Body (description and link secondary). Title to description 2px (--space-6xs), to the link 12px. Each row: number and text --space-xs apart, side by side on Desktop and Tablet, stacked on Mobile.",
   quote: "Quote in H2 (section title); attribution in Body Subheader.",
   profile: "Section width medium (profiles: 800 / 590 / 590), rhythm standard. Name in H3; bio in Small Body.",
   accordion: "Accordion titles in H4.",

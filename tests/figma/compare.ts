@@ -235,7 +235,10 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
      single auto-layout frame (Footer › Stroke › Max-width + content) spaces
      nothing itself; the gap is read from the first frame down that isn't such
      a wrapper, where code's .wrap gap sits. */
-  let spacer = rhythm;
+  /* A rhythm read from a nested Section (Contact on /contact/: the form's
+     "Section" frame) is padding only: that frame holds one column, so the
+     block's gap is still its own. */
+  let spacer = rhythm === node || rhythm === wrapped(node) ? rhythm : node;
   if (o.sectionLike && rhythm === node) for (let next = wrapped(spacer); next; next = wrapped(spacer)) spacer = next;
   const auto = spacer.layoutMode && spacer.layoutMode !== "NONE";
   // Content box: the union of the visible content, going through plain wrapper frames
@@ -418,7 +421,8 @@ export function measureDom(selectorIndex: number): Measure {
   const pad = inner && !padded(outer) ? bs : outer;
   // Content: the union of what is shown inside the content box, going through plain wrappers
   const plain = (k: Element) => {
-    if (k instanceof SVGElement || /^(IMG|VIDEO|INPUT|TEXTAREA|BUTTON|SELECT)$/.test(k.tagName) || !k.children.length) return false;
+    // A column marked data-slot is Figma's SLOT: a box of its own, as on the Figma side (only frames and groups are see-through)
+    if (k instanceof SVGElement || /^(IMG|VIDEO|INPUT|TEXTAREA|BUTTON|SELECT)$/.test(k.tagName) || !k.children.length || k.hasAttribute("data-slot")) return false;
     const ks = getComputedStyle(k);
     const hasText = [...k.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim());
     const border = ["top", "right", "bottom", "left"].some(side => px(ks.getPropertyValue(`border-${side}-width`)) > 0);
@@ -429,7 +433,20 @@ export function measureDom(selectorIndex: number): Measure {
   const kids = leaves(box);
   /* The visible gap: the space between the first two children next to each
      other along each axis, whether made with gap, margins or padding. */
-  const direct = [...box.children].filter(shown).map(k => k.getBoundingClientRect()).filter(k => k.width > 0 && k.height > 0);
+  /* As on the Figma side, a content box whose only child is a flex frame
+     (Quote: the figure, Figma's "Content") spaces nothing itself: the gap is
+     read from that child, and on down while each holds a single flex child.
+     A block or a slot (data-slot: a Grid column, Figma's SLOT) is never see-through. */
+  let spacer: Element = box;
+  while (sectionLike) {
+    const only = [...spacer.children].filter(shown);
+    const next = only.length === 1 ? only[0] : null;
+    const ns = next && getComputedStyle(next);
+    if (!next || !ns || !/flex/.test(ns.display) || next.hasAttribute("data-figma") || next.hasAttribute("data-slot")) break;
+    spacer = next;
+  }
+  const ss = getComputedStyle(spacer);
+  const direct = [...spacer.children].filter(shown).map(k => k.getBoundingClientRect()).filter(k => k.width > 0 && k.height > 0);
   const visible = (axis: "row" | "column") => {
     const sorted = [...direct].sort((a, b) => (axis === "column" ? a.top - b.top : a.left - b.left));
     for (let i = 1; i < sorted.length; i++) {
@@ -448,7 +465,7 @@ export function measureDom(selectorIndex: number): Measure {
     height: r(rect.height),
     paddingTop: px(pad.paddingTop), paddingBottom: px(pad.paddingBottom),
     paddingLeft: sectionLike ? null : px(outer.paddingLeft), paddingRight: sectionLike ? null : px(outer.paddingRight),
-    gap: null, rowGap: visible("column") ?? px(bs.rowGap), columnGap: visible("row") ?? px(bs.columnGap),
+    gap: null, rowGap: visible("column") ?? px(ss.rowGap), columnGap: visible("row") ?? px(ss.columnGap),
     radius: radiusKey(px(bs.borderTopLeftRadius), br.width, br.height),
     sets: sets as Record<SetName, Record<string, string>>,
     families: [...families], placeholders,
