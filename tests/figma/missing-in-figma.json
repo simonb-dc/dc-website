@@ -1,19 +1,19 @@
 {
-  "_about": "Page blocks whose Figma component has no Tablet or Mobile variant yet. Each entry must match a line in docs/figma-drift-log.md that contains both the `drift` text and the component name. Remove an entry once the variant exists in Figma. See CLAUDE.md → The one rule.",
+  "_about": "Page blocks whose Figma component adapts by design: variables and auto layout (min-widths bound to Spacing tokens, wrapping) give its Tablet and Mobile layout, so it has no breakpoint variant and needs none (CLAUDE.md → Adapts by design). The Figma match check compares every block on the page's 640 and 320 preview instances, so these are compared like any other block; this list documents them. Each entry must match a line in docs/figma-drift-log.md that contains both the `drift` text and the component name.",
   "entries": [
-    { "component": "Hero", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Header", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Text Lockup", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Text Column", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Quote", "breakpoints": ["tablet"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Accordion + Image", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Wider Team", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Related", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Case Study Image / Single", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Case Study Image / Double", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Grid 1x2", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Grid 1x3", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Filter", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" },
-    { "component": "Footer", "breakpoints": ["tablet", "mobile"], "drift": "Missing Tablet/Mobile variants (Figma match check)" }
+    { "component": "Hero", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Header", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Text Lockup", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Text Column", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Quote", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Accordion + Image", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Wider Team", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Related", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Case Study Image / Single", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Case Study Image / Double", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Grid 1x2", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Grid 1x3", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Filter", "drift": "Adapts by design (no breakpoint variant needed)" },
+    { "component": "Footer", "drift": "Adapts by design (no breakpoint variant needed)" }
   ]
 }

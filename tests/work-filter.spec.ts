@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync, readdirSync } from "node:fs";
+import { filterLeftAligned } from "./work-filter-align";
 
 /* The Work filter matches a card on its project's tags plus every tag on its
    case study page (filterTags in src/data/case-studies.ts); the card itself
@@ -32,3 +33,6 @@ for (const tag of ["brand-strategy", "digital-design"]) {
     await expect(item.locator(".tag")).toHaveCount(3);
   });
 }
+
+// Rows start at the left edge at 320, 375, 640 and 1280 (Figma Filter, 2 Dec)
+filterLeftAligned();

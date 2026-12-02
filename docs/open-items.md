@@ -10,8 +10,9 @@ Content to confirm or supply.
 - [x] Replace the five tags that are identical in all three service sections (placeholder copy).
 - [ ] Activate slide 1 says "Activate placeholder": supply the real copy.
 - [ ] ANZ goMoney appears twice in Activate: confirm which is correct.
-- [ ] Forsyth Barr's description may be borrowed from another slide: confirm it.
-- [ ] Supply real content for slides 2 to 5 (still placeholders).
+- [ ] Forsyth Barr's description may be borrowed from another slide: confirm it. Since 2 Dec Figma also gives Foxtel Group (Design slide 5) the same text, "SaaS, UX Design, Web Development", and the site follows Figma.
+- [x] Supply real content for slides 2 to 5. Done 2 Dec: all 15 slides have their Figma image and caption.
+- [ ] **Carousel slide 4 copy.** In Figma, slide 4 of each carousel (Forsyth Barr, Leveraged Equities, ANZ goMoney) still says "Loreming the ipsum…". Lorem ipsum never reaches a page, so the site keeps its own text there; supply the real copy in Figma. (Activate slide 1's client, "Activate placeholder", is different: it is the name Figma gives and the site shows it until it is replaced, item above.)
 - [ ] Supply three of the four team portraits (still placeholders).
 - [x] Supply the coat of arms. Exported from the Figma Footer (1:2186) to `public/assets/img/coat-of-arms.svg`; follows the light/dark theme.
 - [ ] Studio email addresses (Contact page).
@@ -48,7 +49,6 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **Carousel implementation.** How carousels should work is undecided. Ask before changing how the existing carousels work.
 - [x] **`--space-2xs` and `--space-3xs` token quirk.** Fixed: the Figma library swapped the names (3xs = 12 / 8 / 8, 2xs = 16 / 12 / 8); `tokens.css` regenerated and every use swapped, with no visual change.
 - [ ] **Matter web licence.** Inter is a temporary stand-in until the licence is confirmed.
-  - When Matter lands, re-check the Home "What we do" hover pills: `.what-we-do__pill` is `top: 41.5%` (in `src/styles/site.css`), tuned on the Inter stand-in so the pill centre sits 0.3623em below the top of the glyphs, which is the offset Figma draws (frames 1:1454, 1:1460, 1:1466, from node data). Matter's glyph top differs slightly, so re-measure at 375, 640 and 1280.
 - [x] Design for an opened Wider Team row (in Figma). `.Team Member` Open=true (`282:2636`); code follows its spacing tokens.
 - [ ] Which CMS to use.
 - [x] **Logo link to Home.** Done: the Nav, Mobile Menu and Footer logos all link to `/`.

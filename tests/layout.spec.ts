@@ -22,11 +22,9 @@ const padding: Record<string, Record<Frame, number>> = {
 /* Blocks whose Figma padding no rhythm gives (Section `pad`), top and bottom */
 const all = (n: number): Record<Frame, number> => ({ desktop: n, tablet: n, mobile: n });
 const pads: Record<string, { top: Record<Frame, number>; bottom: Record<Frame, number> }> = {
-  profile: { top: all(64), bottom: all(64) },
-  grid: { top: all(96), bottom: all(96) }, // Staff Grid, Image Grid
-  quote: { top: { desktop: 64, tablet: 48, mobile: 96 }, bottom: { desktop: 96, tablet: 64, mobile: 96 } }, // Tablet: no variant, Desktop bindings
-  "contact-first": { top: { desktop: 128, tablet: 64, mobile: 48 }, bottom: all(0) }, // Contact page
-  offices: { top: padding.feature, bottom: { desktop: 48, tablet: 0, mobile: 0 } }, // Contact page
+  quote: { top: padding.standard, bottom: padding.feature }, // Spacing/lg top, Spacing/xl bottom
+  "contact-first": { top: { desktop: 128, tablet: 48, mobile: 48 }, bottom: all(0) }, // Contact page
+  offices: { top: padding.feature, bottom: padding.compact }, // Contact page: Spacing/md below
 };
 const footerTop = padding.feature;
 // Home "What we do" uses Spacing/3xl directly (no Section rhythm covers it)
@@ -132,5 +130,75 @@ test("Profile: the supporting image stays on screen from 640 to 1279 wide", asyn
     expect.soft(m.left, `${width}px: left edge on screen`).toBeGreaterThanOrEqual(0);
     expect.soft(m.right, `${width}px: right edge on screen`).toBeLessThanOrEqual(m.inner);
     expect.soft(m.scroll, `${width}px: no sideways scroll`).toBeLessThanOrEqual(m.inner);
+  }
+});
+
+/* Adapts by design (Figma, 2 Dec): blocks with no breakpoint variant drop
+   columns the way Figma's wrapping auto layout does. Each column has a
+   minimum width bound to a Spacing token (Spacing/8xl: 320 / 288 / 192;
+   Wider Team rows Spacing/10xl: 448 / 384 / 256); the columns sit side by
+   side exactly when all of them fit at that minimum with the block's gap,
+   and stack below that. Checked at widths either side of each threshold. */
+const minWidth: Record<string, Record<Frame, number>> = {
+  "8xl": { desktop: 320, tablet: 288, mobile: 192 },
+  "10xl": { desktop: 448, tablet: 384, mobile: 256 },
+};
+const adapts = [
+  { path: "/work/forsyth-barr/", block: ".grid-1x2", items: ":scope > .grid-1x2__col:not(.grid-1x2__col--empty)", min: "8xl" },
+  { path: "/work/forsyth-barr/", block: ".cs-double", items: ":scope > .cs-figure", min: "8xl" },
+  { path: "/about-us/", block: ".grid-1x3", items: ":scope > .grid-1x3__col", min: "8xl" },
+  { path: "/about-us/", block: ".acc-img", items: ":scope > .acc-img__text, :scope > .acc-img__img", min: "8xl" },
+  { path: "/about-us/", block: ".footer__top", items: ":scope > *", min: "8xl" },
+  { path: "/about-us/", block: ".footer__bottom", items: ":scope > *", min: "8xl" },
+  { path: "/about-us/", block: ".wider__list", items: ":scope > *", min: "10xl", max: 2 },
+];
+const frameAt = (w: number): Frame => (w >= 1280 ? "desktop" : w >= 640 ? "tablet" : "mobile");
+for (const a of adapts) {
+  test(`${a.block} on ${a.path} wraps at Figma's minimum column width`, async ({ page }) => {
+    await page.goto(a.path);
+    for (const width of [320, 375, 500, 640, 660, 700, 800, 1000, 1279, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const m = await page.evaluate(({ block, items }) => {
+        const all = [...document.querySelectorAll(block)].filter(b => (b as HTMLElement).offsetParent);
+        return all.map(b => {
+          const cs = getComputedStyle(b);
+          const kids = [...b.querySelectorAll(items)].filter(k => (k as HTMLElement).offsetParent || getComputedStyle(k).display !== "none")
+            .map(k => k.getBoundingClientRect()).filter(r => r.width > 0);
+          // On the first row: beside the first column (overlapping it vertically; Footer aligns its columns to the bottom)
+          const perRow = kids.filter(r => r.top < kids[0].bottom - 1 && r.bottom > kids[0].top + 1).length;
+          return { content: b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), gap: parseFloat(cs.columnGap) || 0, n: kids.length, perRow };
+        });
+      }, a);
+      for (const [i, b] of m.entries()) {
+        if (b.n < 2) continue;
+        const min = minWidth[a.min][frameAt(width)];
+        const want = Math.max(1, Math.min(a.max ?? b.n, Math.floor((b.content + b.gap) / (min + b.gap))));
+        // Flex wrap puts as many as fit on the first row; a grid of rows of two (Wider Team) the same
+        expect.soft(b.perRow, `${a.block} #${i + 1} at ${width}px (content ${b.content}, min ${min}, gap ${b.gap}): columns per row`).toBe(Math.min(want, b.n));
+      }
+    }
+  });
+}
+
+/* Grid 1x2 with an empty column (Tax Traders): the empty column is 128 tall,
+   as Figma draws the empty slot. The other column keeps its half (the right)
+   while both fit at Spacing/8xl; stacked, it takes the full width 128 plus
+   the row gap below the top (176 at 640, 160 at 320, as Figma's previews). */
+test("Grid 1x2 with an empty column: the content keeps its half, or sits below the empty slot once stacked", async ({ page }) => {
+  await page.goto("/work/tax-traders/");
+  for (const width of [320, 375, 640, 671, 672, 1000, 1279, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const m = await page.evaluate(() => {
+      const g = [...document.querySelectorAll(".grid-1x2")].find(b => b.querySelector(":scope > .grid-1x2__col--empty:first-child"))!;
+      const cs = getComputedStyle(g), r = g.getBoundingClientRect(), c = g.querySelector(":scope > .grid-1x2__col:not(.grid-1x2__col--empty)")!.getBoundingClientRect();
+      const left = r.left + parseFloat(cs.paddingLeft), content = g.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      return { content, gap: parseFloat(cs.columnGap), x: c.left - left, w: c.width, top: c.top - r.top - parseFloat(cs.paddingTop) };
+    });
+    const min = minWidth["8xl"][frameAt(width)];
+    const both = 2 * min + m.gap <= m.content;
+    const half = (m.content - m.gap) / 2;
+    expect.soft(Math.round(m.top), `${width}px: content top`).toBe(both ? 0 : 128 + m.gap);
+    expect.soft(Math.round(m.x), `${width}px: content x`).toBe(both ? Math.round(half + m.gap) : 0);
+    expect.soft(Math.round(m.w), `${width}px: content width`).toBe(Math.round(both ? half : m.content));
   }
 });

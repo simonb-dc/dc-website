@@ -14,12 +14,14 @@ interface Props {
   team: Person[];
   /** true on the Contact page, where this is the first block */
   first?: boolean;
+  /** true on Home, whose Figma instance spaces the form and team wider below 1280 (Spacing/xl: 64 / 48) */
+  home?: boolean;
   /** Prepended to every id, so the component can appear more than once on a page (component gallery). Empty on real pages. */
   idPrefix?: string;
 }
-const { team, first = false, idPrefix = "" } = Astro.props;
+const { team, first = false, home = false, idPrefix = "" } = Astro.props;
 ---
-<Section width="full" rhythm="feature" data-figma="Contact" flush={first ? undefined : "bottom"} pad={first ? "contact-first" : undefined} id={`${idPrefix}contact`} aria-label="Contact" class={first ? "contact contact--first" : "contact"}>
+<Section width="full" rhythm="feature" data-figma="Contact" flush={first ? undefined : "bottom"} pad={first ? "contact-first" : undefined} id={`${idPrefix}contact`} aria-label="Contact" class:list={["contact", { "contact--first": first, "contact--home": home }]}>
   <ContactForm headingLevel={first ? "h1" : "h2"} idPrefix={idPrefix} />
   <TeamSection team={team} idPrefix={idPrefix} />
 </Section>

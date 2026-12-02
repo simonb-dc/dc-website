@@ -260,7 +260,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 </>)}
 
 {k === "facts" && (<>
-  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Facts"><Facts facts={about.facts} secondary /></Mark></State></Panel>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Facts"><Facts facts={about.facts} /></Mark></State><State entry={entry} name="Link hover (code only, no Figma state)" hover><Mark c="Facts"><Facts facts={about.facts.slice(0, 1)} /></Mark></State></Panel>
   <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long numbers, labels and text, unbroken word"><Mark c="Facts"><Facts facts={G.awkwardFacts} /></Mark></State></Panel>
 </>)}
 
@@ -298,7 +298,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 </>)}
 
 {k === "contact" && (<>
-  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Contact"><Contact team={team} idPrefix={px("i")} /></Mark></State></Panel>
+  <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="Contact"><Contact team={team} idPrefix={px("i")} /></Mark></State><State entry={entry} name="Default" caption="Home: Spacing/xl between the form and the team below 1280 (Home's instance)"><Mark c="Contact"><Contact team={team} home idPrefix={px("h")} /></Mark></State></Panel>
   <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Long names, roles and tab labels, no portraits"><Mark c="Contact"><Contact team={G.awkwardTeam} idPrefix={px("a")} /></Mark></State></Panel>
 </>)}
 

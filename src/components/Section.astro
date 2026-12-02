@@ -19,7 +19,7 @@
      design butts two blocks together (Home: Client Cards, the feature image).
      Use sparingly; the layout test allows for it.
    - `pad` names a padding the rhythms don't give, where the Figma block binds
-     its own (Profile, Staff Grid, Image Grid, Quote, the Contact page's
+     its own (Quote, the Contact page's
      Contact and Offices). The values live in site.css (`.section--pad-*`) and
      in the layout test's `pads` table.
    - Inside, the content is a column with --space-md between children
@@ -38,7 +38,7 @@ interface Props extends Omit<HTMLAttributes<"section">, "class"> {
   /** No padding on this side (see the comment above) */
   flush?: "top" | "bottom" | "both";
   /** A block's own Figma padding (see the comment above) */
-  pad?: "profile" | "grid" | "quote" | "contact-first" | "offices";
+  pad?: "quote" | "contact-first" | "offices";
   /** Extra classes for the content box (the element that holds the slot) */
   class?: string;
 }

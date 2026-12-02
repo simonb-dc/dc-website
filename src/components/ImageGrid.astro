@@ -20,7 +20,7 @@ interface Props {
 const { projects, featured = [] } = Astro.props;
 const display = (cardDisplay as CardDisplayContent)["Image Grid"];
 ---
-<Section width="full" rhythm="feature" pad="grid" data-figma="Image Grid" aria-label="More work" class="image-grid">
+<Section width="full" rhythm="feature" data-figma="Image Grid" aria-label="More work" class="image-grid">
   <ul class="image-grid__list">
     {featured.map(p => <li data-featured hidden><ImageAndText project={p} display={display} /></li>)}
     {projects.map(p => <li><ImageAndText project={p} display={display} /></li>)}

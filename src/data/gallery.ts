@@ -72,7 +72,7 @@ export const sections: GallerySection[] = [
         note: "Shared style, not a separate component: the .menu-btn style, written out in Nav (Menu) and MobileMenu (Close). Shown as the same markup.",
       }),
       e("mobileMenu", ".Mobile Menu", "1:2262", ["MobileMenu", "Logo"], {
-        note: "Shown open inside a contained box, as a static picture: in the gallery the Menu and Close buttons do nothing and it is not a dialog. On a real page it is fixed and covers the screen.",
+        note: "Shown open inside a contained box, as a static picture: in the gallery the Menu and Close buttons do nothing and it is not a dialog. On a real page it is fixed and covers the screen. The top bar has the theme switch beside Close, as the mobile Nav does (Figma, 2 Dec); it works here like the gallery bar's Light / Dark switch.",
       }),
       e("menuLinks", ".Menu Links", "1:2270", [], {
         states: [s("Property 1=default", "1:2271"), s("Property 1=hover", "1:2274")], notBuilt: true,
@@ -152,7 +152,7 @@ export const sections: GallerySection[] = [
       e("serviceDesign", "Design", "1:1451", ["WhatWeDo"], { states: [s("state=default", "1:1452"), s("state=hover", "1:1454")], note: "Mapped to a word in WhatWeDo (Home). Hover shows the pill. On touch screens (no hover) the pill shows instead for the word nearest the vertical centre of the screen, one at a time, fading over Motion 300 ease-out; that runs on the Home page only, not here." }),
       e("serviceEngineer", "Engineer", "1:1457", ["WhatWeDo"], { states: [s("state=default", "1:1458"), s("state=hover", "1:1460")] }),
       e("serviceActivate", "Activate", "1:1463", ["WhatWeDo"], { states: [s("state=default", "1:1464"), s("state=hover", "1:1466")] }),
-      e("servicesButton", ".Services Button", "1:1448", ["WhatWeDo"], { note: "The pill inside WhatWeDo (no component of its own). It is shown in all three service colours, forced visible." }),
+      e("servicesButton", ".Services Button", "1:1448", ["WhatWeDo"], { note: "Figma's frame around the pill, centred on the word's row with Spacing/xs above the pill: `.what-we-do__pill-wrap` in WhatWeDo. Shown in all three service colours, forced visible." }),
     ],
   },
   {
@@ -230,12 +230,12 @@ export const rules: Record<string, string> = {
   tags: "Tags in Small Body, --space-4xs (8) between them. Pills use --layout-corner-radius-full.",
   tag: "Small Body. Pills are --layout-corner-radius-full.",
   arrows: "Round buttons are --layout-corner-radius-full.",
-  filter: "Tags and small items: --space-4xs (8) apart.",
+  filter: "Tags and small items: --space-4xs (8) apart. Rows start at the left edge at every breakpoint (Figma, 2 Dec).",
   hero: "Section rhythm feature (--space-xl: 96 / 64 / 48). Home headline in a Display style; intro in H3. Hero text and image --space-lg apart.",
   header: "Section rhythm standard (--space-lg: 64 / 48 / 32). Title in H1; eyebrow and intro in H4.",
   textLockup: "Section rhythm statement (--space-2xl: 128 / 96 / 64). Statement in a Display style; eyebrow in H4.",
   whatWeDo: "Section width large; padding --space-3xl (160 / 160 / 80), set directly. Eyebrow in Large Body Subheader, words in Giga, statement in H2.",
-  facts: "Section rhythm standard (--space-lg). Numbers in Facts; descriptions in Body. Each row: number and text --space-xs apart, side by side on Desktop and Tablet, stacked on Mobile.",
+  facts: "Section rhythm standard (--space-lg). Numbers in Facts; title, description and link in Body (description and link secondary). Title to description 2px (--space-6xs), to the link 12px. Each row: number and text --space-xs apart, side by side on Desktop and Tablet, stacked on Mobile.",
   quote: "Quote in H2 (section title); attribution in Body Subheader.",
   profile: "Section width medium (profiles: 800 / 590 / 590), rhythm standard. Name in H3; bio in Small Body.",
   accordion: "Accordion titles in H4.",

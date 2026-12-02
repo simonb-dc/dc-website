@@ -113,10 +113,10 @@ function nestedSection(node: Node): Node | null {
 }
 
 export type FigmaOptions = {
-  /** The page frame (for x); omitted for a component variant */
+  /** The page at this breakpoint (for x): the page component or a preview instance */
   origin?: Node;
-  /** 640 / 320: a variant is drawn at any width on the Components canvas, so its
-     width and height are compared only when fixed and within the screen's content width */
+  /** A block measured on its own, not on a page (unit tests): its width and height
+     are compared only when fixed and within this width */
   maxWidth?: number;
   /** Sections and full-width bars: compare the content box, not the block box or side padding */
   sectionLike: boolean;
@@ -235,7 +235,10 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
      single auto-layout frame (Footer › Stroke › Max-width + content) spaces
      nothing itself; the gap is read from the first frame down that isn't such
      a wrapper, where code's .wrap gap sits. */
-  let spacer = rhythm;
+  /* A rhythm read from a nested Section (Contact on /contact/: the form's
+     "Section" frame) is padding only: that frame holds one column, so the
+     block's gap is still its own. */
+  let spacer = rhythm === node || rhythm === wrapped(node) ? rhythm : node;
   if (o.sectionLike && rhythm === node) for (let next = wrapped(spacer); next; next = wrapped(spacer)) spacer = next;
   const auto = spacer.layoutMode && spacer.layoutMode !== "NONE";
   // Content box: the union of the visible content, going through plain wrapper frames
@@ -246,21 +249,25 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
      it as the element's own background, which the code side doesn't count either. */
   const background = (c: Node, parent: Node) => parent === node && !c.children?.length && !hasImage(c)
     && c.layoutPositioning === "ABSOLUTE" && covers(c.absoluteBoundingBox, parent.absoluteBoundingBox);
-  const leafNodes = (n: Node): Node[] => (n.children ?? [])
+  const leafPairs = (n: Node): [Node, Node][] => (n.children ?? [])
     .filter(c => c.visible !== false && c.absoluteBoundingBox && c.absoluteBoundingBox.width > 0 && !background(c, n))
-    .flatMap(c => (plain(c) ? leafNodes(c) : [c]));
-  const leafs = leafNodes(node);
+    .flatMap(c => (plain(c) ? leafPairs(c) : [[c, n] as [Node, Node]]));
+  const pairs = leafPairs(node);
+  const leafs = pairs.map(([c]) => c);
   const kids = leafs.map(c => c.absoluteBoundingBox!);
-  /* Content that only hugs its text (Filter: a centred, wrapping row of tag
-     pills) is as wide as the copy set in the font, and Inter stands in for
-     Matter, so its x and width follow the font like a copy-driven height: not compared. */
+  /* Content that only hugs its text (Filter: a wrapping row of tag pills) is
+     as wide as the copy set in the font, and Inter stands in for Matter, so
+     its width follows the font like a copy-driven height: not compared. Its x
+     is compared only when its rows start at the left (Filter since 2 Dec);
+     a centred or right-aligned row's x follows the font too. */
   const hugs = leafs.length > 0 && leafs.every(c => c.layoutSizingHorizontal === "HUG");
+  const leftAligned = pairs.every(([, p]) => p.layoutMode !== "HORIZONTAL" || !p.primaryAxisAlignItems || p.primaryAxisAlignItems === "MIN");
   const left = kids.length ? Math.min(...kids.map(k => k.x)) : box.x;
   const right = kids.length ? Math.max(...kids.map(k => k.x + k.width)) : box.x + box.width;
   return {
     x: !o.sectionLike && ox !== undefined ? r(box.x - ox) : null,
     width: !o.sectionLike && fixedSize ? r(box.width) : null,
-    contentX: o.sectionLike && ox !== undefined && !hugs ? r(left - ox) : null,
+    contentX: o.sectionLike && ox !== undefined && (!hugs || leftAligned) ? r(left - ox) : null,
     contentWidth: o.sectionLike && fixedSize && !hugs ? r(right - left) : null,
     height: fixedSize && node.layoutSizingVertical === "FIXED" ? r(box.height) : null,
     paddingTop: rhythm.paddingTop ?? 0, paddingBottom: rhythm.paddingBottom ?? 0,
@@ -418,7 +425,8 @@ export function measureDom(selectorIndex: number): Measure {
   const pad = inner && !padded(outer) ? bs : outer;
   // Content: the union of what is shown inside the content box, going through plain wrappers
   const plain = (k: Element) => {
-    if (k instanceof SVGElement || /^(IMG|VIDEO|INPUT|TEXTAREA|BUTTON|SELECT)$/.test(k.tagName) || !k.children.length) return false;
+    // A column marked data-slot is Figma's SLOT: a box of its own, as on the Figma side (only frames and groups are see-through)
+    if (k instanceof SVGElement || /^(IMG|VIDEO|INPUT|TEXTAREA|BUTTON|SELECT)$/.test(k.tagName) || !k.children.length || k.hasAttribute("data-slot")) return false;
     const ks = getComputedStyle(k);
     const hasText = [...k.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim());
     const border = ["top", "right", "bottom", "left"].some(side => px(ks.getPropertyValue(`border-${side}-width`)) > 0);
@@ -429,7 +437,20 @@ export function measureDom(selectorIndex: number): Measure {
   const kids = leaves(box);
   /* The visible gap: the space between the first two children next to each
      other along each axis, whether made with gap, margins or padding. */
-  const direct = [...box.children].filter(shown).map(k => k.getBoundingClientRect()).filter(k => k.width > 0 && k.height > 0);
+  /* As on the Figma side, a content box whose only child is a flex frame
+     (Quote: the figure, Figma's "Content") spaces nothing itself: the gap is
+     read from that child, and on down while each holds a single flex child.
+     A block or a slot (data-slot: a Grid column, Figma's SLOT) is never see-through. */
+  let spacer: Element = box;
+  while (sectionLike) {
+    const only = [...spacer.children].filter(shown);
+    const next = only.length === 1 ? only[0] : null;
+    const ns = next && getComputedStyle(next);
+    if (!next || !ns || !/flex/.test(ns.display) || next.hasAttribute("data-figma") || next.hasAttribute("data-slot")) break;
+    spacer = next;
+  }
+  const ss = getComputedStyle(spacer);
+  const direct = [...spacer.children].filter(shown).map(k => k.getBoundingClientRect()).filter(k => k.width > 0 && k.height > 0);
   const visible = (axis: "row" | "column") => {
     const sorted = [...direct].sort((a, b) => (axis === "column" ? a.top - b.top : a.left - b.left));
     for (let i = 1; i < sorted.length; i++) {
@@ -448,7 +469,7 @@ export function measureDom(selectorIndex: number): Measure {
     height: r(rect.height),
     paddingTop: px(pad.paddingTop), paddingBottom: px(pad.paddingBottom),
     paddingLeft: sectionLike ? null : px(outer.paddingLeft), paddingRight: sectionLike ? null : px(outer.paddingRight),
-    gap: null, rowGap: visible("column") ?? px(bs.rowGap), columnGap: visible("row") ?? px(bs.columnGap),
+    gap: null, rowGap: visible("column") ?? px(ss.rowGap), columnGap: visible("row") ?? px(ss.columnGap),
     radius: radiusKey(px(bs.borderTopLeftRadius), br.width, br.height),
     sets: sets as Record<SetName, Record<string, string>>,
     families: [...families], placeholders,
@@ -529,7 +550,7 @@ export function diff(block: string, figma: Measure, code: Measure): Row[] {
   return rows;
 }
 
-/* The blocks of a page frame, in order: its visible instances, going into
+/* The blocks of a page (its component, or a preview instance), in order: its visible instances, going into
    plain frames (such as Services "Content Carousels") and into slots of an
    instance (such as Grid 1x2 columns). Hidden layers (.Mobile Menu) and hidden
    slots (a Grid 1x2 with "Show Column 1" off, as on Govt.nz app and Tencent)
@@ -549,106 +570,7 @@ export function figmaBlocks(frame: Node): Node[] {
   return out;
 }
 
-/* A variant as the page instance shows it: layers the instance hides with a
-   boolean component property (Image Grid's Title is off on the Work page)
-   follow the instance, so a variant isn't compared with layers the page
-   doesn't draw. The same goes one level down: the cards inside a block (Staff
-   Grid's cards have Location, Tags and Email off on the About page) take the
-   settings of the page's matching card, found by layer path, else by position
-   among the cards with the same properties.
-
-   Text colours the page instance overrides follow it too, as Figma keeps them
-   when you swap an instance's variant (Breakpoint=Desktop to Mobile): a text
-   layer whose colours on the page differ from its own main component (`main`,
-   the variant the page uses) takes the page's colours in the variant's text
-   layer at the same layer path (same names, as Figma matches them). Home's
-   Facts sets all its text to primary where the component draws the body in
-   secondary. Only colours move (the base fill and the fills in the text's
-   override table); sizes and line heights stay the variant's. An override
-   with no text layer at that path in the variant is reported in `notes`. */
-export function withInstanceProps(variant: Node, instance: Node, main?: Node, notes?: string[]): Node {
-  type Props = NonNullable<Node["componentProperties"]>;
-  const signature = (n: Node) => Object.keys(n.componentProperties ?? {}).sort().join("|");
-  const byPath = new Map<string, Node>();
-  const bySignature = new Map<string, Node[]>();
-  /** Layer path keys, numbered when two siblings share a path */
-  const keyer = () => { const used = new Map<string, number>(); return (path: string) => { const i = (used.get(path) ?? 0) + 1; used.set(path, i); return i > 1 ? `${path}#${i}` : path; }; };
-  /** Every text layer under a node, with its path key, in layer order */
-  const texts = (root: Node) => {
-    const out: { key: string; node: Node }[] = [];
-    const k = keyer();
-    const walk = (n: Node, path: string) => n.children?.forEach(c => {
-      const key = k(`${path}/${c.name}`);
-      if (c.type === "TEXT") out.push({ key, node: c });
-      walk(c, key);
-    });
-    walk(root, "");
-    return out;
-  };
-  const pageKey = keyer();
-  const collect = (n: Node, path: string) => {
-    for (const c of n.children ?? []) {
-      const key = pageKey(`${path}/${c.name}`);
-      if (c.type === "INSTANCE") {
-        byPath.set(key, c);
-        bySignature.set(signature(c), [...(bySignature.get(signature(c)) ?? []), c]);
-      }
-      collect(c, key);
-    }
-  };
-  collect(instance, "");
-
-  /* The page's text colour overrides, keyed by the variant text layer they land on */
-  const recolour = new Map<string, Node>();
-  if (main) {
-    const own = new Map(texts(main).map(t => [t.key, t.node]));
-    const target = new Set(texts(variant).map(t => t.key));
-    for (const t of texts(instance)) {
-      const was = own.get(t.key);
-      if (!was || textColours(t.node) === textColours(was)) continue;
-      if (target.has(t.key)) recolour.set(t.key, t.node);
-      else notes?.push(`${variant.name}: no text layer at "${t.key}" for the page's text colour override.`);
-    }
-  }
-
-  const variantKey = keyer();
-  const taken = new Map<string, number>();
-  const apply = (n: Node, props: Props, path: string): Node => {
-    const ref = n.componentPropertyReferences?.visible;
-    const p = ref ? props[ref] : undefined;
-    const visible = p?.type === "BOOLEAN" && p.value === false ? false : n.visible;
-    const children = n.children?.map(c => {
-      const key = variantKey(`${path}/${c.name}`);
-      let scope = props;
-      if (c.type === "INSTANCE") {
-        const sig = signature(c);
-        const i = taken.get(sig) ?? 0;
-        taken.set(sig, i + 1);
-        const match = byPath.get(key) ?? bySignature.get(sig)?.[i];
-        if (match?.componentProperties) scope = { ...props, ...match.componentProperties };
-      }
-      const out = apply(c, scope, key);
-      const page = c.type === "TEXT" ? recolour.get(key) : undefined;
-      if (!page) return out;
-      const table: NonNullable<Node["styleOverrideTable"]> = {};
-      for (const [k, ov] of Object.entries(c.styleOverrideTable ?? {})) { const { fills: _drop, ...rest } = ov; table[k] = rest; }
-      for (const [k, ov] of Object.entries(page.styleOverrideTable ?? {})) if (ov.fills) table[`page:${k}`] = { fills: ov.fills };
-      return { ...out, fills: page.fills, styleOverrideTable: table };
-    });
-    return { ...n, visible, children };
-  };
-  return apply(variant, instance.componentProperties ?? {}, "");
-}
-
-/** A text layer's colours (its fill and the fills in its override table), as a sorted list, for comparing two layers */
-function textColours(n: Node): string {
-  const key = (p: Paint) => JSON.stringify([p.type, p.visible ?? true, p.opacity ?? 1, p.color ?? null, p.boundVariables?.color?.id ?? null]);
-  const paints = [...(n.fills ?? []), ...Object.values(n.styleOverrideTable ?? {}).flatMap(ov => ov.fills ?? [])];
-  return JSON.stringify([...new Set(paints.map(key))].sort());
-}
-
 /** "Breakpoint=Desktop, Service=Design" → { Breakpoint: "Desktop", Service: "Design" } */
 export function variantProps(name: string): Record<string, string> {
   return Object.fromEntries(name.split(",").map(p => p.split("=").map(s => s.trim())).filter(p => p.length === 2));
 }
-export const BREAKPOINT_PROPS = ["Breakpoint", "Responsive"];

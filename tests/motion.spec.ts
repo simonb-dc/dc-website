@@ -297,3 +297,117 @@ test("the gallery's header photos drop their grey once loaded", async ({ page })
     await expect(img.locator("xpath=..")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   }
 });
+
+/* Accordion and Wider Team rows (src/scripts/details-motion.js): the height
+   opens and closes over --motion-duration-medium (300ms) with ease-out; one
+   row of a group is open at a time and the other closes with the same
+   animation; Enter and Space work; reduced motion and the gallery toggle
+   instantly. Heights are sampled while the animation runs. */
+async function heightsWhileOpening(page: Page, selector: string, press?: "Enter" | " ") {
+  const row = page.locator(selector);
+  await row.scrollIntoViewIfNeeded();
+  const before = await row.evaluate(d => (d as HTMLElement).offsetHeight);
+  if (press) { await row.locator("summary").focus(); await page.keyboard.press(press); }
+  else await row.locator("summary").click();
+  const mid = await row.evaluate(d => new Promise<number>(res => setTimeout(() => res((d as HTMLElement).offsetHeight), 120)));
+  await page.waitForTimeout(400);
+  const after = await row.evaluate(d => (d as HTMLElement).offsetHeight);
+  return { before, mid, after, open: await row.evaluate(d => (d as HTMLDetailsElement).open) };
+}
+
+for (const [label, selector] of [["Life at Dave Clark", ".accordion__item >> nth=0"], ["Wider Team", ".wider .member >> nth=0"]] as const) {
+  test(`${label}: a row's height opens over the motion duration`, async ({ page }) => {
+    await page.goto("/about-us/");
+    const h = await heightsWhileOpening(page, selector);
+    expect(h.open).toBe(true);
+    expect(h.after, "taller once open").toBeGreaterThan(h.before);
+    expect(h.mid, "part way at 120ms").toBeGreaterThan(h.before);
+    expect(h.mid, "part way at 120ms").toBeLessThan(h.after);
+  });
+}
+
+test("Life at Dave Clark: opening a row closes the open one with the same animation, keyboard works", async ({ page }) => {
+  await page.goto("/about-us/");
+  const rows = page.locator(".accordion__item");
+  const first = await heightsWhileOpening(page, ".accordion__item >> nth=0", "Enter");
+  expect(first.open, "Enter opens").toBe(true);
+  const closedH = await rows.nth(1).evaluate(d => (d as HTMLElement).offsetHeight);
+  await rows.nth(1).locator("summary").focus();
+  await page.keyboard.press(" ");
+  const mid = await rows.nth(0).evaluate(d => new Promise<{ h: number; open: boolean }>(res => setTimeout(() => res({ h: (d as HTMLElement).offsetHeight, open: (d as HTMLDetailsElement).open }), 120)));
+  expect(mid.open, "the first row is still closing at 120ms").toBe(true);
+  expect(mid.h, "part way closed").toBeLessThan(first.after);
+  expect(mid.h, "part way closed").toBeGreaterThan(closedH);
+  await page.waitForTimeout(400);
+  const state = await rows.evaluateAll(ds => ds.map(d => ({ open: (d as HTMLDetailsElement).open, name: d.getAttribute("name") })));
+  expect(state.filter(s => s.open).length, "one row open").toBe(1);
+  expect(state[1].open, "Space opened the second row").toBe(true);
+  expect(state.every(s => !!s.name), "every row keeps its group name").toBe(true);
+  // Closing the open row animates too
+  await rows.nth(1).locator("summary").click();
+  await page.waitForTimeout(400);
+  expect(await rows.nth(1).evaluate(d => (d as HTMLDetailsElement).open)).toBe(false);
+});
+
+test("Life at Dave Clark: rapid clicks never leave a row without its group name", async ({ page }) => {
+  await page.goto("/about-us/");
+  const rows = page.locator(".accordion__item");
+  await rows.nth(0).scrollIntoViewIfNeeded();
+  await rows.nth(0).locator("summary").click();
+  await page.waitForTimeout(400);
+  // B, then A again within 60ms (cuts both runs short)
+  await page.evaluate(async () => {
+    const s = [...document.querySelectorAll(".accordion__item > summary")] as HTMLElement[];
+    s[1].click();
+    await new Promise(r => setTimeout(r, 50));
+    s[0].click();
+  });
+  await page.waitForTimeout(500);
+  const state = await rows.evaluateAll(ds => ds.map(d => ({ open: (d as HTMLDetailsElement).open, name: d.getAttribute("name"), anims: d.getAnimations().length })));
+  expect(state.every(s => !!s.name), "every row keeps its group name").toBe(true);
+  expect(state.filter(s => s.open).length, "one row open").toBe(1);
+  expect(state[0].open, "the last click wins").toBe(true);
+  expect(state.every(s => s.anims === 0), "no animation left running").toBe(true);
+  // Open and close straight away
+  await page.evaluate(async () => {
+    const s = [...document.querySelectorAll(".accordion__item > summary")] as HTMLElement[];
+    s[2].click();
+    await new Promise(r => setTimeout(r, 30));
+    s[2].click();
+  });
+  await page.waitForTimeout(500);
+  expect(await rows.evaluateAll(ds => ds.every(d => !!d.getAttribute("name"))), "names kept after open then close").toBe(true);
+});
+
+test("Life at Dave Clark: turning reduced motion on part way ends the animation", async ({ page }) => {
+  await page.goto("/about-us/");
+  const row = page.locator(".accordion__item").first();
+  await row.scrollIntoViewIfNeeded();
+  await row.locator("summary").click();
+  await page.waitForTimeout(400);
+  await row.locator("summary").click(); // closing
+  await page.waitForTimeout(60);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForTimeout(50);
+  const h = await row.evaluate(d => ({ open: (d as HTMLDetailsElement).open, anims: d.getAnimations().length, name: !!d.getAttribute("name") }));
+  expect(h).toEqual({ open: false, anims: 0, name: true });
+});
+
+test.describe("Reduced motion: accordion rows", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("a row opens instantly", async ({ page }) => {
+    await page.goto("/about-us/");
+    const row = page.locator(".accordion__item").first();
+    await row.locator("summary").click();
+    const h = await row.evaluate(d => ({ open: (d as HTMLDetailsElement).open, anims: d.getAnimations().length }));
+    expect(h).toEqual({ open: true, anims: 0 });
+  });
+});
+
+test("the component gallery's accordion rows open instantly", async ({ page }) => {
+  await page.goto("/components/");
+  const row = page.locator("details.accordion__item").first();
+  await row.scrollIntoViewIfNeeded();
+  await row.locator("summary").click();
+  expect(await row.evaluate(d => ({ open: (d as HTMLDetailsElement).open, anims: d.getAnimations().length }))).toEqual({ open: true, anims: 0 });
+});

@@ -1,8 +1,11 @@
 /* Figma match check. Compares every built page with Figma and fails on any
    difference (CLAUDE.md → The one rule).
 
-   - 1280: each page against its Desktop frame (named by its address).
-   - 640 / 320: each block against its component's Tablet / Mobile variant.
+   - 1280 / 640 / 320: each whole page against its Figma page at that
+     breakpoint: the page component (1280) and its Tablet (640) and Mobile
+     (320) preview instances (scripts/figma-pages.mjs). The previews hold
+     each block as the page shows it there, so no block needs a breakpoint
+     variant: many adapt by design (tests/figma/missing-in-figma.json).
    - 1280 / 640 / 320: every Responsive variable against the CSS custom
      property with the same code name.
 
@@ -13,13 +16,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pages } from "../pages";
 import { settle } from "../helpers";
 import { CACHE, type Cache, type Node } from "./figma-api";
-import { BREAKPOINT_PROPS, diff, figmaBlocks, isSectionLike, measureDom, measureFigma, variantProps, withInstanceProps, type Row } from "./compare";
+import { diff, figmaBlocks, isSectionLike, measureDom, measureFigma, variantProps, type Row } from "./compare";
 
 /* Read when the tests run, not when they are listed (listing can happen
    before global-setup.ts has written the cache). */
 let cached: Cache | undefined;
 const figmaCache = () => (cached ??= JSON.parse(readFileSync(CACHE, "utf8")) as Cache);
-const missing: { entries: { component: string; breakpoints: string[]; drift: string }[] } =
+const adapts: { entries: { component: string; drift: string }[] } =
   JSON.parse(readFileSync("tests/figma/missing-in-figma.json", "utf8"));
 const driftLog = readFileSync("docs/figma-drift-log.md", "utf8").split("\n");
 
@@ -54,7 +57,7 @@ test.afterEach(async ({}, info) => {
 function blockName(n: Node): string {
   const c = n.componentId ? figmaCache().components[n.componentId] : undefined;
   if (!c) return n.name;
-  if (c.setId) return figmaCache().setNames?.[c.setId] ?? figmaCache().sets[c.setId]?.name ?? n.name;
+  if (c.setId) return figmaCache().setNames[c.setId] ?? n.name;
   return c.name;
 }
 
@@ -72,11 +75,11 @@ test("Figma can be read: frames, components and variables", () => {
   record({ title: "Figma file", rows: figmaCache().errors.map(e => ({ block: "Figma", property: "read", figma: e, code: "—" })), notes: figmaCache().warnings });
 });
 
-test("every missing Tablet/Mobile variant is logged in the drift log", () => {
-  const rows: Row[] = missing.entries
+test("every component that adapts by design is logged in the drift log", () => {
+  const rows: Row[] = adapts.entries
     .filter(e => !driftLog.some(l => l.includes(e.drift) && l.includes(e.component)))
     .map(e => ({ block: e.component, property: "drift log", figma: `"${e.drift}" line naming ${e.component}`, code: "not found in docs/figma-drift-log.md" }));
-  record({ title: "Missing variants log", rows, notes: [] });
+  record({ title: "Adapts by design log", rows, notes: [] });
 });
 
 for (const { width, mode } of widths) {
@@ -109,9 +112,9 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
       const rows: Row[] = [];
       const notes: string[] = [];
       const done = () => record({ title: `${name} ${width}`, page: path, width, rows, notes });
-      const frame = figmaCache().frames[path];
+      const frame = figmaCache().frames[path]?.[mode];
       if (!frame) {
-        rows.push({ block: "page", property: "Desktop frame", figma: `no frame named ${path}`, code: path });
+        rows.push({ block: "page", property: `${mode} page`, figma: mode === "Desktop" ? `no page component named ${path}` : `no ${width} preview instance of ${path}`, code: path });
         return done();
       }
 
@@ -133,49 +136,17 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
 
       // Pair each Figma block with the next code block of the same name
       let from = 0;
-      for (const block of figma) {
-        const name = blockName(block);
+      for (const target of figma) {
+        const name = blockName(target);
         const at = dom.findIndex((b, i) => i >= from && b.name === name);
         if (at < 0) continue; // already reported in block order
         from = at + 1;
         const index = dom[at].index;
-
-        let target: Node | null = block;
-        // Everything is resolved in the page's theme, variants included
+        // Everything is resolved in the page's theme
         const theme = frame.theme;
-        if (mode !== "Desktop") {
-          target = null;
-          const component = block.componentId ? figmaCache().components[block.componentId] : undefined;
-          const set = component?.setId ? figmaCache().sets[component.setId] : undefined;
-          const own = component ? variantProps(component.name) : {};
-          const key = BREAKPOINT_PROPS.find(k => own[k]);
-          if (set && key) {
-            const variant = set.node.children?.find(v => {
-              const p = variantProps(v.name);
-              return p[key] === mode && Object.entries(own).every(([k, val]) => k === key || p[k] === val);
-            });
-            if (variant) {
-              // The page's own variant, so the page's text colour overrides carry over (see withInstanceProps)
-              const main = set.node.children?.find(v => v.id === block.componentId);
-              const carried: string[] = [];
-              target = withInstanceProps(variant, block, main, carried);
-              notes.push(...carried.map(n => `${name}: ${n}`));
-            }
-          }
-          if (!target) {
-            const componentName = set?.name ?? component?.name ?? name;
-            const logged = missing.entries.find(e => e.component === componentName && e.breakpoints.includes(mode.toLowerCase()));
-            if (logged) notes.push(`${name}: no ${mode} variant in Figma (logged in the drift log).`);
-            else rows.push({ block: name, property: `${mode} variant`, figma: `${componentName} has no ${mode} variant`, code: "not logged in tests/figma/missing-in-figma.json and the drift log" });
-            continue;
-          }
-        }
-
         await setTheme(page, theme);
-        const contentWidth = width - 2 * (mode === "Tablet" ? 24 : 20); // screen margins (Layout rules)
         const sectionLike = await page.evaluate(isSectionLike, index);
-        const opts = { sectionLike, theme, colours: figmaCache().colours, mode, sizes: figmaCache().sizes };
-        const f = mode === "Desktop" ? measureFigma(target, { ...opts, origin: frame.node }) : measureFigma(target, { ...opts, maxWidth: contentWidth });
+        const f = measureFigma(target, { sectionLike, theme, colours: figmaCache().colours, mode, sizes: figmaCache().sizes, origin: frame.node });
         if (f.unresolvedSizes) notes.push(`${name}: ${f.unresolvedSizes} Figma font size(s) bound to a variable not found in the DC Design System library; used Figma's own value.`);
         if (f.unresolved) notes.push(`${name}: ${f.unresolved} Figma colour(s) bound to a variable not found in the DC Design System library; used Figma's own value.`);
         const c = await page.evaluate(measureDom, index);

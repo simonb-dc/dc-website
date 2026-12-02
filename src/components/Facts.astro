@@ -1,27 +1,31 @@
 ---
-/* Figma "Facts": three key numbers (Facts style) with labels and supporting text.
-   A fact's link is left out on the page it points to, so a page never links to
-   itself (for example "About us →" on the About page). */
+/* Figma "Facts": three key numbers (Facts style), each with a title, a
+   description and a link on its own line. Title (Body, primary), then the
+   description (Body, secondary) 2px below (Spacing/6xs), then the link (Body,
+   secondary) 12px below (Figma binds Spacing/3xs, 2xs and xs at Desktop,
+   Tablet and Mobile: 12 at each). Every link shows, as in Figma, including
+   one that points to the page it is on (About us → on About). */
 import Section from "./Section.astro";
 import type { Fact } from "../data/types";
 
 interface Props {
   facts: Fact[];
-  /** The text under each label in secondary colour (Figma About page); primary otherwise (Figma Home page) */
-  secondary?: boolean;
 }
-const { facts, secondary = false } = Astro.props;
-const withSlash = (path: string) => (path.endsWith("/") ? path : `${path}/`);
-const isThisPage = (href: string) => withSlash(href) === withSlash(Astro.url.pathname);
+const { facts } = Astro.props;
+// The link to the page it is on is marked as such (About us → on About)
+const here = (href: string) => href.replace(/[#?].*$/, "").replace(/\/?$/, "/") === Astro.url.pathname.replace(/\/?$/, "/");
 ---
 <Section width="full" rhythm="standard" data-figma="Facts" class="facts-block" aria-label="Dave Clark in numbers">
-  <dl class:list={["facts", { "facts--secondary": secondary }]}>
+  <dl class="facts">
     {facts.map(f => (
       <div class="fact">
         <dt class="fact__value t-facts">{f.value}</dt>
         <dd class="fact__text t-body">
-          <span class="fact__label">{f.label}</span>
-          <span class="fact__body">{f.text}{f.link && !isThisPage(f.link.href) && <> <a href={f.link.href}>{f.link.label}</a></>}</span>
+          <span class="fact__title">
+            <span class="fact__label">{f.label}</span>
+            <span class="fact__body">{f.text}</span>
+          </span>
+          {f.link && <a class="fact__link" href={f.link.href} aria-current={here(f.link.href) ? "page" : undefined}>{f.link.label}</a>}
         </dd>
       </div>
     ))}
