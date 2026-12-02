@@ -11,7 +11,7 @@ const { items, group } = Astro.props;
 ---
 <div class="accordion">
   {items.map((item, i) => (
-    <details class="accordion__item" name={group} data-index={i}>
+    <details class="accordion__item" name={group} data-index={i} data-details-motion>
       <summary class="accordion__header t-h4">
         {item.title}
         <svg class="accordion__icon" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
@@ -23,3 +23,7 @@ const { items, group } = Astro.props;
     </details>
   ))}
 </div>
+
+<script>
+  import "../scripts/details-motion.js";
+</script>

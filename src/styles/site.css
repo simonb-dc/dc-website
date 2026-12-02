@@ -750,7 +750,8 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
 
 /* ============================================================
    MOTION
-   Transform and opacity only. Durations and easing come from the --motion-*
+   Transform and opacity only, except the accordion rows' height (Figma Motion
+   "accordion expand"; see details-motion.js). Durations and easing come from the --motion-*
    tokens. The script in BaseLayout adds .motion-ready to <html> (never when
    reduced motion is on, JS is off or data-motion="off"), so without it
    every section is simply visible.
@@ -801,12 +802,9 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
   .motion-ready main img[data-fade="fast"]{transition-duration:var(--motion-duration-fast)}
 }
 
-/* Accordion and Wider Team rows: the body fades in and rises when a row opens.
-   The height opens instantly (animating it would break transform/opacity only). */
-@keyframes body-in{from{opacity:0;transform:translateY(var(--base-3))}to{opacity:1;transform:none}}
-:root:not([data-motion="off"]) .accordion__item[open] .accordion__body,
-:root:not([data-motion="off"]) .member[open] .member__body{
-  animation:body-in var(--motion-duration-medium) var(--motion-ease-out)}
+/* Accordion and Wider Team rows: the row's height opens and closes over
+   --motion-duration-medium, --motion-ease-out (src/scripts/details-motion.js;
+   instant with reduced motion, JS off or data-motion="off"). */
 
 /* Light / dark switch: cross-fade of the whole page (View Transitions API). */
 ::view-transition-old(root),::view-transition-new(root){

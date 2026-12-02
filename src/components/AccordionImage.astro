@@ -30,7 +30,7 @@ const { title, image, items, idPrefix = "" } = Astro.props;
     const pic = block.querySelector("[data-acc-img-pic]") as HTMLImageElement;
     const data = JSON.parse((block.querySelector("[data-acc-img-data]") as HTMLElement).textContent || "{}");
     const show = () => {
-      const open = block.querySelector<HTMLDetailsElement>("details[open]");
+      const open = block.querySelector<HTMLDetailsElement>("details[open]:not([data-closing])");
       const img = (open && data.items[Number(open.dataset.index)]) || data.image;
       if (pic.getAttribute("src") !== img.src) { pic.src = img.src; pic.alt = img.alt; }
     };
