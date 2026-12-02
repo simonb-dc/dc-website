@@ -721,9 +721,11 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
 .what-we-do__item{position:relative;height:1em}
 .what-we-do__link{color:var(--color-text-primary);text-decoration:none}
 .what-we-do__word{display:inline-block}
-/* Services pill (Figma 1:1454, 1:1460, 1:1466): centred over the word, shown on hover and keyboard focus.
-   top:41.5% puts the pill centre 0.3623em below the top of the glyphs, the offset Figma draws (measured on Inter). */
-.what-we-do__pill{position:absolute;left:50%;top:41.5%;translate:-50% -50%;white-space:nowrap;pointer-events:none;opacity:0;
+/* Services pill (Figma 1:1454, 1:1460, 1:1466), shown on hover and keyboard focus. As in Figma, the
+   ".Services Button" frame (.what-we-do__pill-wrap) is centred on the word's row both ways and holds the
+   pill below a Spacing/xs top padding (24 / 16 / 12), so the pill sits half that below the row's centre. */
+.what-we-do__pill-wrap{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;padding-top:var(--space-xs);pointer-events:none}
+.what-we-do__pill{display:block;white-space:nowrap;opacity:0;
   padding:var(--c-button-services-spacing-vertical) var(--c-button-services-spacing-horizontal);border-radius:var(--layout-corner-radius-full);
   font-size:var(--c-button-services-type);
   transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
