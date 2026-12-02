@@ -262,7 +262,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* Form to "Who you'll hear from": Spacing/lg (64 / 48 / 32) on every page's
    Contact but Home's, whose instance binds Spacing/xl at 640 and 320 (64 / 64 / 48) */
 .contact{gap:var(--space-lg)}
-@media (max-width:1279.98px){.contact--home{gap:var(--space-xl)}}
+.contact--home{gap:var(--space-xl)}
+@media (min-width:1280px){.contact--home{gap:var(--space-lg)}}
 /* Divider to form: Figma Contact "Section" binds Spacing/xl on Mobile and Tablet (48 / 64), Spacing/2xl on Desktop (128) */
 .contact__form-wrap{border-top:1px solid var(--color-border-default);padding-top:var(--space-xl);display:flex;justify-content:center}
 @media (min-width:1280px){.contact__form-wrap{padding-top:var(--space-2xl)}}
@@ -299,7 +300,7 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
 /* Figma Project Details (2 Dec): hugs its content, padded like the fields; the prompt, then the button
    Spacing/2xl (128 / 96 / 64) below it. The textarea covers the prompt line and that gap, so all of it takes the cursor. */
 .details{border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius);display:flex;flex-direction:column;align-items:flex-start;padding:var(--field-pad)}
-.details textarea{flex:none;resize:none;align-self:stretch;padding:0 0 var(--space-2xl);height:calc(1.1em + var(--space-2xl))}
+.details textarea{flex:none;resize:none;align-self:stretch;padding:0 0 var(--space-2xl);height:calc(1lh + var(--space-2xl))}
 /* "Start the conversation" (Figma Project Details › Button): 13 / 17 padding and a 10 gap,
    unbound in Figma (no token has these values; logged in docs/figma-drift-log.md) */
 .details .cta{margin:0;padding:13px 17px;gap:10px;border:0;cursor:pointer}
@@ -639,13 +640,21 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
 
 /* Grid 1x2 adapts by design (Figma): a wrapping row, each column at least
    Spacing/8xl (320 / 288 / 192), --space-lg apart both ways, so the columns
-   sit side by side once both fit. An empty column is hidden while the
-   columns are stacked (below 1280) and keeps its half on desktop. A hidden
-   column (Figma's slot hidden) isn't rendered, so the one column fills the row. */
+   sit side by side once both fit. A hidden column (Figma's slot hidden) isn't
+   rendered, so the one column fills the row.
+   With an empty column (--empty): two tracks of at least Spacing/8xl once
+   both fit (as the wrapping row), else one. Both columns sit in the first
+   row, the empty one in the first track and the other in the last, so the
+   content keeps its half side by side and takes the full width once stacked,
+   with no empty row above it. Figma's previews draw the empty slot 128 tall
+   there (its empty-slot size: no padding, min height Spacing/xs); drift log. */
 .grid-1x2{flex-direction:row;flex-wrap:wrap;gap:var(--space-lg)}
 .grid-1x2__col{flex:1 1 var(--space-8xl);min-width:min(100%,var(--space-8xl));display:flex}
-.grid-1x2__col--empty{display:none}
-@media (min-width:1280px){.grid-1x2__col--empty{display:block}}
+.grid-1x2--empty{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(var(--space-8xl),(100% - var(--space-lg)) / 2)),1fr))}
+.grid-1x2--empty > .grid-1x2__col{grid-row:1;min-width:0}
+.grid-1x2--empty > .grid-1x2__col:first-child{grid-column:1}
+.grid-1x2--empty > .grid-1x2__col:last-child{grid-column:-2 / -1}
+.grid-1x2__col--empty{pointer-events:none}
 
 /* Quote: the block's gap is the Section's own, Spacing/md. Left-aligned on
    mobile, centred from 640. The figure's gap is Spacing/xl on Mobile (48) and

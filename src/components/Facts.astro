@@ -12,6 +12,8 @@ interface Props {
   facts: Fact[];
 }
 const { facts } = Astro.props;
+// The link to the page it is on is marked as such (About us → on About)
+const here = (href: string) => href.replace(/[#?].*$/, "").replace(/\/?$/, "/") === Astro.url.pathname.replace(/\/?$/, "/");
 ---
 <Section width="full" rhythm="standard" data-figma="Facts" class="facts-block" aria-label="Dave Clark in numbers">
   <dl class="facts">
@@ -23,7 +25,7 @@ const { facts } = Astro.props;
             <span class="fact__label">{f.label}</span>
             <span class="fact__body">{f.text}</span>
           </span>
-          {f.link && <a class="fact__link" href={f.link.href}>{f.link.label}</a>}
+          {f.link && <a class="fact__link" href={f.link.href} aria-current={here(f.link.href) ? "page" : undefined}>{f.link.label}</a>}
         </dd>
       </div>
     ))}

@@ -179,3 +179,25 @@ for (const a of adapts) {
     }
   });
 }
+
+/* Grid 1x2 with an empty column (Tax Traders): the other column keeps its
+   half (the right) while both fit at Spacing/8xl, and takes the full width
+   at the top of the block once stacked (no empty row above it). */
+test("Grid 1x2 with an empty column: the content keeps its half, or the full width at the top once stacked", async ({ page }) => {
+  await page.goto("/work/tax-traders/");
+  for (const width of [320, 375, 640, 671, 672, 1000, 1279, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const m = await page.evaluate(() => {
+      const g = [...document.querySelectorAll(".grid-1x2")].find(b => b.querySelector(":scope > .grid-1x2__col--empty:first-child"))!;
+      const cs = getComputedStyle(g), r = g.getBoundingClientRect(), c = g.querySelector(":scope > .grid-1x2__col:not(.grid-1x2__col--empty)")!.getBoundingClientRect();
+      const left = r.left + parseFloat(cs.paddingLeft), content = g.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      return { content, gap: parseFloat(cs.columnGap), x: c.left - left, w: c.width, top: c.top - r.top - parseFloat(cs.paddingTop) };
+    });
+    const min = minWidth["8xl"][frameAt(width)];
+    const both = 2 * min + m.gap <= m.content;
+    const half = (m.content - m.gap) / 2;
+    expect.soft(Math.round(m.top), `${width}px: content at the top of the block`).toBe(0);
+    expect.soft(Math.round(m.x), `${width}px: content x`).toBe(both ? Math.round(half + m.gap) : 0);
+    expect.soft(Math.round(m.w), `${width}px: content width`).toBe(Math.round(both ? half : m.content));
+  }
+});

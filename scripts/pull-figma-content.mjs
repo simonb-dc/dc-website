@@ -163,7 +163,10 @@ const slugify = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().r
 async function pullWiderTeam() {
   const about = (await pageIds())["/about-us/"];
   const res = await api(`/files/${FILE}/nodes?ids=${encodeURIComponent(about)}`);
-  const blocks = findAll(res.nodes[about].document, n => n.type === "INSTANCE" && n.name === "Wider Team");
+  // By main component (component set name, else component name), never the layer name
+  const { components = {}, componentSets = {} } = res.nodes[about];
+  const mainName = n => { const c = components[n.componentId]; return c ? (componentSets[c.componentSetId]?.name ?? c.name) : undefined; };
+  const blocks = findAll(res.nodes[about].document, n => n.type === "INSTANCE" && n.visible !== false && mainName(n) === "Wider Team");
   if (blocks.length !== 1) throw new Error(`/about-us/ has ${blocks.length} visible Wider Team blocks in Figma; expected 1.`);
   const root = blocks[0];
   const rows = findAll(root, n => n.name === ".Team Member");
@@ -384,7 +387,7 @@ async function pullCards() {
     console.log(text);
     // This run's case study report, if it wrote one (a cards-only run starts a new report)
     let report = "";
-    if (caseStudiesRan) {
+    if (caseStudiesRan && !io.dry) { // a dry run wrote no report, so the file on disk is an earlier run's
       report = await readFile("figma-pull-report.md", "utf8").catch(() => "");
       // Those pages have a Work card now
       const slugs = new Set(added.map(a => a.entry.slug));

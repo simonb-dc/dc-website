@@ -349,6 +349,50 @@ test("Life at Dave Clark: opening a row closes the open one with the same animat
   expect(await rows.nth(1).evaluate(d => (d as HTMLDetailsElement).open)).toBe(false);
 });
 
+test("Life at Dave Clark: rapid clicks never leave a row without its group name", async ({ page }) => {
+  await page.goto("/about-us/");
+  const rows = page.locator(".accordion__item");
+  await rows.nth(0).scrollIntoViewIfNeeded();
+  await rows.nth(0).locator("summary").click();
+  await page.waitForTimeout(400);
+  // B, then A again within 60ms (cuts both runs short)
+  await page.evaluate(async () => {
+    const s = [...document.querySelectorAll(".accordion__item > summary")] as HTMLElement[];
+    s[1].click();
+    await new Promise(r => setTimeout(r, 50));
+    s[0].click();
+  });
+  await page.waitForTimeout(500);
+  const state = await rows.evaluateAll(ds => ds.map(d => ({ open: (d as HTMLDetailsElement).open, name: d.getAttribute("name"), anims: d.getAnimations().length })));
+  expect(state.every(s => !!s.name), "every row keeps its group name").toBe(true);
+  expect(state.filter(s => s.open).length, "one row open").toBe(1);
+  expect(state[0].open, "the last click wins").toBe(true);
+  expect(state.every(s => s.anims === 0), "no animation left running").toBe(true);
+  // Open and close straight away
+  await page.evaluate(async () => {
+    const s = [...document.querySelectorAll(".accordion__item > summary")] as HTMLElement[];
+    s[2].click();
+    await new Promise(r => setTimeout(r, 30));
+    s[2].click();
+  });
+  await page.waitForTimeout(500);
+  expect(await rows.evaluateAll(ds => ds.every(d => !!d.getAttribute("name"))), "names kept after open then close").toBe(true);
+});
+
+test("Life at Dave Clark: turning reduced motion on part way ends the animation", async ({ page }) => {
+  await page.goto("/about-us/");
+  const row = page.locator(".accordion__item").first();
+  await row.scrollIntoViewIfNeeded();
+  await row.locator("summary").click();
+  await page.waitForTimeout(400);
+  await row.locator("summary").click(); // closing
+  await page.waitForTimeout(60);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForTimeout(50);
+  const h = await row.evaluate(d => ({ open: (d as HTMLDetailsElement).open, anims: d.getAnimations().length, name: !!d.getAttribute("name") }));
+  expect(h).toEqual({ open: false, anims: 0, name: true });
+});
+
 test.describe("Reduced motion: accordion rows", () => {
   test.use({ reducedMotion: "reduce" });
   test("a row opens instantly", async ({ page }) => {

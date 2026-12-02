@@ -12,7 +12,7 @@ Content to confirm or supply.
 - [ ] ANZ goMoney appears twice in Activate: confirm which is correct.
 - [ ] Forsyth Barr's description may be borrowed from another slide: confirm it. Since 2 Dec Figma also gives Foxtel Group (Design slide 5) the same text, "SaaS, UX Design, Web Development", and the site follows Figma.
 - [x] Supply real content for slides 2 to 5. Done 2 Dec: all 15 slides have their Figma image and caption.
-- [ ] **Carousel slide 4 copy.** In Figma, slide 4 of each carousel (Forsyth Barr, Leveraged Equities, ANZ goMoney) still says "Loreming the ipsum…". Placeholder copy never reaches a page, so the site keeps its own text there; supply the real copy in Figma.
+- [ ] **Carousel slide 4 copy.** In Figma, slide 4 of each carousel (Forsyth Barr, Leveraged Equities, ANZ goMoney) still says "Loreming the ipsum…". Lorem ipsum never reaches a page, so the site keeps its own text there; supply the real copy in Figma. (Activate slide 1's client, "Activate placeholder", is different: it is the name Figma gives and the site shows it until it is replaced, item above.)
 - [ ] Supply three of the four team portraits (still placeholders).
 - [x] Supply the coat of arms. Exported from the Figma Footer (1:2186) to `public/assets/img/coat-of-arms.svg`; follows the light/dark theme.
 - [ ] Studio email addresses (Contact page).
