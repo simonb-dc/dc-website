@@ -7,12 +7,43 @@
       {
         "client": "Tax Traders",
         "outline": "Aligning a brand strategy to a new visual framework",
-        "image": { "src": "/assets/img/taxtraders.webp", "alt": "Tax Traders wordmark in lilac on a plum background" }
+        "image": {
+          "src": "/assets/img/services/design-1.webp",
+          "alt": "Tax Traders wordmark in lilac on a plum background"
+        }
       },
-      { "client": "ANZ Agency Partnership", "outline": "UX Design, Brand Strategy, Graphic Design" },
-      { "client": "Kia Website", "outline": "Digital, Web, UX/UI" },
-      { "client": "Forsyth Barr", "outline": "SaaS, UX Design, Web Development" },
-      { "client": "Foxtel Group", "outline": "Digital, Website, UX/UI, Branding, Motion" }
+      {
+        "client": "ANZ Agency Partnership",
+        "outline": "UX Design, Brand Strategy, Graphic Design",
+        "image": {
+          "src": "/assets/img/services/design-2.webp",
+          "alt": "A tablet showing the ANZ Masterbrand guidelines on a blue background"
+        }
+      },
+      {
+        "client": "Kia Website",
+        "outline": "Digital, Web, UX/UI",
+        "image": {
+          "src": "/assets/img/services/design-3.webp",
+          "alt": "The Kia website, with two Kia electric cars parked outside a house"
+        }
+      },
+      {
+        "client": "Forsyth Barr",
+        "outline": "SaaS, UX Design, Web Development",
+        "image": {
+          "src": "/assets/img/services/design-4.webp",
+          "alt": "A hand holding a phone showing a Forsyth Barr investment chart"
+        }
+      },
+      {
+        "client": "Foxtel Group",
+        "outline": "SaaS, UX Design, Web Development",
+        "image": {
+          "src": "/assets/img/services/design-5.webp",
+          "alt": "Hands holding a tablet showing the Foxtel Group website, with athletes on its home page"
+        }
+      }
     ]
   },
   {
@@ -23,12 +54,43 @@
       {
         "client": "Govt.nz App",
         "outline": "Bringing government services together in one app",
-        "image": { "src": "/assets/img/govtnz.webp", "alt": "A hand holding a phone showing the Govt.nz app wallet screen" }
+        "image": {
+          "src": "/assets/img/services/engineer-1.webp",
+          "alt": "A hand holding a phone showing the Govt.nz app wallet screen"
+        }
       },
-      { "client": "Foxtel Group", "outline": "Digital, Website, UX/UI, Branding, Motion" },
-      { "client": "Tax Traders", "outline": "Graphic Design, Digital Design, Web Development" },
-      { "client": "Leveraged Equities", "outline": "Graphic Design, Digital Design, Web Development" },
-      { "client": "Octagon", "outline": "UX Design, Brand Strategy, Graphic Design" }
+      {
+        "client": "Foxtel Group",
+        "outline": "Digital, Website, UX/UI, Branding, Motion",
+        "image": {
+          "src": "/assets/img/services/engineer-2.webp",
+          "alt": "Pages of the Foxtel Group website laid out side by side"
+        }
+      },
+      {
+        "client": "Tax Traders",
+        "outline": "Graphic Design, Digital Design, Web Development",
+        "image": {
+          "src": "/assets/img/services/engineer-3.webp",
+          "alt": "A phone showing the Tax Traders website: The smarter choice for accountants"
+        }
+      },
+      {
+        "client": "Leveraged Equities",
+        "outline": "Graphic Design, Digital Design, Web Development",
+        "image": {
+          "src": "/assets/img/services/engineer-4.webp",
+          "alt": "A screen showing the Leveraged Equities website: We help investors access opportunities by utilising their existing investment portfolio"
+        }
+      },
+      {
+        "client": "Octagon",
+        "outline": "Graphic Design, Digital Design, Web Development",
+        "image": {
+          "src": "/assets/img/services/engineer-5.webp",
+          "alt": "The Octagon website home page: Our expertise. Your choice."
+        }
+      }
     ]
   },
   {
@@ -39,12 +101,43 @@
       {
         "client": "Activate placeholder",
         "outline": "Hands-on, working directly with our clients",
-        "image": { "src": "/assets/img/points.webp", "alt": "Aerial photo of a swimmer on a pink ring in the ocean, with the words 130,000 points" }
+        "image": {
+          "src": "/assets/img/services/activate-1.webp",
+          "alt": "Aerial photo of a swimmer on a pink ring in the ocean, with the words 130,000 points"
+        }
       },
-      { "client": "Seeka", "outline": "Graphic Design, Digital design, UX/UI, Web Development" },
-      { "client": "ANZ goMoney", "outline": "SaaS, UX Design, Digital Design" },
-      { "client": "ANZ goMoney", "outline": "SaaS, UX Design, Digital Design" },
-      { "client": "QT Hotels – Reds", "outline": "Brand Strategy, Graphic Design, Content Creation" }
+      {
+        "client": "Seeka",
+        "outline": "Graphic Design, Digital design, UX/UI, Web Development",
+        "image": {
+          "src": "/assets/img/services/activate-2.webp",
+          "alt": "The Seeka website home page: Connecting sustainable produce to the world"
+        }
+      },
+      {
+        "client": "ANZ goMoney",
+        "outline": "SaaS, UX Design, Digital Design",
+        "image": {
+          "src": "/assets/img/services/activate-3.webp",
+          "alt": "A laptop on a table showing an ANZ goMoney sign-in page with a QR code"
+        }
+      },
+      {
+        "client": "ANZ goMoney",
+        "outline": "SaaS, UX Design, Digital Design",
+        "image": {
+          "src": "/assets/img/services/activate-4.webp",
+          "alt": "ANZ goMoney notification framework pages laid out side by side"
+        }
+      },
+      {
+        "client": "QT Hotels – Reds",
+        "outline": "SaaS, UX Design, Digital Design",
+        "image": {
+          "src": "/assets/img/services/activate-5.webp",
+          "alt": "The Reds logo in red over a cocktail glass"
+        }
+      }
     ]
   }
 ]
