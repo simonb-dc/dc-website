@@ -15,10 +15,10 @@ const { headingLevel: Heading = "h2", idPrefix = "" } = Astro.props;
     <Heading class="contact__title t-h1">Let’s talk about what<br>you’re building.</Heading>
     <form class="form" novalidate>
       <div class="form__row">
-        <label class="field"><span class="sr-only">Your name</span><input name="name" autocomplete="name" placeholder="Your name"></label>
-        <label class="field"><span class="sr-only">Your email</span><input name="email" type="email" autocomplete="email" placeholder="Your email"></label>
-        <label class="field"><span class="sr-only">Your company</span><input name="company" autocomplete="organization" placeholder="Your company"></label>
-        <label class="field"><span class="sr-only">Your industry</span><input name="industry" placeholder="Your industry"></label>
+        <label class="field"><span class="sr-only">Your name</span><input class="t-body" name="name" autocomplete="name" placeholder="Your name"></label>
+        <label class="field"><span class="sr-only">Your email</span><input class="t-body" name="email" type="email" autocomplete="email" placeholder="Your email"></label>
+        <label class="field"><span class="sr-only">Your company</span><input class="t-body" name="company" autocomplete="organization" placeholder="Your company"></label>
+        <label class="field"><span class="sr-only">Your industry</span><input class="t-body" name="industry" placeholder="Your industry"></label>
       </div>
       <fieldset>
         <legend class="t-body">Where are you located?</legend>
@@ -32,7 +32,7 @@ const { headingLevel: Heading = "h2", idPrefix = "" } = Astro.props;
       </fieldset>
       <div class="details">
         <label class="sr-only" for={`${idPrefix}details`}>What are you working on?</label>
-        <textarea id={`${idPrefix}details`} name="details" placeholder="What are you working on?"></textarea>
+        <textarea class="t-large-body" id={`${idPrefix}details`} name="details" placeholder="What are you working on?"></textarea>
         <button class="cta t-body" type="submit"><span class="cta__label">Start the conversation →</span></button>
       </div>
       <p class="form__note t-small" aria-live="polite"></p>
