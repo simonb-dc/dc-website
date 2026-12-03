@@ -451,12 +451,12 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
   const awkItem = { ...item, label: G.longWord };
   return (<>
     <Panel label="Ideal content" stack>
-      <State entry={entry} name="state=default"><Mark c="WhatWeDo"><WhatWeDo eyebrow={home.whatWeDo.eyebrow} items={[item]} text={home.whatWeDo.text} idPrefix={px("i1")} /></Mark></State>
-      <State entry={entry} name="state=hover" hover><Mark c="WhatWeDo"><WhatWeDo eyebrow={home.whatWeDo.eyebrow} items={[item]} text={home.whatWeDo.text} idPrefix={px("i2")} /></Mark></State>
+      <State entry={entry} name="state=Default"><Mark c="WhatWeDo"><WhatWeDo eyebrow={home.whatWeDo.eyebrow} items={[item]} text={home.whatWeDo.text} idPrefix={px("i1")} /></Mark></State>
+      <State entry={entry} name="state=Hover" hover><Mark c="WhatWeDo"><WhatWeDo eyebrow={home.whatWeDo.eyebrow} items={[item]} text={home.whatWeDo.text} idPrefix={px("i2")} /></Mark></State>
     </Panel>
     <Panel label="Awkward content" stack>
-      <State entry={entry} name="state=default" caption="Long unbroken word, long text"><Mark c="WhatWeDo"><WhatWeDo eyebrow={G.longTitle} items={[awkItem]} text={G.longText} idPrefix={px("a1")} /></Mark></State>
-      <State entry={entry} name="state=hover" hover caption="Long unbroken word, long text"><Mark c="WhatWeDo"><WhatWeDo eyebrow={G.longTitle} items={[awkItem]} text={G.longText} idPrefix={px("a2")} /></Mark></State>
+      <State entry={entry} name="state=Default" caption="Long unbroken word, long text"><Mark c="WhatWeDo"><WhatWeDo eyebrow={G.longTitle} items={[awkItem]} text={G.longText} idPrefix={px("a1")} /></Mark></State>
+      <State entry={entry} name="state=Hover" hover caption="Long unbroken word, long text"><Mark c="WhatWeDo"><WhatWeDo eyebrow={G.longTitle} items={[awkItem]} text={G.longText} idPrefix={px("a2")} /></Mark></State>
     </Panel>
   </>);
 })()}
