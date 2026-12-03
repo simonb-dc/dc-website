@@ -23,6 +23,15 @@
        checked with Framerate's oEmbed API: a missing or private video is left
        out, reported; one that can't be checked stops the pull).
 
+   - Team Section ("Who you'll hear from", in Contact): every variant of the
+     component set the /contact/ page's Team Section instance comes from
+     (Location × Responsive). Per location: its id (the Location property), its
+     tab label (the selected tab), the person's name and role (the card's text
+     layers in reading order) and photo, read by position, never layer names;
+     Desktop, Tablet and Mobile must agree. Team order is the tab order.
+     → src/data/team.json (alt text is the name) and
+       public/assets/img/contact/<slug>.webp (384 square: 2x the 192 slot)
+
    - Case study pages: every page component named /work/<slug>/ on the Case studies page
      → src/data/case-studies/<slug>.json, their images and `href` on the
        matching work.json projects (see pull-case-studies.mjs, which also
@@ -34,7 +43,7 @@
      and its image (800 wide, cover-cropped to the slot) → public/assets/img/work/<slug>.webp.
      Alt text is the card title (listed in figma-pull-report.md to replace).
 
-   `--only=team`, `--only=case-studies` or `--only=cards` runs one part.
+   `--only=team`, `--only=team-section`, `--only=case-studies` or `--only=cards` runs one part.
    `--dry-run` reads and checks everything and lists what would change, writing nothing. Writes a data file only when its content changes. Fails on a tag label that
    isn't in tags.json, or a card that matches no entry and can't be added
    (no case study page with its title, or not in the Work page's Image Grid). */
@@ -58,6 +67,10 @@ const BLOCKS = {
 const DATA = "src/data";
 const TEAM_IMG = "public/assets/img/team";
 const PHOTO_SIZE = 448;
+/** Team Section photos: their own folder (pullWiderTeam removes any photo in TEAM_IMG that isn't a Wider Team person) */
+const CONTACT_IMG = "public/assets/img/contact";
+/** 384 square: 2x Figma's 192 Desktop slot */
+const TEAM_SECTION_PHOTO = 384;
 const WORK_IMG = "public/assets/img/work";
 /** New Image Grid card images: 800 wide, as the other grid cards (2x the slot, rounded up) */
 const CARD_WIDTH = 800;
@@ -220,6 +233,135 @@ async function pullWiderTeam() {
   for (const stale of before) { await io.rm(join(TEAM_IMG, stale)); changed.push(join(TEAM_IMG, stale)); }
   await writeJson("wider-team", people);
   console.log(`Wider Team: ${people.length} people, ${photos.length} photos.`);
+}
+
+/* ---------- Team Section ("Who you'll hear from") ---------- */
+/** "Location=NZ, Responsive=Desktop" → { Location: "NZ", Responsive: "Desktop" } */
+const variantProps = name => Object.fromEntries(String(name).split(",").map(p => p.split("=").map(s => s.trim())).filter(p => p.length === 2));
+const hasText = n => n.type === "TEXT" ? visible(n) && !!n.characters?.trim() : visible(n) && (n.children ?? []).some(hasText);
+const texts = n => findAll(n, c => c.type === "TEXT").filter(t => t.characters?.trim());
+const hasDot = n => (n.children ?? []).some(c => visible(c) && (c.type === "ELLIPSE" || hasDot(c)));
+
+/* One Team Section variant, read by position and role, never by layer name:
+   the row of tabs is the child whose children are each a tab with text, the
+   selected tab is the one with a visible dot, the card is the child with the
+   photo, and its text layers in reading order are the name, then the role. */
+function readTeamVariant(v) {
+  const kids = (v.children ?? []).filter(visible);
+  const card = kids.find(k => findImageShape(k));
+  const tabRow = kids.find(k => k !== card && (k.children ?? []).filter(visible).length > 1 && (k.children ?? []).filter(visible).every(hasText));
+  if (!card || !tabRow) throw new Error(`Team Section ${v.name} (${v.id}): no ${card ? "row of location tabs" : "card with a photo"}.`);
+  const tabs = tabRow.children.filter(visible).map(t => ({ label: texts(t).map(x => x.characters.trim()).join(" "), selected: hasDot(t) }));
+  const selected = tabs.filter(t => t.selected);
+  if (selected.length !== 1) throw new Error(`Team Section ${v.name} (${v.id}): ${selected.length} selected tabs; expected 1.`);
+  const lines = texts(card).sort(byPosition);
+  if (lines.length < 2) throw new Error(`Team Section ${v.name} (${v.id}): the card has ${lines.length} text layer(s); expected a name and a role.`);
+  const shape = findImageShape(card);
+  const fill = shape.fills.find(f => f.type === "IMAGE" && f.visible !== false);
+  return {
+    tabs: tabs.map(t => t.label),
+    label: selected[0].label,
+    name: lines[0].characters.trim(),
+    role: lines[1].characters.split(/\r\n|\r|\n|\u2028/).map(s => s.trim()).filter(Boolean),
+    shape, fill,
+  };
+}
+
+/* The Team Section's variants (Location × Responsive), found from the Contact
+   page's own Team Section instance (by main component, never a node id or
+   layer name). Every location has its person and photo in each breakpoint;
+   they must agree. → src/data/team.json and public/assets/img/contact/<slug>.webp
+   (384 square: 2x the 192 Desktop slot). Nothing is written unless every
+   location reads cleanly. */
+async function pullTeamSection() {
+  const contact = (await pageIds())["/contact/"];
+  const page = await api(`/files/${FILE}/nodes?ids=${encodeURIComponent(contact)}`);
+  const { components = {}, componentSets = {} } = page.nodes[contact];
+  const setOf = n => components[n.componentId]?.componentSetId;
+  const instances = findAll(page.nodes[contact].document, n => n.type === "INSTANCE" && componentSets[setOf(n)]?.name === "Team Section");
+  const setIds = [...new Set(instances.map(setOf))];
+  if (setIds.length !== 1) throw new Error(`/contact/ has ${setIds.length} Team Section component sets in use in Figma; expected 1.`);
+  const setRes = await api(`/files/${FILE}/nodes?ids=${encodeURIComponent(setIds[0])}`);
+  const set = setRes.nodes[setIds[0]]?.document;
+  if (!set || set.type !== "COMPONENT_SET") throw new Error(`The Team Section component set ${setIds[0]} could not be read.`);
+
+  const byLocation = new Map();
+  for (const v of set.children ?? []) {
+    const { Location, Responsive } = variantProps(v.name);
+    if (!Location || !Responsive) throw new Error(`Team Section variant "${v.name}" (${v.id}) has no Location or Responsive property.`);
+    if (!byLocation.has(Location)) byLocation.set(Location, {});
+    byLocation.get(Location)[Responsive] = readTeamVariant(v);
+  }
+  let tabOrder = null;
+  const people = [];
+  for (const [id, modes] of byLocation) {
+    const missing = ["Desktop", "Tablet", "Mobile"].filter(m => !modes[m]);
+    if (missing.length) throw new Error(`Team Section Location=${id} has no ${missing.join(", ")} variant.`);
+    const d = modes.Desktop;
+    for (const m of ["Tablet", "Mobile"]) {
+      const o = modes[m];
+      const diffs = [["name", d.name, o.name], ["role", d.role.join(" / "), o.role.join(" / ")], ["tab", d.label, o.label], ["photo", d.fill?.imageRef, o.fill?.imageRef], ["tab order", d.tabs.join(", "), o.tabs.join(", ")]]
+        .filter(([, a, b]) => a !== b);
+      if (diffs.length) throw new Error(`Team Section Location=${id}: ${m} differs from Desktop (${diffs.map(([k, a, b]) => `${k} "${a}" vs "${b}"`).join("; ")}).`);
+    }
+    if (tabOrder && tabOrder.join("|") !== d.tabs.join("|")) throw new Error(`Team Section Location=${id}: tabs ${d.tabs.join(", ")} differ from ${tabOrder.join(", ")}.`);
+    tabOrder = d.tabs;
+    people.push({ id, ...d });
+  }
+  // In the order of the tabs, one location per tab
+  const ordered = tabOrder.map(label => {
+    const p = people.filter(x => x.label === label);
+    if (p.length !== 1) throw new Error(`Team Section: tab "${label}" is selected in ${p.length} locations; expected 1.`);
+    return p[0];
+  });
+  if (ordered.length !== people.length) throw new Error(`Team Section: ${people.length} locations but ${ordered.length} tabs.`);
+  const slugs = ordered.map(p => slugify(p.name));
+  if (new Set(slugs).size !== slugs.length) throw new Error(`Team Section: two locations show the same person (${slugs.join(", ")}).`);
+
+  /* Photos, made in memory first: an untransformed FILL (what Figma draws
+     centre-cropped in the square slot) is downloaded and centre-cropped;
+     anything else is exported as Figma draws it. */
+  const urls = (await api(`/files/${FILE}/images`)).meta.images ?? {};
+  const staged = [];
+  for (const [i, p] of ordered.entries()) {
+    if (!p.fill) throw new Error(`Team Section Location=${p.id}: no photo.`);
+    let input;
+    if (p.fill.scaleMode === "FILL" && !p.fill.imageTransform) {
+      const url = urls[p.fill.imageRef];
+      if (!url) throw new Error(`Team Section Location=${p.id}: Figma returned no URL for the photo.`);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Team Section Location=${p.id}: photo download failed (${res.status}).`);
+      input = Buffer.from(await res.arrayBuffer());
+    } else {
+      const box = p.shape.absoluteBoundingBox ?? { width: TEAM_SECTION_PHOTO / 2 };
+      const render = await api(`/images/${FILE}?ids=${encodeURIComponent(p.shape.id)}&format=png&scale=${(TEAM_SECTION_PHOTO / box.width).toFixed(2)}`);
+      const url = render.images?.[p.shape.id];
+      if (!url) throw new Error(`Team Section Location=${p.id}: Figma could not export the photo.`);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Team Section Location=${p.id}: exported photo download failed (${res.status}).`);
+      input = Buffer.from(await res.arrayBuffer());
+      console.warn(`! Team Section Location=${p.id}: the photo is ${p.fill.scaleMode}${p.fill.imageTransform ? ", positioned" : ""} in Figma, so exported as Figma draws it.`);
+    }
+    const out = await sharp(input).rotate().resize(TEAM_SECTION_PHOTO, TEAM_SECTION_PHOTO, { fit: "cover", position: "centre" }).webp({ quality: 80 }).toBuffer();
+    staged.push({ file: `${slugs[i]}.webp`, out });
+  }
+
+  await io.mkdir(CONTACT_IMG);
+  const before = new Set((await readdir(CONTACT_IMG).catch(() => [])).filter(f => f.endsWith(".webp")));
+  for (const { file, out } of staged) {
+    const path = join(CONTACT_IMG, file);
+    let old = null;
+    try { old = await readFile(path); } catch { /* new photo */ }
+    if (!old || !old.equals(out)) { await io.writeFile(path, out); changed.push(path); }
+    before.delete(file);
+  }
+  // Photos of people no longer in the Team Section (only this folder)
+  for (const stale of before) { await io.rm(join(CONTACT_IMG, stale)); changed.push(join(CONTACT_IMG, stale)); }
+  await writeJson("team", ordered.map((p, i) => ({
+    id: p.id, label: p.label, name: p.name, role: p.role,
+    image: { src: `/assets/img/contact/${slugs[i]}.webp`, alt: p.name },
+  })));
+  console.log(`Team Section: ${ordered.length} locations (${ordered.map(p => `${p.id} ${p.name}`).join(", ")}), ${staged.length} photos, ${byLocation.size * 3} variants read.`);
 }
 
 /* ---------- Card location and tags ---------- */
@@ -443,11 +585,12 @@ async function addCardImages(added) {
   }
 }
 
-// `--only=team`, `--only=case-studies` or `--only=cards` runs one part.
+// `--only=team`, `--only=team-section`, `--only=case-studies` or `--only=cards` runs one part.
 // Case studies run before cards: both write work.json, and each reads it fresh.
 const only = process.argv.find(a => a.startsWith("--only="))?.slice(7);
 let caseStudiesRan = false;
 if (!only || only === "team") await pullWiderTeam();
+if (!only || only === "team-section") await pullTeamSection();
 if (!only || only === "case-studies") { await pullCaseStudies({ api, file: FILE, readJson, writeJson, changed, io }); caseStudiesRan = true; }
 if (!only || only === "cards") await pullCards();
 const verb = DRY ? "Would change (dry run: nothing written)" : "Changed";
