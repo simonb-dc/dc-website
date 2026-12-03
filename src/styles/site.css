@@ -298,8 +298,10 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
 .options{display:flex;flex-wrap:wrap;gap:var(--space-5xs)}
 .option{position:relative}
 .option input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-/* Figma Location Option: Small Body label, Spacing/3xs by Spacing/xs padding (12 / 24, 10 / 16, 8 / 12) */
+/* Figma Location Option: Small Body label. Padding Spacing/3xs by Spacing/xs (10 / 16 at 640, 8 / 12 at 320);
+   Contact's Desktop variant binds Spacing/4xs by Spacing/2xs instead (8 / 16 at 1280) */
 .option span{display:inline-flex;align-items:center;gap:var(--space-4xs);padding:var(--space-3xs) var(--space-xs);border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius-full)}
+@media (min-width:1280px){.option span{padding:var(--space-4xs) var(--space-2xs)}}
 .option span::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--color-border-default)}
 .option input:checked + span::before{background:var(--color-text-primary)}
 .option input:focus-visible + span{outline:2px solid var(--color-text-primary);outline-offset:2px}
