@@ -2,7 +2,6 @@
    All values come from tokens.css. Do not hard-code colours or spacing here. */
 
 :root{
-  --font-sans:"Matter","Inter",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   --nav-height:69px;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -47,7 +46,7 @@
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--nav-height));-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--color-surface-page);color:var(--color-text-primary);font-family:var(--font-sans);
+body{margin:0;background:var(--color-surface-page);color:var(--color-text-primary);font-family:var(--font-primary);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--color-surface-page)}
 h1,h2,h3,p{margin:0}

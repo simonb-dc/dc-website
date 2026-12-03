@@ -27,7 +27,7 @@
 
    Not compared: text content (Figma copy is partly placeholder), heights that
    follow the copy, a content box made only of layers that hug their text
-   (a centred row of tag pills: its width follows the font), font family (Inter stands in for Matter; see CLAUDE.md),
+   (a centred row of tag pills: its width follows the font), font family (Matter, or "Matter Fallback" while its files are missing; see CLAUDE.md),
    colours hidden under a photo or video, and image placeholders (.ph: no image
    supplied yet). */
 import type { Alias, Node, Paint, TypeStyle } from "./figma-api";
@@ -270,7 +270,7 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
   const leafs = pairs.map(([c]) => c);
   const kids = leafs.map(c => c.absoluteBoundingBox!);
   /* Content that only hugs its text (Filter: a wrapping row of tag pills) is
-     as wide as the copy set in the font, and Inter stands in for Matter, so
+     as wide as the copy set in the font, and the code font can differ from Figma's (the fallback while Matter is missing), so
      its width follows the font like a copy-driven height: not compared. Its x
      is compared only when its rows start at the left (Filter since 2 Dec);
      a centred or right-aligned row's x follows the font too. */

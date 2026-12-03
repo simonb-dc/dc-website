@@ -1,9 +1,10 @@
 ---
-/* Inter (stand-in for Matter, which needs a web licence) is served from this
-   site, not Google Fonts, so every visitor and every test run gets the same
-   font file. Only the weights the site uses: 400 and 500. */
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
+/* Fonts are registered in one place, fonts.css: Matter 400 and 500 from
+   public/fonts/matter/, with "Matter Fallback" (the site's own Inter, scaled)
+   while it loads. Served from this site, never Google Fonts. */
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import "../styles/fonts.css";
 import "../styles/tokens.css";
 import "../styles/site.css";
 import motionScript from "../scripts/motion.js?raw";
@@ -17,6 +18,11 @@ interface Props {
   motionOff?: boolean;
 }
 const { title, description, noindex = false, motionOff = false } = Astro.props;
+/* Preload a Matter face only if its file is in public/ at build time (the
+   build runs from the project root). A missing file is never preloaded; it costs
+   one failed request per missing face and the page falls back to "Matter Fallback". */
+const matterFaces = ["/fonts/matter/matter-regular.woff2", "/fonts/matter/matter-medium.woff2"]
+  .filter(href => existsSync(join(process.cwd(), "public", href)));
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="dark" data-motion={motionOff ? "off" : undefined}>
@@ -28,6 +34,7 @@ const { title, description, noindex = false, motionOff = false } = Astro.props;
      Keep this tag when the development-only tag above is removed at launch. -->
 {noindex && <meta name="robots" content="noindex, nofollow">}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{matterFaces.map(href => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin>)}
 <script is:inline set:html={motionScript}></script>
 <!-- Restore the theme chosen with the Nav switch before the page paints -->
 <script is:inline>try { var t = localStorage.getItem("dc-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
