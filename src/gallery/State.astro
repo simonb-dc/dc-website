@@ -3,7 +3,9 @@
    component sits on a neutral plate: the site's own page colour and text
    styles, untouched by the gallery's chrome. `hover` forces the hover look
    with the .is-hover class (see site.css), so the state shows without moving
-   the mouse. */
+   the mouse. With `responsive` (the variant property, "Responsive"), the label
+   is the variant for the width it is drawn at (Desktop from 1280, Tablet from
+   640, Mobile below), so each width switch setting names and links its own. */
 import { figmaUrl, type GalleryEntry } from "../data/gallery";
 
 interface Props {
@@ -13,15 +15,25 @@ interface Props {
   hover?: boolean;
   /** Extra label for a state that exists in code but not in Figma, or an instance caption */
   caption?: string;
+  /** The breakpoint variant property ("Responsive"): `name` is then completed with it per width */
+  responsive?: string;
 }
-const { entry, name, hover = false, caption } = Astro.props;
-const node = entry.states?.find(st => st.name === name);
+const { entry, name, hover = false, caption, responsive } = Astro.props;
+const labels = responsive
+  ? (["Desktop", "Tablet", "Mobile"] as const).map(bp => ({ bp: bp.toLowerCase(), name: `${name}, ${responsive}=${bp}` }))
+  : [{ bp: "", name }];
+const link = (n: string) => entry.states?.find(st => st.name === n);
 ---
 <figure class="g-state">
   <figcaption class="g-state__label g-chrome">
-    <span class="g-state__name">{name}</span>
-    {hover && <span class="g-chip">Forced</span>}
-    {node && <a class="g-link" href={figmaUrl(node.nodeId, entry.figmaFile)} target="_blank" rel="noopener">Figma<span class="sr-only"> ({name}, opens in a new tab)</span></a>}
+    {labels.map(l => {
+      const node = link(l.name);
+      return (<span class:list={["g-state__variant", l.bp && `g-bp--${l.bp}`]}>
+        <span class="g-state__name">{l.name}</span>
+        {hover && <span class="g-chip">Forced</span>}
+        {node && <a class="g-link" href={figmaUrl(node.nodeId, entry.figmaFile)} target="_blank" rel="noopener">Figma<span class="sr-only"> ({l.name}, opens in a new tab)</span></a>}
+      </span>);
+    })}
     {caption && <span class="g-state__caption">{caption}</span>}
   </figcaption>
   <div class:list={["g-plate", { "is-hover": hover }]}><slot /></div>

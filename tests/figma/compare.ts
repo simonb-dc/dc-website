@@ -20,7 +20,10 @@
 
    Text styles are compared where both sides have the element: a Figma style
    with no counterpart in code is a "missing element"; a code style with none
-   in Figma is "not in Figma".
+   in Figma is "not in Figma". A difference is paired by role: the Figma text
+   style's name (H1, Body…) with the code element's .t-* class, then by size.
+   Text is labelled by its text style and position in the block, never its
+   layer name (layer names are often copy, like the Services Header's).
 
    Not compared: text content (Figma copy is partly placeholder), heights that
    follow the copy, a content box made only of layers that hug their text
@@ -126,7 +129,15 @@ export type FigmaOptions = {
   /** The breakpoint compared: bound font sizes are resolved in this mode */
   mode?: Breakpoint;
   sizes?: SizeTable;
+  /** Text style id → name (H1, Body…), to label and pair text by role */
+  textStyles?: Record<string, string>;
 };
+
+/** A DC text style's name → its code class: "Large Body Subheader" → "t-large-body-sub", "Small Body" → "t-small" */
+export function textStyleClass(name: string) {
+  const base = name.split("/").pop()!.trim().toLowerCase().replace(/\s+subheader$/, "-sub").replace(/^small body$/, "small").replace(/\s+/g, "-");
+  return `t-${base}`;
+}
 
 /* Figma side. */
 export function measureFigma(node: Node, o: FigmaOptions): Measure {
@@ -134,7 +145,7 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
   const sets: Record<SetName, ValueSet> = Object.fromEntries(SET_NAMES.map(n => [n, {}])) as never;
   const add = (set: SetName, value: string, from: string) => { sets[set][value] = addLabel(sets[set][value], from); };
   const families = new Set<string>();
-  let unresolved = 0, unresolvedSizes = 0;
+  let unresolved = 0, unresolvedSizes = 0, textNo = 0;
   /* A text style with its bound font size read in this breakpoint. The size
      Figma reports is the one drawn on its canvas, which may be another mode. */
   const sized = (s: TypeStyle, alias: Alias | undefined): TypeStyle => {
@@ -174,6 +185,9 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
     if (clip && b && !overlaps(b, clip)) return; // entirely outside a clipping parent
     const from = parent ? `${parent.name} › ${n.name}` : n.name;
     if (n.type === "TEXT" && n.style) {
+      /* By role and position, never the layer name: "text 2 (H1)" */
+      const styleName = n.styles?.text ? o.textStyles?.[n.styles.text] : undefined;
+      const from = `text ${++textNo} (${styleName ?? "no text style"})`;
       // Bound on the layer (on top of the text style) wins over the style's own binding
       const alias = oneAlias(n.boundVariables?.fontSize) ?? oneAlias(n.style.boundVariables?.fontSize);
       add("text styles", styleKey(sized(n.style, alias)), from);
@@ -307,6 +321,19 @@ export function measureDom(selectorIndex: number): Measure {
     return e.getClientRects().length > 0;
   };
   const label = (e: Element) => e.tagName.toLowerCase() + (e.classList[0] ? `.${e.classList[0]}` : "");
+  /* The text style class in force on an element (its own or an ancestor's in
+     the block): a from-640 class (.t-640-large-body) wins from 640 up */
+  const wide = matchMedia("(min-width: 640px)").matches;
+  const textClass = (e: Element): string | null => {
+    for (let n: Element | null = e; n; n = n === el ? null : n.parentElement) {
+      const cls = [...n.classList];
+      const from640 = wide ? cls.find(c => c.startsWith("t-640-")) : undefined;
+      if (from640) return `t-${from640.slice(6)}`;
+      const own = cls.find(c => c.startsWith("t-") && !c.startsWith("t-640-"));
+      if (own) return own;
+    }
+    return null;
+  };
   /* The line height the browser draws: a hidden one-line probe styled like the
      element, so "normal" becomes the real number rather than a guess. */
   const lineHeight = (s: CSSStyleDeclaration) => {
@@ -367,7 +394,7 @@ export function measureDom(selectorIndex: number): Measure {
     }
     const hasText = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim());
     if (hasText) {
-      add("text styles", textKey(s), from);
+      add("text styles", textKey(s), `${from} (${textClass(e) ?? "no .t-* class"})`);
       const c = toHex(s.color); if (c) add("text colours", c, from);
       families.add(s.fontFamily.split(",")[0].replace(/["']/g, "").trim());
     }
@@ -492,11 +519,15 @@ function pairTextStyles(block: string, f: ValueSet, c: ValueSet): Row[] {
   const free = new Set(onlyC);
   const rows: Row[] = [];
   const missing: string[] = [];
-  const word = (label: string) => label.split(" › ").pop()!.toLowerCase().replace(/[^a-z]/g, "");
+  /* The roles in a label: Figma "text 2 (H1)" → t-h1; code "h1.header__title (t-h1)" → t-h1 */
+  const roles = (label: string, figma: boolean) => label.split("; ")
+    .map(l => /\(([^()]+)\)$/.exec(l)?.[1]).filter((x): x is string => !!x && !/^no /.test(x))
+    .map(x => (figma ? textStyleClass(x) : x));
   for (const fv of onlyF) {
-    // 1. By role: a Figma "Title" layer pairs with a code element whose class says "title"
-    const names = f[fv].split("; ").map(word).filter(w => w.length >= 3);
-    const named = Object.keys(c).find(cv => names.some(w => c[cv].toLowerCase().split("; ").some(l => l.replace(/^[a-z0-9]+/, "").includes(w))));
+    // 1. By role: a Figma text style pairs with a code element of that .t-* class (a code-only value first)
+    const want = roles(f[fv], true);
+    const hasRole = (cv: string) => roles(c[cv], false).some(x => want.includes(x));
+    const named = [...free].find(hasRole) ?? Object.keys(c).find(hasRole);
     if (named) {
       free.delete(named);
       rows.push({ block, property: "text styles", figma: `${fv} (${f[fv]})`, code: `${named} (${c[named]})` });

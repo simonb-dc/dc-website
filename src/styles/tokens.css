@@ -57,6 +57,8 @@
   --accent-navy: #121C4D;
   --accent-pink: #FF3A6F;
   --accent-blue: #0061FE;
+  --base-1-5: 6px;
+  --base-2-5: 10px;
 
   /* Motion */
   --motion-duration-fast: 150ms;
@@ -68,8 +70,8 @@
   --space-none: var(--base-none);
   --space-6xs: var(--base-0-5);
   --space-5xs: var(--base-1);
-  --space-4xs: var(--base-2);
-  --space-2xs: var(--base-2);
+  --space-4xs: var(--base-1-5);
+  --space-2xs: var(--base-2-5);
   --space-3xs: var(--base-2);
   --space-xs: var(--base-3);
   --space-sm: var(--base-4);
@@ -140,6 +142,8 @@
 
 @media (min-width: 640px) {
   :root {
+    --space-4xs: var(--base-2);
+    --space-3xs: var(--base-2-5);
     --space-2xs: var(--base-3);
     --space-xs: var(--base-4);
     --space-sm: var(--base-6);
@@ -147,7 +151,7 @@
     --space-lg: var(--base-12);
     --space-xl: var(--base-16);
     --space-2xl: var(--base-24);
-    --space-3xl: var(--base-40);
+    --space-3xl: var(--base-32);
     --space-4xl: var(--base-40);
     --space-5xl: var(--base-48);
     --space-6xl: var(--base-56);
@@ -180,6 +184,7 @@
 
 @media (min-width: 1280px) {
   :root {
+    --space-4xs: var(--base-2);
     --space-2xs: var(--base-4);
     --space-3xs: var(--base-3);
     --space-xs: var(--base-6);

@@ -3,10 +3,49 @@
     "id": "NZ",
     "label": "New Zealand",
     "name": "Katie Tat",
-    "role": ["General Manager", "New Zealand"],
-    "image": { "src": "/assets/img/katie.webp" }
+    "role": [
+      "General Manager",
+      "New Zealand"
+    ],
+    "image": {
+      "src": "/assets/img/contact/katie-tat.webp",
+      "alt": "Katie Tat"
+    }
   },
-  { "id": "AU", "label": "Australia", "name": "Paul Whitworth", "role": ["General Manager Australia"] },
-  { "id": "SG", "label": "Singapore", "name": "Andrew Martin", "role": ["General Manager Singapore"] },
-  { "id": "HK", "label": "Hong Kong", "name": "Jonathan Tillick", "role": ["Group Digital Director/Partner"] }
+  {
+    "id": "AU",
+    "label": "Australia",
+    "name": "Paul Whitworth",
+    "role": [
+      "General Manager Australia"
+    ],
+    "image": {
+      "src": "/assets/img/contact/paul-whitworth.webp",
+      "alt": "Paul Whitworth"
+    }
+  },
+  {
+    "id": "SG",
+    "label": "Singapore",
+    "name": "Andrew Martin",
+    "role": [
+      "General Manager Singapore"
+    ],
+    "image": {
+      "src": "/assets/img/contact/andrew-martin.webp",
+      "alt": "Andrew Martin"
+    }
+  },
+  {
+    "id": "HK",
+    "label": "Hong Kong",
+    "name": "Jonathan Tillick",
+    "role": [
+      "Group Digital Director/Partner"
+    ],
+    "image": {
+      "src": "/assets/img/contact/jonathan-tillick.webp",
+      "alt": "Jonathan Tillick"
+    }
+  }
 ]

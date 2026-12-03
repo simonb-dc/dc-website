@@ -1,4 +1,9 @@
 ---
+/* Figma "Team Section" (Location × Responsive): the office tabs and the
+   contact card. Each location's person and photo come from its variant
+   (npm run pull:figma → team.json, img/contact/). Name and role are Body
+   Subheader and Body below 640, Large Body Subheader and Large Body from 640,
+   as the Mobile and Tablet/Desktop variants set them. */
 import type { Person } from "../data/types";
 
 interface Props {
@@ -15,18 +20,18 @@ const first = team.find(p => p.id === selected) ?? team[0];
   <h2 class="team__title t-h2">Who you’ll hear from:</h2>
   <div class="team__tabs" role="tablist" aria-label="Office">
     {team.map(p => (
-      <button class="team__tab t-body-sub" role="tab" type="button" id={`${idPrefix}tab-${p.id}`} data-office={p.id} aria-controls={`${idPrefix}team-panel`} aria-selected={p.id === first.id ? "true" : "false"} tabindex={p.id === first.id ? 0 : -1}>{p.label}</button>
+      <button class="team__tab t-body-sub" role="tab" type="button" id={`${idPrefix}tab-${p.id}`} data-office={p.id} aria-controls={`${idPrefix}team-panel`} aria-selected={p.id === first.id ? "true" : "false"} tabindex={p.id === first.id ? 0 : -1}><span class="team__dot" aria-hidden="true"></span>{p.label}</button>
     ))}
   </div>
-  <div class="card" role="tabpanel" id={`${idPrefix}team-panel`} aria-live="polite" aria-labelledby={`${idPrefix}tab-${first.id}`} data-office={first.id}>
-    <div class="card__text t-large-body">
-      <p class="t-large-body-sub" data-team-name>{first.name}</p>
-      <p data-team-role>{first.role.map((line, i) => <>{i > 0 && <br>}{line}</>)}</p>
+  <div class="card" role="tabpanel" tabindex="0" id={`${idPrefix}team-panel`} aria-live="polite" aria-labelledby={`${idPrefix}tab-${first.id}`} data-office={first.id}>
+    <div class="card__text">
+      <p class="t-body-sub t-640-large-body-sub" data-team-name>{first.name}</p>
+      <p class="t-body t-640-large-body" data-team-role>{first.role.map((line, i) => <>{i > 0 && <br>}{line}</>)}</p>
     </div>
     <div class:list={["card__img", { ph: !first.image }]} data-team-img>
       {first.image
-        ? <img src={first.image.src} alt={first.image.alt ?? `Portrait of ${first.name}`} width="400" height="400">
-        : <span role="img" aria-label={`Portrait of ${first.name}`}>Portrait</span>}
+        ? <img src={first.image.src} alt={first.image.alt ?? first.name} width="384" height="384">
+        : <span role="img" aria-label={first.name}>Portrait</span>}
     </div>
   </div>
   <script type="application/json" data-team-data set:html={JSON.stringify(team).replace(/</g, "\\u003c")} />
@@ -67,13 +72,13 @@ const first = team.find(p => p.id === selected) ?? team[0];
       if (p.image) {
         const img = document.createElement("img");
         img.src = p.image.src;
-        img.alt = p.image.alt ?? `Portrait of ${p.name}`;
-        img.width = 400; img.height = 400;
+        img.alt = p.image.alt ?? p.name;
+        img.width = 384; img.height = 384;
         imgEl.replaceChildren(img);
       } else {
         const ph = document.createElement("span");
         ph.setAttribute("role", "img");
-        ph.setAttribute("aria-label", `Portrait of ${p.name}`);
+        ph.setAttribute("aria-label", p.name);
         ph.textContent = "Portrait";
         imgEl.replaceChildren(ph);
       }

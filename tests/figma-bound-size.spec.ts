@@ -22,8 +22,10 @@ const largeBody = (weight: number, bound?: string): TypeStyle => ({
   letterSpacing: -0.4, ...(bound ? { boundVariables: { fontSize: alias(bound) } } : {}),
 });
 const box = { x: 0, y: 0, width: 320, height: 22 };
-const text = (name: string, style: TypeStyle, layer?: Node["boundVariables"]): Node =>
-  ({ id: name, name, type: "TEXT", absoluteBoundingBox: box, style, boundVariables: layer });
+// The check labels text by position and text style, never the layer name: "text 1 (Large Body)"
+const textStyles = { "S:lb": "Large Body", "S:lbs": "Large Body Subheader" };
+const text = (name: string, style: TypeStyle, layer?: Node["boundVariables"], styleId = "S:lb"): Node =>
+  ({ id: name, name, type: "TEXT", absoluteBoundingBox: box, style, boundVariables: layer, styles: { text: styleId } });
 
 function card(primary: Node["boundVariables"] = { fontSize: [alias("card-title-key")] }): Node {
   return {
@@ -31,11 +33,11 @@ function card(primary: Node["boundVariables"] = { fontSize: [alias("card-title-k
     children: [
       text("Primary", largeBody(400, "large-body-key"), primary),
       text("Secondary", largeBody(400, "large-body-key"), { fontSize: [alias("card-title-key"), alias("card-title-key")] }),
-      text("Location", largeBody(500, "large-body-key")),
+      text("Location", largeBody(500, "large-body-key"), undefined, "S:lbs"),
     ],
   };
 }
-const measure = (n: Node, mode: Breakpoint) => measureFigma(n, { sectionLike: false, theme: "dark", colours: {}, mode, sizes, maxWidth: 320 });
+const measure = (n: Node, mode: Breakpoint) => measureFigma(n, { sectionLike: false, theme: "dark", colours: {}, mode, sizes, maxWidth: 320, textStyles });
 const styles = (n: Node, mode: Breakpoint) => Object.keys(measure(n, mode).sets["text styles"]).sort();
 
 test("a size bound on top of the text style is read in each breakpoint", () => {
@@ -48,14 +50,14 @@ test("a size bound on top of the text style is read in each breakpoint", () => {
 
 test("the layer's binding wins over the style's", () => {
   const where = measure(card(), "Mobile").sets["text styles"];
-  expect(where["16px / 17.5px / -0.5px / 400"]).toContain("Primary");
-  expect(where["16px / 17.5px / -0.5px / 400"]).toContain("Secondary");
-  expect(where["18px / 20px / -0.5px / 500"]).toContain("Location");
+  // Primary (text 1) and Secondary (text 2) take the card title size; Location (text 3) its style's
+  expect(where["16px / 17.5px / -0.5px / 400"]).toBe("text 1 (Large Body); text 2 (Large Body)");
+  expect(where["18px / 20px / -0.5px / 500"]).toBe("text 3 (Large Body Subheader)");
 });
 
 test("a variable not in the library keeps Figma's own size and is counted", () => {
   const m = measure(card({ fontSize: [alias("unknown-key")] }), "Mobile");
-  expect(m.sets["text styles"]["20px / 22px / -0.5px / 400"]).toContain("Primary");
+  expect(m.sets["text styles"]["20px / 22px / -0.5px / 400"]).toBe("text 1 (Large Body)");
   expect(m.unresolvedSizes).toBe(1);
 });
 

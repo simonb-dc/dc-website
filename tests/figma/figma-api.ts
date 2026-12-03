@@ -33,6 +33,8 @@ export type Node = {
   cornerRadius?: number; rectangleCornerRadii?: number[];
   fills?: Paint[]; strokes?: Paint[]; strokeWeight?: number;
   style?: TypeStyle; styleOverrideTable?: Record<string, Partial<TypeStyle> & { fills?: Paint[] }>;
+  /** Text layers: the text style applied (id → Cache.textStyles) */
+  styles?: { text?: string };
   explicitVariableModes?: Record<string, string>;
   /** Instances: the component property values set on this instance (a boolean hides or shows a layer) */
   componentProperties?: Record<string, { type: string; value: unknown }>;
@@ -62,6 +64,8 @@ export type Cache = {
   components: Record<string, { name: string; setId?: string }>;
   /** component set id → its name */
   setNames: Record<string, string>;
+  /** text style id → its name (H1, Body…): the role of a text layer */
+  textStyles: Record<string, string>;
   responsive: ResponsiveVar[] | null;
   /** Library colour variables resolved per theme, for colours bound in Figma */
   colours: ColourTable;
@@ -92,6 +96,7 @@ type FileResponse = {
   document: Node;
   components?: Record<string, { name: string; componentSetId?: string; remote?: boolean }>;
   componentSets?: Record<string, { key: string; name: string; remote?: boolean }>;
+  styles?: Record<string, { name: string; styleType: string }>;
 };
 
 /* GET /files?ids= returns the requested nodes with their parents, so the
@@ -105,7 +110,7 @@ async function withAncestors(file: string, ids: string[]) {
     else n.children?.forEach(c => walk(c, here));
   };
   walk(res.document, {});
-  return { found, components: res.components ?? {}, componentSets: res.componentSets ?? {} };
+  return { found, components: res.components ?? {}, componentSets: res.componentSets ?? {}, styles: res.styles ?? {} };
 }
 
 type LocalVariables = { meta: {
@@ -267,7 +272,8 @@ export async function fetchFigma(): Promise<Cache> {
   const components: Cache["components"] = {};
   for (const [id, c] of Object.entries(read.components)) components[id] = { name: c.name, setId: c.componentSetId };
   const setNames: Record<string, string> = Object.fromEntries(Object.entries(read.componentSets).map(([id, c]) => [id, c.name]));
-  return { frames, components, setNames, responsive: local ? responsiveVars(local, errors) : null, colours: { ...(designLocal ? colourTable(designLocal) : {}), ...(local ? colourTable(local) : {}) },
+  const textStyles = Object.fromEntries(Object.entries(read.styles).filter(([, st]) => st.styleType === "TEXT").map(([id, st]) => [id, st.name]));
+  return { frames, components, setNames, textStyles, responsive: local ? responsiveVars(local, errors) : null, colours: { ...(designLocal ? colourTable(designLocal) : {}), ...(local ? colourTable(local) : {}) },
     sizes: { ...(designLocal ? sizeTable(designLocal) : {}), ...(local ? sizeTable(local) : {}) }, errors, warnings };
 }
 

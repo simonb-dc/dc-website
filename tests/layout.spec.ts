@@ -23,12 +23,12 @@ const padding: Record<string, Record<Frame, number>> = {
 const all = (n: number): Record<Frame, number> => ({ desktop: n, tablet: n, mobile: n });
 const pads: Record<string, { top: Record<Frame, number>; bottom: Record<Frame, number> }> = {
   quote: { top: padding.standard, bottom: padding.feature }, // Spacing/lg top, Spacing/xl bottom
-  "contact-first": { top: { desktop: 128, tablet: 48, mobile: 48 }, bottom: all(0) }, // Contact page
+  "contact-first": { top: { desktop: 64, tablet: 48, mobile: 48 }, bottom: all(0) }, // Contact page
   offices: { top: padding.feature, bottom: padding.compact }, // Contact page: Spacing/md below
 };
 const footerTop = padding.feature;
 // Home "What we do" uses Spacing/3xl directly (no Section rhythm covers it)
-const whatWeDo: Record<Frame, number> = { desktop: 160, tablet: 160, mobile: 80 };
+const whatWeDo: Record<Frame, number> = { desktop: 160, tablet: 128, mobile: 80 };
 
 for (const { name, path } of pages) {
   for (const { width, frame } of widths) {

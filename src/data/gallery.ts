@@ -149,9 +149,9 @@ export const sections: GallerySection[] = [
         ],
         note: "One capability on the Services page, with its tag group and carousel. Breakpoint variants are shown with the width switch at the top.",
       }),
-      e("serviceDesign", "Design", "1:1451", ["WhatWeDo"], { states: [s("state=default", "1:1452"), s("state=hover", "1:1454")], note: "Mapped to a word in WhatWeDo (Home). Hover shows the pill. On touch screens (no hover) the pill shows instead for the word nearest the vertical centre of the screen, one at a time, fading over Motion 300 ease-out; that runs on the Home page only, not here." }),
-      e("serviceEngineer", "Engineer", "1:1457", ["WhatWeDo"], { states: [s("state=default", "1:1458"), s("state=hover", "1:1460")] }),
-      e("serviceActivate", "Activate", "1:1463", ["WhatWeDo"], { states: [s("state=default", "1:1464"), s("state=hover", "1:1466")] }),
+      e("serviceDesign", "Design", "1:1451", ["WhatWeDo"], { states: [s("state=Default, responsive=Desktop", "1:1452"), s("state=Hover, responsive=Desktop", "1:1454"), s("state=Default, responsive=Tablet", "609:15481"), s("state=Hover, responsive=Tablet", "609:15487"), s("state=Default, responsive=Mobile", "609:15484"), s("state=Hover, responsive=Mobile", "609:15497")], note: "Responsive variants are shown with the width switch at the top. Mapped to a word in WhatWeDo (Home). Hover shows the pill. On touch screens (no hover) the pill shows instead for the word nearest the vertical centre of the screen, one at a time, fading over Motion 300 ease-out; that runs on the Home page only, not here." }),
+      e("serviceEngineer", "Engineer", "1:1457", ["WhatWeDo"], { states: [s("state=Default, responsive=Desktop", "1:1458"), s("state=Hover, responsive=Desktop", "1:1460"), s("state=Default, responsive=Tablet", "609:15507"), s("state=Hover, responsive=Tablet", "609:15513"), s("state=Default, responsive=Mobile", "609:15510"), s("state=Hover, responsive=Mobile", "609:15522")], note: TOOLBAR }),
+      e("serviceActivate", "Activate", "1:1463", ["WhatWeDo"], { states: [s("state=Default, responsive=Desktop", "1:1464"), s("state=Hover, responsive=Desktop", "1:1466"), s("state=Default, responsive=Tablet", "609:15531"), s("state=Hover, responsive=Tablet", "609:15534"), s("state=Default, responsive=Mobile", "609:15540"), s("state=Hover, responsive=Mobile", "609:15543")], note: TOOLBAR }),
       e("servicesButton", ".Services Button", "1:1448", ["WhatWeDo"], { note: "Figma's frame around the pill, centred on the word's row with Spacing/xs above the pill: `.what-we-do__pill-wrap` in WhatWeDo. Shown in all three service colours, forced visible." }),
     ],
   },
@@ -174,8 +174,13 @@ export const sections: GallerySection[] = [
       }),
       e("staffGrid", "Staff Grid", "1:2004", ["StaffGrid"], { states: resp("1:2005", "1:2016", "1:2027"), note: TOOLBAR }),
       e("teamSection", "Team Section", "1:2043", ["TeamSection"], {
-        states: [s("Location=NZ", "1:2044"), s("Location=AU", "1:2065"), s("Location=SG", "1:2086"), s("Location=HK", "1:2107")],
-        note: "The office tabs and contact card.",
+        states: [
+          s("Location=NZ, Responsive=Desktop", "1:2044"), s("Location=NZ, Responsive=Tablet", "635:25105"), s("Location=NZ, Responsive=Mobile", "636:26433"),
+          s("Location=AU, Responsive=Desktop", "1:2065"), s("Location=AU, Responsive=Tablet", "635:25135"), s("Location=AU, Responsive=Mobile", "636:26402"),
+          s("Location=SG, Responsive=Desktop", "1:2086"), s("Location=SG, Responsive=Tablet", "635:25165"), s("Location=SG, Responsive=Mobile", "635:26371"),
+          s("Location=HK, Responsive=Desktop", "1:2107"), s("Location=HK, Responsive=Tablet", "635:25195"), s("Location=HK, Responsive=Mobile", "635:26339"),
+        ],
+        note: `The office tabs and contact card, one location per tab (click a tab or use the arrow keys). Each location's person and photo are pulled from its variant (npm run pull:figma). ${TOOLBAR}`,
       }),
       e("widerTeam", "Wider Team", "1:2810", ["WiderTeam", "TeamMember"], { note: "The list of .Team Member rows (one open at a time)." }),
       e("teamMember", ".Team Member", "1:2948", ["TeamMember"], {

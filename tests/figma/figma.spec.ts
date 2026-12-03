@@ -146,7 +146,7 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
         const theme = frame.theme;
         await setTheme(page, theme);
         const sectionLike = await page.evaluate(isSectionLike, index);
-        const f = measureFigma(target, { sectionLike, theme, colours: figmaCache().colours, mode, sizes: figmaCache().sizes, origin: frame.node });
+        const f = measureFigma(target, { sectionLike, theme, colours: figmaCache().colours, mode, sizes: figmaCache().sizes, origin: frame.node, textStyles: figmaCache().textStyles });
         if (f.unresolvedSizes) notes.push(`${name}: ${f.unresolvedSizes} Figma font size(s) bound to a variable not found in the DC Design System library; used Figma's own value.`);
         if (f.unresolved) notes.push(`${name}: ${f.unresolved} Figma colour(s) bound to a variable not found in the DC Design System library; used Figma's own value.`);
         const c = await page.evaluate(measureDom, index);
@@ -154,7 +154,8 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
         if (name === "Contact") {
           // The default state the page shows: which office tab is selected
           const codeTab = await page.evaluate(i => document.querySelectorAll("[data-figma]")[i].querySelector('[role="tab"][aria-selected="true"]')?.textContent?.trim() ?? "", index);
-          const findTeam = (n: Node): Node | undefined => n.name === "Team Section" && n.type === "INSTANCE" ? n : n.children?.map(findTeam).find(Boolean);
+          // By main component (Location × Responsive variants), not the layer name
+          const findTeam = (n: Node): Node | undefined => n.type === "INSTANCE" && blockName(n) === "Team Section" ? n : n.children?.map(findTeam).find(Boolean);
           const team = findTeam(target);
           const figmaTab = team?.componentId ? variantProps(figmaCache().components[team.componentId]?.name ?? "").Location : undefined;
           notes.push(`Contact: compared in its default state, the ${codeTab || "first"} tab (Figma Team Section Location=${figmaTab ?? "unknown"}).`);

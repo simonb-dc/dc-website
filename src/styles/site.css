@@ -35,6 +35,12 @@
 .t-body{font-size:var(--type-body);font-weight:400;line-height:1.2;letter-spacing:-.02em}
 .t-body-sub{font-size:var(--type-body);font-weight:500;line-height:1.2;letter-spacing:-.04em}
 .t-small{font-size:var(--type-small-body);font-weight:400;line-height:1.2;letter-spacing:-.02em}
+/* A text style from 640 up, for a component whose Mobile variant uses another
+   style (Team Section's name and role: Body Subheader and Body on Mobile). */
+@media (min-width:640px){
+  .t-640-large-body{font-size:var(--type-large-body);font-weight:400;line-height:1.1;letter-spacing:-.02em}
+  .t-640-large-body-sub{font-size:var(--type-large-body);font-weight:500;line-height:1.1;letter-spacing:-.02em}
+}
 
 /* ============================================================
    BASE
@@ -72,10 +78,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    1280, 640 and 320 previews draw it); the px values are in the layout test's
    `pads` table. */
 .section--pad-quote{--section-pad-top:var(--space-lg);--section-pad-bottom:var(--space-xl)}         /* Quote: lg top, xl bottom (64 / 48 / 32 and 96 / 64 / 48) */
-.section--pad-contact-first{--section-pad-top:var(--space-xl);--section-pad-bottom:0}              /* Contact page: title 48 / 48 / 128 below the nav */
+.section--pad-contact-first{--section-pad-top:var(--space-xl);--section-pad-bottom:0}              /* Contact page: title 64 / 48 / 48 below the nav (Figma Contact "Section" lg / lg / xl, 3 Dec) */
 .section--pad-offices{--section-pad-bottom:var(--space-md)}                                        /* Contact page Offices: md below (48 / 32 / 24) */
 @media (min-width:640px){.section--pad-contact-first{--section-pad-top:var(--space-lg)}}
-@media (min-width:1280px){.section--pad-contact-first{--section-pad-top:var(--space-2xl)}}
 .section__content{width:100%;margin-inline:auto;display:flex;flex-direction:column;gap:var(--space-md)}
 .section__content--full{max-width:var(--layout-max-width)}
 .section__content--large{max-width:var(--layout-content-width-lg)}
@@ -259,41 +264,49 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ============================================================
    CONTACT
    ============================================================ */
-/* Form to "Who you'll hear from": Spacing/lg (64 / 48 / 32) on every page's
-   Contact but Home's, whose instance binds Spacing/xl at 640 and 320 (64 / 64 / 48) */
+/* Form to "Who you'll hear from": Spacing/lg (64 / 48 / 32) on About, Services, the
+   profiles and the Contact page; Home's and the case studies' instances bind Spacing/xl
+   on Desktop and Spacing/2xl on Tablet and Mobile (96 / 96 / 64; Figma, 3 Dec) */
 .contact{gap:var(--space-lg)}
-.contact--home{gap:var(--space-xl)}
-@media (min-width:1280px){.contact--home{gap:var(--space-lg)}}
-/* Divider to form: Figma Contact "Section" binds Spacing/xl on Mobile and Tablet (48 / 64), Spacing/2xl on Desktop (128) */
+.contact--wide{gap:var(--space-2xl)}
+@media (min-width:1280px){.contact--wide{gap:var(--space-xl)}}
+/* Divider to form: Figma Contact "Section" binds Spacing/xl on Mobile, Spacing/lg on Tablet,
+   Spacing/xl on Desktop (48 / 48 / 96; Figma, 3 Dec) */
 .contact__form-wrap{border-top:1px solid var(--color-border-default);padding-top:var(--space-xl);display:flex;justify-content:center}
-@media (min-width:1280px){.contact__form-wrap{padding-top:var(--space-2xl)}}
+@media (min-width:640px){.contact__form-wrap{padding-top:var(--space-lg)}}
+@media (min-width:1280px){.contact__form-wrap{padding-top:var(--space-xl)}}
 /* First block on the Contact page: no divider, only the section's Feature padding above the form */
 .contact--first .contact__form-wrap{border-top:0;padding-top:0}
 .contact__inner{width:100%;max-width:726px;display:flex;flex-direction:column;gap:var(--space-lg);align-items:center}
 .contact__title{text-align:center}
 /* Contact (Figma 1:2626) binds a different Spacing step per breakpoint variant: the px values match the steps named here. */
-/* The form's gap is Spacing/sm (32 / 24 / 16) in every Figma preview (2 Dec) */
-.form{width:100%;display:flex;flex-direction:column;gap:var(--space-sm);--field-pad:var(--space-xs)}
+/* The form's gap: Spacing/sm on Desktop and Tablet, Spacing/md on Mobile (32 / 24 / 24; Figma, 3 Dec) */
+.form{width:100%;display:flex;flex-direction:column;gap:var(--space-md);--field-pad:var(--space-xs)}
 .form__row{display:grid;grid-template-columns:1fr;gap:var(--space-xs)}
 /* Form Row grid gaps are 20 on Tablet and Desktop, unbound in Figma (--base-5) */
-@media (min-width:640px){.form{--field-pad:var(--space-2xs)}.form__row{grid-template-columns:1fr 1fr;gap:var(--base-5)}}
+@media (min-width:640px){.form{gap:var(--space-sm);--field-pad:var(--space-2xs)}.form__row{grid-template-columns:1fr 1fr;gap:var(--base-5)}}
 @media (min-width:1280px){.form{--field-pad:var(--space-3xs)}}
-/* Figma Form Field (2 Dec): hugs its text; Body, Spacing/2xs top and bottom, Spacing/3xs at the sides
-   (16 / 12 at 1280, 12 / 8 at 640, 8 / 8 at 320). Project Details keeps Large Body and --field-pad. */
+/* Figma Form Field: hugs its text; Body, Spacing/3xs at the sides; top and bottom Spacing/2xs on Desktop and
+   Tablet, Spacing/sm on Mobile (16 / 12 at 1280, 12 / 10 at 640, 16 / 8 at 320; Figma, 3 Dec).
+   Project Details is Body too (Figma, 3 Dec) and uses --field-pad. */
 .field{border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius);display:flex}
 .field input,.details textarea{flex:1;width:100%;border:0;background:transparent;color:var(--color-text-primary);font-family:inherit} /* size, line height and spacing from the .t-* class */
-.field input{padding:var(--space-2xs) var(--space-3xs)}
+.field input{padding:var(--space-sm) var(--space-3xs)}
+@media (min-width:640px){.field input{padding:var(--space-2xs) var(--space-3xs)}}
 .field input::placeholder,.details textarea::placeholder{color:var(--color-text-primary);opacity:1}
 .field:focus-within,.details:focus-within{border-color:var(--color-text-primary)}
 .field input:focus,.details textarea:focus{outline:none}
 fieldset{border:0;margin:0;padding:0;min-width:0}
-/* Figma Location Section: label to options Spacing/2xs (16 / 12 / 8) */
-legend{padding:0;margin-bottom:var(--space-2xs)}
+/* Figma Location Section: label to options Spacing/2xs on Desktop and Tablet, Spacing/xs on Mobile (16 / 12 / 12; Figma, 3 Dec) */
+legend{padding:0;margin-bottom:var(--space-xs)}
+@media (min-width:640px){legend{margin-bottom:var(--space-2xs)}}
 .options{display:flex;flex-wrap:wrap;gap:var(--space-5xs)}
 .option{position:relative}
 .option input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-/* Figma Location Option: Small Body label, Spacing/3xs by Spacing/xs padding (12 / 24, 8 / 16, 8 / 12) */
+/* Figma Location Option: Small Body label. Padding Spacing/3xs by Spacing/xs (10 / 16 at 640, 8 / 12 at 320);
+   Contact's Desktop variant binds Spacing/4xs by Spacing/2xs instead (8 / 16 at 1280) */
 .option span{display:inline-flex;align-items:center;gap:var(--space-4xs);padding:var(--space-3xs) var(--space-xs);border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius-full)}
+@media (min-width:1280px){.option span{padding:var(--space-4xs) var(--space-2xs)}}
 .option span::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--color-border-default)}
 .option input:checked + span::before{background:var(--color-text-primary)}
 .option input:focus-visible + span{outline:2px solid var(--color-text-primary);outline-offset:2px}
@@ -308,19 +321,27 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
 /* Empty status line takes no space (Figma has none); it stays in the accessibility tree so aria-live still announces */
 .form__note:empty{position:absolute}
 
-/* Team */
-.team{display:flex;flex-direction:column;gap:var(--space-md);align-items:center;width:100%}
+/* Team (Figma "Team Section", Location × Responsive; values are its bound variables, Desktop / Tablet / Mobile) */
+.team{display:flex;flex-direction:column;gap:var(--space-md);align-items:center;width:100%} /* Spacing/sm / sm / md */
+@media (min-width:640px){.team{gap:var(--space-sm)}}
 .team__title{align-self:stretch;text-align:center} /* fills the width, as in Figma (Team Title) */
-.team__tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2xs) var(--space-xs)}
-.team__tab{display:inline-flex;align-items:center;gap:var(--space-5xs);min-width:var(--base-16);color:var(--color-text-secondary);
+/* Team Locations: Spacing/sm / md / md between tabs, Spacing/xs between rows */
+.team__tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-xs) var(--space-md)}
+@media (min-width:1280px){.team__tabs{column-gap:var(--space-sm)}}
+/* A tab: min-width Spacing/lg (64 / 48 / 32), Spacing/5xs between the dot and the label */
+.team__tab{display:inline-flex;align-items:center;gap:var(--space-5xs);min-width:var(--space-lg);color:var(--color-text-secondary);
   transition:color var(--motion-duration-medium) var(--motion-ease-out)}
-.team__tab::before{content:"";width:0;height:11px;margin-right:calc(-1 * var(--space-5xs));border-radius:50%;background:var(--color-text-primary);
+/* Selected dot: 10 round, Spacing/6xs below the top (Figma's dot frame). Unselected tabs hide it and its gap. */
+.team__dot{flex:none;width:0;height:var(--base-2-5);margin-top:var(--space-6xs);margin-right:calc(-1 * var(--space-5xs));border-radius:50%;background:var(--color-text-primary);
   opacity:0;transition:opacity var(--motion-duration-medium) var(--motion-ease-out),width var(--motion-duration-medium) var(--motion-ease-out),margin var(--motion-duration-medium) var(--motion-ease-out)}
 .team__tab[aria-selected="true"]{color:var(--color-text-primary)}
-.team__tab[aria-selected="true"]::before{width:11px;margin-right:0;opacity:1}
-.card{width:100%;max-width:var(--c-contact-card-size);background:var(--color-surface-page);border-radius:var(--layout-corner-radius);padding:var(--space-xs);
-  box-shadow:0 4px 40px var(--color-shadow-default);display:flex;gap:var(--space-xs)}
-.card__text{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:var(--c-contact-avatar-size)}
+.team__tab[aria-selected="true"] .team__dot{width:var(--base-2-5);margin-right:0;opacity:1}
+/* Team Member card: padding Spacing/xs / 2xs / 2xs; Team Member Info wraps, Spacing/sm between the text and photo, Spacing/xs between rows */
+.card{width:100%;max-width:var(--c-contact-card-size);background:var(--color-surface-page);border-radius:var(--layout-corner-radius);padding:var(--space-2xs);
+  box-shadow:0 4px 40px var(--color-shadow-default);display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-sm)}
+@media (min-width:1280px){.card{padding:var(--space-xs)}}
+/* Name + Role: Spacing/4xl tall, the role at the bottom */
+.card__text{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:var(--space-4xl)}
 .card__text p:last-child{color:var(--color-text-secondary)}
 .card__img img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 /* Team card fades in over the slow duration after the person changes (see TeamSection.astro) */
@@ -568,7 +589,7 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
 /* Image Grid: every card's image gap is --space-xs (the instances override the
    component's 2xs; 24 / 16 / 12). Related: the Figma "Related" cards are xs too. */
 .image-grid .image-text__main,.related .image-text__main{gap:var(--space-xs)}
-/* Work Feature mobile binds --space-3xs (8) on B to D; A (square on mobile) keeps the default --space-2xs (also 8) */
+/* Work Feature mobile binds --space-3xs (8) on B to D; A (square on mobile) keeps the default --space-2xs (10) */
 @media (max-width:639.98px){
   .work-feature .image-text:not(.image-text--wide) .image-text__main{gap:var(--space-3xs)}
 }
@@ -585,8 +606,8 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
   .work-feature__item{flex:1 1 0}
   .work-feature__row--top{align-items:flex-end}
   .work-feature__row--bottom{align-items:flex-start}
-  /* A hangs lower than B: A sits 4 above the row's bottom, B 32 / 48 / 64 above it */
-  .work-feature__item--a{padding:var(--space-lg) var(--space-sm) var(--space-5xs) 0}
+  /* A hangs lower than B: A sits on the row's bottom, B 48 / 64 above it */
+  .work-feature__item--a{padding:var(--space-lg) var(--space-sm) 0 0} /* bottom Spacing/none (Figma, 3 Dec) */
   .work-feature__item--b{padding:0 0 var(--space-lg) var(--space-sm)}
   /* Row 2 is inset 96 / 128 each side; C starts lower than D */
   .work-feature__item--c{padding:var(--space-lg) var(--space-lg) 0 var(--space-2xl)}
@@ -713,7 +734,7 @@ legend{padding:0;margin-bottom:var(--space-2xs)}
 }
 
 /* What we do: eyebrow, three display words (links), closing statement */
-.section[data-spacing="3xl"]{--section-rhythm:var(--space-3xl)} /* Figma 160 / 160 / 80: no Section rhythm covers it, so the token is used directly */
+.section[data-spacing="3xl"]{--section-rhythm:var(--space-3xl)} /* Figma 160 / 128 / 80: no Section rhythm covers it, so the token is used directly */
 /* Figma binds a different step per breakpoint variant (Mobile 2xl / Tablet xl / Desktop lg between header and
    statement; md / sm / xs inside the header) so each resolves to a constant 64px and 24px. Mirrored here. */
 .what-we-do{gap:var(--space-2xl);align-items:stretch;text-align:center}
