@@ -1,0 +1,51 @@
+/* Fonts: the one place the site's typeface is registered.
+   Imported once, in BaseLayout.astro, before tokens.css and site.css.
+
+   Matter (Displaay), weights 400 and 500. Simon authorised the change; the
+   Displaay Web licence is outstanding (docs/open-items.md → Before launch).
+   The binaries are added by Simon to public/fonts/matter/; they are not
+   generated or downloaded by any script. While a file is missing the browser
+   gets a 404 for it and draws "Matter Fallback" instead; nothing breaks.
+
+   "Matter Fallback" is the site's own Inter (latin, 400 and 500, from the
+   pinned @fontsource/inter package) scaled to Matter's width, so text keeps
+   its line breaks while Matter loads (font-display: swap) or if it fails.
+   Descriptors and how they were measured: docs/typography-fallback.md. */
+
+@font-face{
+  font-family:"Matter";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("/fonts/matter/matter-regular.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Matter";
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url("/fonts/matter/matter-medium.woff2") format("woff2");
+}
+
+/* size-adjust per weight = Matter width ÷ Inter width for the same probe text
+   (docs/typography-fallback.md). */
+@font-face{
+  font-family:"Matter Fallback";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2") format("woff2");
+  size-adjust:95.77%;
+}
+@font-face{
+  font-family:"Matter Fallback";
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url("../../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2") format("woff2");
+  size-adjust:96.04%;
+}
+
+:root{
+  --font-primary:"Matter","Matter Fallback",system-ui,sans-serif;
+}

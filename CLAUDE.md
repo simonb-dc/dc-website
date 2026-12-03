@@ -40,6 +40,7 @@ or added yet. Do not add one unless asked.
 - Dependency versions are pinned exactly (`.npmrc` has `save-exact=true`). Keep them pinned.
 
 ## Files
+- `src/styles/fonts.css` — the only place fonts are registered: Matter 400 / 500 (`public/fonts/matter/`), "Matter Fallback" and `--font-primary`. See Design rules → Typeface and `docs/typography-fallback.md`.
 - `src/styles/tokens.css` — design tokens generated from the DC Design System Figma library. The only place values live. Never edit by hand.
 - `src/styles/site.css` — component and page styles. Uses tokens only. Imported once, in `BaseLayout.astro`. Its MOTION block holds the scroll-reveal, image fade-in (`img[data-fade]` inside a `.fade-frame` with a grey placeholder; `data-fade="fast"` for page header photos), theme cross-fade styles (the accordion rows' height animation is `src/scripts/details-motion.js`); the `--motion-*` tokens themselves are in `tokens.css`.
 - `src/data/services.json` — the three service sections and their carousel slides.
@@ -57,7 +58,7 @@ or added yet. Do not add one unless asked.
 - `src/data/types.ts` — the shape of that content. This is the shape a CMS will supply later.
 - `src/scripts/details-motion.js` — the Accordion and Wider Team rows' height animation (`details[data-details-motion]`): opens and closes over `--motion-duration-medium` with `--motion-ease-out` (Figma Motion "accordion expand"), read from the CSS at click time; opening a row closes the open one in its group with the same animation (its `name` is lifted while it runs); reduced motion (live), `data-motion="off"` (the gallery) and JS off keep the native instant toggle. Imported by `Accordion.astro` and `TeamMember.astro`.
 - `src/scripts/motion.js` — the section scroll-reveal and image fade-in script (content photos marked `data-fade` fade in once loaded; logos and script-swapped images are not marked), also loads the Home videos (`video[data-src]`): each gets its `src` and plays when it scrolls into view and pauses when it leaves, and none loads below 640 wide, with Save-Data, on a slow-2g/2g/3g connection or with reduced motion (all followed live), inlined in `<head>` by `BaseLayout` (sets `motion-ready` on `<html>`; off for reduced motion, no JS, or `data-motion="off"`, which the gallery uses).
-- `src/layouts/BaseLayout.astro` — the `<html>`/`<head>` shared by every page (fonts, CSS, noindex tag, default theme), with a `head` slot for page-specific head tags (Home: the Kia poster preload).
+- `src/layouts/BaseLayout.astro` — the `<html>`/`<head>` shared by every page (fonts.css and the Matter preloads for files present at build time, CSS, noindex tag, default theme), with a `head` slot for page-specific head tags (Home: the Kia poster preload).
 - `src/pages/services/index.astro` — the Services page. Puts the components together and passes in the data.
 - `src/pages/work/index.astro` — the Work page (Header, Work Feature, Image Grid).
 - `src/pages/work/[slug].astro` — the one case study template: a page per file in `src/data/case-studies/`; renders the blocks in order, then Contact.
@@ -86,7 +87,7 @@ or added yet. Do not add one unless asked.
   - `CaseStudyImageSingle.astro`, `CaseStudyImageDouble.astro` (with `CaseStudyImage.astro` and `CaseStudyCaption.astro`), `Quote.astro`, `GridOneByTwo.astro` (empty or hidden column) and `Related.astro` ("More work": two linked Work cards) — the case study page blocks. `TextLockup.astro` also takes optional tags there.
   - `Footer.astro` — footer links, coat of arms and acknowledgement.
   - `Logo.astro` — the Dave Clark wordmark SVG, used by Nav, MobileMenu and Footer.
-- `public/` — copied to the site unchanged: `assets/img/` (images, WebP), `video/` (Home MP4s, never re-encoded; remuxed for fast start, see Images) and `robots.txt`.
+- `public/` — copied to the site unchanged: `fonts/matter/` (Matter woff2, added by Simon), `assets/img/` (images, WebP), `video/` (Home MP4s, never re-encoded; remuxed for fast start, see Images) and `robots.txt`.
 - `tests/` — Playwright layout and screenshot tests (see Layout rules → Automatic checks). `npm run test`.
 - `tests/figma/` and `playwright.figma.config.ts` — the Figma match check (see Layout rules → Automatic checks). `npm run test:figma`.
 - `.claude/agents/` — the `researcher` and `reviewer` helpers (see How the work is split).
@@ -110,9 +111,13 @@ variants and every variable resolves in that mode.
 - Use tokens for every colour, spacing value, type size and radius. Never hard-code a value that a token covers.
   If Figma has no value or token for something, use the nearest token and log it in the drift log (The one rule); never add a token in code.
 - Spacing tokens are semantic and change per breakpoint (for example `--space-xl` is 48 / 64 / 96px).
-- Typeface: Matter. Inter is a temporary stand-in until the Matter web licence is confirmed.
-  Inter is self-hosted with the pinned `@fontsource/inter` package (weights 400 and 500), imported in
-  `BaseLayout.astro`. The component gallery's own chrome also loads `@fontsource-variable/inter` (gallery page only). Do not load fonts from Google Fonts: the file can change between test runs and break the screenshot check.
+- Typeface: Matter, weights 400 and 500, registered only in `src/styles/fonts.css` (imported first in `BaseLayout.astro`).
+  Simon authorised the change; the Displaay Web licence is outstanding (`docs/open-items.md` → Before launch).
+  Simon adds the files to `public/fonts/matter/` (`matter-regular.woff2`, `matter-medium.woff2`); never add font binaries or trial files.
+  Every component and text style uses `--font-primary` (`"Matter", "Matter Fallback", system-ui, sans-serif`); never name a font family in a component or `site.css` (`tokens.css` still holds the generated, now unused `--font-sans`; the gallery chrome keeps its own `--gallery-font`).
+  "Matter Fallback" is the site's own Inter latin 400 / 500 (pinned `@fontsource/inter`) with the `size-adjust` in `docs/typography-fallback.md`.
+  A Matter face is preloaded only if its file is in `public/` at build time; a missing file falls back and never breaks the build.
+  The component gallery's own chrome also loads `@fontsource-variable/inter` (gallery page only). Do not load fonts from Google Fonts: the file can change between test runs and break the screenshot check.
 - Every Figma component state and interaction must exist in code (hover, focus, open/close, selected).
 - Every `:hover` rule in `site.css` goes inside `@media (hover:hover)` (touch screens keep `:hover` stuck after a tap); `:focus-visible` and the gallery's `.is-hover` stay outside it.
 - Use the `--motion-*` tokens (in `tokens.css`) for every duration and easing. Never hard-code a duration or easing (an instant `0s` step for `visibility` is fine).
@@ -246,7 +251,8 @@ that lands at 1280, 640 and 320.
 - Video test (`tests/video.spec.ts`, Framerate stubbed): every `video` in the data is a Framerate embed URL; every slot's URL has the background parameters and `dnt=1` and keeps the Figma URL's options; on `/work/govt-nz-app/` (the one video: its second Single) nothing loads at the top, the player loads one viewport ahead at opacity 0, stays hidden at 20% visible and fades in at 35%, has the right attributes, covers the slot at 16:9, takes no pointer and is never reached by Tab; offline, the player is removed and the poster stays; reduced motion loads nothing (and removes the player live); the gallery loads nothing.
 - Player test (`tests/video-player.spec.ts`, only in the "Framerate player" CI job, which sets `VIDEO_PLAYER=1`; branded Chrome because Mux serves H.264): the real Framerate player on `/work/govt-nz-app/` with the `vercel.json` CSP applied. Nothing loads before scrolling; once revealed it plays at 1280, 640 and 375 (not paused, muted, time moving, two screenshots 1s apart differ); no player interface shows before the first frame, while playing, or on hover or click (screenshots of a frozen frame compared exactly, and no pointer event reaches the player); the site keeps the player off-screen (whether Chrome pauses it there is reported) and it plays again in view; with reduced motion nothing loads. It logs the time from inserting the player to its first frame, and how long the player showed before its first frame.
 - New pages must be added to `tests/pages.ts` so both tests cover them. Case studies are added automatically (one per file in `src/data/case-studies/`).
-- Gallery test (`tests/gallery.spec.ts`): fails if a component in `src/components/` is missing from the gallery.
+- Gallery test (`tests/gallery.spec.ts`): fails if a component in `src/components/` is missing from the gallery. Its no-console-errors check ignores a 404 for a Matter file only while that file is missing from `public/fonts/matter/`.
+- Font test (`tests/fonts.spec.ts` in Chromium, `tests/fonts.webkit.spec.ts` in iPhone WebKit, shared `tests/fonts-checks.ts`) at 375, 640 and 1280: both Matter files return 200, `document.fonts` reports Matter 400 and 500 loaded, a probe ("What you build defines you", 100px, `Matter, monospace`, no kerning) measures 1236.0 ±1px at 400 and 1253.0 ±1px at 500 (plain Inter 400: 1290.58px), and headings, body, nav, buttons, tags and form fields compute to `--font-primary`. While a Matter file is missing, its checks are skipped naming the path.
 - Team Section test (`tests/team-section.spec.ts`): every location in `team.json` has its own person and photo with the name as alt text; at 320, 640 and 1280 a click on each tab, the arrow keys (wrapping, focus follows) and the contact form's location choice swap the name, role and 384px photo.
 - Work filter test (`tests/work-filter.spec.ts`): every card's `data-tags` holds its project's tags and its case study page's; Forsyth Barr shows under Brand Strategy and Digital Design (page tags) while its card shows 3 tags.
 - Pull More work check (`tests/pull-related.spec.ts`): card title matching (overrides), no match, own page, same page twice, and the loop (one loop passes and is printed; smaller loops, a skipped page, a missing first card fail).
@@ -260,7 +266,7 @@ that lands at 1280, 640 and 320.
   A font size bound to a variable (in the text style, or on the text layer on top of its style, as on the Image and Text card) is read from the library variable in the breakpoint compared (Desktop / Tablet / Mobile), and the line height and letter spacing follow it (`tests/figma-bound-size.spec.ts` tests this without a token).
   Checked: block order, x, width, padding, gap, radius, fixed heights, and the text styles, text colours, fills, border colours, spacing and radii used inside each block.
   Text is labelled and paired by role, never by layer name: a Figma text layer by its position and text style ("text 2 (H1)"), a code element by its `.t-*` class (a `.t-640-*` class from 640). A Figma-only style pairs with the code element of the same class first, then the nearest size.
-  Not checked: text content, copy-driven heights, font family (Inter stands in for Matter).
+  Not checked: text content, copy-driven heights, font family (Matter, or "Matter Fallback" while its files are missing).
   A slot or layer Figma hides isn't a block (a Grid 1x2 with "Show Column 1" off, as on Govt.nz app and Tencent), as the content pull reads it (`tests/figma-blocks.spec.ts`).
   Blocks are named by their main component (component set name, else component name), not the instance's layer name, which is often renamed.
   Each block carries `data-figma="<Figma component name>"` (on its Section or root element); a new block needs one.

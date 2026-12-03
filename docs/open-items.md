@@ -48,7 +48,6 @@ Not yet decided by Simon. Do not settle these in code.
 - [ ] **More work card video.** A More work card plays only its own Figma Video URL (the card on the case study page); it does not fall back to the project's Work-card video. No Work card has a video today, so nothing shows differently yet. Should a More work card play its Work card's video when its own has none?
 - [ ] **Carousel implementation.** How carousels should work is undecided. Ask before changing how the existing carousels work.
 - [x] **`--space-2xs` and `--space-3xs` token quirk.** Fixed: the Figma library swapped the names (3xs = 12 / 8 / 8, 2xs = 16 / 12 / 8); `tokens.css` regenerated and every use swapped, with no visual change.
-- [ ] **Matter web licence.** Inter is a temporary stand-in until the licence is confirmed.
 - [x] Design for an opened Wider Team row (in Figma). `.Team Member` Open=true (`282:2636`); code follows its spacing tokens.
 - [ ] Which CMS to use.
 - [x] **Logo link to Home.** Done: the Nav, Mobile Menu and Footer logos all link to `/`.
@@ -93,6 +92,7 @@ Known gaps Simon has chosen to accept. Revisit if the decision changes.
 
 ## Before launch
 
+- [ ] Matter Web licence (Displaay) outstanding; Simon arranging. Required before public release.
 - [ ] **Framerate videos on iPhone.** Not verified in CI (no Safari there). iPhone Safari, especially in Low Power Mode (which blocks autoplay), may show Framerate's paused first frame instead of a playing video. Check on a real iPhone on the Vercel preview.
 - [ ] **Framerate videos that stop working between pulls.** The Figma pull checks every Video URL with Framerate and leaves out a missing or private video, so Framerate's error message never reaches a page from a pull. A video deleted or made private on Framerate after the last pull still shows Framerate's own message (framerate.tv answers 200 for the player page, so the site can't tell) until the next pull. Re-run "Pull content from Figma" after removing a video on Framerate; check each case study video on the preview before launch.
 - [ ] Remove the development-only `<meta name="robots" content="noindex, nofollow">` from every page (currently `src/layouts/BaseLayout.astro`, which every page including Home uses). It stops the preview site appearing in search results, so it must stay until launch. Keep the second tag next to it (the `noindex` prop): the hidden component gallery at `/components/` stays noindex after launch.
