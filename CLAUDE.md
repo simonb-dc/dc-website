@@ -163,7 +163,7 @@ Values are Desktop / Tablet / Mobile.
   blocks together (Home: Client Cards and the feature image; Work Feature; Home Contact bottom). The layout test allows for it. Use sparingly.
 - Exception: `<Section pad="…">` gives a block the padding its Figma component binds where no rhythm does
   (Desktop / Tablet / Mobile, as the 2 Dec previews resolve them): `quote` Standard top (`--space-lg`), Feature bottom (`--space-xl`);
-  `contact-first` (Contact page) 128 / 48 / 48 top, 0 bottom; `offices` (Contact page) Feature top, Compact bottom (`--space-md`).
+  `contact-first` (Contact page) 64 / 48 / 48 top, 0 bottom; `offices` (Contact page) Feature top, Compact bottom (`--space-md`).
   Staff Grid, Image Grid (Feature) and Profile (Standard) use their rhythm. Values in `site.css` (`.section--pad-*`) and the layout test's `pads` table.
 
 **Spacing inside a section**
