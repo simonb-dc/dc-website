@@ -32,7 +32,7 @@ const { headingLevel: Heading = "h2", idPrefix = "" } = Astro.props;
       </fieldset>
       <div class="details">
         <label class="sr-only" for={`${idPrefix}details`}>What are you working on?</label>
-        <textarea class="t-large-body" id={`${idPrefix}details`} name="details" placeholder="What are you working on?"></textarea>
+        <textarea class="t-body" id={`${idPrefix}details`} name="details" placeholder="What are you working on?"></textarea>
         <button class="cta t-body" type="submit"><span class="cta__label">Start the conversation →</span></button>
       </div>
       <p class="form__note t-small" aria-live="polite"></p>

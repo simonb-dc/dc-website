@@ -285,7 +285,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (min-width:640px){.form{--field-pad:var(--space-2xs)}.form__row{grid-template-columns:1fr 1fr;gap:var(--base-5)}}
 @media (min-width:1280px){.form{--field-pad:var(--space-3xs)}}
 /* Figma Form Field (2 Dec): hugs its text; Body, Spacing/2xs top and bottom, Spacing/3xs at the sides
-   (16 / 12 at 1280, 12 / 8 at 640, 8 / 8 at 320). Project Details keeps Large Body and --field-pad. */
+   (16 / 12 at 1280, 12 / 10 at 640, 10 / 8 at 320). Project Details is Body too (Figma, 3 Dec) and uses --field-pad. */
 .field{border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius);display:flex}
 .field input,.details textarea{flex:1;width:100%;border:0;background:transparent;color:var(--color-text-primary);font-family:inherit} /* size, line height and spacing from the .t-* class */
 .field input{padding:var(--space-2xs) var(--space-3xs)}
