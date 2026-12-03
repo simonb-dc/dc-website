@@ -240,6 +240,8 @@ async function pullWiderTeam() {
 const variantProps = name => Object.fromEntries(String(name).split(",").map(p => p.split("=").map(s => s.trim())).filter(p => p.length === 2));
 const hasText = n => n.type === "TEXT" ? visible(n) && !!n.characters?.trim() : visible(n) && (n.children ?? []).some(hasText);
 const texts = n => findAll(n, c => c.type === "TEXT").filter(t => t.characters?.trim());
+/* Text layers that show (hidden layers and their children skipped) */
+const shownTexts = n => !visible(n) ? [] : n.type === "TEXT" ? (n.characters?.trim() ? [n] : []) : (n.children ?? []).flatMap(shownTexts);
 const hasDot = n => (n.children ?? []).some(c => visible(c) && (c.type === "ELLIPSE" || hasDot(c)));
 
 /* One Team Section variant, read by position and role, never by layer name:
@@ -254,8 +256,9 @@ function readTeamVariant(v) {
   const tabs = tabRow.children.filter(visible).map(t => ({ label: texts(t).map(x => x.characters.trim()).join(" "), selected: hasDot(t) }));
   const selected = tabs.filter(t => t.selected);
   if (selected.length !== 1) throw new Error(`Team Section ${v.name} (${v.id}): ${selected.length} selected tabs; expected 1.`);
-  const lines = texts(card).sort(byPosition);
-  if (lines.length < 2) throw new Error(`Team Section ${v.name} (${v.id}): the card has ${lines.length} text layer(s); expected a name and a role.`);
+  const lines = shownTexts(card).sort(byPosition);
+  // Exactly a name and a role: a third line (an email, say) has nowhere to go in team.json, so it stops the pull
+  if (lines.length !== 2) throw new Error(`Team Section ${v.name} (${v.id}): the card shows ${lines.length} text layer(s); expected 2 (name, role).`);
   const shape = findImageShape(card);
   const fill = shape.fills.find(f => f.type === "IMAGE" && f.visible !== false);
   return {

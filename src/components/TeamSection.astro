@@ -23,7 +23,7 @@ const first = team.find(p => p.id === selected) ?? team[0];
       <button class="team__tab t-body-sub" role="tab" type="button" id={`${idPrefix}tab-${p.id}`} data-office={p.id} aria-controls={`${idPrefix}team-panel`} aria-selected={p.id === first.id ? "true" : "false"} tabindex={p.id === first.id ? 0 : -1}><span class="team__dot" aria-hidden="true"></span>{p.label}</button>
     ))}
   </div>
-  <div class="card" role="tabpanel" id={`${idPrefix}team-panel`} aria-live="polite" aria-labelledby={`${idPrefix}tab-${first.id}`} data-office={first.id}>
+  <div class="card" role="tabpanel" tabindex="0" id={`${idPrefix}team-panel`} aria-live="polite" aria-labelledby={`${idPrefix}tab-${first.id}`} data-office={first.id}>
     <div class="card__text">
       <p class="t-body-sub t-640-large-body-sub" data-team-name>{first.name}</p>
       <p class="t-body t-640-large-body" data-team-role>{first.role.map((line, i) => <>{i > 0 && <br>}{line}</>)}</p>

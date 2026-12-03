@@ -316,11 +316,11 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 
 {k === "teamSection" && (<>
   <Panel label="Ideal content">
-    {["NZ", "AU", "SG", "HK"].map(id => <State entry={entry} name={`Location=${id}`}><Mark c="TeamSection"><TeamSection team={team} selected={id} idPrefix={px(`i${id}`)} /></Mark></State>)}
+    {["NZ", "AU", "SG", "HK"].map(id => <State entry={entry} name={`Location=${id}`} responsive="Responsive"><Mark c="TeamSection"><TeamSection team={team} selected={id} idPrefix={px(`i${id}`)} /></Mark></State>)}
   </Panel>
   <Panel label="Awkward content">
-    <State entry={entry} name="Location=NZ" caption="Long name and role"><Mark c="TeamSection"><TeamSection team={G.awkwardTeam} selected="NZ" idPrefix={px("aNZ")} /></Mark></State>
-    <State entry={entry} name="Location=SG" caption="Long tab label"><Mark c="TeamSection"><TeamSection team={G.awkwardTeam} selected="SG" idPrefix={px("aSG")} /></Mark></State>
+    <State entry={entry} name="Location=NZ" responsive="Responsive" caption="Long name and role"><Mark c="TeamSection"><TeamSection team={G.awkwardTeam} selected="NZ" idPrefix={px("aNZ")} /></Mark></State>
+    <State entry={entry} name="Location=SG" responsive="Responsive" caption="Long tab label"><Mark c="TeamSection"><TeamSection team={G.awkwardTeam} selected="SG" idPrefix={px("aSG")} /></Mark></State>
   </Panel>
 </>)}
 
@@ -451,12 +451,12 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
   const awkItem = { ...item, label: G.longWord };
   return (<>
     <Panel label="Ideal content" stack>
-      <State entry={entry} name="state=Default"><Mark c="WhatWeDo"><WhatWeDo eyebrow={home.whatWeDo.eyebrow} items={[item]} text={home.whatWeDo.text} idPrefix={px("i1")} /></Mark></State>
-      <State entry={entry} name="state=Hover" hover><Mark c="WhatWeDo"><WhatWeDo eyebrow={home.whatWeDo.eyebrow} items={[item]} text={home.whatWeDo.text} idPrefix={px("i2")} /></Mark></State>
+      <State entry={entry} name="state=Default" responsive="responsive"><Mark c="WhatWeDo"><WhatWeDo eyebrow={home.whatWeDo.eyebrow} items={[item]} text={home.whatWeDo.text} idPrefix={px("i1")} /></Mark></State>
+      <State entry={entry} name="state=Hover" responsive="responsive" hover><Mark c="WhatWeDo"><WhatWeDo eyebrow={home.whatWeDo.eyebrow} items={[item]} text={home.whatWeDo.text} idPrefix={px("i2")} /></Mark></State>
     </Panel>
     <Panel label="Awkward content" stack>
-      <State entry={entry} name="state=Default" caption="Long unbroken word, long text"><Mark c="WhatWeDo"><WhatWeDo eyebrow={G.longTitle} items={[awkItem]} text={G.longText} idPrefix={px("a1")} /></Mark></State>
-      <State entry={entry} name="state=Hover" hover caption="Long unbroken word, long text"><Mark c="WhatWeDo"><WhatWeDo eyebrow={G.longTitle} items={[awkItem]} text={G.longText} idPrefix={px("a2")} /></Mark></State>
+      <State entry={entry} name="state=Default" responsive="responsive" caption="Long unbroken word, long text"><Mark c="WhatWeDo"><WhatWeDo eyebrow={G.longTitle} items={[awkItem]} text={G.longText} idPrefix={px("a1")} /></Mark></State>
+      <State entry={entry} name="state=Hover" responsive="responsive" hover caption="Long unbroken word, long text"><Mark c="WhatWeDo"><WhatWeDo eyebrow={G.longTitle} items={[awkItem]} text={G.longText} idPrefix={px("a2")} /></Mark></State>
     </Panel>
   </>);
 })()}

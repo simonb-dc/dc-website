@@ -201,6 +201,11 @@
 .g-state{margin:0;flex:none;width:100cqi;display:flex;flex-direction:column;gap:var(--gallery-space-2)}
 .g-state__label{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gallery-space-1) var(--gallery-space-3);font-size:var(--gallery-text-xs)}
 .g-state__name{color:var(--gallery-text-secondary);font-weight:var(--gallery-weight-medium)}
+.g-state__variant{display:contents}
+/* A breakpoint-variant label shows at its own width (State.astro `responsive`) */
+.g-bp--desktop,.g-bp--tablet{display:none}
+@media (min-width:640px){.g-bp--mobile{display:none}.g-bp--tablet{display:contents}}
+@media (min-width:1280px){.g-bp--tablet{display:none}.g-bp--desktop{display:contents}}
 .g-state__caption{flex-basis:100%;color:var(--gallery-text-tertiary)}
 .g-chip{padding:0 var(--gallery-space-2);border:1px solid var(--gallery-border);border-radius:999px;color:var(--gallery-text-tertiary);background:var(--gallery-surface)}
 

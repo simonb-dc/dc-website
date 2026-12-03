@@ -53,6 +53,8 @@ for (const width of [320, 640, 1280]) {
     await expect(page.getByRole("tab", { name: team[3].label })).toBeFocused();
     // Only the selected tab is in the tab order
     await expect(page.locator('[role="tab"][tabindex="0"]')).toHaveCount(1);
+    // The panel itself takes focus (it holds nothing focusable), as the ARIA tabs pattern recommends
+    await expect(panel).toHaveAttribute("tabindex", "0");
   });
 }
 
