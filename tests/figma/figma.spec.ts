@@ -164,7 +164,7 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
         }
         rows.push(...diff(name, f, c));
         const fam = f.families.filter(x => !c.families.includes(x));
-        if (fam.length) notes.push(`${name}: Figma font ${fam.join(", ")}, code ${c.families.join(", ")} (documented stand-in, not compared).`);
+        if (fam.length) notes.push(`${name}: Figma font ${fam.join(", ")}, code ${c.families.join(", ")} (font family is not compared; see CLAUDE.md).`);
       }
       done();
     });

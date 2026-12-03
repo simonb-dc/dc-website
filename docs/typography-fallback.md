@@ -28,7 +28,7 @@ Text: `What you build defines you`, at 100px, `font-kerning: none` (set after th
 - `size-adjust` (per weight) = Matter width ÷ Inter width.
   - 400: 1236.0 ÷ 1290.58 = 0.95771 → `95.77%`
   - 500: 1253.0 ÷ 1304.69 = 0.96038 → `96.04%`
-- `ascent-override`, `descent-override`, `line-gap-override`: **not set.** They need Matter's own vertical metrics (ascender, descender, line gap, units per em), which can only be read from the licensed files. Until then the fallback keeps Inter's vertical metrics (scaled by `size-adjust`). Line heights come from the `.t-*` text styles, so line boxes don't change; only where the glyphs sit inside the line can differ slightly while Matter loads.
+- `ascent-override`, `descent-override`, `line-gap-override`: **not set.** They need Matter's own vertical metrics (ascender, descender, line gap, units per em), which can only be read from Matter's own files. Until then the fallback keeps Inter's vertical metrics (scaled by `size-adjust`). Line heights come from the `.t-*` text styles, so line boxes don't change; only where the glyphs sit inside the line can differ slightly while Matter loads.
 
 ## Pending
 
@@ -43,4 +43,8 @@ Text: `What you build defines you`, at 100px, `font-kerning: none` (set after th
 3. The probe above, in `Matter, monospace`, measures 1236.0 ±1px (400) and 1253.0 ±1px (500).
 4. Headings, body, nav, buttons, tags and form fields compute to `--font-primary`.
 
-Checks 1 to 3 are skipped, naming the missing path, while a file is missing. Check 4 always runs.
+Checks 1 to 3 are skipped, naming the missing path, while a file is missing from `public/fonts/matter/`; if it is in `public/` but not in `dist/`, they fail and ask for `npm run build`. Check 4 always runs.
+
+The fallback covers Inter's latin subset only (as specified). Characters outside it, such as te reo Māori macrons (ā ē ī ō ū), would draw in `system-ui` while Matter is missing; no content uses them today.
+
+While a Matter file is missing, every page logs one 404 per missing face in the console.

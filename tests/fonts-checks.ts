@@ -22,9 +22,9 @@ const PROBE = "What you build defines you";
 
 /* Representative elements, per page: each selector must match at least once. */
 const ROLES: { path: string; selectors: Record<string, string> }[] = [
-  { path: "/", selectors: { "display heading": "h1.t-mega", "nav link": ".nav__links a", "nav button": ".nav .cta", "body text": "p.t-body", "mobile menu button": ".nav__mobile button" } },
+  { path: "/", selectors: { "display heading": "h1.t-mega", "nav link": ".nav__links a", "nav button": ".nav .cta", "body text": "p.t-body", "mobile menu button": ".nav__mobile button", "mobile menu link": ".menu__link", "footer links": ".footer__links a" } },
   { path: "/services/", selectors: { "page title": "h1.t-h1", "section title": "h2.t-h2", "tag": "a.tag", "body text": "p" } },
-  { path: "/contact/", selectors: { "form input": "input.t-body", "form button": "button[type=submit]", "page heading": "h1" } },
+  { path: "/contact/", selectors: { "form input": "input.t-body", "form textarea": "textarea", "form button": "button[type=submit]", "team tab": ".team__tab", "page heading": "h1" } },
 ];
 
 /** Font family list without quotes or spaces, so Chromium and WebKit serialise alike. */
@@ -36,6 +36,8 @@ export function matterChecks() {
       test.describe(`Matter ${face.weight} (${width})`, () => {
         test.beforeEach(async ({ page }) => {
           test.skip(!existsSync(face.file), `Missing ${face.file}`);
+          /* The tests serve dist/: a file added to public/ needs a rebuild. */
+          expect(existsSync(face.file.replace(/^public\//, "dist/")), `${face.file} is in public/ but not in dist/: run npm run build`).toBe(true);
           await page.setViewportSize({ width, height: 900 });
         });
 
@@ -53,7 +55,8 @@ export function matterChecks() {
           await page.goto("/");
           const status = await page.evaluate(async weight => {
             await document.fonts.ready;
-            const f = [...document.fonts].find(f => f.family.replace(/["']/g, "") === "Matter" && String(f.weight) === String(weight));
+            const f = [...document.fonts].find(f => f.family.replace(/["']/g, "") === "Matter" && /* WebKit may serialise weight 400 as "normal" */
+              (f.weight === "normal" ? "400" : String(f.weight)) === String(weight));
             return f?.status ?? "not registered";
           }, face.weight);
           expect(status).toBe("loaded");

@@ -19,8 +19,8 @@ interface Props {
 }
 const { title, description, noindex = false, motionOff = false } = Astro.props;
 /* Preload a Matter face only if its file is in public/ at build time (the
-   build runs from the project root). A missing file is never preloaded, so it
-   costs one failed request at most and the page falls back to "Matter Fallback". */
+   build runs from the project root). A missing file is never preloaded; it costs
+   one failed request per missing face and the page falls back to "Matter Fallback". */
 const matterFaces = ["/fonts/matter/matter-regular.woff2", "/fonts/matter/matter-medium.woff2"]
   .filter(href => existsSync(join(process.cwd(), "public", href)));
 ---
