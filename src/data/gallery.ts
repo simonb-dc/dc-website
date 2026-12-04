@@ -247,7 +247,7 @@ export const rules: Record<string, string> = {
   accordion: "Accordion titles in H4.",
   accordionImage: "Section width large (Life at Dave Clark: 1000 / 740 / 740), rhythm standard. Title in H2.",
   contact: "Section rhythm feature (--space-xl). Title in H1. Form fields two-up: 2 / 2 / 1 columns. Form to “Who you’ll hear from” gap 64 / 64 / 48 (Figma binds lg on Desktop, xl on Tablet and Mobile).",
-  offices: "Location grid: 3 / 2 / 1 columns. Card image, text and email --space-2xs apart. \"Our studios\" in H2; office subtitle in H3. City and address sized by --c-card-title-type (20 / 18 / 16); email Large Body.",
+  offices: "Location grid: 3 / 2 / 1 columns. Card image and text --space-2xs apart (1:2990); city, address and email --space-4xs (Primary + Secondary, …;1:2752). \"Our studios\" in H2; office subtitle in H3. City and address sized by --c-card-title-type (20 / 18 / 16); email Large Body.",
   staffGrid: "Section rhythm feature (--space-xl). Card grid: 4 / 3 / 2 columns. Title in H2. Name and role sized by --c-card-title-type (20 / 18 / 16).",
   teamMember: "List rows in Body Subheader. Bio in Small Body.",
   teamMemberHeader: "List rows in Body Subheader.",
