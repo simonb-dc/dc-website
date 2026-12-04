@@ -186,7 +186,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
   <Panel label="Ideal content">
     <State entry={entry} name="State=Default"><Mark c="TagList"><TagList slugs={["ux"]} /></Mark></State>
     <State entry={entry} name="State=Hover" hover><Mark c="TagList"><TagList slugs={["ux"]} /></Mark></State>
-    <State entry={entry} name="State=Selected"><ul class="tags t-small"><li><button type="button" class="tag t-small" aria-pressed="true">UX</button></li></ul></State>
+    <State entry={entry} name="State=Selected"><ul class="tags t-small"><li><button type="button" class="tag t-small" aria-pressed="true"><span class="tag__label">UX</span></button></li></ul></State>
   </Panel>
   <Panel label="Awkward content">
     <State entry={entry} name="State=Default"><Mark c="TagList"><TagList tags={longTags} /></Mark></State>

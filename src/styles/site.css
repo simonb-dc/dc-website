@@ -78,6 +78,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    `pads` table. */
 .section--pad-quote{--section-pad-top:var(--space-lg);--section-pad-bottom:var(--space-xl)}         /* Quote: lg top, xl bottom (64 / 48 / 32 and 96 / 64 / 48) */
 .section--pad-contact-first{--section-pad-top:var(--space-xl);--section-pad-bottom:0}              /* Contact page: title 64 / 48 / 48 below the nav (Figma Contact "Section" lg / lg / xl, 3 Dec) */
+.section--pad-filter{--section-pad-top:0;--section-pad-bottom:var(--space-md)}                     /* Work Filter (78:10979): none above, md below (48 / 32 / 24) */
 .section--pad-offices{--section-pad-bottom:var(--space-md)}                                        /* Contact page Offices: md below (48 / 32 / 24) */
 @media (min-width:640px){.section--pad-contact-first{--section-pad-top:var(--space-lg)}}
 .section__content{width:100%;margin-inline:auto;display:flex;flex-direction:column;gap:var(--space-md)}
@@ -208,26 +209,33 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .service__text{display:flex;flex-direction:column;gap:var(--space-lg)} /* Figma "Title + Overview + Tags": 32 at every size (Mobile lg / Tablet md / Desktop sm) */
 @media (min-width:640px){.service__text{gap:var(--space-md)}}
 @media (min-width:1280px){.service__text{gap:var(--space-sm)}}
-/* Service tags (Figma Tablet and Mobile "Tags"): 12 apart, an unbound value in Figma (--base-3);
-   Mobile adds 8 above and below. Desktop keeps the tag list's 8. */
+/* Service tags (Figma Service Section "Tags", per breakpoint variant):
+   Mobile 4xs above and below, Tablet and Desktop 6xs above.
+   Engineer and Activate on Tablet and Mobile: 12 apart and pills 16 wide of
+   their text, both unbound in Figma (--base-3, --base-4; drift log); Desktop
+   4xs apart with the pill's own 2xs. Design: 4xs apart everywhere. */
 .service .tags{gap:var(--base-3);padding-block:var(--space-4xs)}
-@media (min-width:640px){.service .tags{padding-block:0}}
-@media (min-width:1280px){.service .tags{gap:var(--space-4xs)}}
+.service:not(.service--design) .tag{padding-inline:var(--base-4)}
+@media (min-width:640px){.service .tags{padding-block:var(--space-6xs) 0}}
+@media (min-width:1280px){.service .tags{gap:var(--space-4xs)}.service:not(.service--design) .tag{padding-inline:var(--space-2xs)}}
 /* Design differs in Figma: title to overview 16 / 24 (Mobile sm / Tablet sm), tags 8 apart */
 .service--design .service__text{gap:var(--space-sm)}
 .service--design .tags{gap:var(--space-4xs)}
 @media (min-width:640px){.service--design .service__text{gap:var(--space-sm)}}
 .service__body{display:flex;flex-direction:column;gap:var(--space-xs)}
-.tags{display:flex;flex-wrap:wrap;gap:var(--space-4xs);list-style:none;margin:0;padding:0}
-/* Tag (Figma ".Tag"): Default, Hover and Selected. Used as a link in the
-   lists and as a button in the Work filter. */
-.tag{display:inline-block;border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius-full);padding:var(--space-4xs) var(--space-xs);
+/* Figma ".Tags" (1:2423): wrapping rows 4xs apart, tags 5xs apart, 6xs above */
+.tags{display:flex;flex-wrap:wrap;gap:var(--space-4xs) var(--space-5xs);list-style:none;margin:0;padding:var(--space-6xs) 0 0}
+/* Tag (Figma ".Tag" 78:10972/74/76): Default, Hover and Selected. Used as a
+   link in the lists and as a button in the Work filter. Pill padding 5xs by
+   2xs; the label sits in its own frame with 6xs below it (.tag__label). */
+.tag{display:inline-flex;border:1px solid var(--color-border-default);border-radius:var(--layout-corner-radius-full);padding:var(--space-5xs) var(--space-2xs);
   background:transparent;color:var(--color-text-primary);text-decoration:none;white-space:nowrap;cursor:pointer;
   transition:border-color var(--motion-duration-fast) var(--motion-ease-out),background-color var(--motion-duration-fast) var(--motion-ease-out),color var(--motion-duration-fast) var(--motion-ease-out)}
 .is-hover .tag,.tag.is-hover{border-color:var(--color-text-primary)}
 @media (hover:hover){.tag:hover{border-color:var(--color-text-primary)}}
 .tag:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
 .tag[aria-pressed="true"]{background:var(--color-text-primary);border-color:var(--color-text-primary);color:var(--color-text-inverse)}
+.tag__label{display:block;padding-bottom:var(--space-6xs)}
 
 /* Work filter (Figma "Filter" 79:10998): All plus the eight tags, wrapping, centred */
 .work-filter{gap:var(--space-4xs)} /* Figma Filter: 8 */
@@ -450,9 +458,9 @@ legend{padding:0;margin-bottom:var(--space-xs)}
 .offices__lockup{display:flex;flex-direction:column;gap:var(--space-sm);width:100%;max-width:var(--layout-content-width-sm);margin-inline:auto;text-align:center}
 .offices__intro{margin:0;color:var(--color-text-secondary)}
 .offices__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-md) var(--space-xs)}
-.office{display:flex;flex-direction:column;gap:var(--space-xs)}
+.office{display:flex;flex-direction:column;gap:var(--space-2xs)}
 .office__img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;background:var(--color-surface-subtle);border-radius:var(--layout-corner-radius)}
-.office__text{display:flex;flex-direction:column;gap:var(--space-4xs);overflow-wrap:anywhere}
+.office__text{display:flex;flex-direction:column;gap:var(--space-2xs);overflow-wrap:anywhere}
 .office__head{display:flex;flex-direction:column;gap:var(--space-4xs)}
 .office__city{margin:0;color:var(--color-text-primary)}
 .office__address{font-style:normal;white-space:pre-line;color:var(--color-text-secondary)}
@@ -598,6 +606,8 @@ legend{padding:0;margin-bottom:var(--space-xs)}
    carries its own padding and the cards share each row equally after it
    (flex: 1 1 0), so the rows have no gap of their own. */
 .work-feature{gap:var(--space-xl)}
+/* Figma Work Feature Mobile (I594:17171;1:1684): its cards' tags are 4xs apart, not the .Tags 5xs */
+@media (max-width:639.98px){.work-feature .tags{column-gap:var(--space-4xs)}}
 .work-feature__row{display:flex;flex-direction:column;gap:var(--space-xl)}
 @media (min-width:640px){
   .work-feature{gap:0}
@@ -620,9 +630,11 @@ legend{padding:0;margin-bottom:var(--space-xs)}
 /* Image Grid: its gap is the Section's own, Spacing/md (48 / 32 / 24) */
 /* Image Grid: Card grid pattern, 2 / 3 / 4 columns. Row gap --space-md
    (24 / 32 / 48) and column gap --space-xs (12 / 16 / 24), as bound in Figma. */
-.image-grid__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md) var(--space-xs)}
+/* Figma Image Grid (1:1958): Mobile 1 column, row gap Spacing/xl (1:1991); Tablet 3 and
+   Desktop 4 columns, row gap Spacing/md (1:1976, 1:1961); column gap Spacing/xs throughout. */
+.image-grid__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-xl) var(--space-xs)}
 .image-grid__list > li{min-width:0}
-@media (min-width:640px){.image-grid__list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:640px){.image-grid__list{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--space-md)}}
 @media (min-width:1280px){.image-grid__list{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* ============================================================

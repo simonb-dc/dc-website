@@ -181,7 +181,8 @@ Values are Desktop / Tablet / Mobile.
 
 | pattern       | desktop | tablet | mobile | components |
 |---------------|---------|--------|--------|------------|
-| Card grid     | 4 | 3 | 2 | Staff Grid, Image Grid |
+| Card grid     | 4 | 3 | 2 | Staff Grid |
+| Project grid  | 4 | 3 | 1 | Image Grid (row gap `--space-md`, Mobile `--space-xl`) |
 | Location grid | 3 | 2 | 1 | Offices |
 | Text columns  | 3 | 1 | 1 | Grid 1x3 (column min `Spacing/8xl`) |
 | Two-up        | 2 | 1 | 1 | Grid 1x2 (column min `Spacing/8xl`) |

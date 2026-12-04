@@ -3,8 +3,7 @@
    visible heading. Sits directly under the Header on the Work page.
    Without JavaScript the row stays `hidden` and every project shows; the
    script reveals it and filters the Image Grid in place.
-   The Section uses even top and bottom padding (compact, --space-md); Figma's
-   fixed-height frame lets wrapped rows overflow on tablet and mobile.
+   Padding as Figma's Filter (78:10979): none above, Spacing/md below (pad="filter").
    The empty-state paragraph has no Figma design. */
 import Section from "./Section.astro";
 import { tags, tagRedirects } from "../data/tags";
@@ -15,10 +14,10 @@ interface Props {
 }
 const { idPrefix = "" } = Astro.props;
 ---
-<Section width="full" rhythm="compact" data-figma="Filter" aria-label="Filter work" class="work-filter" id={`${idPrefix}work-filter`} data-work-filter data-tag-redirects={JSON.stringify(tagRedirects)} hidden>
+<Section width="full" rhythm="compact" pad="filter" data-figma="Filter" aria-label="Filter work" class="work-filter" id={`${idPrefix}work-filter`} data-work-filter data-tag-redirects={JSON.stringify(tagRedirects)} hidden>
   <div class="work-filter__row" role="group" aria-label="Filter by service">
-    <button type="button" class="tag t-small" data-filter="" aria-pressed="true">All</button>
-    {tags.map(tag => <button type="button" class="tag t-small" data-filter={tag.slug} aria-pressed="false">{tag.label}</button>)}
+    <button type="button" class="tag t-small" data-filter="" aria-pressed="true"><span class="tag__label">All</span></button>
+    {tags.map(tag => <button type="button" class="tag t-small" data-filter={tag.slug} aria-pressed="false"><span class="tag__label">{tag.label}</span></button>)}
   </div>
   <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
 </Section>
