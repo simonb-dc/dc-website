@@ -115,3 +115,60 @@ test("a single Figma text with several paragraphs still has its gap compared (Te
   expect(r.newRows.map(x => [x.property, x.figma, x.code].join(" | "))).toEqual(["spacing | vertical 8px (vertical gap: Block › Content) | vertical 6px (vertical gap: div)"]);
   covers(r);
 });
+
+/* The other rules the new check adds, each run through both checks. */
+
+test("padding taken back by an equal negative margin on a box that draws nothing moves nothing (the theme switch's tap target); a drawn box keeps it", async ({ page }) => {
+  const f = block(frame("Inner", { x: 0, y: 0, width: 260, height: 64 }, { layoutMode: "VERTICAL", itemSpacing: 24 }, [text("a", at(0, 0)), text("b", at(0, 44))]));
+  const tap = (style: string) => `<div style="display:flex;flex-direction:column;gap:24px">${p(1)}<div style="padding:12px;margin:-12px;${style}">${p(1)}</div></div>`;
+  const plain = await run(page, f, tap("background:none"));
+  // Old: the 12px tap target counts as spacing Figma doesn't have
+  expect(plain.oldRows.map(x => [x.property, x.figma, x.code].join(" | "))).toEqual(["spacing | — | 12px (div)"]);
+  expect(plain.newRows).toEqual([]);
+  covers(plain, { code: [12] });
+  // The same padding on a box with a background is drawn, so it is still reported
+  const drawn = await run(page, f, tap("background:#808080"));
+  expect(drawn.newRows.map(x => [x.property, x.figma, x.code].join(" | "))).toEqual(["spacing | — | horizontal 12px (padding left: div; padding right: div), vertical 12px (padding top: div; padding bottom: div)"]);
+  covers(drawn);
+});
+
+test("a layer that draws nothing (opacity 0, no children: a link's underline at rest) isn't an item a gap spaces", async ({ page }) => {
+  const underline: Node = { id: "Underline", name: "Underline", type: "RECTANGLE", opacity: 0, absoluteBoundingBox: { x: 0, y: 10, width: 100, height: 1 } };
+  const f = block(frame("Link", { x: 0, y: 0, width: 260, height: 20 }, { layoutMode: "HORIZONTAL", itemSpacing: 8 }, [text("a", at(0, 0)), underline]));
+  const r = await run(page, f, `<div style="display:flex">${p(1)}</div>`);
+  // Old: two children, so the 8 counted, though only the text is drawn
+  expect(r.oldRows.map(x => [x.property, x.figma, x.code].join(" | "))).toEqual(["spacing | 8px (Block › Link) | —"]);
+  expect(r.newRows).toEqual([]);
+  covers(r, { figma: [8] });
+});
+
+test("the block's own top and bottom padding (its rhythm) is reported once, not again as spacing", async ({ page }) => {
+  const f = frame("Block", { x: 0, y: 0, width: 260, height: 96 }, { layoutMode: "VERTICAL", paddingTop: 32, itemSpacing: 24 }, [text("a", at(0, 32)), text("b", at(0, 76))]);
+  await page.setContent(`<!doctype html><body style="margin:0"><div data-figma="Block" style="width:260px;display:flex;flex-direction:column;padding-top:24px;gap:24px">${p(2)}</div></body>`);
+  const now = diff("Block", fig(f, measureFigma), await page.evaluate(measureDom, 0)).filter(r => /padding|gap|spacing|columns/.test(r.property));
+  const old = (before.diff("Block", fig(f, before.measureFigma as never) as never, (await page.evaluate(before.measureDom, 0)) as never) as Row[]).filter(r => /padding|gap|spacing|columns/.test(r.property));
+  expect(old.map(x => [x.property, x.figma, x.code].join(" | "))).toEqual(["padding top | 32px | 24px", "spacing | 32px (Block) | —"]);
+  expect(now.map(x => [x.property, x.figma, x.code].join(" | "))).toEqual(["padding top | 32px | 24px"]);
+});
+
+test("bare text and an icon in a flex row are two items, as in Figma (Menu button): its gap is compared", async ({ page }) => {
+  const icon: Node = { id: "Icon", name: "Icon", type: "VECTOR", absoluteBoundingBox: { x: 48, y: 2, width: 16, height: 16 } };
+  const f = block(frame("Button", { x: 0, y: 0, width: 64, height: 20 }, { layoutMode: "HORIZONTAL", itemSpacing: 8 }, [text("a", at(0, 0, 40)), icon]));
+  const r = await run(page, f, `<div class="t-body" style="display:flex;align-items:center;gap:6px;font:16px/20px monospace">Menu<svg width="16" height="16"></svg></div>`);
+  // Without the bare text the div would hold one item and its 6px would go unread; the text is a leaf of the div itself, so the value is compared by axis
+  expect(r.newRows.map(x => [x.property, x.figma, x.code].join(" | "))).toEqual(["spacing | horizontal 8px (horizontal gap: Block › Button) | horizontal 6px (horizontal gap: div.t-body)"]);
+  covers(r);
+});
+
+test("the block gap is compared between two children in flow; with one child on each side it spaces nothing (Case Study Image / Single's Section)", async ({ page }) => {
+  const two = frame("Block", { x: 0, y: 0, width: 260, height: 64 }, { layoutMode: "VERTICAL", itemSpacing: 24 }, [text("a", at(0, 0)), text("b", at(0, 44))]);
+  const put = (inner: string) => page.setContent(`<!doctype html><body style="margin:0"><div data-figma="Block" style="width:260px;display:flex;flex-direction:column;gap:32px">${inner}</div></body>`);
+  await put(p(2));
+  expect(diff("Block", fig(two, measureFigma), await page.evaluate(measureDom, 0)).filter(r => r.property === "gap")).toEqual([{ block: "Block", property: "gap", figma: "24px", code: "32px" }]);
+  // One text in Figma, one element in code: neither gap spaces anything
+  const one = frame("Block", { x: 0, y: 0, width: 260, height: 20 }, { layoutMode: "VERTICAL", itemSpacing: 24 }, [text("a", at(0, 0))]);
+  await put(p(1));
+  const old = before.diff("Block", fig(one, before.measureFigma as never) as never, (await page.evaluate(before.measureDom, 0)) as never) as Row[];
+  expect(old.filter(r => r.property === "gap")).toEqual([{ block: "Block", property: "gap", figma: "24px", code: "32px" }]);
+  expect(diff("Block", fig(one, measureFigma), await page.evaluate(measureDom, 0)).filter(r => /gap|spacing/.test(r.property))).toEqual([]);
+});
