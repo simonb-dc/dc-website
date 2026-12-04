@@ -51,6 +51,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 import { framerateVideo, newWorkCard, normTitle, pageForCard, pullCaseStudies, videoOf } from "./pull-case-studies.mjs";
+import { filterPills, migrateSlugs, nextTags, serviceGroups, themeOf } from "./pull-tags.mjs";
 import { findPages } from "./figma-pages.mjs";
 
 const FILE = "jflBE0QjXmZldgiO0i8i8t";
@@ -97,9 +98,13 @@ const io = {
   mkdir: path => (DRY ? undefined : mkdir(path, { recursive: true })),
 };
 
-const readJson = async name => JSON.parse(await readFile(join(DATA, `${name}.json`), "utf8"));
+/* What this run has written (or, in a dry run, would have): later parts read it,
+   so a dry run checks the case studies against the new tags too. */
+const written = new Map();
+const readJson = async name => written.has(name) ? structuredClone(written.get(name)) : JSON.parse(await readFile(join(DATA, `${name}.json`), "utf8"));
 const changed = [];
 async function writeJson(name, value) {
+  written.set(name, structuredClone(value));
   const path = join(DATA, `${name}.json`);
   let before = null;
   try { before = JSON.parse(await readFile(path, "utf8")); } catch { /* new file */ }
@@ -367,6 +372,56 @@ async function pullTeamSection() {
   console.log(`Team Section: ${ordered.length} locations (${ordered.map(p => `${p.id} ${p.name}`).join(", ")}), ${staged.length} photos, ${byLocation.size * 3} variants read.`);
 }
 
+/* ---------- Tags (the Filter on /work/) ---------- */
+async function pullTags() {
+  await pageIds();
+  const work = pagesFound.pages["/work/"], services = pagesFound.pages["/services/"];
+  if (!work || !services) throw new Error("Tags: Figma needs the /work/ and /services/ page components.");
+  const res = await api(`/files/${FILE}/nodes?ids=${encodeURIComponent(`${work.id},${services.id}`)}`);
+  const components = { ...res.nodes[work.id].components, ...res.nodes[services.id].components };
+  const sets = { ...res.nodes[work.id].componentSets, ...res.nodes[services.id].componentSets };
+  const mainName = n => { const c = components[n.componentId]; return (c?.componentSetId && sets[c.componentSetId]?.name) || c?.name; };
+  const filters = findAll(res.nodes[work.id].document, n => n.type === "INSTANCE" && mainName(n) === "Filter");
+  if (filters.length !== 1) throw new Error(`Tags: /work/ shows ${filters.length} Filter instances; expected 1.`);
+  const sections = findAll(res.nodes[services.id].document, n => n.type === "INSTANCE" && mainName(n) === "Service Section");
+  const groups = (await readJson("services")).map(s => s.id);
+  const pills = filterPills(filters[0], components);
+  const previous = await readJson("tags");
+  const { tags, redirects, renamed } = nextTags(previous, pills, serviceGroups(sections, components, groups), await readJson("tag-redirects"));
+  await writeJson("tags", tags);
+  await writeJson("tag-redirects", redirects);
+  // Every stored slug follows a rename (projects' other tags are kept for the Work filter)
+  if (renamed.length || redirects.length) {
+    const w = await readJson("work");
+    for (const e of [...w.featured, ...w.projects]) if (e.tags) e.tags = migrateSlugs(e.tags, redirects);
+    await writeJson("work", w);
+    for (const f of (await readdir(join(DATA, "case-studies"))).filter(f => f.endsWith(".json"))) {
+      const name = `case-studies/${f.replace(/\.json$/, "")}`;
+      const study = await readJson(name);
+      if (study.tags) study.tags = migrateSlugs(study.tags, redirects);
+      for (const b of study.blocks ?? []) if (b.tags) b.tags = migrateSlugs(b.tags, redirects);
+      await writeJson(name, study);
+    }
+  }
+  console.log(`Tags: ${tags.map(t => `${t.label} (${t.group})`).join(", ")} from the Filter ${filters[0].id}${renamed.length ? `; renamed ${renamed.map(r => `${r.from} → ${r.to}`).join(", ")}` : ""}.`);
+}
+
+/* ---------- Page themes (each page component's Tokens mode) ---------- */
+async function pullThemes() {
+  await pageIds();
+  const { meta } = await api(`/files/${FILE}/variables/local`);
+  const themes = {}, missing = [];
+  for (const [address, page] of Object.entries(pagesFound.pages).sort(([a], [b]) => a.localeCompare(b))) {
+    const theme = themeOf(page.modes, meta.variableCollections);
+    if (theme) themes[address] = theme; else missing.push(`${address} (${page.id})`);
+  }
+  // No fallback: a page Figma gives no Light or Dark mode stops the pull
+  if (missing.length) throw new Error(`Themes: no Light or Dark Tokens mode set on ${missing.join(", ")}.`);
+  await writeJson("page-themes", themes);
+  const count = t => Object.values(themes).filter(x => x === t).length;
+  console.log(`Themes: ${Object.keys(themes).length} pages (${count("dark")} dark, ${count("light")} light).`);
+}
+
 /* ---------- Card location and tags ---------- */
 async function pullCards() {
   const tags = await readJson("tags");
@@ -588,10 +643,13 @@ async function addCardImages(added) {
   }
 }
 
-// `--only=team`, `--only=team-section`, `--only=case-studies` or `--only=cards` runs one part.
+// `--only=tags`, `--only=themes`, `--only=team`, `--only=team-section`, `--only=case-studies` or `--only=cards` runs one part (case studies and cards read the tags first).
 // Case studies run before cards: both write work.json, and each reads it fresh.
 const only = process.argv.find(a => a.startsWith("--only="))?.slice(7);
 let caseStudiesRan = false;
+// Tags first: the case study and card parts map Figma's tag labels with them
+if (!only || ["tags", "case-studies", "cards"].includes(only)) await pullTags();
+if (!only || only === "themes") await pullThemes();
 if (!only || only === "team") await pullWiderTeam();
 if (!only || only === "team-section") await pullTeamSection();
 if (!only || only === "case-studies") { await pullCaseStudies({ api, file: FILE, readJson, writeJson, changed, io }); caseStudiesRan = true; }

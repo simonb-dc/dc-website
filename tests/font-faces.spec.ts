@@ -2,7 +2,6 @@ import { test, expect } from "@playwright/test";
 import { existsSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-// @ts-expect-error plain ES module, no types
 import { dropMissingFaces } from "../scripts/font-faces.mjs";
 
 /* scripts/font-faces.mjs: an @font-face whose public/ file is missing is

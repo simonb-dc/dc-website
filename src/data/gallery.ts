@@ -7,6 +7,7 @@
    This is gallery-only data. It is not site content and is not part of the
    CMS shape in types.ts. */
 import type { AccordionItem, Image, Leader, Person, Project, TeamMember } from "./types";
+import { tags } from "./tags";
 
 export const FIGMA_FILE = "jflBE0QjXmZldgiO0i8i8t";
 /** The DC Design System library (Section and the Layout rules live there) */
@@ -281,7 +282,7 @@ export const longText = "This is a very long piece of supporting text. It keeps 
 export const missingImage = (alt: string) => ({ src: "", alt, width: 1400, height: 840 });
 export const noImage: Image & { alt: string } = { src: "", alt: "Missing image" };
 
-export const allTagSlugs = ["brand-strategy", "graphic-design", "ux-design", "digital-design", "web-development", "saas", "content-creation", "motion-design"];
+export const allTagSlugs = tags.map(t => t.slug);
 
 export const awkwardProject = (tags: string[]): Project => ({
   slug: "awkward",

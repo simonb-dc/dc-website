@@ -25,7 +25,7 @@ test("every Work card's filter tags hold its project's tags and its case study p
   }
 });
 
-for (const tag of ["brand-strategy", "digital-design"]) {
+for (const tag of ["brand-strategy", "digital"]) {
   test(`Forsyth Barr shows under ${tag} (a tag on its page, not on its card)`, async ({ page }) => {
     await page.goto(`/work/?tag=${tag}`);
     const item = page.locator(".image-grid__list > li", { hasText: "Forsyth Barr" });
@@ -33,6 +33,20 @@ for (const tag of ["brand-strategy", "digital-design"]) {
     await expect(item.locator(".tag")).toHaveCount(3);
   });
 }
+
+/* A tag renamed in Figma keeps its old address working: every redirect in
+   tag-redirects.json selects its new tag and rewrites ?tag= in place. */
+const redirects: { from: string; to: string }[] = JSON.parse(readFileSync("src/data/tag-redirects.json", "utf8"));
+const tagLabels: Record<string, string> = Object.fromEntries(JSON.parse(readFileSync("src/data/tags.json", "utf8")).map((t: { slug: string; label: string }) => [t.slug, t.label]));
+test("old tag addresses show their renamed tag (?tag=graphic-design is Design)", async ({ page }) => {
+  expect(redirects).toContainEqual({ from: "graphic-design", to: "design" });
+  for (const { from, to } of redirects) {
+    await page.goto(`/work/?tag=${from}`);
+    await expect(page.locator(`button[data-filter="${to}"]`)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(`button[data-filter="${to}"]`)).toHaveText(tagLabels[to]);
+    expect(new URL(page.url()).searchParams.get("tag"), from).toBe(to);
+  }
+});
 
 // Rows start at the left edge at 320, 375, 640 and 1280 (Figma Filter, 2 Dec)
 filterLeftAligned();

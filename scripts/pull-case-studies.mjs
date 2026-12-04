@@ -365,7 +365,7 @@ export async function pullCaseStudies({ api, file, readJson, writeJson, changed,
           if (!label) return;
           texts.push({ where, text: label });
           const s = tagSlug[label.toLowerCase()];
-          if (s) { if (!out.includes(s)) out.push(s); } else r.warnings.push(`${where}: tag "${label}" is not in tags.json; left out (not in the Work filter)`);
+          if (s) { if (!out.includes(s)) out.push(s); } else r.errors.push(`${where}: tag "${label}" is not in the Filter on /work/ (tags.json); the page is not written`);
         });
         return out;
       };

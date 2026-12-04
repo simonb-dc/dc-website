@@ -3,9 +3,9 @@
   "title": "Kia Website",
   "intro": "Driving Kia online.",
   "tags": [
-    "ux-design",
-    "digital-design",
-    "web-development"
+    "ux",
+    "digital",
+    "web"
   ],
   "description": "Driving Kia online.",
   "blocks": [
@@ -16,9 +16,9 @@
         "Driving Kia online."
       ],
       "tags": [
-        "ux-design",
-        "digital-design",
-        "web-development"
+        "ux",
+        "digital",
+        "web"
       ]
     },
     {

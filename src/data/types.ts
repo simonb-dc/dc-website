@@ -33,10 +33,14 @@ export type TagGroup = "design" | "engineer" | "activate";
 
 /** One official service tag (tags.json). The order of the file is the order tags show in everywhere. */
 export interface Tag {
-  /** Used in URLs and in `tags` on projects, for example "ux-design" */
+  /** From the label; used in URLs and in `tags` on projects, for example "ux" */
   slug: string;
+  /** The Filter pill's label in Figma */
   label: string;
+  /** The Service Section on /services/ that shows the tag */
   group: TagGroup;
+  /** The pill's node id inside the Figma Filter component, so a renamed tag is recognised */
+  figmaId?: string;
 }
 
 export interface Service {

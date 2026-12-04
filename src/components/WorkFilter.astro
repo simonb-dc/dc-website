@@ -7,7 +7,7 @@
    fixed-height frame lets wrapped rows overflow on tablet and mobile.
    The empty-state paragraph has no Figma design. */
 import Section from "./Section.astro";
-import { tags } from "../data/tags";
+import { tags, tagRedirects } from "../data/tags";
 
 interface Props {
   /** Prepended to the id so the component can appear more than once on a page (component gallery). Empty on real pages. */
@@ -15,7 +15,7 @@ interface Props {
 }
 const { idPrefix = "" } = Astro.props;
 ---
-<Section width="full" rhythm="compact" data-figma="Filter" aria-label="Filter work" class="work-filter" id={`${idPrefix}work-filter`} data-work-filter hidden>
+<Section width="full" rhythm="compact" data-figma="Filter" aria-label="Filter work" class="work-filter" id={`${idPrefix}work-filter`} data-work-filter data-tag-redirects={JSON.stringify(tagRedirects)} hidden>
   <div class="work-filter__row" role="group" aria-label="Filter by service">
     <button type="button" class="tag t-small" data-filter="" aria-pressed="true">All</button>
     {tags.map(tag => <button type="button" class="tag t-small" data-filter={tag.slug} aria-pressed="false">{tag.label}</button>)}
@@ -38,9 +38,19 @@ const { idPrefix = "" } = Astro.props;
     const empty = scope.querySelector<HTMLElement>(".image-grid__empty");
     const known = buttons.map(b => b.dataset.filter!).filter(Boolean);
 
+    /* A renamed tag's old address (src/data/tag-redirects.json, kept by the
+       Figma pull) shows its new tag, and the address is rewritten in place. */
+    const redirects: Record<string, string> = Object.fromEntries(
+      (JSON.parse(section.dataset.tagRedirects ?? "[]") as { from: string; to: string }[]).map(r => [r.from, r.to]));
     const fromUrl = () => {
       if (scoped) return "";
-      const slug = new URLSearchParams(location.search).get("tag") ?? "";
+      const asked = new URLSearchParams(location.search).get("tag") ?? "";
+      const slug = redirects[asked] ?? asked;
+      if (slug !== asked && known.includes(slug)) {
+        const url = new URL(location.href);
+        url.searchParams.set("tag", slug);
+        history.replaceState(history.state, "", url);
+      }
       return known.includes(slug) ? slug : "";
     };
 
