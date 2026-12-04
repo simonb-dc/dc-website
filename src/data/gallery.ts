@@ -227,9 +227,9 @@ export const isBuilt = (en: GalleryEntry) => !en.notBuilt && en.components.lengt
     covers it (for example "round buttons" for the carousel arrows). Entries
     with no rule there show "No rule in CLAUDE.md". */
 export const rules: Record<string, string> = {
-  nav: "Page order: Nav, Sections, Contact (where used), Footer. Nav links in Body. Below 640 the Mobile Menu overlay takes over.",
-  footer: "Feature rhythm: the Footer's own top padding is --space-xl (96 / 64 / 48). Legal text in Small Body.",
-  mobileMenu: "Overlay below 640. Links in a Display style (Giga or Mega).",
+  nav: "Page order: Nav, Sections, Contact (where used), Footer. Nav links in Body. Below 640 the Mobile Menu overlay takes over; there the theme dots sit --space-sm from Menu (Figma Icon Group + Menu).",
+  footer: "Feature rhythm: the Footer's own top padding is --space-xl (96 / 64 / 48); below the line, --space-sm (32 / 24 / 16). Legal text in Small Body.",
+  mobileMenu: "Overlay below 640. Links in a Display style (Giga or Mega). The theme dots sit --space-sm from Close.",
   menuLinks: "Display style (Giga or Mega): mobile menu links.",
   cta: "Buttons in Body.",
   link: "Nav in Body.",
@@ -257,7 +257,7 @@ export const rules: Record<string, string> = {
   image16x9: "Images --layout-corner-radius (10 / 6 / 4); placeholders --color-surface-subtle. Captions in Small Body.",
   caseStudyImageSingle: "Section rhythm feature (--space-xl: 96 / 64 / 48). Captions in Small Body.",
   caseStudyImageDouble: "Section width large (image pairs: 1000 / 740 / 740), rhythm compact (--space-md: 48 / 32 / 24).",
-  grid1x2: "Section rhythm standard (--space-lg). Two-up: 2 / 2 / 1 columns.",
+  grid1x2: "Section rhythm standard (--space-lg). Two-up: 2 / 2 / 1 columns. An empty column keeps its half from 1280; below 1280 it isn't drawn, as in Figma's previews.",
   grid1x3: "Section rhythm standard (--space-lg). Text columns: 3 / 3 / 1 (columns wrap below 192).",
   imageGrid: "Section rhythm feature (--space-xl). Project grid: 4 / 3 / 1 columns; row gap --space-md, Mobile --space-xl; column gap --space-xs.",
   imageAndText: "Card title and subtitle in Large Body with the size bound to --c-card-title-type (20 / 18 / 16), also on the Staff Grid and Offices cards; location in Large Body Subheader; tags in Small Body. Image --layout-corner-radius.",

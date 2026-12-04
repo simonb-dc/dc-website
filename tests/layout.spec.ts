@@ -181,11 +181,12 @@ for (const a of adapts) {
   });
 }
 
-/* Grid 1x2 with an empty column (Tax Traders): the empty column is 128 tall,
-   as Figma draws the empty slot. The other column keeps its half (the right)
-   while both fit at Spacing/8xl; stacked, it takes the full width 128 plus
-   the row gap below the top (176 at 640, 160 at 320, as Figma's previews). */
-test("Grid 1x2 with an empty column: the content keeps its half, or sits below the empty slot once stacked", async ({ page }) => {
+/* Grid 1x2 with an empty column (Tax Traders): from 1280 the empty column is
+   128 tall, as Figma's page component draws the empty slot, and the other
+   column keeps its half (the right). Below 1280 Figma's Tablet and Mobile
+   previews hide the empty slot (I609:36071;501:12971 on all-blacks-silver-fern),
+   so the other column starts at the top, full width. */
+test("Grid 1x2 with an empty column: the content keeps its half from 1280; below, the empty slot isn't drawn", async ({ page }) => {
   await page.goto("/work/tax-traders/");
   for (const width of [320, 375, 640, 671, 672, 1000, 1279, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
@@ -195,10 +196,10 @@ test("Grid 1x2 with an empty column: the content keeps its half, or sits below t
       const left = r.left + parseFloat(cs.paddingLeft), content = g.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       return { content, gap: parseFloat(cs.columnGap), x: c.left - left, w: c.width, top: c.top - r.top - parseFloat(cs.paddingTop) };
     });
-    const min = minWidth["8xl"][frameAt(width)];
-    const both = 2 * min + m.gap <= m.content;
+    // Figma's Tablet and Mobile previews hide the empty slot; the page component (1280) draws it
+    const both = frameAt(width) === "desktop";
     const half = (m.content - m.gap) / 2;
-    expect.soft(Math.round(m.top), `${width}px: content top`).toBe(both ? 0 : 128 + m.gap);
+    expect.soft(Math.round(m.top), `${width}px: content top`).toBe(0);
     expect.soft(Math.round(m.x), `${width}px: content x`).toBe(both ? Math.round(half + m.gap) : 0);
     expect.soft(Math.round(m.w), `${width}px: content width`).toBe(Math.round(both ? half : m.content));
   }
