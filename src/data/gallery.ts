@@ -233,7 +233,7 @@ export const rules: Record<string, string> = {
   menuLinks: "Display style (Giga or Mega): mobile menu links.",
   cta: "Buttons in Body.",
   link: "Nav in Body.",
-  tags: "Tags in Small Body, --space-4xs (8) between them. Pills use --layout-corner-radius-full.",
+  tags: "Tags in Small Body: --space-5xs across, --space-4xs between rows, --space-6xs above (Figma .Tags). Pill padding --space-5xs by --space-2xs, label --space-6xs below; in lists the 1px stroke is inside the pill (24 tall), in the Filter it counts (26). Pills use --layout-corner-radius-full.",
   tag: "Small Body. Pills are --layout-corner-radius-full, padding --space-5xs / --space-2xs; the label sits on --space-6xs bottom padding (Figma .Tag 78:10978).",
   arrows: "Round buttons are --layout-corner-radius-full.",
   filter: "Tags and small items: --space-4xs apart. No top padding, --space-md below (Figma 78:10979). Rows start at the left edge at every breakpoint (Figma, 2 Dec).",

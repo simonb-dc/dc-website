@@ -289,8 +289,6 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
       }
       if (n.layoutMode && n.layoutMode !== "NONE") {
         const vals = figmaSpacing(n);
-        // The block's own top and bottom padding are its rhythm, compared on their own
-        if (n === node) { delete vals["padding top"]; delete vals["padding bottom"]; }
         const k = inFlow(n).map(c => c.absoluteBoundingBox!).filter(Boolean);
         rec = { from, leaves: [], vals, kids: [], wrapped: n.layoutWrap === "WRAP" && lines(k).apart };
       }
@@ -526,6 +524,12 @@ export function measureDom(selectorIndex: number): Measure {
       if (px(s.getPropertyValue(`border-${side}-width`)) > 0) {
         const c = toHex(s.getPropertyValue(`border-${side}-color`)); if (c) add("shape colours", c, from);
       }
+    }
+    /* An inset ring (box-shadow: inset 0 0 0 <w> <colour>) is a stroke drawn
+       inside the box and left out of its layout: Figma's inside stroke on a
+       frame that doesn't count strokes in layout (the .Tags pills) */
+    for (const m of s.boxShadow.matchAll(/(rgba?\([^)]*\))\s+0px\s+0px\s+0px\s+([\d.]+)px\s+inset|inset\s+0px\s+0px\s+0px\s+([\d.]+)px\s+(rgba?\([^)]*\))/g)) {
+      const c = toHex(m[1] ?? m[4]); if (c && px(m[2] ?? m[3]) > 0) add("shape colours", c, from);
     }
     /* Spacing by kind (see SPACING_KINDS). The root's side padding is the
        screen margin, outside the Figma block. A gap only spaces something
