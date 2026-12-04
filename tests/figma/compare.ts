@@ -43,8 +43,14 @@ export type Measure = {
   paddingTop: number; paddingBottom: number;
   /** Null for Sections and full-width bars, whose side position is covered by the content box */
   paddingLeft: number | null; paddingRight: number | null;
-  /** Figma: fixed itemSpacing (null for auto / space-between) and its axis. Code: row and column gaps. */
-  gap: number | null; axis?: "row" | "column"; rowGap?: number; columnGap?: number;
+  /** Figma: fixed itemSpacing (null for auto / space-between / spacing nothing) and its axis. Code: row and column gaps (null: fewer than two children). */
+  gap: number | null; axis?: "row" | "column"; rowGap?: number | null; columnGap?: number | null;
+  /** Figma: the block's gap spaces nothing (fewer than two children in flow) */
+  gapSpacesNothing?: boolean;
+  /** Text (by .t-* role) and media, in order */
+  leaves: string[];
+  /** Spacing per frame (Figma) or element (code); see SpacingRecord */
+  records: SpacingRecord[];
   radius: string;
   sets: Record<SetName, ValueSet>;
   families: string[];
@@ -103,6 +109,69 @@ const hasImage = (n: Node) => (n.fills ?? []).some(p => (p.type === "IMAGE" || p
 const inFlow = (n: Node) => (n.children ?? []).filter(c => c.visible !== false && c.layoutPositioning !== "ABSOLUTE");
 const covers = (a: Node["absoluteBoundingBox"], b: Node["absoluteBoundingBox"]) =>
   !!a && !!b && a.x <= b.x + 1 && a.y <= b.y + 1 && a.x + a.width >= b.x + b.width - 1 && a.y + a.height >= b.y + b.height - 1;
+
+/* Spacing is compared like with like: each value has a kind, and a value
+   only meets values of the same kind.
+   - padding top / right / bottom / left
+   - vertical gap: between items on different lines (Figma: a vertical stack's
+     gap, a wrapping row's row gap, a grid's row gap; code: a flex column's
+     gap, a wrapping flex row's row gap, a grid's row gap)
+   - horizontal gap: between items on the same line (a horizontal stack's gap,
+     a grid's column gap; code: a flex row's gap, a grid's column gap)
+   - wrap gap: a wrapping row's gap between its lines. Whether a row wraps
+     follows its copy and font (not compared), so two paired wrapping rows
+     compare it whether or not they wrap; otherwise it counts, as a vertical
+     gap, only where the row has wrapped (wrapped: true)
+   - columns: a grid's column count, where it holds two or more items
+     (compared only between paired grids: one column in Figma against two in code
+     is a difference even where both draw the same row gap)
+   A gap counts only where it spaces something, read from where the items are
+   drawn on both sides: a vertical gap needs two items on different lines, a
+   horizontal one two items on the same line (a wrapping row of two that has
+   wrapped spaces nothing sideways). A single Figma text with several
+   paragraphs counts as items on different lines: code draws them as elements. */
+export const SPACING_KINDS = ["padding top", "padding right", "padding bottom", "padding left", "vertical gap", "horizontal gap", "wrap gap", "columns"] as const;
+export type SpacingKind = (typeof SPACING_KINDS)[number];
+/** One auto-layout frame (Figma) or element (code): its spacing, the leaves
+    (text, media) it holds, and the leaves of each child in flow */
+export type SpacingRecord = { from: string; leaves: number[]; vals: Partial<Record<SpacingKind, number>>; kids: number[][]; wrapped?: boolean };
+
+/** Does this auto-layout frame's gap space anything? */
+const spaces = (n: Node) => { const k = inFlow(n); return k.length > 1 || k[0]?.type === "TEXT"; };
+type Box = { x: number; y: number; width: number; height: number };
+/** Of boxes in flow order: do two share a line, are two on different lines? */
+export function lines(boxes: Box[]) {
+  let same = false, apart = false;
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], b = boxes[j];
+    if (a.y < b.y + b.height - 0.5 && b.y < a.y + a.height - 0.5) same = true; else apart = true;
+  }
+  return { same, apart };
+}
+
+/** A Figma auto-layout frame's spacing, by kind (zero and "spaces nothing" left out) */
+export function figmaSpacing(n: Node): Partial<Record<SpacingKind, number>> {
+  const v: Partial<Record<SpacingKind, number>> = {};
+  const put = (k: SpacingKind, x: number | undefined) => { if (x && x > 0) v[k] = r(x); };
+  put("padding top", n.paddingTop); put("padding right", n.paddingRight);
+  put("padding bottom", n.paddingBottom); put("padding left", n.paddingLeft);
+  /* A layer that draws nothing (opacity 0, no children: the Link's Underline
+     at rest) isn't an item a gap spaces */
+  const kids = inFlow(n).filter(k => !(k.opacity === 0 && !k.children?.length));
+  const paragraphs = kids.length === 1 && kids[0].type === "TEXT" && /\n/.test(kids[0].characters ?? "");
+  const { same, apart } = paragraphs ? { same: false, apart: true } : lines(kids.map(k => k.absoluteBoundingBox!).filter(Boolean));
+  if (n.layoutMode === "GRID") {
+    if (kids.length > 1) put("columns", n.gridColumnCount);
+    if (apart) put("vertical gap", n.gridRowGap);
+    if (same) put("horizontal gap", n.gridColumnGap);
+    return v;
+  }
+  const gap = n.primaryAxisAlignItems === "SPACE_BETWEEN" ? undefined : n.itemSpacing; // auto gap: not a value
+  const wrapGap = n.layoutWrap === "WRAP" && n.counterAxisAlignContent !== "SPACE_BETWEEN" ? n.counterAxisSpacing : undefined;
+  if (n.layoutMode === "VERTICAL") { if (apart) put("vertical gap", gap); }
+  else { if (same) put("horizontal gap", gap); if (kids.length > 1) put("wrap gap", wrapGap); }
+  return v;
+}
 
 /** The first nested frame named "Section" that has padding: where Figma puts a block's rhythm */
 function nestedSection(node: Node): Node | null {
@@ -175,19 +244,28 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
   const overlaps = (a: Node["absoluteBoundingBox"], b: Node["absoluteBoundingBox"]) =>
     !a || !b || (a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height);
 
-  const walk = (n: Node, parent: Node | null, clip: Node["absoluteBoundingBox"] | null, inLogo = false) => {
-    if (n.visible === false || n.opacity === 0) return;
+  const leaves: string[] = [];
+  const records: SpacingRecord[] = [];
+  const recordOf = new Map<Node, SpacingRecord>();
+  /* Returns the leaves (text by role, media) under n, in order. Each frame
+     records its spacing by kind with the leaves it holds, so the comparison
+     can pair it with the code element that holds the same leaves. */
+  const walk = (n: Node, parent: Node | null, clip: Node["absoluteBoundingBox"] | null, inLogo = false): number[] => {
+    if (n.visible === false || n.opacity === 0) return [];
     // Logo artwork: code shows logos as images or its own SVG, so vector colours inside a "logo" layer aren't compared
     const logo = inLogo || /logo/i.test(n.name);
-    if (n.type === "COMPONENT_SET") return; // variants that aren't in use
+    if (n.type === "COMPONENT_SET") return []; // variants that aren't in use
     const b = n.absoluteBoundingBox;
-    if (b && (b.width <= 0 || b.height <= 0) && n.type !== "LINE") return;
-    if (clip && b && !overlaps(b, clip)) return; // entirely outside a clipping parent
+    if (b && (b.width <= 0 || b.height <= 0) && n.type !== "LINE") return [];
+    if (clip && b && !overlaps(b, clip)) return []; // entirely outside a clipping parent
     const from = parent ? `${parent.name} › ${n.name}` : n.name;
+    const own: number[] = [];
+    let rec: SpacingRecord | null = null;
     if (n.type === "TEXT" && n.style) {
       /* By role and position, never the layer name: "text 2 (H1)" */
       const styleName = n.styles?.text ? o.textStyles?.[n.styles.text] : undefined;
       const from = `text ${++textNo} (${styleName ?? "no text style"})`;
+      own.push(leaves.push(styleName ? textStyleClass(styleName) : "text") - 1);
       // Bound on the layer (on top of the text style) wins over the style's own binding
       const alias = oneAlias(n.boundVariables?.fontSize) ?? oneAlias(n.style.boundVariables?.fontSize);
       add("text styles", styleKey(sized(n.style, alias)), from);
@@ -203,30 +281,32 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
       // A colour under a photo (an image fill on the layer or on a child covering it) isn't seen
       const underImage = hasImage(n) || (n.children ?? []).some(c => c.visible !== false && hasImage(c) && covers(c.absoluteBoundingBox, b));
       const artwork = logo && SHAPES.includes(n.type);
+      if (hasImage(n) && !logo) own.push(leaves.push("media") - 1);
       if (!underImage && !artwork) colours(n.fills).forEach(c => add("shape colours", c, from));
       if ((n.strokeWeight ?? 0) > 0 && !artwork) colours(n.strokes).forEach(c => add("shape colours", c, from));
       if (!SHAPES.includes(n.type)) {
         (n.rectangleCornerRadii ?? [n.cornerRadius ?? 0]).forEach(v => v > 0 && add("corner radii", radiusKey(v, b.width, b.height), from));
       }
       if (n.layoutMode && n.layoutMode !== "NONE") {
-        /* A gap only spaces something between two or more children (Footer › Logo
-           has one). A single text child still counts: the copy decides how many
-           paragraphs there are, and copy isn't compared. */
-        const kids = inFlow(n);
-        const spaced = kids.length > 1 || kids[0]?.type === "TEXT";
-        const gaps = [
-          n.primaryAxisAlignItems === "SPACE_BETWEEN" || !spaced ? 0 : n.itemSpacing, // auto gap: not a value
-          spaced && n.layoutWrap === "WRAP" && n.counterAxisAlignContent !== "SPACE_BETWEEN" ? n.counterAxisSpacing : 0,
-          // Grid auto layout keeps its gaps in their own fields
-          ...(spaced && n.layoutMode === "GRID" ? [n.gridRowGap, n.gridColumnGap] : []),
-        ];
-        [n.paddingTop, n.paddingBottom, n.paddingLeft, n.paddingRight, ...gaps]
-          .forEach(v => v && v > 0 && add("spacing", `${r(v)}px`, from));
+        const vals = figmaSpacing(n);
+        // The block's own top and bottom padding are its rhythm, compared on their own
+        if (n === node) { delete vals["padding top"]; delete vals["padding bottom"]; }
+        const k = inFlow(n).map(c => c.absoluteBoundingBox!).filter(Boolean);
+        rec = { from, leaves: [], vals, kids: [], wrapped: n.layoutWrap === "WRAP" && lines(k).apart };
       }
     }
     const nextClip = n.clipsContent && b ? b : clip;
     // Slot contents (Grid columns) are blocks of their own, measured separately
-    n.children?.filter(c => c.type !== "SLOT").forEach(c => walk(c, n, nextClip, logo));
+    const flow = new Set(inFlow(n));
+    const kids = (n.children ?? []).filter(c => c.type !== "SLOT").map(c => ({ c, l: walk(c, n, nextClip, logo) }));
+    const all = [...own, ...kids.flatMap(k => k.l)];
+    if (rec) {
+      rec.leaves = all;
+      rec.kids = kids.filter(k => flow.has(k.c)).map(k => k.l);
+      records.push(rec);
+      recordOf.set(n, rec);
+    }
+    return all;
   };
   walk(node, null, null);
 
@@ -245,6 +325,9 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
     return only && only.type === "FRAME" && (only.layoutMode === "HORIZONTAL" || only.layoutMode === "VERTICAL") ? only : null;
   };
   const rhythm = own ? node : nestedSection(node) ?? (o.sectionLike ? wrapped(node) : null) ?? node;
+  // The rhythm's top and bottom padding are compared on their own (padding top, padding bottom)
+  const rr = recordOf.get(rhythm);
+  if (rr) { delete rr.vals["padding top"]; delete rr.vals["padding bottom"]; }
   /* Gap: a Section or bar whose rhythm is its own padding but which holds a
      single auto-layout frame (Footer › Stroke › Max-width + content) spaces
      nothing itself; the gap is read from the first frame down that isn't such
@@ -287,10 +370,13 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
     paddingTop: rhythm.paddingTop ?? 0, paddingBottom: rhythm.paddingBottom ?? 0,
     paddingLeft: o.sectionLike ? null : node.paddingLeft ?? 0,
     paddingRight: o.sectionLike ? null : node.paddingRight ?? 0,
-    gap: auto && spacer.primaryAxisAlignItems !== "SPACE_BETWEEN" ? spacer.itemSpacing ?? 0 : null,
+    /* A gap that spaces nothing (fewer than two children in flow) isn't a
+       value: Image Grid on Mobile holds only its Grid (its Title is hidden) */
+    gap: auto && spacer.primaryAxisAlignItems !== "SPACE_BETWEEN" && spaces(spacer) ? spacer.itemSpacing ?? 0 : null,
+    gapSpacesNothing: auto && !spaces(spacer),
     axis: spacer.layoutMode === "HORIZONTAL" ? "row" : "column",
     radius: radiusKey(node.cornerRadius ?? 0, box.width, box.height),
-    sets, families: [...families], unresolved, unresolvedSizes,
+    sets, families: [...families], unresolved, unresolvedSizes, leaves, records,
   };
 }
 
@@ -373,10 +459,28 @@ export function measureDom(selectorIndex: number): Measure {
   const families = new Set<string>();
   let placeholders = 0;
   const SVG_SHAPES = /^(path|circle|rect|ellipse|line|polygon|polyline)$/i;
-  const visit = (e: Element) => {
-    if (e !== el && e.hasAttribute("data-figma")) return; // a block of its own
-    if (!shown(e)) return;
-    if (e.classList.contains("ph")) { placeholders++; return; } // image not supplied yet
+  const leaves: string[] = [];
+  type Rec = { from: string; leaves: number[]; vals: Record<string, number>; kids: number[][]; wrapped?: boolean };
+  const records: Rec[] = [];
+  const recordOf = new Map<Element, Rec>();
+  /* An element in flow: shown and not taken out of the layout (Figma: a layer
+     positioned absolutely isn't placed by auto layout) */
+  const flows = (c: Element) => shown(c) && !/^(absolute|fixed)$/.test(getComputedStyle(c).position);
+  // Same as lines() above (this function runs in the browser, so it can't use module code)
+  const lines = (q: { x: number; y: number; width: number; height: number }[]) => {
+    let same = false, apart = false;
+    for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) {
+      const a = q[i], b = q[j];
+      if (a.y < b.y + b.height - 0.5 && b.y < a.y + a.height - 0.5) same = true; else apart = true;
+    }
+    return { same, apart };
+  };
+  /* Returns the leaves (text by role, media) under e, in order; mirrors the
+     Figma side. Text inside a text leaf (a link in a paragraph) is part of it. */
+  const visit = (e: Element, inText = false): number[] => {
+    if (e !== el && e.hasAttribute("data-figma")) return []; // a block of its own
+    if (!shown(e)) return [];
+    if (e.classList.contains("ph")) { placeholders++; return [leaves.push("media") - 1]; } // image not supplied yet
     const s = getComputedStyle(e);
     const from = label(e);
     const b = e.getBoundingClientRect();
@@ -389,11 +493,14 @@ export function measureDom(selectorIndex: number): Measure {
         const stroke = px(s.strokeWidth) > 0 ? toHex(s.stroke) : null;
         if (stroke) add("shape colours", stroke, from);
       }
-      [...e.children].forEach(visit);
-      return;
+      [...e.children].forEach(c => visit(c, inText));
+      return [];
     }
+    const own: number[] = [];
+    if (/^(IMG|VIDEO)$/.test(e.tagName) && !e.closest('[class*="logo" i]')) own.push(leaves.push("media") - 1);
     const hasText = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim());
     if (hasText) {
+      if (!inText) own.push(leaves.push(textClass(e) ?? "text") - 1);
       add("text styles", textKey(s), `${from} (${textClass(e) ?? "no .t-* class"})`);
       const c = toHex(s.color); if (c) add("text colours", c, from);
       families.add(s.fontFamily.split(",")[0].replace(/["']/g, "").trim());
@@ -403,6 +510,7 @@ export function measureDom(selectorIndex: number): Measure {
        no page style can change), but the text sits in the field's own line
        box, so the field's line height is the one drawn. */
     if ((e instanceof HTMLInputElement || e instanceof HTMLTextAreaElement) && e.placeholder) {
+      own.push(leaves.push(textClass(e) ?? "text") - 1);
       const p = getComputedStyle(e, "::placeholder");
       const key = textKey(p).split(" / ");
       key[1] = `${r(lineHeight(s))}px`;
@@ -419,24 +527,64 @@ export function measureDom(selectorIndex: number): Measure {
         const c = toHex(s.getPropertyValue(`border-${side}-color`)); if (c) add("shape colours", c, from);
       }
     }
-    // The root's side padding is the screen margin, outside the Figma block
-    const sides = e === el ? [] : [s.paddingLeft, s.paddingRight];
-    /* A gap only spaces something between two or more children, counted as
-       Figma does (elements and bare text). A single text child still counts,
-       as on the Figma side: the copy decides how many paragraphs there are. */
-    const items = [...e.childNodes].filter(c => c.nodeType === 3 ? !!c.textContent!.trim() : c instanceof Element && shown(c));
-    const textLeaf = (c: ChildNode) => c.nodeType === 3 || (!(c as Element).children.length && !!c.textContent!.trim());
-    const spaced = items.length > 1 || (items.length === 1 && textLeaf(items[0]));
-    const gaps = s.justifyContent.includes("space-") || !spaced ? [] : [s.rowGap, s.columnGap];
-    // Vertical margins space things too (horizontal ones are often auto, for centring)
-    const margins = e === el ? [] : [s.marginTop, s.marginBottom];
-    for (const v of [s.paddingTop, s.paddingBottom, ...sides, ...gaps, ...margins]) {
-      if (v.endsWith("px") && px(v) > 0) add("spacing", `${r(px(v))}px`, from);
+    /* Spacing by kind (see SPACING_KINDS). The root's side padding is the
+       screen margin, outside the Figma block. A gap only spaces something
+       between two or more children in flow, counted as Figma does (elements
+       and bare text); a single text child still counts. */
+    const vals: Record<string, number> = {};
+    const put = (k: string, v: string | number) => { const n = typeof v === "number" ? v : v.endsWith("px") ? px(v) : 0; if (n > 0) vals[k] = r(n); };
+    // The block's own side padding is the screen margin, and its top and bottom its rhythm (compared on their own)
+    /* Padding that an equal negative margin takes back, on a box that draws
+       nothing (no background, no border), moves nothing: the theme switch's
+       tap target around its dots. */
+    const draws = !!toHex(s.backgroundColor) || ["top", "right", "bottom", "left"].some(d => px(s.getPropertyValue(`border-${d}-width`)) > 0);
+    const padSide = (d: "Top" | "Right" | "Bottom" | "Left") => {
+      const v = px(s[`padding${d}`]);
+      if (!draws && v > 0 && Math.abs(px(s[`margin${d}`]) + v) < 0.5) return;
+      put(`padding ${d.toLowerCase()}`, v);
+    };
+    if (e !== el) (["Top", "Bottom", "Left", "Right"] as const).forEach(padSide);
+    const boxes = [...e.children].filter(flows).map(c => { const q = c.getBoundingClientRect(); return { x: q.left, y: q.top, width: q.width, height: q.height }; }).filter(q => q.width > 0 || q.height > 0);
+    const lined = lines(boxes);
+    let { same, apart } = lined;
+    /* Items the walk can't see as elements: bare text, and a ::before or ::after
+       in flow (the location option's dot, Figma's Ellipse beside its Label).
+       In a flex container they sit on the line its direction gives. */
+    const drawn = (w: "::before" | "::after") => { const ps = getComputedStyle(e, w); return ps.content !== "none" && ps.content !== "normal" && ps.display !== "none" ? ps : null; };
+    const extra = (["::before", "::after"] as const).filter(w => { const ps = drawn(w); return !!ps && !/^(absolute|fixed)$/.test(ps.position); }).length
+      + [...e.childNodes].filter(c => c.nodeType === 3 && c.textContent!.trim()).length;
+    if (/flex/.test(s.display) && extra && boxes.length + extra >= 2) {
+      if (s.flexDirection.startsWith("row") && s.flexWrap === "nowrap") same = true;
+      if (s.flexDirection.startsWith("column")) apart = true;
+    }
+
+    const spread = (v: string) => v.includes("space-");
+    if (/grid/.test(s.display)) {
+      if (boxes.length > 1) put("columns", s.gridTemplateColumns === "none" ? 1 : s.gridTemplateColumns.split(/\s+/).length);
+      if (apart) put("vertical gap", s.rowGap);
+      if (same) put("horizontal gap", s.columnGap);
+    } else if (/flex/.test(s.display)) {
+      const row = s.flexDirection.startsWith("row"), wraps = s.flexWrap !== "nowrap";
+      const many = boxes.length + extra > 1;
+      if (row) { if (same && !spread(s.justifyContent)) put("horizontal gap", s.columnGap); if (many && wraps && !spread(s.alignContent)) put("wrap gap", s.rowGap); }
+      else { if (apart && !spread(s.justifyContent)) put("vertical gap", s.rowGap); if (many && wraps && !spread(s.alignContent)) put("horizontal gap", s.columnGap); }
+    }
+    /* Vertical margins space things too (horizontal ones are often auto, for
+       centring): between siblings a margin is a stack gap, at the edge of its
+       parent it is padding. */
+    if (e !== el) {
+      const sib = (dir: "previousElementSibling" | "nextElementSibling") => { let n = e[dir]; while (n && !flows(n)) n = n[dir]; return !!n; };
+      if (px(s.marginTop) > 0) put(sib("previousElementSibling") ? "vertical gap" : "padding top", s.marginTop); // negative margins only take space back
+      if (px(s.marginBottom) > 0) put(sib("nextElementSibling") ? "vertical gap" : "padding bottom", s.marginBottom);
     }
     for (const v of [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius]) {
       if (v.endsWith("px") && px(v) > 0) add("corner radii", radiusKey(px(v), b.width, b.height), from);
     }
-    [...e.children].forEach(visit);
+    const inner = inText || hasText;
+    const kids = [...e.children].map(c => ({ c, l: visit(c, inner) }));
+    const all = [...own, ...kids.flatMap(k => k.l)];
+    if (Object.keys(vals).length) { const rec = { from, leaves: all, vals, kids: kids.filter(k => flows(k.c)).map(k => k.l), wrapped: /flex/.test(s.display) && s.flexDirection.startsWith("row") && lined.apart }; records.push(rec); recordOf.set(e, rec); }
+    return all;
   };
   visit(el);
 
@@ -450,6 +598,9 @@ export function measureDom(selectorIndex: number): Measure {
      (Nav keeps its padding on .nav__inner). Mirrors the Figma side's wrapper rule. */
   const padded = (s: CSSStyleDeclaration) => px(s.paddingTop) > 0 || px(s.paddingBottom) > 0;
   const pad = inner && !padded(outer) ? bs : outer;
+  // That padding is compared on its own (padding top, padding bottom), as on the Figma side
+  const pr = inner && pad === bs ? recordOf.get(inner) : undefined;
+  if (pr) { delete pr.vals["padding top"]; delete pr.vals["padding bottom"]; }
   // Content: the union of what is shown inside the content box, going through plain wrappers
   const plain = (k: Element) => {
     // A column marked data-slot is Figma's SLOT: a box of its own, as on the Figma side (only frames and groups are see-through)
@@ -459,9 +610,9 @@ export function measureDom(selectorIndex: number): Measure {
     const border = ["top", "right", "bottom", "left"].some(side => px(ks.getPropertyValue(`border-${side}-width`)) > 0);
     return !hasText && !toHex(ks.backgroundColor) && !border;
   };
-  const leaves = (n: Element): DOMRect[] => [...n.children].filter(shown)
-    .flatMap(k => (plain(k) ? leaves(k) : [k.getBoundingClientRect()])).filter(k => k.width > 0);
-  const kids = leaves(box);
+  const contentBoxes = (n: Element): DOMRect[] => [...n.children].filter(shown)
+    .flatMap(k => (plain(k) ? contentBoxes(k) : [k.getBoundingClientRect()])).filter(k => k.width > 0);
+  const kids = contentBoxes(box);
   /* The visible gap: the space between the first two children next to each
      other along each axis, whether made with gap, margins or padding. */
   /* As on the Figma side, a content box whose only child is a flex frame
@@ -477,6 +628,7 @@ export function measureDom(selectorIndex: number): Measure {
     spacer = next;
   }
   const ss = getComputedStyle(spacer);
+  const spaced = [...spacer.children].filter(flows).length;
   const direct = [...spacer.children].filter(shown).map(k => k.getBoundingClientRect()).filter(k => k.width > 0 && k.height > 0);
   const visible = (axis: "row" | "column") => {
     const sorted = [...direct].sort((a, b) => (axis === "column" ? a.top - b.top : a.left - b.left));
@@ -496,10 +648,11 @@ export function measureDom(selectorIndex: number): Measure {
     height: r(rect.height),
     paddingTop: px(pad.paddingTop), paddingBottom: px(pad.paddingBottom),
     paddingLeft: sectionLike ? null : px(outer.paddingLeft), paddingRight: sectionLike ? null : px(outer.paddingRight),
-    gap: null, rowGap: visible("column") ?? px(ss.rowGap), columnGap: visible("row") ?? px(ss.columnGap),
+    /* The gap between the first two children; with fewer than two in flow it spaces nothing (null) */
+    gap: null, rowGap: spaced < 2 ? null : visible("column") ?? px(ss.rowGap), columnGap: spaced < 2 ? null : visible("row") ?? px(ss.columnGap),
     radius: radiusKey(px(bs.borderTopLeftRadius), br.width, br.height),
     sets: sets as Record<SetName, Record<string, string>>,
-    families: [...families], placeholders,
+    families: [...families], placeholders, leaves, records: records as Measure["records"],
   };
 }
 
@@ -552,6 +705,95 @@ function pairTextStyles(block: string, f: ValueSet, c: ValueSet): Row[] {
   return rows;
 }
 
+/** Pairs Figma leaves with code leaves of the same role, in order (longest common subsequence) */
+export function pairLeaves(f: string[], c: string[]): Map<number, number> {
+  const n = f.length, m = c.length, t = new Uint16Array((n + 1) * (m + 1)), at = (i: number, j: number) => i * (m + 1) + j;
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    t[at(i, j)] = f[i] === c[j] ? t[at(i + 1, j + 1)] + 1 : Math.max(t[at(i + 1, j)], t[at(i, j + 1)]);
+  const out = new Map<number, number>();
+  for (let i = 0, j = 0; i < n && j < m;) {
+    if (f[i] === c[j]) { out.set(i, j); i++; j++; } else if (t[at(i + 1, j)] >= t[at(i, j + 1)]) i++; else j++;
+  }
+  return out;
+}
+
+/* Spacing, like with like (see SPACING_KINDS).
+   1. Per layer: a Figma frame and a code element holding the same leaves (text
+      paired by role and order, media) are the same layer. Their padding is
+      compared side by side (all frames, or all elements, holding exactly those
+      leaves: a chain of wrappers); their gaps only where their children hold
+      the same leaves too, so a gap is compared with the gap between the same
+      two things.
+   2. Every value not compared that way is compared by axis against all of the
+      other side's values on that axis (vertical: top and bottom padding and
+      vertical gaps; horizontal: side padding and horizontal gaps), as a set: a
+      value with no equal on its axis on the other side is a difference. */
+export function compareSpacing(block: string, figma: Measure, code: Measure): Row[] {
+  const rows: Row[] = [];
+  const map = pairLeaves(figma.leaves ?? [], code.leaves ?? []);
+  const keyF = (ls: number[]) => (ls.length && ls.every(i => map.has(i)) ? ls.map(i => map.get(i)!).sort((a, b) => a - b).join(",") : null);
+  const keyC = (ls: number[]) => (ls.length ? [...ls].sort((a, b) => a - b).join(",") : null);
+  type Side = { recs: SpacingRecord[]; key: (ls: number[]) => string | null; used: Set<string> };
+  const F: Side = { recs: figma.records ?? [], key: keyF, used: new Set() };
+  const C: Side = { recs: code.records ?? [], key: keyC, used: new Set() };
+  const id = (side: Side, rec: SpacingRecord, k: string) => `${side.recs.indexOf(rec)}|${k}`;
+  const group = (side: Side) => {
+    const g = new Map<string, SpacingRecord[]>();
+    for (const rec of side.recs) { const k = side.key(rec.leaves); if (k) g.set(k, [...(g.get(k) ?? []), rec]); }
+    return g;
+  };
+  const gF = group(F), gC = group(C);
+  const show = (vs: [number, string][]) => vs.map(([v, from]) => `${v}px (${from})`).join(", ");
+  const PADS: SpacingKind[] = ["padding top", "padding right", "padding bottom", "padding left"];
+  const GAPS: SpacingKind[] = ["vertical gap", "horizontal gap", "wrap gap", "columns"];
+  const unit = (k: SpacingKind) => (k === "columns" ? "" : "px");
+  for (const [key, fr] of gF) {
+    const cr = gC.get(key);
+    if (!cr) continue;
+    for (const k of PADS) {
+      const fv = fr.filter(x => x.vals[k] !== undefined), cv = cr.filter(x => x.vals[k] !== undefined);
+      if (!fv.length || !cv.length) continue;
+      fv.forEach(x => F.used.add(id(F, x, k))); cv.forEach(x => C.used.add(id(C, x, k)));
+      const a = [...new Set(fv.map(x => x.vals[k]!))].sort(), b = [...new Set(cv.map(x => x.vals[k]!))].sort();
+      if (a.join() !== b.join()) rows.push({ block, property: k, figma: show(fv.map(x => [x.vals[k]!, x.from])), code: show(cv.map(x => [x.vals[k]!, x.from])) });
+    }
+    /* Children in flow order: the leaves each holds ("_" for none: an icon, an image placeholder) */
+    const parts = (side: Side, rec: SpacingRecord) => {
+      const ks = rec.kids.map(l => (l.length ? side.key(l) : "_")); if (ks.some(x => x === null)) return null;
+      return ks.join("|");
+    };
+    for (const f of fr) for (const c of cr) {
+      const pf = parts(F, f);
+      if (!pf || pf !== parts(C, c)) continue;
+      for (const k of GAPS) {
+        if (f.vals[k] === undefined || c.vals[k] === undefined || F.used.has(id(F, f, k)) || C.used.has(id(C, c, k))) continue;
+        F.used.add(id(F, f, k)); C.used.add(id(C, c, k));
+        if (f.vals[k] !== c.vals[k]) rows.push({ block, property: k, figma: `${f.vals[k]}${unit(k)} (${f.from})`, code: `${c.vals[k]}${unit(k)} (${c.from})` });
+      }
+    }
+  }
+  /* 2. The rest, by axis: the space between two things on a line or between
+     lines can be made with padding on one side and a gap on the other (Project
+     Details: Figma's 2xl gap under the placeholder is the textarea's bottom
+     padding, which keeps it tall enough to type in) */
+  const kindOf = (k: SpacingKind) => (/top|bottom|vertical|wrap/.test(k) ? "vertical" : "horizontal");
+  const sets = (side: Side, onlyFree: boolean) => {
+    const out: ValueSet = {};
+    for (const rec of side.recs) for (const [k, v] of Object.entries(rec.vals) as [SpacingKind, number][]) {
+      if (k === "columns" || (onlyFree && side.used.has(id(side, rec, k)))) continue; // a column count means something only between paired grids
+      if (k === "wrap gap" && !rec.wrapped) continue; // a row that hasn't wrapped draws no gap between lines
+      const value = `${kindOf(k)} ${v}${unit(k)}`;
+      out[value] = addLabel(out[value], `${k}: ${rec.from}`);
+    }
+    return out;
+  };
+  const allF = sets(F, false), allC = sets(C, false), freeF = sets(F, true), freeC = sets(C, true);
+  const onlyF = Object.keys(freeF).filter(v => !(v in allC)).sort(), onlyC = Object.keys(freeC).filter(v => !(v in allF)).sort();
+  const list = (vs: string[], src: ValueSet) => vs.map(v => `${v} (${src[v]})`).join(", ") || "—";
+  if (onlyF.length || onlyC.length) rows.push({ block, property: "spacing", figma: list(onlyF, freeF), code: list(onlyC, freeC) });
+  return rows;
+}
+
 /* Every difference between the two, as table rows. */
 export function diff(block: string, figma: Measure, code: Measure): Row[] {
   const rows: Row[] = [];
@@ -568,12 +810,15 @@ export function diff(block: string, figma: Measure, code: Measure): Row[] {
   num("padding bottom", figma.paddingBottom, code.paddingBottom);
   num("padding left", figma.paddingLeft, code.paddingLeft);
   num("padding right", figma.paddingRight, code.paddingRight);
-  // A horizontal Figma row spaces items with the column gap, a vertical one with the row gap
+  /* A horizontal Figma row spaces items with the column gap, a vertical one
+     with the row gap. A gap that spaces nothing (fewer than two children) is
+     compared per layer instead (compareSpacing), where both sides' items are read. */
   num("gap", figma.gap, figma.axis === "row" ? code.columnGap : code.rowGap);
   if (figma.radius !== code.radius) rows.push({ block, property: "corner radius", figma: figma.radius, code: code.radius });
   for (const name of SET_NAMES) {
     const f = figma.sets[name], c = code.sets[name];
     if (name === "text styles") { rows.push(...pairTextStyles(block, f, c)); continue; }
+    if (name === "spacing") { rows.push(...compareSpacing(block, figma, code)); continue; }
     const onlyF = Object.keys(f).filter(v => !(v in c)).sort(), onlyC = Object.keys(c).filter(v => !(v in f)).sort();
     const show = (vs: string[], src: Record<string, string>) => vs.map(v => `${v} (${src[v]})`).join(", ") || "—";
     if (onlyF.length || onlyC.length) rows.push({ block, property: name, figma: show(onlyF, f), code: show(onlyC, c) });
