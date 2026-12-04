@@ -2,8 +2,8 @@
 /* Figma "Grid 1x2": two columns side by side once both fit at Spacing/8xl,
    stacked below that (adapts by design). Pass the columns as the named slots
    column-1 and column-2. An empty column (`empty-1` / `empty-2`) is 128
-   tall, as Figma draws the empty slot: it keeps its half side by side and
-   leaves that space above the other column once stacked.
+   tall, as Figma draws the empty slot, and keeps its half side by side from
+   1280; below 1280 it isn't drawn, as Figma's previews hide it.
    A hidden column (`hidden`, Figma's slot hidden) is left out, so the other
    column takes the full width at every breakpoint. */
 import Section from "./Section.astro";

@@ -17,11 +17,11 @@ export const PREVIEW_WIDTHS = { Tablet: 640, Mobile: 320 };
 /**
  * Pure: sorts the top-level nodes of the design file's pages (sections already
  * opened) into pages and previews.
- * @param {Array<{ id: string, name: string, type: string, componentId?: string, absoluteBoundingBox?: { width: number }, explicitVariableModes?: Record<string, string> }>} nodes
+ * @param {Array<{ id: string, name: string, type: string, componentId?: string, absoluteBoundingBox?: { width: number }, explicitVariableModes?: Record<string, string>, modes?: Record<string, string> }>} nodes
  * @param {{ modeName?: (modes: Record<string, string>) => string | null, needPreviews?: boolean }} [o]
  *   modeName: names an instance's Responsive mode (Desktop / Tablet / Mobile), when the library's modes are known.
  *   needPreviews: a page without its Tablet or Mobile preview is an error (the check); the pull only needs the component.
- * @returns {{ pages: Record<string, { id: string, width: number, Tablet?: string, Mobile?: string }>, errors: string[], warnings: string[] }}
+ * @returns {{ pages: Record<string, { id: string, width: number, modes: Record<string, string>, Tablet?: string, Mobile?: string }>, errors: string[], warnings: string[] }}
  */
 export function classifyPages(nodes, o = {}) {
   const errors = [], warnings = [];
@@ -33,7 +33,7 @@ export function classifyPages(nodes, o = {}) {
   const pages = {};
   for (const [address, list] of byAddress) {
     if (list.length > 1) { errors.push(`Figma has ${list.length} page components named ${address} (${list.map(c => c.id).join(", ")}). Each address must be used once.`); continue; }
-    pages[address] = { id: list[0].id, width: width(list[0]) };
+    pages[address] = { id: list[0].id, width: width(list[0]), modes: list[0].modes ?? list[0].explicitVariableModes ?? {} };
     if (width(list[0]) < 1280) warnings.push(`${address}: the page component ${list[0].id} is ${width(list[0])} wide, not 1280.`);
   }
   const byId = new Map(components.map(c => [c.id, c]));
@@ -77,17 +77,24 @@ export function classifyPages(nodes, o = {}) {
 export async function findPages(api, file, o = {}) {
   const top = await api(`/files/${file}?depth=1`);
   const accept = o.pageFilter ?? (name => !/^archive$/i.test(name.trim()));
-  let queue = (top.document.children ?? []).filter(p => accept(p.name)).map(p => p.id);
+  /* Variable modes set on a Figma page or section apply to everything in it:
+     each node gets `modes`, its own explicit modes over its parents'. */
+  const inherited = new Map();
+  const canvases = (top.document.children ?? []).filter(p => accept(p.name));
+  for (const p of canvases) inherited.set(p.id, { ...(p.explicitVariableModes ?? {}) });
+  let queue = canvases.map(p => p.id);
   const nodes = [];
   while (queue.length) {
     const ids = queue;
     queue = [];
     for (let i = 0; i < ids.length; i += 40) {
       const res = await api(`/files/${file}/nodes?ids=${encodeURIComponent(ids.slice(i, i + 40).join(","))}&depth=1`);
-      for (const entry of Object.values(res.nodes)) {
+      for (const [id, entry] of Object.entries(res.nodes)) {
+        const parent = { ...(inherited.get(id) ?? {}), ...(entry?.document.explicitVariableModes ?? {}) };
         for (const c of entry?.document.children ?? []) {
-          if (c.type === "SECTION") queue.push(c.id);
-          else nodes.push(c);
+          const modes = { ...parent, ...(c.explicitVariableModes ?? {}) };
+          if (c.type === "SECTION") { inherited.set(c.id, modes); queue.push(c.id); }
+          else nodes.push({ ...c, modes });
         }
       }
     }

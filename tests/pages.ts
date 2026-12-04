@@ -15,7 +15,7 @@ export const pages = [
   { name: "about-us", path: "/about-us/" },
   { name: "work", path: "/work/" },
   { name: "contact", path: "/contact/" },
-  { name: "work-tag-ux-design", path: "/work/?tag=ux-design" },
+  { name: "work-tag-ux", path: "/work/?tag=ux" },
   ...caseStudies,
   { name: "andy-brown", path: "/andy-brown/" },
   { name: "andrew-smith", path: "/andrew-smith/" },

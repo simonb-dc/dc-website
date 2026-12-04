@@ -2,13 +2,19 @@
    tag slugs; these turn them into labelled tags, in tags.json order. */
 import type { Tag, TagGroup } from "./types";
 import tagsData from "./tags.json";
+import redirectsData from "./tag-redirects.json";
 
+/* Both files are written by the Figma pull from the Filter on /work/
+   (scripts/pull-tags.mjs); don't edit by hand. */
 export const tags: Tag[] = tagsData as Tag[];
+
+/** Old slug → current slug, for tags renamed in Figma (the Work filter follows them) */
+export const tagRedirects: { from: string; to: string }[] = redirectsData;
 
 /** The tags for these slugs, in tags.json order. An unknown slug fails the build. */
 export function resolveTags(slugs: string[]): Tag[] {
   for (const slug of slugs) {
-    if (!tags.some(t => t.slug === slug)) throw new Error(`Unknown tag slug "${slug}". Add it to src/data/tags.json first.`);
+    if (!tags.some(t => t.slug === slug)) throw new Error(`Unknown tag slug "${slug}". Tags come from the Filter on /work/ in Figma (npm run pull:figma).`);
   }
   return tags.filter(t => slugs.includes(t.slug));
 }

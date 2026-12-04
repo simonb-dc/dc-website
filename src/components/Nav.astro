@@ -28,7 +28,7 @@ const { current } = Astro.props;
       </button>
       <button class="menu-btn t-body" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
         Menu
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.667 6H13.333M2.667 10H9.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
@@ -36,8 +36,8 @@ const { current } = Astro.props;
 
 <script>
   /* Theme switch (Figma Nav's two-dot indicator: the filled dot is the theme
-     in use, light on the left, dark on the right). Dark is the default for now
-     (set on <html> in BaseLayout); the choice is remembered in localStorage
+     in use, light on the left, dark on the right). Each page starts in its
+     Figma theme (set on <html> in BaseLayout); the choice is remembered in localStorage
      and restored by BaseLayout before the page paints.
      There are two switches (one per layout), and the gallery shows several Navs. */
   const root = document.documentElement;

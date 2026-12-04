@@ -162,6 +162,8 @@ for (const { name, path } of pages.filter(p => !p.path.includes("?"))) {
           const abbrev: Record<string, string> = { "New Zealand": "NZ", Australia: "AU", Singapore: "SG", "Hong Kong": "HK" };
           if (figmaTab && codeTab && abbrev[codeTab] !== figmaTab) rows.push({ block: "Contact", property: "default tab", figma: figmaTab, code: codeTab });
         }
+        // FIGMA_DEBUG=<block name>: writes both sides' leaves and spacing records, to see how layers paired
+        if (process.env.FIGMA_DEBUG === name) console.log(JSON.stringify({ page: path, width, name, figma: { gap: f.gap, axis: f.axis, leaves: f.leaves, records: f.records }, code: { rowGap: c.rowGap, columnGap: c.columnGap, leaves: c.leaves, records: c.records } }));
         rows.push(...diff(name, f, c));
         const fam = f.families.filter(x => !c.families.includes(x));
         if (fam.length) notes.push(`${name}: Figma font ${fam.join(", ")}, code ${c.families.join(", ")} (font family is not compared; see CLAUDE.md).`);

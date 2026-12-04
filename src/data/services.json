@@ -14,7 +14,7 @@
       },
       {
         "client": "ANZ Agency Partnership",
-        "outline": "UX Design, Brand Strategy, Graphic Design",
+        "outline": "UX, Brand Strategy, Design",
         "image": {
           "src": "/assets/img/services/design-2.webp",
           "alt": "A tablet showing the ANZ Masterbrand guidelines on a blue background"
@@ -38,7 +38,7 @@
       },
       {
         "client": "Foxtel Group",
-        "outline": "SaaS, UX Design, Web Development",
+        "outline": "SaaS, UX, Web",
         "image": {
           "src": "/assets/img/services/design-5.webp",
           "alt": "Hands holding a tablet showing the Foxtel Group website, with athletes on its home page"
@@ -69,7 +69,7 @@
       },
       {
         "client": "Tax Traders",
-        "outline": "Graphic Design, Digital Design, Web Development",
+        "outline": "Design, Digital, Web",
         "image": {
           "src": "/assets/img/services/engineer-3.webp",
           "alt": "A phone showing the Tax Traders website: The smarter choice for accountants"
@@ -85,7 +85,7 @@
       },
       {
         "client": "Octagon",
-        "outline": "Graphic Design, Digital Design, Web Development",
+        "outline": "Design, Digital, Web",
         "image": {
           "src": "/assets/img/services/engineer-5.webp",
           "alt": "The Octagon website home page: Our expertise. Your choice."
@@ -108,7 +108,7 @@
       },
       {
         "client": "Seeka",
-        "outline": "Graphic Design, Digital design, UX/UI, Web Development",
+        "outline": "Design, Digital, UX/UI, Web",
         "image": {
           "src": "/assets/img/services/activate-2.webp",
           "alt": "The Seeka website home page: Connecting sustainable produce to the world"
@@ -116,7 +116,7 @@
       },
       {
         "client": "ANZ goMoney",
-        "outline": "SaaS, UX Design, Digital Design",
+        "outline": "SaaS, UX, Digital",
         "image": {
           "src": "/assets/img/services/activate-3.webp",
           "alt": "A laptop on a table showing an ANZ goMoney sign-in page with a QR code"
@@ -132,7 +132,7 @@
       },
       {
         "client": "QT Hotels – Reds",
-        "outline": "SaaS, UX Design, Digital Design",
+        "outline": "SaaS, UX, Digital",
         "image": {
           "src": "/assets/img/services/activate-5.webp",
           "alt": "The Reds logo in red over a cocktail glass"

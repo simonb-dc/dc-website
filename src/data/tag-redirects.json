@@ -1,0 +1,22 @@
+[
+  {
+    "from": "graphic-design",
+    "to": "design"
+  },
+  {
+    "from": "ux-design",
+    "to": "ux"
+  },
+  {
+    "from": "digital-design",
+    "to": "digital"
+  },
+  {
+    "from": "web-development",
+    "to": "web"
+  },
+  {
+    "from": "motion-design",
+    "to": "motion"
+  }
+]

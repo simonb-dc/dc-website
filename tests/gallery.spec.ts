@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { pages } from "./pages";
 import { settle } from "./helpers";
 
@@ -59,16 +59,10 @@ test("no page links to the gallery", async ({ page }) => {
 for (const width of [320, 640, 1280]) {
   test(`the gallery loads at ${width}px with no console errors`, async ({ page }) => {
     const problems: string[] = [];
-    /* A Matter file Simon hasn't added yet (public/fonts/matter/) is a known
-       404 and is ignored; once the file is there, a failure counts again. */
-    const missingFont = (url: string) => {
-      const path = new URL(url, "http://localhost").pathname;
-      return path.startsWith("/fonts/matter/") && !existsSync(`public${path}`);
-    };
-    page.on("console", m => { if (m.type() === "error" && !missingFont(m.location().url)) problems.push(m.text()); });
+    page.on("console", m => { if (m.type() === "error") problems.push(m.text()); });
     page.on("pageerror", e => problems.push(e.message));
-    page.on("requestfailed", r => { if (!missingFont(r.url())) problems.push(`request failed: ${r.url()}`); });
-    page.on("response", r => { if (r.status() >= 400 && !missingFont(r.url())) problems.push(`${r.status()} ${r.url()}`); });
+    page.on("requestfailed", r => problems.push(`request failed: ${r.url()}`));
+    page.on("response", r => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/components/?frame=1");
     await settle(page);

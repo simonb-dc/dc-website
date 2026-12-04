@@ -1,10 +1,50 @@
 [
-  { "slug": "brand-strategy", "label": "Brand Strategy", "group": "design" },
-  { "slug": "graphic-design", "label": "Graphic Design", "group": "design" },
-  { "slug": "ux-design", "label": "UX Design", "group": "engineer" },
-  { "slug": "digital-design", "label": "Digital Design", "group": "engineer" },
-  { "slug": "web-development", "label": "Web Development", "group": "engineer" },
-  { "slug": "saas", "label": "SaaS", "group": "engineer" },
-  { "slug": "content-creation", "label": "Content Creation", "group": "activate" },
-  { "slug": "motion-design", "label": "Motion Design", "group": "activate" }
+  {
+    "slug": "brand-strategy",
+    "label": "Brand Strategy",
+    "group": "design",
+    "figmaId": "78:10982"
+  },
+  {
+    "slug": "design",
+    "label": "Design",
+    "group": "design",
+    "figmaId": "78:10984"
+  },
+  {
+    "slug": "ux",
+    "label": "UX",
+    "group": "engineer",
+    "figmaId": "78:10986"
+  },
+  {
+    "slug": "digital",
+    "label": "Digital",
+    "group": "engineer",
+    "figmaId": "78:10988"
+  },
+  {
+    "slug": "web",
+    "label": "Web",
+    "group": "engineer",
+    "figmaId": "78:10990"
+  },
+  {
+    "slug": "saas",
+    "label": "SaaS",
+    "group": "engineer",
+    "figmaId": "78:10992"
+  },
+  {
+    "slug": "content-creation",
+    "label": "Content Creation",
+    "group": "activate",
+    "figmaId": "78:10994"
+  },
+  {
+    "slug": "motion",
+    "label": "Motion",
+    "group": "activate",
+    "figmaId": "78:10996"
+  }
 ]

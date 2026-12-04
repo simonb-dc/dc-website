@@ -25,6 +25,7 @@ const pads: Record<string, { top: Record<Frame, number>; bottom: Record<Frame, n
   quote: { top: padding.standard, bottom: padding.feature }, // Spacing/lg top, Spacing/xl bottom
   "contact-first": { top: { desktop: 64, tablet: 48, mobile: 48 }, bottom: all(0) }, // Contact page
   offices: { top: padding.feature, bottom: padding.compact }, // Contact page: Spacing/md below
+  filter: { top: all(0), bottom: padding.compact }, // Work Filter (78:10979): Spacing/none top, Spacing/md bottom
 };
 const footerTop = padding.feature;
 // Home "What we do" uses Spacing/3xl directly (no Section rhythm covers it)
@@ -180,11 +181,12 @@ for (const a of adapts) {
   });
 }
 
-/* Grid 1x2 with an empty column (Tax Traders): the empty column is 128 tall,
-   as Figma draws the empty slot. The other column keeps its half (the right)
-   while both fit at Spacing/8xl; stacked, it takes the full width 128 plus
-   the row gap below the top (176 at 640, 160 at 320, as Figma's previews). */
-test("Grid 1x2 with an empty column: the content keeps its half, or sits below the empty slot once stacked", async ({ page }) => {
+/* Grid 1x2 with an empty column (Tax Traders): from 1280 the empty column is
+   128 tall, as Figma's page component draws the empty slot, and the other
+   column keeps its half (the right). Below 1280 Figma's Tablet and Mobile
+   previews hide the empty slot (I609:36071;501:12971 on all-blacks-silver-fern),
+   so the other column starts at the top, full width. */
+test("Grid 1x2 with an empty column: the content keeps its half from 1280; below, the empty slot isn't drawn", async ({ page }) => {
   await page.goto("/work/tax-traders/");
   for (const width of [320, 375, 640, 671, 672, 1000, 1279, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
@@ -194,11 +196,37 @@ test("Grid 1x2 with an empty column: the content keeps its half, or sits below t
       const left = r.left + parseFloat(cs.paddingLeft), content = g.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       return { content, gap: parseFloat(cs.columnGap), x: c.left - left, w: c.width, top: c.top - r.top - parseFloat(cs.paddingTop) };
     });
-    const min = minWidth["8xl"][frameAt(width)];
-    const both = 2 * min + m.gap <= m.content;
+    // Figma's Tablet and Mobile previews hide the empty slot; the page component (1280) draws it
+    const both = frameAt(width) === "desktop";
     const half = (m.content - m.gap) / 2;
-    expect.soft(Math.round(m.top), `${width}px: content top`).toBe(both ? 0 : 128 + m.gap);
+    expect.soft(Math.round(m.top), `${width}px: content top`).toBe(0);
     expect.soft(Math.round(m.x), `${width}px: content x`).toBe(both ? Math.round(half + m.gap) : 0);
     expect.soft(Math.round(m.w), `${width}px: content width`).toBe(Math.round(both ? half : m.content));
+  }
+});
+
+/* Image Grid (Figma 1:1958): columns and row gap per breakpoint variant.
+   Desktop 1:1961: 4 columns, row gap Spacing/md 48. Tablet 1:1976: 3, Spacing/md 32.
+   Mobile 1:1991: 1 column, row gap Spacing/xl 48. Column gap Spacing/xs (24 / 16 / 12). */
+test("Image Grid: Figma's columns, row gap and column gap at each breakpoint", async ({ page }) => {
+  await page.goto("/work/");
+  const want: Record<Frame, { cols: number; row: number; col: number }> = {
+    desktop: { cols: 4, row: 48, col: 24 }, tablet: { cols: 3, row: 32, col: 16 }, mobile: { cols: 1, row: 48, col: 12 },
+  };
+  for (const width of [320, 375, 639, 640, 1279, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const m = await page.evaluate(() => {
+      const list = document.querySelector(".image-grid__list")!;
+      const cs = getComputedStyle(list);
+      const items = [...list.children].filter(k => (k as HTMLElement).offsetParent).map(k => k.getBoundingClientRect());
+      const firstRow = items.filter(r => Math.abs(r.top - items[0].top) < 1);
+      const secondTop = items.find(r => r.top > items[0].bottom)?.top;
+      return { cols: firstRow.length, tracks: cs.gridTemplateColumns.split(" ").length, rowGap: secondTop! - Math.max(...firstRow.map(r => r.bottom)), col: parseFloat(cs.columnGap) };
+    });
+    const w = want[frameAt(width)];
+    expect.soft(m.tracks, `columns at ${width}px`).toBe(w.cols);
+    expect.soft(m.cols, `cards on the first row at ${width}px`).toBe(w.cols);
+    expect.soft(m.rowGap, `row gap at ${width}px`).toBeCloseTo(w.row, 0);
+    expect.soft(m.col, `column gap at ${width}px`).toBe(w.col);
   }
 });

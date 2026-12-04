@@ -7,6 +7,7 @@
    This is gallery-only data. It is not site content and is not part of the
    CMS shape in types.ts. */
 import type { AccordionItem, Image, Leader, Person, Project, TeamMember } from "./types";
+import { tags } from "./tags";
 
 export const FIGMA_FILE = "jflBE0QjXmZldgiO0i8i8t";
 /** The DC Design System library (Section and the Layout rules live there) */
@@ -226,16 +227,16 @@ export const isBuilt = (en: GalleryEntry) => !en.notBuilt && en.components.lengt
     covers it (for example "round buttons" for the carousel arrows). Entries
     with no rule there show "No rule in CLAUDE.md". */
 export const rules: Record<string, string> = {
-  nav: "Page order: Nav, Sections, Contact (where used), Footer. Nav links in Body. Below 640 the Mobile Menu overlay takes over.",
-  footer: "Feature rhythm: the Footer's own top padding is --space-xl (96 / 64 / 48). Legal text in Small Body.",
-  mobileMenu: "Overlay below 640. Links in a Display style (Giga or Mega).",
+  nav: "Page order: Nav, Sections, Contact (where used), Footer. Nav links in Body. Below 640 the Mobile Menu overlay takes over; there the theme dots sit --space-sm from Menu (Figma Icon Group + Menu).",
+  footer: "Feature rhythm: the Footer's own top padding is --space-xl (96 / 64 / 48); below the line, --space-sm (32 / 24 / 16). Legal text in Small Body.",
+  mobileMenu: "Overlay below 640. Links in a Display style (Giga or Mega). The theme dots sit --space-sm from Close.",
   menuLinks: "Display style (Giga or Mega): mobile menu links.",
   cta: "Buttons in Body.",
   link: "Nav in Body.",
-  tags: "Tags in Small Body, --space-4xs (8) between them. Pills use --layout-corner-radius-full.",
-  tag: "Small Body. Pills are --layout-corner-radius-full.",
+  tags: "Tags in Small Body: --space-5xs across, --space-4xs between rows, --space-6xs above (Figma .Tags). Pill padding --space-5xs by --space-2xs, label --space-6xs below; in lists the 1px stroke is inside the pill (24 tall), in the Filter it counts (26). Pills use --layout-corner-radius-full.",
+  tag: "Small Body. Pills are --layout-corner-radius-full, padding --space-5xs / --space-2xs; the label sits on --space-6xs bottom padding (Figma .Tag 78:10978).",
   arrows: "Round buttons are --layout-corner-radius-full.",
-  filter: "Tags and small items: --space-4xs (8) apart. Rows start at the left edge at every breakpoint (Figma, 2 Dec).",
+  filter: "Tags and small items: --space-4xs apart. No top padding, --space-md below (Figma 78:10979). Rows start at the left edge at every breakpoint (Figma, 2 Dec).",
   hero: "Section rhythm feature (--space-xl: 96 / 64 / 48). Home headline in a Display style; intro in H3. Hero text and image --space-lg apart.",
   header: "Section rhythm standard (--space-lg: 64 / 48 / 32). Title in H1; eyebrow and intro in H4.",
   textLockup: "Section rhythm statement (--space-2xl: 128 / 96 / 64). Statement in a Display style; eyebrow in H4.",
@@ -246,7 +247,7 @@ export const rules: Record<string, string> = {
   accordion: "Accordion titles in H4.",
   accordionImage: "Section width large (Life at Dave Clark: 1000 / 740 / 740), rhythm standard. Title in H2.",
   contact: "Section rhythm feature (--space-xl). Title in H1. Form fields two-up: 2 / 2 / 1 columns. Form to “Who you’ll hear from” gap 64 / 64 / 48 (Figma binds lg on Desktop, xl on Tablet and Mobile).",
-  offices: "Location grid: 3 / 2 / 1 columns. \"Our studios\" in H2; office subtitle in H3. City and address sized by --c-card-title-type (20 / 18 / 16); email Large Body.",
+  offices: "Location grid: 3 / 2 / 1 columns. Card image and text --space-2xs apart (1:2990); city, address and email --space-4xs (Primary + Secondary, …;1:2752). \"Our studios\" in H2; office subtitle in H3. City and address sized by --c-card-title-type (20 / 18 / 16); email Large Body.",
   staffGrid: "Section rhythm feature (--space-xl). Card grid: 4 / 3 / 2 columns. Title in H2. Name and role sized by --c-card-title-type (20 / 18 / 16).",
   teamMember: "List rows in Body Subheader. Bio in Small Body.",
   teamMemberHeader: "List rows in Body Subheader.",
@@ -256,9 +257,9 @@ export const rules: Record<string, string> = {
   image16x9: "Images --layout-corner-radius (10 / 6 / 4); placeholders --color-surface-subtle. Captions in Small Body.",
   caseStudyImageSingle: "Section rhythm feature (--space-xl: 96 / 64 / 48). Captions in Small Body.",
   caseStudyImageDouble: "Section width large (image pairs: 1000 / 740 / 740), rhythm compact (--space-md: 48 / 32 / 24).",
-  grid1x2: "Section rhythm standard (--space-lg). Two-up: 2 / 2 / 1 columns.",
+  grid1x2: "Section rhythm standard (--space-lg). Two-up: 2 / 2 / 1 columns. An empty column keeps its half from 1280; below 1280 it isn't drawn, as in Figma's previews.",
   grid1x3: "Section rhythm standard (--space-lg). Text columns: 3 / 3 / 1 (columns wrap below 192).",
-  imageGrid: "Section rhythm feature (--space-xl). Card grid: 4 / 3 / 2 columns.",
+  imageGrid: "Section rhythm feature (--space-xl). Project grid: 4 / 3 / 1 columns; row gap --space-md, Mobile --space-xl; column gap --space-xs.",
   imageAndText: "Card title and subtitle in Large Body with the size bound to --c-card-title-type (20 / 18 / 16), also on the Staff Grid and Offices cards; location in Large Body Subheader; tags in Small Body. Image --layout-corner-radius.",
   serviceDesign: "Service names in a Display style (Giga or Mega).",
   serviceEngineer: "Service names in a Display style (Giga or Mega).",
@@ -281,7 +282,7 @@ export const longText = "This is a very long piece of supporting text. It keeps 
 export const missingImage = (alt: string) => ({ src: "", alt, width: 1400, height: 840 });
 export const noImage: Image & { alt: string } = { src: "", alt: "Missing image" };
 
-export const allTagSlugs = ["brand-strategy", "graphic-design", "ux-design", "digital-design", "web-development", "saas", "content-creation", "motion-design"];
+export const allTagSlugs = tags.map(t => t.slug);
 
 export const awkwardProject = (tags: string[]): Project => ({
   slug: "awkward",

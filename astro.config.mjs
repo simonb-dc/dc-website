@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import { fontFaces } from "./scripts/font-faces.mjs";
 
 // Static site: every page is built to plain HTML at build time.
 // Images in /public are served as-is (already WebP and sized), so Astro's
@@ -12,4 +13,7 @@ export default defineConfig({
   trailingSlash: "ignore",
   build: { format: "directory" },
   devToolbar: { enabled: false },
+  // A Matter @font-face is only declared while its file is in public/
+  // (scripts/font-faces.mjs), so a missing file is never requested.
+  vite: { plugins: [fontFaces()] },
 });

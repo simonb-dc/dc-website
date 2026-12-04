@@ -153,10 +153,10 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 </>)}
 
 {k === "tags" && (<>
-  <Panel label="Ideal content"><State entry={entry} name="3 tags"><Mark c="TagList"><TagList slugs={["ux-design", "digital-design", "saas"]} /></Mark></State></Panel>
+  <Panel label="Ideal content"><State entry={entry} name="3 tags"><Mark c="TagList"><TagList slugs={["ux", "digital", "saas"]} /></Mark></State></Panel>
   <Panel label="Awkward content">
     <State entry={entry} name="0 tags"><Mark c="TagList"><TagList slugs={[]} /></Mark></State>
-    <State entry={entry} name="1 tag"><Mark c="TagList"><TagList slugs={["ux-design"]} /></Mark></State>
+    <State entry={entry} name="1 tag"><Mark c="TagList"><TagList slugs={["ux"]} /></Mark></State>
     <State entry={entry} name="8 tags"><Mark c="TagList"><TagList slugs={G.allTagSlugs} /></Mark></State>
     <State entry={entry} name="1 tag, very long label"><Mark c="TagList"><TagList tags={longTags} /></Mark></State>
   </Panel>
@@ -184,9 +184,9 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 
 {k === "tag" && (<>
   <Panel label="Ideal content">
-    <State entry={entry} name="State=Default"><Mark c="TagList"><TagList slugs={["ux-design"]} /></Mark></State>
-    <State entry={entry} name="State=Hover" hover><Mark c="TagList"><TagList slugs={["ux-design"]} /></Mark></State>
-    <State entry={entry} name="State=Selected"><ul class="tags t-small"><li><button type="button" class="tag t-small" aria-pressed="true">UX Design</button></li></ul></State>
+    <State entry={entry} name="State=Default"><Mark c="TagList"><TagList slugs={["ux"]} /></Mark></State>
+    <State entry={entry} name="State=Hover" hover><Mark c="TagList"><TagList slugs={["ux"]} /></Mark></State>
+    <State entry={entry} name="State=Selected"><ul class="tags t-small"><li><button type="button" class="tag t-small" aria-pressed="true"><span class="tag__label">UX</span></button></li></ul></State>
   </Panel>
   <Panel label="Awkward content">
     <State entry={entry} name="State=Default"><Mark c="TagList"><TagList tags={longTags} /></Mark></State>
@@ -237,7 +237,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
     <State entry={entry} name="Text Size=Mega, Alignment=Left"><Mark c="TextLockup"><TextLockup eyebrow="Eyebrow" lines={lockupLines} align="left" /></Mark></State>
     <State entry={entry} name="Text Size=H1, Alignment=Center"><Mark c="TextLockup"><TextLockup eyebrow="Eyebrow" lines={lockupLines} size="h1" /></Mark></State>
     <State entry={entry} name="Text Size=H1, Alignment=Left"><Mark c="TextLockup"><TextLockup eyebrow="Eyebrow" lines={lockupLines} size="h1" align="left" /></Mark></State>
-    <State entry={entry} name="Text Size=Mega, Alignment=Center" caption="With tags (case study)"><Mark c="TextLockup"><TextLockup lines={lockupLines} tags={["brand-strategy", "ux-design", "saas"]} /></Mark></State>
+    <State entry={entry} name="Text Size=Mega, Alignment=Center" caption="With tags (case study)"><Mark c="TextLockup"><TextLockup lines={lockupLines} tags={["brand-strategy", "ux", "saas"]} /></Mark></State>
   </Panel>
   <Panel label="Awkward content" stack>
     <State entry={entry} name="Text Size=Mega, Alignment=Center" caption="Long unbroken word, 0 tags"><Mark c="TextLockup"><TextLockup eyebrow={G.longTitle} lines={[G.longWord, G.longTitle]} /></Mark></State>
@@ -353,7 +353,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 
 {k === "workFeature" && (<>
   <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="WorkFeature"><WorkFeature projects={work.featured} /></Mark></State></Panel>
-  <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Missing images, long text; tags: 0, 1, 8 (cards show 3), 3"><Mark c="WorkFeature"><WorkFeature projects={[awk([]), awk(["saas"]), awk(G.allTagSlugs), awk(["ux-design", "saas", "motion-design"])]} /></Mark></State></Panel>
+  <Panel label="Awkward content" stack><State entry={entry} name="Default" caption="Missing images, long text; tags: 0, 1, 8 (cards show 3), 3"><Mark c="WorkFeature"><WorkFeature projects={[awk([]), awk(["saas"]), awk(G.allTagSlugs), awk(["ux", "saas", "motion"])]} /></Mark></State></Panel>
 </>)}
 
 {k === "related" && (<>
@@ -424,7 +424,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
 {k === "imageGrid" && (<>
   <Panel label="Ideal content" stack><State entry={entry} name="Default"><Mark c="ImageGrid"><ImageGrid projects={work.projects} /></Mark></State></Panel>
   <Panel label="Awkward content" stack>
-    <State entry={entry} name="Default" caption="5 awkward cards (fewest: 0 and 1 tag, most: 8, shows 3)"><Mark c="ImageGrid"><ImageGrid projects={[awk([]), awk(["saas"]), awk(G.allTagSlugs), awk(["ux-design"]), awk(["brand-strategy", "motion-design"])]} /></Mark></State>
+    <State entry={entry} name="Default" caption="5 awkward cards (fewest: 0 and 1 tag, most: 8, shows 3)"><Mark c="ImageGrid"><ImageGrid projects={[awk([]), awk(["saas"]), awk(G.allTagSlugs), awk(["ux"]), awk(["brand-strategy", "motion"])]} /></Mark></State>
     <State entry={entry} name="Default" caption="Single card"><Mark c="ImageGrid"><ImageGrid projects={[awk(["saas"])]} /></Mark></State>
   </Panel>
 </>)}
@@ -442,7 +442,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
     <State entry={entry} name="Image Ratio=1:1" caption="1 tag, long subtitle with location"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={{ ...awk(["saas"]), location: "AUS" }} display={{ location: true, tags: true }} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=1:1" caption="8 tags (card shows 3)"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} /></Mark></div></State>
     <State entry={entry} name="Image Ratio=5:3" caption="code `wide`, 8 tags"><div class="g-card"><Mark c="ImageAndText"><ImageAndText project={awk(G.allTagSlugs)} wide /></Mark></div></State>
-    <State entry={entry} name="Image Ratio=1:1" caption="Video URL, no image: poster in Text/Primary until the video fades in (drift log row 37); linked card, so only the title links"><div class="g-card"><Mark c="VideoEmbed"><ImageAndText project={{ ...awk(["motion-design"]), href: "/work/", video: G.sampleVideo }} /></Mark></div></State>
+    <State entry={entry} name="Image Ratio=1:1" caption="Video URL, no image: poster in Text/Primary until the video fades in (drift log row 37); linked card, so only the title links"><div class="g-card"><Mark c="VideoEmbed"><ImageAndText project={{ ...awk(["motion"]), href: "/work/", video: G.sampleVideo }} /></Mark></div></State>
   </Panel>
 </>)}
 

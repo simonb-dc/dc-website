@@ -32,7 +32,7 @@ const groups = [
 const all = groups.flatMap(g => g.entries);
 const builtCount = all.filter(isBuilt).length;
 ---
-<BaseLayout title="Component gallery — Dave Clark" description="Internal gallery of every component, for comparing with Figma." noindex motionOff>
+<BaseLayout title="Component gallery — Dave Clark" description="Internal gallery of every component, for comparing with Figma." noindex motionOff theme="dark">
   <script is:inline>
     /* Inside the width preview iframe (?frame=1) the toolbar and index are hidden */
     if (new URLSearchParams(location.search).has("frame")) document.documentElement.setAttribute("data-frame", "");
