@@ -7,7 +7,9 @@ import { existsSync } from "node:fs";
    Checks 1 to 3 need Matter's files, which Simon adds to public/fonts/matter/
    (the Displaay Web licence is outstanding; see docs/open-items.md). While a
    file is missing its checks are skipped, naming the missing path: never
-   passed. Check 4 always runs. */
+   passed. Check 0 runs instead: the build drops a missing face's @font-face
+   (scripts/font-faces.mjs), so it is never declared or requested. Check 4
+   always runs. */
 
 const WIDTHS = [375, 640, 1280];
 
@@ -33,6 +35,24 @@ const norm = (s: string) => s.replace(/["'\s]/g, "");
 export function matterChecks() {
   for (const width of WIDTHS) {
     for (const face of FACES) {
+      test(`0. a missing Matter ${face.weight} file is never declared or requested (${width})`, async ({ page }) => {
+        test.skip(existsSync(face.file), `${face.file} is present: checks 1 to 3 cover it`);
+        const requested: string[] = [];
+        page.on("request", r => { if (new URL(r.url()).pathname.startsWith("/fonts/matter/")) requested.push(r.url()); });
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto("/");
+        const declared = await page.evaluate(async url => {
+          await document.fonts.ready;
+          const faces = [...document.fonts].filter(f => f.family.replace(/["']/g, "") === "Matter").map(f => f.weight);
+          const rules = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } })
+            .filter(r => r instanceof CSSFontFaceRule && r.cssText.includes(url)).length;
+          return { faces, rules };
+        }, face.url);
+        expect(declared.rules, `@font-face rules naming ${face.url}`).toBe(0);
+        expect(declared.faces.map(w => (w === "normal" ? "400" : String(w))), "Matter faces in document.fonts").not.toContain(String(face.weight));
+        expect(requested, "requests to /fonts/matter/").toEqual([]);
+      });
+
       test.describe(`Matter ${face.weight} (${width})`, () => {
         test.beforeEach(async ({ page }) => {
           test.skip(!existsSync(face.file), `Missing ${face.file}`);

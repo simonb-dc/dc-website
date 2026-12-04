@@ -51,9 +51,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
-          path: |
-            playwright-report/
-            test-results/
+          # The HTML report already holds every expected, actual and diff
+          # image (playwright-report/data/); test-results/ would upload each
+          # one a second time.
+          path: playwright-report/
           retention-days: 3
 
   # Framerate's real player on the Foxtel case study (tests/video-player.spec.ts):

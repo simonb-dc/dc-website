@@ -4,8 +4,10 @@
    Matter (Displaay), weights 400 and 500. Simon authorised the change; the
    Displaay Web licence is outstanding (docs/open-items.md → Before launch).
    The binaries are added by Simon to public/fonts/matter/; they are not
-   generated or downloaded by any script. While a file is missing the browser
-   gets a 404 for it and draws "Matter Fallback" instead; nothing breaks.
+   generated or downloaded by any script. A Matter face below is only declared
+   while its file is in public/ at build time: the build drops the @font-face
+   of a missing file (scripts/font-faces.mjs, astro.config.mjs), so it is never
+   requested and the browser draws "Matter Fallback" instead.
 
    "Matter Fallback" is the site's own Inter (latin, 400 and 500, from the
    pinned @fontsource/inter package) scaled to Matter's width, so text keeps
@@ -27,15 +29,19 @@
   src:url("/fonts/matter/matter-medium.woff2") format("woff2");
 }
 
-/* size-adjust per weight = Matter width ÷ Inter width for the same probe text
-   (docs/typography-fallback.md). */
+/* Descriptors per weight as supplied by Simon (docs/typography-fallback.md):
+   size-adjust scales Inter's widths to Matter's; the overrides set Matter's
+   vertical metrics (metric ÷ unitsPerEm ÷ size-adjust). */
 @font-face{
   font-family:"Matter Fallback";
   font-style:normal;
   font-weight:400;
   font-display:swap;
   src:url("../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2") format("woff2");
-  size-adjust:95.77%;
+  size-adjust:95.81%;
+  ascent-override:105.41%;
+  descent-override:19.83%;
+  line-gap-override:0%;
 }
 @font-face{
   font-family:"Matter Fallback";
@@ -43,7 +49,10 @@
   font-weight:500;
   font-display:swap;
   src:url("../../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2") format("woff2");
-  size-adjust:96.04%;
+  size-adjust:96.21%;
+  ascent-override:104.98%;
+  descent-override:19.75%;
+  line-gap-override:0%;
 }
 
 :root{
