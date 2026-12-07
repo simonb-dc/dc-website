@@ -76,7 +76,7 @@ export const sections: GallerySection[] = [
         note: "Shown open inside a contained box, as a static picture: in the gallery the Menu and Close buttons do nothing and it is not a dialog. On a real page it is fixed and covers the screen. The top bar has the theme switch beside Close, as the mobile Nav does (Figma, 2 Dec); it works here like the gallery bar's Light / Dark switch.",
       }),
       e("menuLinks", ".Menu Links", "1:2270", [], {
-        states: [s("Property 1=default", "1:2271"), s("Property 1=hover", "1:2274")], notBuilt: true,
+        states: [s("Property 1=default", "1:2271"), s("Property 1=hover", "1:2274"), s("Property 1=selected", "768:3727")], notBuilt: true,
         note: "Shared style, not a separate component: the .menu__link style used inside MobileMenu. Shown as the same markup.",
       }),
       e("iconMenu", ".Icon Menu", "1:2260", [], { notBuilt: true, note: "Shared style, not a separate component: an inline SVG inside Nav's Menu button. Shown as the same SVG." }),
@@ -95,12 +95,12 @@ export const sections: GallerySection[] = [
         note: "Shared style, not a separate component: the .cta class (Nav, MobileMenu, ContactForm). Shown as the same markup.",
       }),
       e("link", "Link", "1:2612", [], {
-        states: [s("State=Default", "1:2613"), s("State=Hover", "1:2616")], notBuilt: true,
-        note: "Shared style, not a separate component: the .link class with .t-body (Nav, Footer, Profile).",
+        states: [s("State=Default", "1:2613"), s("State=Hover", "1:2616"), s("State=Selected", "768:3721")], notBuilt: true,
+        note: "Shared style, not a separate component: the .link class with .t-body (Nav, Footer, Profile). No underline: hover, focus and Selected (the current page, aria-current) dim the text to the secondary colour.",
       }),
       e("linkBold", "Link Bold", "1:2619", [], {
-        states: [s("State=Default", "1:2620"), s("State=Hover", "1:2623")], notBuilt: true,
-        note: "Shared style, not a separate component: the .link class with .t-body-sub (Footer).",
+        states: [s("State=Default", "1:2620"), s("State=Hover", "1:2623"), s("State=Selected", "768:3724")], notBuilt: true,
+        note: "Shared style, not a separate component: the .link class with .t-body-sub (Footer). Same states as Link.",
       }),
       e("filter", "Filter", "78:10979", ["WorkFilter", "ImageGrid", "ImageAndText", "TagList"], {
         note: "Live: the buttons filter the small grid under them (the gallery scopes each filter to its own demo).",

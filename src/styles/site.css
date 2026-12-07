@@ -87,16 +87,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .section__content--medium{max-width:var(--layout-content-width-md)}
 .section__content--small{max-width:var(--layout-content-width-sm)}
 
-/* Link with the hover underline from the Link component */
-.link{position:relative;display:inline-block;padding-top:var(--space-6xs)}
-.link::after,.staff__name::after,.image-text__name::after{content:"";position:absolute;left:0;right:0;top:calc(100% + var(--space-6xs));height:1px;background:currentColor;
-  opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
+/* Links (Figma Link and Link Bold, 7 Dec): no underline. Hover, keyboard focus and the
+   current page (State=Selected in Figma, aria-current here) dim the text to the secondary
+   colour; card names (Staff Grid, Image and Text) dim the same way on hover. */
+.link{display:inline-block;padding-top:var(--space-6xs)}
+.link,.staff__name,.image-text__name{transition:color var(--motion-duration-fast) var(--motion-ease-out)}
 /* Every :hover rule sits in @media (hover:hover): on touch screens (iOS Safari) a tap leaves
    :hover stuck on until the next tap elsewhere, so the hover look would stay on. */
-.link:focus-visible::after,.staff__link:focus-visible .staff__name::after,.image-text__link:focus-visible .image-text__name::after,
+.link[aria-current="page"],.link:focus-visible,.staff__link:focus-visible .staff__name,.image-text__link:focus-visible .image-text__name,
 /* .is-hover forces a hover state for the component gallery (/components/): on the element or on any ancestor */
-.is-hover .link::after,.link.is-hover::after,.is-hover .staff__name::after,.is-hover .image-text__name::after{opacity:1}
-@media (hover:hover){.link:hover::after,.staff__link:hover .staff__name::after,.image-text__link:hover .image-text__name::after{opacity:1}}
+.is-hover .link,.link.is-hover,.is-hover .staff__name,.is-hover .image-text__name{color:var(--color-text-secondary)}
+@media (hover:hover){.link:hover,.staff__link:hover .staff__name,.image-text__link:hover .image-text__name{color:var(--color-text-secondary)}}
 
 /* ============================================================
    NAV
@@ -116,13 +117,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cta{display:inline-flex;align-items:center;justify-content:center;padding:var(--base-3) var(--base-4);
   border-radius:var(--layout-corner-radius-full);background:var(--color-text-primary);color:var(--color-text-inverse);
 }
-/* CTA hover: a 1px underline under the label fades in */
-.cta__label{position:relative;display:inline-block;transition:translate var(--motion-duration-fast) var(--motion-ease-out)}
-.cta__label::after{content:"";position:absolute;left:0;right:0;top:calc(100% + var(--space-6xs));height:1px;background:var(--color-icon-inverse);
-  opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
-.cta:focus-visible .cta__label::after,
-.is-hover .cta__label::after,.cta.is-hover .cta__label::after{opacity:1}
-@media (hover:hover){.cta:hover .cta__label::after{opacity:1}}
+.cta__label{display:inline-block;transition:translate var(--motion-duration-fast) var(--motion-ease-out)}
 /* CTA hover: the label lifts 2px */
 .cta:focus-visible .cta__label,
 .is-hover .cta__label,.cta.is-hover .cta__label{translate:0 calc(-1 * var(--space-6xs))}
@@ -173,14 +168,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .menu__top{display:flex;justify-content:space-between;align-items:center;padding-bottom:var(--base-3)}
 /* Links (Figma /menu): Mega, centred, --space-lg apart, --space-5xl + --space-lg below the top bar */
 .menu ul{list-style:none;margin:var(--space-5xl) 0 0;padding:var(--space-lg) 0 var(--space-6xl);display:flex;flex-direction:column;align-items:center;gap:var(--space-lg);text-align:center}
-/* Menu Links (Figma 1:2270): a 4px bar, 8px under the link, fades in. As in
-   Figma the bar and its gap are part of the link's height. */
-.menu__link{position:relative;display:inline-block;padding-bottom:calc(var(--space-4xs) + var(--space-5xs))}
-.menu__link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--space-5xs);background:var(--color-text-primary);
-  opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
-.menu__link:focus-visible::after,
-.is-hover .menu__link::after,.menu__link.is-hover::after{opacity:1}
-@media (hover:hover){.menu__link:hover::after{opacity:1}}
+/* Menu Links (Figma 1:2270): no bar (7 Dec). The bar's 4px and its 8px gap stay in the
+   link's height, as Figma keeps the hidden layer in layout. Hover, focus and the current
+   page dim the text to the secondary colour, like every other link. */
+.menu__link{display:inline-block;padding-bottom:calc(var(--space-4xs) + var(--space-5xs));transition:color var(--motion-duration-fast) var(--motion-ease-out)}
+.menu__link[aria-current="page"],.menu__link:focus-visible,
+.is-hover .menu__link,.menu__link.is-hover{color:var(--color-text-secondary)}
+@media (hover:hover){.menu__link:hover{color:var(--color-text-secondary)}}
 
 /* ============================================================
    HEADER
@@ -375,7 +369,7 @@ legend{padding:0;margin-bottom:var(--space-xs)}
 .footer__links{display:flex;gap:var(--space-xs)}
 .footer__links ul{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-5xs)}
 /* Figma Link Bold: 2 above the text, then a 2 gap and a 1px underline layer below, so rows are 28 apart.
-   The visible underline is .link::after (absolute); this empty 1px layer holds its place in the flow, as in Figma. */
+   Figma keeps the (now always hidden) 1px underline layer in layout; this empty 1px layer holds its place. */
 .footer__links li{padding-bottom:var(--space-6xs)}
 .footer__links li::after{content:"";display:block;height:1px}
 .footer__links li > span{display:inline-block;padding-top:var(--space-6xs)}
@@ -420,8 +414,10 @@ legend{padding:0;margin-bottom:var(--space-xs)}
 .fact__text{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-xs)}
 .fact__title{display:flex;flex-direction:column;gap:var(--space-6xs)}
 .fact__body,.fact__link{color:var(--color-text-secondary)}
-.fact__link:focus-visible,.is-hover .fact__link{text-decoration:underline}
-@media (hover:hover){.fact__link:hover{text-decoration:underline}}
+.fact__link{transition:color var(--motion-duration-fast) var(--motion-ease-out)}
+/* Already secondary, so hover and focus go to the primary colour (no underline, 7 Dec) */
+.fact__link:focus-visible,.is-hover .fact__link{color:var(--color-text-primary)}
+@media (hover:hover){.fact__link:hover{color:var(--color-text-primary)}}
 @media (min-width:640px){.fact__text{gap:var(--space-2xs)}}
 @media (min-width:1280px){.fact__text{gap:var(--space-3xs)}}
 @media (min-width:640px){
@@ -473,7 +469,7 @@ legend{padding:0;margin-bottom:var(--space-xs)}
 .office__head{display:flex;flex-direction:column;gap:var(--space-4xs)}
 .office__city{margin:0;color:var(--color-text-primary)}
 .office__address{font-style:normal;white-space:pre-line;color:var(--color-text-secondary)}
-.office__email{align-self:flex-start;color:var(--color-text-secondary);text-decoration:underline;transition:color var(--motion-duration-fast) var(--motion-ease-out)}
+.office__email{align-self:flex-start;color:var(--color-text-secondary);transition:color var(--motion-duration-fast) var(--motion-ease-out)}
 .office__email:focus-visible,.is-hover .office__email,.office__email.is-hover{color:var(--color-text-primary)}
 @media (hover:hover){.office__email:hover{color:var(--color-text-primary)}}
 @media (max-width:639.98px){
@@ -544,7 +540,9 @@ legend{padding:0;margin-bottom:var(--space-xs)}
 /* Figma shows the location at 60% opacity, which fails WCAG AA contrast
    (about 2.6:1). Full secondary colour is used instead; raised in the PR. */
 .member__loc{flex-shrink:0;text-decoration:none;white-space:nowrap}
-.member[open] .member__name{text-decoration:underline;text-underline-offset:.2em}
+.member__name{transition:color var(--motion-duration-fast) var(--motion-ease-out)}
+/* The open row (selected) dims its name to the secondary colour; no underline (7 Dec) */
+.member[open] .member__name{color:var(--color-text-secondary)}
 .member__body{display:flex;gap:var(--space-xs);margin-top:var(--space-4xs);padding-bottom:var(--space-sm)}
 .member__img{flex-shrink:0;width:var(--base-56);height:var(--base-56);max-width:40%;object-fit:cover;border-radius:var(--layout-corner-radius)}
 .member__img > img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
@@ -698,9 +696,9 @@ legend{padding:0;margin-bottom:var(--space-xs)}
 .quote__text{margin:0}
 .quote__text p{margin:0}
 .quote__role,.quote__by--secondary{color:var(--color-text-secondary)}
-.quote__link{color:inherit;text-decoration:none}
-.quote__link:focus-visible,.is-hover .quote__link,.quote__link.is-hover{text-decoration:underline}
-@media (hover:hover){.quote__link:hover{text-decoration:underline}}
+.quote__link{color:inherit;text-decoration:none;transition:color var(--motion-duration-fast) var(--motion-ease-out)}
+.quote__link:focus-visible,.is-hover .quote__link,.quote__link.is-hover{color:var(--color-text-secondary)}
+@media (hover:hover){.quote__link:hover{color:var(--color-text-secondary)}}
 
 /* Related: title, then two cards at every breakpoint */
 .related{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-md)}
