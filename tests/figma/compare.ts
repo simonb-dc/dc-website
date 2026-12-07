@@ -192,7 +192,8 @@ export type FigmaOptions = {
   maxWidth?: number;
   /** Sections and full-width bars: compare the content box, not the block box or side padding */
   sectionLike: boolean;
-  /** The page's theme: bound colours are resolved in this mode */
+  /** The page's theme: bound colours are resolved in this mode, except under a layer
+     that sets its own (Node.theme, as the Nav does) */
   theme: string;
   colours: ColourTable;
   /** The breakpoint compared: bound font sizes are resolved in this mode */
@@ -234,7 +235,7 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
     if (p.type !== "SOLID" || p.visible === false || !p.color || p.opacity === 0) return null;
     const bound = p.boundVariables?.color?.id;
     if (bound) {
-      const value = lookup(o.colours, bound)?.[o.theme as "light" | "dark"];
+      const value = lookup(o.colours, bound)?.[theme as "light" | "dark"];
       if (value) return p.opacity !== undefined && p.opacity < 1 ? value.slice(0, 7) + Math.round(p.opacity * 255).toString(16).padStart(2, "0").toUpperCase() : value;
       unresolved++;
     }
@@ -250,7 +251,14 @@ export function measureFigma(node: Node, o: FigmaOptions): Measure {
   /* Returns the leaves (text by role, media) under n, in order. Each frame
      records its spacing by kind with the leaves it holds, so the comparison
      can pair it with the code element that holds the same leaves. */
+  /* The Tokens mode in force: the page's, or the nearest layer's that sets its own */
+  let theme = o.theme;
   const walk = (n: Node, parent: Node | null, clip: Node["absoluteBoundingBox"] | null, inLogo = false): number[] => {
+    const outer = theme;
+    if (n.theme) theme = n.theme;
+    try { return walkIn(n, parent, clip, inLogo); } finally { theme = outer; }
+  };
+  const walkIn = (n: Node, parent: Node | null, clip: Node["absoluteBoundingBox"] | null, inLogo = false): number[] => {
     if (n.visible === false || n.opacity === 0) return [];
     // Logo artwork: code shows logos as images or its own SVG, so vector colours inside a "logo" layer aren't compared
     const logo = inLogo || /logo/i.test(n.name);

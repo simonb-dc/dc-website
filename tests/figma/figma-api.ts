@@ -36,6 +36,8 @@ export type Node = {
   /** Text layers: the text style applied (id → Cache.textStyles) */
   styles?: { text?: string };
   explicitVariableModes?: Record<string, string>;
+  /** light or dark, where this layer sets the Tokens mode itself (filled in when the file is read) */
+  theme?: string;
   /** Instances: the component property values set on this instance (a boolean hides or shows a layer) */
   componentProperties?: Record<string, { type: string; value: unknown }>;
   /** Layers inside a component: which component property drives which field (e.g. visible → "Title#740:0") */
@@ -265,6 +267,10 @@ export async function fetchFigma(): Promise<Cache> {
       if (!f) { errors.push(`${address} ${mode} (${id}) could not be read.`); continue; }
       const theme = modes.theme(f.modes);
       if (!theme) warnings.push(`${address} ${mode}: no light/dark mode found on it or its parents; assuming dark (the site default).`);
+      /* A layer inside the page can set its own Tokens mode (the Nav is set to Dark):
+         mark it, so its bound colours are resolved in that mode, as Figma draws them */
+      const mark = (n: Node) => { const t = n.explicitVariableModes && modes.theme(n.explicitVariableModes); if (t) n.theme = t; n.children?.forEach(mark); };
+      mark(f.node);
       frames[address][mode] = { address, id, theme: theme ?? "dark", node: f.node };
     }
   }
