@@ -123,6 +123,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
   <Panel label="Ideal content">
     <State entry={entry} name="Property 1=default"><a class="menu__link t-mega" href="/services/">Services</a></State>
     <State entry={entry} name="Property 1=hover" hover><a class="menu__link t-mega" href="/services/">Services</a></State>
+    <State entry={entry} name="Property 1=selected"><a class="menu__link t-mega" href="/services/" aria-current="page">Services</a></State>
   </Panel>
   <Panel label="Awkward content">
     <State entry={entry} name="Property 1=default"><a class="menu__link t-mega" href="/services/">{G.longWord}</a></State>
@@ -145,6 +146,7 @@ const linkClass = k === "link" ? "link t-body" : "link t-body-sub";
   <Panel label="Ideal content">
     <State entry={entry} name="State=Default"><a class={linkClass} href="/about-us/">About</a></State>
     <State entry={entry} name="State=Hover" hover><a class={linkClass} href="/about-us/">About</a></State>
+    <State entry={entry} name="State=Selected"><a class={linkClass} href="/about-us/" aria-current="page">About</a></State>
   </Panel>
   <Panel label="Awkward content">
     <State entry={entry} name="State=Default"><a class={linkClass} href="/about-us/">{G.longTitle}</a></State>
