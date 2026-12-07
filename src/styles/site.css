@@ -102,7 +102,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ============================================================
    NAV
    ============================================================ */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--color-surface-page)}
+/* Nav (Figma, 7 Dec, after studiodumbar.com): no background, blend mode Difference, and the
+   Tokens Dark mode (data-mode="dark" on the element), so its light colours invert against
+   whatever scrolls under it: dark on light pages and photos, light on dark ones. */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;mix-blend-mode:difference}
 .nav__inner{display:flex;align-items:center;justify-content:space-between;padding-block:var(--space-xs)}
 .logo{display:inline-flex;align-items:center;color:var(--color-text-primary)}
 .logo svg{display:block;width:90px;height:auto}

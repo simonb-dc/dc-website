@@ -3,7 +3,8 @@
    collections Primitaves, Motion, Tokens (Light/Dark) and Responsive (Desktop/Tablet/Mobile).
    Names are the code names set on each Figma variable.
    Mobile-first: base = Mobile (320), overrides at 640px (Tablet) and 1280px (Desktop).
-   Light is the base theme; Dark applies on :root[data-theme="dark"].
+   Light is the base theme; Dark applies on :root[data-theme="dark"], and on any element with
+   data-mode="dark" (a Figma layer set to the Tokens collection's Dark mode: the Nav).
    Never edit token values by hand: re-read the library and regenerate this file.
    Text styles live in site.css (.t-* classes). */
 
@@ -230,7 +231,8 @@
   }
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+[data-mode="dark"] {
   --color-border-default: var(--neutral-700);
   --color-surface-subtle: var(--neutral-700);
   --color-surface-page: var(--neutral-850);
