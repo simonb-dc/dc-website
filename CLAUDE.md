@@ -125,6 +125,7 @@ variants and every variable resolves in that mode.
 - Use the `--motion-*` tokens (in `tokens.css`) for every duration and easing. Never hard-code a duration or easing (an instant `0s` step for `visibility` is fine).
 - Text styles: use the `.t-*` classes in `src/styles/site.css`, which mirror the Figma text styles.
 - Theme: each page starts in the Tokens mode (Light / Dark) its Figma page component is set to (`src/data/page-themes.json`), written on `<html data-theme>` at build so it never paints in the other theme. A visitor's choice with the Nav switch (saved as `dc-theme`) wins on every page. Both themes must keep working.
+- Nav (Figma, 7 Dec): no background, blend mode Difference, and the Tokens Dark mode on the Nav alone (`data-mode="dark"` on `<header class="nav">`; `tokens.css` applies the Dark values to `[data-mode="dark"]`). Its light colours invert against what scrolls under it, so it reads on any page, photo or theme. Mid-grey areas give low contrast (accepted risk in `docs/open-items.md`).
 - Maximum content width 1512px.
 
 ## Layout rules
