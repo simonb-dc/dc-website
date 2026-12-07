@@ -117,9 +117,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav__links ul{display:flex;gap:var(--space-sm);list-style:none;margin:0;padding:0}
 /* Figma Nav binds a different step per breakpoint variant (Tablet: sm / md, Desktop: xs / sm); both resolve to 24 / 32 */
 @media (min-width:1280px){.nav__links{gap:var(--space-sm)}.nav__links ul{gap:var(--space-xs)}
-  /* Desktop Nav (Figma, 8 Dec): Spacing/sm left and right inside the Max-width frame, so on wide
-     screens the content is the 1512 max width less 2 x Spacing/sm */
-  .nav__inner{padding-inline:var(--space-sm)}}
+  /* Desktop Nav (Figma, 8 Dec): Spacing/xs left and right inside the Max-width frame, so on wide
+     screens the content is the 1512 max width less 2 x Spacing/xs */
+  .nav__inner{padding-inline:var(--space-xs)}}
 .cta{display:inline-flex;align-items:center;justify-content:center;padding:var(--base-3) var(--base-4);
   border-radius:var(--layout-corner-radius-full);background:var(--color-text-primary);color:var(--color-text-inverse);
 }
