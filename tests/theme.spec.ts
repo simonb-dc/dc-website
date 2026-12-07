@@ -31,7 +31,8 @@ for (const { name, path } of pages) {
 
 test("a saved choice wins on every page, whatever the page's Figma theme", async ({ page }) => {
   const dark = Object.keys(themes).find(a => themes[a] === "dark")!;
-  const light = Object.keys(themes).find(a => themes[a] === "light")!;
+  // Every page may be Dark (Figma, 7 Dec): then the choice is checked against a Dark page only
+  const light = Object.keys(themes).find(a => themes[a] === "light") ?? dark;
   await page.goto(dark);
   await page.evaluate(() => localStorage.setItem("dc-theme", "light"));
   await page.goto(dark);
@@ -44,7 +45,8 @@ test("a saved choice wins on every page, whatever the page's Figma theme", async
 test("the Nav switch flips the theme, saves it, and the next page keeps it", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   const dark = Object.keys(themes).find(a => themes[a] === "dark")!;
-  const light = Object.keys(themes).find(a => themes[a] === "light")!;
+  // Every page may be Dark (Figma, 7 Dec): then the choice is checked against a Dark page only
+  const light = Object.keys(themes).find(a => themes[a] === "light") ?? dark;
   await page.goto(dark);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   const toggle = page.locator(".theme-toggle:visible").first();
