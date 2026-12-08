@@ -90,6 +90,15 @@
     "bio": "Gavin is a print specialist, who has evolved into a slick stylist with a very keen photographic eye. Before joining us he led the design team at Brewin Dolphin, one of the UK’s largest investment managers."
   },
   {
+    "name": "Harry Just",
+    "role": "Senior iOS Developer",
+    "location": "NZ",
+    "image": {
+      "src": "/assets/img/team/harry-just.webp"
+    },
+    "bio": "Harry has spent more than five years making apps that feel right at home on the iPhone. He takes a client’s idea and shapes it into something sleek, fast and dependable, an app people come back to without thinking about it. He obsesses over the small things users never notice but always feel. From first sketch to App Store launch, he works hand in hand with our designers and clients to get every detail right."
+  },
+  {
     "name": "Harry Zhou",
     "role": "Site Reliability Engineer",
     "location": "NZ",
@@ -469,7 +478,7 @@
   },
   {
     "name": "Keegan Tan",
-    "role": "Creative",
+    "role": "Senior Creative",
     "location": "SG",
     "image": {
       "src": "/assets/img/team/keegan-tan.webp"
