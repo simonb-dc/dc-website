@@ -1,0 +1,18 @@
+/* Tags and Tag (TagList.astro, Work Filter, Service Section). */
+/* Figma ".Tags" (1:2423): wrapping rows 4xs apart, tags 5xs apart, 6xs above */
+.tags{display:flex;flex-wrap:wrap;gap:var(--space-4xs) var(--space-5xs);list-style:none;margin:0;padding:var(--space-6xs) 0 0}
+/* Tag (Figma ".Tag" 78:10972/74/76): Default, Hover and Selected. Used as a
+   link in the lists and as a button in the Work filter. Pill padding 5xs by
+   2xs; the label sits in its own frame with 6xs below it (.tag__label). */
+.tag{--tag-stroke:var(--color-border-default);display:inline-flex;border:1px solid var(--tag-stroke);border-radius:var(--layout-corner-radius-full);padding:var(--space-5xs) var(--space-2xs);
+  background:transparent;color:var(--color-text-primary);text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:border-color var(--motion-duration-fast) var(--motion-ease-out),box-shadow var(--motion-duration-fast) var(--motion-ease-out),background-color var(--motion-duration-fast) var(--motion-ease-out),color var(--motion-duration-fast) var(--motion-ease-out)}
+/* In a list of tags (Figma ".Tags" pills, 1:2424) the 1px stroke sits inside
+   the pill and isn't part of its layout (51 x 24); the Filter's ".Tag"
+   (78:10972) counts it (53 x 26) */
+.tags .tag{border:0;box-shadow:inset 0 0 0 1px var(--tag-stroke)}
+.is-hover .tag,.tag.is-hover{--tag-stroke:var(--color-text-primary)}
+@media (hover:hover){.tag:hover{--tag-stroke:var(--color-text-primary)}}
+.tag:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
+.tag[aria-pressed="true"]{--tag-stroke:var(--color-text-primary);background:var(--color-text-primary);color:var(--color-text-inverse)}
+.tag__label{display:block;padding-bottom:var(--space-6xs)}

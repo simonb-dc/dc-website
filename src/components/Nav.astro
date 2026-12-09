@@ -54,7 +54,7 @@ const { current } = Astro.props;
     label();
   };
   toggles.forEach(t => t.addEventListener("click", () => {
-    /* Cross-fade where supported (timing set in site.css); instant otherwise. */
+    /* Cross-fade where supported (timing set in styles/motion.css); instant otherwise. */
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce && "startViewTransition" in document) (document as any).startViewTransition(apply);
     else apply();

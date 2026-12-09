@@ -1,0 +1,12 @@
+/* Links (Figma Link, Link Bold). Shared by every component. */
+/* Links (Figma Link and Link Bold, 7 Dec): no underline. Hover, keyboard focus and the
+   current page (State=Selected in Figma, aria-current here) dim the text to the secondary
+   colour; card names (Staff Grid, Image and Text) dim the same way on hover. */
+.link{display:inline-block;padding-top:var(--space-6xs)}
+.link,.staff__name,.image-text__name{transition:color var(--motion-duration-fast) var(--motion-ease-out)}
+/* Every :hover rule sits in @media (hover:hover): on touch screens (iOS Safari) a tap leaves
+   :hover stuck on until the next tap elsewhere, so the hover look would stay on. */
+.link[aria-current="page"],.link:focus-visible,.staff__link:focus-visible .staff__name,.image-text__link:focus-visible .image-text__name,
+/* .is-hover forces a hover state for the component gallery (/components/): on the element or on any ancestor */
+.is-hover .link,.link.is-hover,.is-hover .staff__name,.is-hover .image-text__name{color:var(--color-text-secondary)}
+@media (hover:hover){.link:hover,.staff__link:hover .staff__name,.image-text__link:hover .image-text__name{color:var(--color-text-secondary)}}

@@ -1,0 +1,61 @@
+/* ============================================================
+   MOTION
+   Transform and opacity only, except the accordion rows' height (Figma Motion
+   "accordion expand"; see details-motion.js). Durations and easing come from the --motion-*
+   tokens. The script in BaseLayout adds .motion-ready to <html> (never when
+   reduced motion is on, JS is off or data-motion="off"), so without it
+   every section is simply visible.
+   ============================================================ */
+/* Screen only, so sections below the fold are never hidden when printing. */
+@media screen{
+  .motion-ready main [data-section]:not([data-motion="stagger"]) > .section__content,
+  .motion-ready main [data-motion="stagger"] .hero__title,
+  .motion-ready main [data-motion="stagger"] .hero__intro,
+  .motion-ready main [data-motion="stagger"] .hero__cards{
+    transition:opacity var(--motion-duration-slow) var(--motion-ease-out),transform var(--motion-duration-slow) var(--motion-ease-out)}
+  .motion-ready main [data-section]:not(.is-in):not([data-motion="stagger"]) > .section__content,
+  .motion-ready main [data-motion="stagger"]:not(.is-in) .hero__title,
+  .motion-ready main [data-motion="stagger"]:not(.is-in) .hero__intro,
+  .motion-ready main [data-motion="stagger"]:not(.is-in) .hero__cards{
+    opacity:0;transform:translateY(var(--base-3))}
+  /* Hero: title, then intro, then photo cards */
+  .motion-ready main [data-motion="stagger"] .hero__intro{transition-delay:var(--motion-duration-fast)}
+  .motion-ready main [data-motion="stagger"] .hero__cards{transition-delay:var(--motion-duration-medium)}
+  /* Content photos (img[data-fade]) fade in once loaded (opacity only). Each
+     sits in a frame (.fade-frame or the carousel slide) with
+     the grey placeholder behind, so the grey shows only until the photo
+     arrives and does not fade. The frame drops its grey one fade later (an
+     instant 0s step after the delay), so no grey fringe shows at the rounded
+     corners at rest. */
+  .fade-frame{border-radius:var(--layout-corner-radius)}
+  .motion-ready .fade-frame{transition:background-color 0s var(--motion-duration-medium)}
+  .motion-ready .fade-frame:has(> .fade-skip){transition:none}
+  .motion-ready .fade-frame:has(> img[data-fade]:not(.is-loaded)){background-color:var(--color-surface-subtle)}
+  .motion-ready main img[data-fade]{
+    transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
+  .motion-ready main img[data-fade]:not(.is-loaded){opacity:0}
+  .motion-ready main img[data-fade].fade-skip{transition:none}
+  /* Framerate background video (VideoEmbed): fades in over its poster once
+     revealed and loaded, as a content photo does. It only ever loads with
+     motion allowed, so this needs no .motion-ready. */
+  .video-embed__iframe{transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
+  /* Page header photos (Header, Profile: data-fade="fast"). With JS on, the grey
+     shows from first paint whatever the motion setting, so the frame is never
+     empty while the photo loads, and drops once it is in (motion.js marks it
+     .is-loaded in every case). With motion on, the photo fades in over the fast
+     duration and the grey drops one fade later. With JS off nothing would
+     remove the grey, so it is not shown. */
+  @media (scripting:enabled){
+    .fade-frame:has(> img[data-fade="fast"]:not(.is-loaded)){background-color:var(--color-surface-subtle)}
+  }
+  .motion-ready .fade-frame:has(> img[data-fade="fast"]){transition-delay:var(--motion-duration-fast)}
+  .motion-ready main img[data-fade="fast"]{transition-duration:var(--motion-duration-fast)}
+}
+
+/* Accordion and Wider Team rows: the row's height opens and closes over
+   --motion-duration-medium, --motion-ease-out (src/scripts/details-motion.js;
+   instant with reduced motion, JS off or data-motion="off"). */
+
+/* Light / dark switch: cross-fade of the whole page (View Transitions API). */
+::view-transition-old(root),::view-transition-new(root){
+  animation-duration:var(--motion-duration-medium);animation-timing-function:var(--motion-ease-out)}

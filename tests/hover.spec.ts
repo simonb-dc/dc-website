@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 /* Hover looks only on screens that can hover. iOS Safari keeps :hover on an element after a tap
    until the next tap elsewhere, so an unguarded hover rule leaves its look stuck on (the theme
-   switch showed both dots filled). Every :hover rule in site.css sits in @media (hover:hover). */
+   switch showed both dots filled). Every :hover rule in the site styles (src/styles/) sits in @media (hover:hover). */
 
 const filled = (page: Page) =>
   page.locator(".theme-toggle:visible .theme-toggle__dot").evaluateAll(els =>

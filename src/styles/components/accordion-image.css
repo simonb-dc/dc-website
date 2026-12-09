@@ -1,0 +1,4 @@
+/* Accordion + Image (AccordionImage.astro). */
+.acc-img{flex-direction:row;flex-wrap:wrap;gap:var(--space-lg) var(--screen-gutter)}
+.acc-img__text{flex:1 1 var(--space-8xl);min-width:min(100%,var(--space-8xl));display:flex;flex-direction:column;gap:var(--space-lg)}
+.acc-img__img{flex:1 1 var(--space-8xl);min-width:min(100%,var(--space-8xl));width:100%;height:auto;min-height:var(--base-80);aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}

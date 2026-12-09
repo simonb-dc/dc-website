@@ -1,0 +1,5 @@
+/* Home page (src/pages/index.astro): feature video. */
+/* Feature video (Figma "Feature Image"): full-width looping video below the
+   facts, a fixed 546 high at every breakpoint (Figma, unbound: no token has
+   546; logged in docs/figma-drift-log.md), cropped to fill */
+.home-feature{display:block;width:100%;height:546px;object-fit:cover;border-radius:var(--layout-corner-radius);background:var(--color-surface-subtle)}

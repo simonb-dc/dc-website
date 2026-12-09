@@ -1,0 +1,23 @@
+/* Footer (Footer.astro). */
+.footer{padding-top:var(--space-xl);padding-bottom:var(--space-xs)}
+.footer__inner{border-top:1px solid var(--color-border-default);padding-top:var(--space-sm);display:flex;flex-direction:column;gap:var(--space-3xl)}
+.footer__top{display:flex;flex-wrap:wrap;gap:var(--space-md) var(--screen-gutter);padding-top:var(--space-2xs)}
+.footer__top > *{flex:1 1 var(--space-8xl);min-width:min(100%,var(--space-8xl))} /* Figma Logo and Links: min Spacing/8xl, wrap */
+.footer__links{display:flex;gap:var(--space-xs)}
+.footer__links ul{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-5xs)}
+/* Figma Link Bold: 2 above the text, then a 2 gap and a 1px underline layer below, so rows are 28 apart.
+   Figma keeps the (now always hidden) 1px underline layer in layout; this empty 1px layer holds its place. */
+.footer__links li{padding-bottom:var(--space-6xs)}
+.footer__links li::after{content:"";display:block;height:1px}
+.footer__links li > span{display:inline-block;padding-top:var(--space-6xs)}
+.footer__bottom{display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:flex-end}
+.footer__bottom > *{flex:1 1 var(--space-8xl);min-width:min(100%,var(--space-8xl));display:flex;flex-direction:column;gap:var(--space-sm)}
+.footer__bottom .right{gap:var(--space-md)}
+/* NZ coat of arms (Figma Footer 1:2186): one-colour SVG used as a mask so it
+   takes --color-text-primary in light and dark mode */
+.coat{display:block;width:58px;height:55px;background:var(--color-text-primary);
+  -webkit-mask:url(/assets/img/coat-of-arms.svg) center/contain no-repeat;mask:url(/assets/img/coat-of-arms.svg) center/contain no-repeat}
+@media (forced-colors:active){.coat{background:CanvasText}}
+@media print{.coat{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.muted{color:var(--color-text-body)}
+.legal{display:flex;gap:var(--space-xs);flex-wrap:wrap;align-items:center}

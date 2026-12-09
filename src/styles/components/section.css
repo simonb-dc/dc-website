@@ -1,0 +1,28 @@
+/* ============================================================
+   SECTION — Section.astro, mirroring the Figma Section component.
+   Fills the page; side padding is the screen margin. Width caps and
+   centres the content; rhythm is equal top and bottom padding.
+   See CLAUDE.md → Layout rules.
+   ============================================================ */
+.section{padding:var(--section-pad-top,var(--section-rhythm)) var(--screen-margin) var(--section-pad-bottom,var(--section-rhythm))}
+.section--compact{--section-rhythm:var(--space-md)}
+.section--standard{--section-rhythm:var(--space-lg)}
+.section--feature{--section-rhythm:var(--space-xl)}
+.section--statement{--section-rhythm:var(--space-2xl)}
+/* flush: no padding on that side, where the design butts two blocks together
+   (Home: Client Cards and the feature image; Work Feature) */
+.section--flush-top,.section--flush-both{padding-top:0}
+.section--flush-bottom,.section--flush-both{padding-bottom:0}
+/* pad: a block's own Figma padding, where no rhythm gives it (as the page's
+   1280, 640 and 320 previews draw it); the px values are in the layout test's
+   `pads` table. */
+.section--pad-quote{--section-pad-top:var(--space-lg);--section-pad-bottom:var(--space-xl)}         /* Quote: lg top, xl bottom (64 / 48 / 32 and 96 / 64 / 48) */
+.section--pad-contact-first{--section-pad-top:var(--space-xl);--section-pad-bottom:0}              /* Contact page: title 64 / 48 / 48 below the nav (Figma Contact "Section" lg / lg / xl, 3 Dec) */
+.section--pad-filter{--section-pad-top:0;--section-pad-bottom:var(--space-md)}                     /* Work Filter (78:10979): none above, md below (48 / 32 / 24) */
+.section--pad-offices{--section-pad-bottom:var(--space-md)}                                        /* Contact page Offices: md below (48 / 32 / 24) */
+@media (min-width:640px){.section--pad-contact-first{--section-pad-top:var(--space-lg)}}
+.section__content{width:100%;margin-inline:auto;display:flex;flex-direction:column;gap:var(--space-md)}
+.section__content--full{max-width:var(--layout-max-width)}
+.section__content--large{max-width:var(--layout-content-width-lg)}
+.section__content--medium{max-width:var(--layout-content-width-md)}
+.section__content--small{max-width:var(--layout-content-width-sm)}

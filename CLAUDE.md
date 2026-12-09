@@ -42,7 +42,12 @@ or added yet. Do not add one unless asked.
 ## Files
 - `src/styles/fonts.css` — the only place fonts are registered: Matter 400 / 500 (`public/fonts/matter/`), "Matter Fallback" and `--font-primary`. The build drops the `@font-face` of a Matter file missing from `public/` (`scripts/font-faces.mjs`, wired in `astro.config.mjs`), so a missing face is never requested. See Design rules → Typeface and `docs/typography-fallback.md`.
 - `src/styles/tokens.css` — design tokens generated from the DC Design System Figma library. The only place values live. Never edit by hand.
-- `src/styles/site.css` — component and page styles. Uses tokens only. Imported once, in `BaseLayout.astro`. Its MOTION block holds the scroll-reveal, image fade-in (`img[data-fade]` inside a `.fade-frame` with a grey placeholder; `data-fade="fast"` for page header photos), theme cross-fade styles (the accordion rows' height animation is `src/scripts/details-motion.js`); the `--motion-*` tokens themselves are in `tokens.css`.
+- `src/styles/site.css` — the list of style files, as `@import`s in cascade order (keep the order). Imported once, in `BaseLayout.astro`; Vite inlines the imports at build time, so the site still gets one stylesheet. Uses tokens only.
+  - `src/styles/base/` — `root.css` (nav height, safe areas, reduced motion, colour scheme), `text-styles.css` (the `.t-*` classes), `base.css` (reset, body, `.page`, `.wrap`), `links.css` (`.link` and the shared link dimming), `placeholder.css` (`.ph`).
+  - `src/styles/components/<component>.css` — one file per component, named after it in kebab case (`Nav.astro` → `nav.css`, `GridOneByTwo.astro` → `grid-1x2.css`). Shared parts have their own file: `logo.css`, `cta.css` (Nav and Contact Form), `theme-toggle.css` (Nav and Mobile Menu), `tags.css` (Tag List, Work Filter, Service Section). A rule that styles one component inside another (`.related .image-text__main`) goes in the outer component's file.
+  - `src/styles/pages/home.css` — page-only styles (Home feature video).
+  - `src/styles/motion.css` — scroll-reveal, image fade-in (`img[data-fade]` inside a `.fade-frame` with a grey placeholder; `data-fade="fast"` for page header photos), the Framerate fade and the theme cross-fade (the accordion rows' height animation is `src/scripts/details-motion.js`); the `--motion-*` tokens themselves are in `tokens.css`. Imported last.
+  - A new component gets a new file in `components/`, imported in `site.css`. Place the import where its rules must win: after any file whose rules it overrides at the same specificity.
 - `src/data/services.json` — the three service sections and their carousel slides.
 - `src/data/work.json` — the Work page: header, the four featured projects and the grid projects (14 at the last pull) (images in `public/assets/img/work/`).
 - `src/data/offices.json` — the Contact page's "Our studios" lockup and the five office cards (address lines, optional email; images in `public/assets/img/offices/`).
@@ -116,14 +121,14 @@ variants and every variable resolves in that mode.
 - Typeface: Matter, weights 400 and 500, registered only in `src/styles/fonts.css` (imported first in `BaseLayout.astro`).
   Simon authorised the change; the Displaay Web licence is outstanding (`docs/open-items.md` → Before launch).
   Simon adds the files to `public/fonts/matter/` (`matter-regular.woff2`, `matter-medium.woff2`); never add font binaries or trial files.
-  Every component and text style uses `--font-primary` (`"Matter", "Matter Fallback", system-ui, sans-serif`); never name a font family in a component or `site.css` (`tokens.css` still holds the generated, now unused `--font-sans`; the gallery chrome keeps its own `--gallery-font`).
+  Every component and text style uses `--font-primary` (`"Matter", "Matter Fallback", system-ui, sans-serif`); never name a font family in a component or a style file (`tokens.css` still holds the generated, now unused `--font-sans`; the gallery chrome keeps its own `--gallery-font`).
   "Matter Fallback" is the site's own Inter latin 400 / 500 (pinned `@fontsource/inter`) with the `size-adjust` in `docs/typography-fallback.md`.
   A Matter face is declared and preloaded only if its file is in `public/` at build time; a missing file is never requested, falls back, and never breaks the build.
   The component gallery's own chrome also loads `@fontsource-variable/inter` (gallery page only). Do not load fonts from Google Fonts: the file can change between test runs and break the screenshot check.
 - Every Figma component state and interaction must exist in code (hover, focus, open/close, selected).
-- Every `:hover` rule in `site.css` goes inside `@media (hover:hover)` (touch screens keep `:hover` stuck after a tap); `:focus-visible` and the gallery's `.is-hover` stay outside it.
+- Every `:hover` rule in `src/styles/` goes inside `@media (hover:hover)` (touch screens keep `:hover` stuck after a tap); `:focus-visible` and the gallery's `.is-hover` stay outside it.
 - Use the `--motion-*` tokens (in `tokens.css`) for every duration and easing. Never hard-code a duration or easing (an instant `0s` step for `visibility` is fine).
-- Text styles: use the `.t-*` classes in `src/styles/site.css`, which mirror the Figma text styles.
+- Text styles: use the `.t-*` classes in `src/styles/base/text-styles.css`, which mirror the Figma text styles.
 - Theme: each page starts in the Tokens mode (Light / Dark) its Figma page component is set to (`src/data/page-themes.json`), written on `<html data-theme>` at build so it never paints in the other theme. A visitor's choice with the Nav switch (saved as `dc-theme`) wins on every page. Both themes must keep working.
 - Nav (Figma, 7 Dec): no background, blend mode Difference, and the Tokens Dark mode on the Nav alone (`data-mode="dark"` on `<header class="nav">`; `tokens.css` applies the Dark values to `[data-mode="dark"]`). Its light colours invert against what scrolls under it, so it reads on any page, photo or theme. Mid-grey areas give low contrast (accepted risk in `docs/open-items.md`).
 - Maximum content width 1512px.
@@ -166,13 +171,13 @@ Values are Desktop / Tablet / Mobile.
 - The last section above the Footer keeps its rhythm padding (Figma "Page template"). The Footer's own
   top padding (`--space-xl`) adds to it, so the gap to the footer line is the section's bottom padding plus the Footer's.
 - Exception: Home "What we do" uses `--space-3xl` (160 / 128 / 80) as its padding, set directly with `--section-rhythm`
-  in `site.css` because no Section rhythm covers it (see `docs/open-items.md`).
+  in `src/styles/components/what-we-do.css` because no Section rhythm covers it (see `docs/open-items.md`).
 - Exception: `<Section flush="top|bottom|both">` removes the padding on that side, where the design butts two
   blocks together (Home: Client Cards and the feature image; Work Feature; Home Contact bottom). The layout test allows for it. Use sparingly.
 - Exception: `<Section pad="…">` gives a block the padding its Figma component binds where no rhythm does
   (Desktop / Tablet / Mobile, as the 2 Dec previews resolve them): `quote` Standard top (`--space-lg`), Feature bottom (`--space-xl`);
   `contact-first` (Contact page) 64 / 48 / 48 top, 0 bottom; `offices` (Contact page) Feature top, Compact bottom (`--space-md`).
-  Staff Grid, Image Grid (Feature) and Profile (Standard) use their rhythm. Values in `site.css` (`.section--pad-*`) and the layout test's `pads` table.
+  Staff Grid, Image Grid (Feature) and Profile (Standard) use their rhythm. Values in `src/styles/components/section.css` (`.section--pad-*`) and the layout test's `pads` table.
 
 **Spacing inside a section**
 - Section title and its content: `--space-md` (48 / 32 / 24). This is the Section's built-in gap.
@@ -208,7 +213,7 @@ that lands at 1280, 640 and 320.
 - Section title: H2 — Leadership, Our studios, Life at Dave Clark, Quote.
 - Lead / subtitle: H3 — hero intro, office subtitle, profile name.
 - Eyebrow and intro line: H4 — Header eyebrow and intro, Text Lockup eyebrow, accordion titles.
-- A component whose Mobile variant uses another text style takes the Mobile style's class plus a from-640 class (`.t-640-large-body`, `.t-640-large-body-sub` in `site.css`): Team Section name and role.
+- A component whose Mobile variant uses another text style takes the Mobile style's class plus a from-640 class (`.t-640-large-body`, `.t-640-large-body-sub` in `base/text-styles.css`): Team Section name and role.
 - Card text: Large Body, Large Body Subheader — card titles and details in grids. Image and Text cards (Work, More work, and the Staff Grid and Offices cards, which are Image and Text instances in Figma) keep their text style for the title and subtitle (Primary, Secondary) but take the size from `--c-card-title-type` (20 / 18 / 16), as Figma binds it on top of the style; Location and the office email stay Large Body.
 - Body: Body — paragraphs, nav, buttons, labels, fact descriptions.
 - List rows: Body Subheader — Wider Team rows, quote attribution.
@@ -245,7 +250,7 @@ that lands at 1280, 640 and 320.
   `settle()` in `tests/helpers.ts` scrolls through the page first, so screenshots and layout tests see the resting state with motion on. It also waits for every image fade to finish and fails, listing the image sources, if one never loads in. On pages with a Framerate video it serves a blank player instead of framerate.tv and removes the players after the scroll, so screenshots and the Figma match see the poster.
   The motion test also covers images: a held lazy photo is hidden then fades in, a held header photo (About, Profile) shows its grey frame at its final size and fades in fast without moving, a photo that fails (404) still shows, and photos show with JS off. Home: the Kia poster preload has `fetchpriority="high"` and the poster is fetched once with no unused-preload warning (1280 and 375). Home videos: no `src` or `autoplay` in the HTML (`data-src`, muted, loop, playsinline, `preload="none"`, aria-hidden, a poster); at 1280 only the videos in view are requested and play, and one pauses once it leaves; nothing is requested below 640, with Save-Data, on slow-2g/2g/3g or with reduced motion; reduced motion is followed live. Only requests, `src` and `paused` are checked (Playwright's Chromium can't decode H.264). `settle()` also takes every video back to its poster (removes `data-src` and `src`) and waits for the poster, so screenshots show the poster.
 - What We Do touch test (`tests/what-we-do.spec.ts`): with touch emulated (`(hover: none)`), the pill follows the word nearest the centre of the screen, one at a time, over 300ms (0s with reduced motion), including after a jump straight past the words in either direction; hover shows no pill there; with a mouse, hover works as before and scrolling marks nothing; the gallery doesn't run it.
-- Hover test (`tests/hover.spec.ts`): every `:hover` rule in `site.css` sits inside `@media (hover:hover)` (iOS Safari keeps `:hover` on after a tap, so an unguarded hover look sticks); with touch emulated a hovered theme switch fills only the current theme's dot; with a mouse, hover fills both.
+- Hover test (`tests/hover.spec.ts`): every `:hover` rule in the site styles sits inside `@media (hover:hover)` (iOS Safari keeps `:hover` on after a tap, so an unguarded hover look sticks); with touch emulated a hovered theme switch fills only the current theme's dot; with a mouse, hover fills both.
 - Wider Team tap test (`tests/wider-team.webkit.spec.ts`, iPhone WebKit): a tap on a row's header at 320 and 375 opens it and it is still open 500ms later.
 - Work filter alignment (`tests/work-filter-align.ts`, run by `tests/work-filter.spec.ts` in Chromium and `tests/work-filter.webkit.spec.ts` in iPhone WebKit): every row of tags starts at the content's left edge at 320, 375, 640 and 1280 (Figma Filter, 2 Dec).
 - Adapts by design (in `tests/layout.spec.ts`): Grid 1x2, Grid 1x3, Case Study Image / Double, Accordion + Image, Footer and Wider Team put as many columns on a row as fit at Figma's minimum width and gap, either side of each threshold.

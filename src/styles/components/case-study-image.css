@@ -1,0 +1,23 @@
+/* Case Study Image / Single and Double (CaseStudyImage*.astro, CaseStudyCaption.astro). */
+/* Image with caption (Single and Double share it) */
+.cs-figure{margin:0;display:flex;flex-direction:column;gap:var(--space-2xs);min-width:0}
+/* No background on the photo: an image Figma fits inside its frame (Fit) is exported with
+   clear sides, which show the page, as in Figma. The grey while loading is .fade-frame's. */
+.cs-figure__img{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--layout-corner-radius)}
+.cs-figure__img--wide{aspect-ratio:5/3}
+.cs-figure__img--video{aspect-ratio:16/9}
+.cs-figure__img--square{aspect-ratio:1}
+.cs-caption{display:flex;flex-direction:column;gap:var(--space-5xs)}
+.cs-caption__text{color:var(--color-text-secondary)}
+
+/* Case Study Image / Single: Figma's frame spaces the image and caption --space-2xs */
+.cs-single-block{gap:var(--space-2xs)}
+/* Case Study Image / Single, inset: --space-lg in from each side of the
+   content at every size (Figma 1088 of 1216, 496 of 592, 216 of 280) */
+.cs-single--inset{padding-inline:var(--space-lg)}
+
+/* Case Study Image / Double adapts by design (Figma): a wrapping row, each
+   image at least Spacing/8xl (320 / 288 / 192), --space-xs apart, and
+   --space-xl between rows once they wrap (on mobile). */
+.cs-double{flex-direction:row;flex-wrap:wrap;gap:var(--space-xl) var(--space-xs)}
+.cs-double > .cs-figure{flex:1 1 var(--space-8xl);min-width:min(100%,var(--space-8xl))}

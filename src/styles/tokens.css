@@ -6,7 +6,7 @@
    Light is the base theme; Dark applies on :root[data-theme="dark"], and on any element with
    data-mode="dark" (a Figma layer set to the Tokens collection's Dark mode: the Nav).
    Never edit token values by hand: re-read the library and regenerate this file.
-   Text styles live in site.css (.t-* classes). */
+   Text styles live in base/text-styles.css (.t-* classes). */
 
 :root {
   /* Primitives */

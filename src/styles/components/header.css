@@ -1,0 +1,17 @@
+/* Header (Header.astro). */
+.header{align-items:center;text-align:center}
+.header__titles{display:flex;flex-direction:column;gap:var(--space-2xs);align-items:center;align-self:stretch}
+.header__eyebrow{color:var(--color-text-body);align-self:stretch} /* fills the width, as in Figma (Frame 1184) */
+.header__title{max-width:var(--layout-content-width-sm)}
+/* The frame holds the photo's size (and its grey placeholder, see motion.css); the photo fills it */
+.header__media{display:block;width:100%;max-width:var(--layout-content-width-lg);height:var(--space-10xl);border-radius:var(--layout-corner-radius)}
+.header__image{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.header__intro{max-width:var(--layout-content-width-md);color:var(--color-text-secondary)}
+
+/* Line breaks in a Header title apply from 640 (Figma); mobile wraps naturally */
+.header__br{display:none}
+@media (min-width:640px){.header__br{display:inline}}
+
+/* Header: left-aligned variant */
+.header--left{align-items:flex-start;text-align:left}
+.header--left .header__titles{align-items:flex-start}
