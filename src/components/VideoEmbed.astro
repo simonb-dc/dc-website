@@ -1,4 +1,6 @@
 ---
+import "./VideoEmbed.css";
+
 /* A Framerate video as a silent background video. Used for the image of Image
    and Text cards and Case Study Image / Single when Figma's "Video URL"
    property is set.
@@ -17,7 +19,7 @@
    No interface, ever: background mode is chromeless, and the frame takes no
    pointer events or focus (tabindex -1, inert) and is hidden from screen
    readers (aria-hidden). The player draws the 16:9 video contained in its
-   frame, so the frame is cover-cropped to the slot's Figma ratio (styles/components/video-embed.css).
+   frame, so the frame is cover-cropped to the slot's Figma ratio (VideoEmbed.css).
    With reduced motion on, JS off, or motion off (the gallery), only the
    poster shows and nothing loads. `class` sizes the poster (the parent's
    image classes: ratio and radius). */

@@ -1,5 +1,5 @@
 /* Fonts: the one place the site's typeface is registered.
-   Imported once, in BaseLayout.astro, before tokens.css and site.css (the component styles).
+   Imported once, in BaseLayout.astro, before tokens.css and global.css.
 
    Matter (Displaay), weights 400 and 500. Simon authorised the change; the
    Displaay Web licence is outstanding (docs/open-items.md → Before launch).

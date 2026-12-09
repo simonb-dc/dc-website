@@ -1,0 +1,15 @@
+/* Global styles: loaded on every page by BaseLayout.astro, after fonts.css and tokens.css.
+   Only what is genuinely site-wide goes here (see docs/css-architecture.md). Component styles live
+   next to each component (src/components/<Name>.css) and are imported by that component.
+
+   Cascade layers fix the order between groups, whatever order Astro puts the stylesheets in:
+   base < components < pages < motion < gallery. Unlayered styles (fonts.css, tokens.css and
+   base/root.css) beat every layer. The same statement is inlined first in <head> by BaseLayout. */
+@layer base, components, pages, motion, gallery;
+
+@import "./base/root.css";
+@import "./base/text-styles.css";
+@import "./base/base.css";
+@import "./base/links.css";
+@import "./base/placeholder.css";
+@import "./motion.css";

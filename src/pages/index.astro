@@ -11,6 +11,7 @@ import Footer from "../components/Footer.astro";
 import type { HomeContent, Person, ServiceKey } from "../data/types";
 import homeData from "../data/home.json";
 import teamData from "../data/team.json";
+import "../styles/pages/home.css";
 
 // JSON widens each What we do key to string: check it is a known service at build time.
 const serviceKeys: readonly string[] = ["design", "engineer", "activate"] satisfies ServiceKey[];

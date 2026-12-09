@@ -1,4 +1,3 @@
-/* Root: nav height, safe areas, reduced-motion durations, colour scheme. */
 :root{
   --nav-height:69px;
   box-sizing:border-box;

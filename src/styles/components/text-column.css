@@ -1,5 +1,0 @@
-/* Text Column (TextColumn.astro). */
-.text-column{flex:1;display:flex;flex-direction:column;gap:var(--space-lg);max-width:var(--layout-content-width-md)}
-.text-column__content{display:flex;flex-direction:column;gap:var(--space-xs)}
-.text-column__para{display:flex;flex-direction:column;gap:var(--space-4xs)}
-.text-column__text{color:var(--color-text-secondary)}

@@ -1,4 +1,6 @@
-/* Image placeholder (.ph): Staff Grid, Team Member, Image and Text, Case Study Image, gallery. */
-/* Image placeholder — stands in for Figma assets in this preview */
-.ph{background:var(--color-surface-subtle);display:flex;align-items:flex-end;padding:var(--space-xs);
-  color:var(--color-text-secondary);font-size:var(--type-small-body);letter-spacing:-.02em;overflow:hidden}
+/* Global utility: the grey image placeholder (.ph). Loaded on every page (global.css). */
+@layer base {
+  /* Image placeholder — stands in for Figma assets in this preview */
+  .ph{background:var(--color-surface-subtle);display:flex;align-items:flex-end;padding:var(--space-xs);
+    color:var(--color-text-secondary);font-size:var(--type-small-body);letter-spacing:-.02em;overflow:hidden}
+}

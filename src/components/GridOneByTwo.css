@@ -1,0 +1,16 @@
+/* GridOneByTwo.astro */
+@layer components {
+  /* Grid 1x2 adapts by design (Figma): a wrapping row, each column at least
+     Spacing/8xl (320 / 288 / 192), --space-lg apart both ways, so the columns
+     sit side by side once both fit. An empty column is 128 tall, as Figma draws
+     the empty slot (unbound in Figma, so the primitive with that value; logged
+     in docs/open-items.md): side by side it keeps its half, stacked it leaves
+     128 and the row gap above the other column. A hidden column (Figma's slot
+     hidden) isn't rendered, so the one column fills the row. */
+  .grid-1x2{flex-direction:row;flex-wrap:wrap;gap:var(--space-lg)}
+  .grid-1x2__col{flex:1 1 var(--space-8xl);min-width:min(100%,var(--space-8xl));display:flex}
+  .grid-1x2__col--empty{display:block;align-self:flex-start;height:var(--base-32)}
+  /* Tablet and Mobile: Figma's previews hide the empty slot (all-blacks-silver-fern I609:36071;501:12971,
+     visible in the page component 501:12971), so the other column starts at the top, full width */
+  @media (max-width:1279.98px){.grid-1x2__col--empty{display:none}}
+}

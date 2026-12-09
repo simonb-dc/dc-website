@@ -3,12 +3,13 @@
    Mobile: one column. Tablet and desktop: two rows of two, staggered.
      Row 1: A and B. A sits at the bottom of the row, B is lifted by --space-lg of space below it.
      Row 2: C and D, inset from both sides by --space-2xl. C is pushed down so D starts higher.
-   The stagger is built with a grid and the named offset classes in styles/components/work-feature.css
+   The stagger is built with a grid and the named offset classes in WorkFeature.css
    (--low, --high, --step), all from space tokens, not the per-card padding in Figma. */
 import Section from "./Section.astro";
 import ImageAndText from "./ImageAndText.astro";
 import type { CardDisplayContent, Project } from "../data/types";
 import cardDisplay from "../data/card-display.json";
+import "./WorkFeature.css";
 
 interface Props {
   projects: Project[];

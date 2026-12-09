@@ -3,7 +3,7 @@ import { test, expect, type Page } from "@playwright/test";
 /* Home "What we do" (Figma 192:636, TOUCH BEHAVIOUR, 27 Nov 2026). On screens
    without hover, the "See services" pill shows for the service word nearest
    the vertical centre of the screen, one at a time, fading over Motion 300
-   ease-out. Mouse screens keep hover. Script in WhatWeDo.astro, styles in styles/components/what-we-do.css. */
+   ease-out. Mouse screens keep hover. Script in WhatWeDo.astro, styles in WhatWeDo.css. */
 
 const opacities = (page: Page) => page.locator(".what-we-do__pill-wrap").evaluateAll(els => els.map(e => getComputedStyle(e).opacity));
 /** Scroll so the middle of a word's row sits on the vertical centre of the screen */

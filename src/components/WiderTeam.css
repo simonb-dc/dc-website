@@ -1,0 +1,6 @@
+/* WiderTeam.astro: Wider Team (the rows are TeamMember.astro, TeamMember.css). */
+@layer components {
+  .wider{gap:var(--space-lg)}
+  /* Figma: rows of two, each at least Spacing/10xl (448 / 384 / 256), --space-sm apart; one per row below that */
+  .wider__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(var(--space-10xl),(100% - var(--space-sm)) / 2)),1fr));column-gap:var(--space-sm);align-items:start}
+}

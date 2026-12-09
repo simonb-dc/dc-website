@@ -2,9 +2,10 @@
 /* "What we do" (Figma frame "Frame 1171277247" with the Design, Engineer and
    Activate words): eyebrow, three display words that link to their section on
    the Services page, and a closing statement. Padding is `--space-3xl` (Figma
-   160 / 160 / 80; the token gives the same), set in styles/components/what-we-do.css. */
+   160 / 160 / 80; the token gives the same), set in Section.css (data-spacing="3xl"). */
 import Section from "./Section.astro";
 import type { HomeContent } from "../data/types";
+import "./WhatWeDo.css";
 
 interface Props {
   eyebrow: HomeContent["whatWeDo"]["eyebrow"];
@@ -30,7 +31,7 @@ const { eyebrow, items, text, idPrefix = "" } = Astro.props;
 <script>
   /* Touch screens (Figma What We Do TOUCH BEHAVIOUR, 27 Nov 2026): the pill
      shows for the word nearest the vertical centre of the screen, one at a
-     time (.is-current; the fade is in styles/components/what-we-do.css). Only while the screen has no
+     time (.is-current; the fade is in WhatWeDo.css). Only while the screen has no
      hover (followed live); mouse screens keep hover. Not in the gallery
      (data-motion="off"), so its forced states stay as drawn.
      One IntersectionObserver per block, no scroll listeners: its root is

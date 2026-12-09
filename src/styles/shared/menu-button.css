@@ -1,0 +1,5 @@
+/* Shared: the Menu / Close pill (.menu-btn). Imported by Nav.astro and MobileMenu.astro. */
+@layer components {
+  /* Menu / Close pill (Figma "Mobile Menu Buttons"): 12/16 padding, 4 gap */
+  .menu-btn{display:inline-flex;align-items:center;gap:var(--space-5xs);padding:var(--base-3) var(--base-4);border-radius:var(--layout-corner-radius-full);background:var(--color-text-primary);color:var(--color-text-inverse)}
+}

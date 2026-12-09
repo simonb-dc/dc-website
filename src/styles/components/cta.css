@@ -1,9 +1,0 @@
-/* CTA button (.cta): Nav and Contact Form. */
-.cta{display:inline-flex;align-items:center;justify-content:center;padding:var(--base-3) var(--base-4);
-  border-radius:var(--layout-corner-radius-full);background:var(--color-text-primary);color:var(--color-text-inverse);
-}
-.cta__label{display:inline-block;transition:translate var(--motion-duration-fast) var(--motion-ease-out)}
-/* CTA hover: the label lifts 2px */
-.cta:focus-visible .cta__label,
-.is-hover .cta__label,.cta.is-hover .cta__label{translate:0 calc(-1 * var(--space-6xs))}
-@media (hover:hover){.cta:hover .cta__label{translate:0 calc(-1 * var(--space-6xs))}}

@@ -1,0 +1,30 @@
+/* TeamSection.astro */
+@layer components {
+  /* Team (Figma "Team Section", Location × Responsive; values are its bound variables, Desktop / Tablet / Mobile) */
+  .team{display:flex;flex-direction:column;gap:var(--space-md);align-items:center;width:100%} /* Spacing/sm / sm / md */
+  @media (min-width:640px){.team{gap:var(--space-sm)}}
+  .team__title{align-self:stretch;text-align:center} /* fills the width, as in Figma (Team Title) */
+  /* Team Locations: Spacing/sm / md / md between tabs, Spacing/xs between rows */
+  .team__tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-xs) var(--space-md)}
+  @media (min-width:1280px){.team__tabs{column-gap:var(--space-sm)}}
+  /* A tab: min-width Spacing/lg (64 / 48 / 32), Spacing/5xs between the dot and the label */
+  .team__tab{display:inline-flex;align-items:center;gap:var(--space-5xs);min-width:var(--space-lg);color:var(--color-text-secondary);
+    transition:color var(--motion-duration-medium) var(--motion-ease-out)}
+  /* Selected dot: 10 round, Spacing/6xs below the top (Figma's dot frame). Unselected tabs hide it and its gap. */
+  .team__dot{flex:none;width:0;height:var(--base-2-5);margin-top:var(--space-6xs);margin-right:calc(-1 * var(--space-5xs));border-radius:50%;background:var(--color-text-primary);
+    opacity:0;transition:opacity var(--motion-duration-medium) var(--motion-ease-out),width var(--motion-duration-medium) var(--motion-ease-out),margin var(--motion-duration-medium) var(--motion-ease-out)}
+  .team__tab[aria-selected="true"]{color:var(--color-text-primary)}
+  .team__tab[aria-selected="true"] .team__dot{width:var(--base-2-5);margin-right:0;opacity:1}
+  /* Team Member card: padding Spacing/xs / 2xs / 2xs; Team Member Info wraps, Spacing/sm between the text and photo, Spacing/xs between rows */
+  .card{width:100%;max-width:var(--c-contact-card-size);background:var(--color-surface-page);border-radius:var(--layout-corner-radius);padding:var(--space-2xs);
+    box-shadow:0 4px 40px var(--color-shadow-default);display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-sm)}
+  @media (min-width:1280px){.card{padding:var(--space-xs)}}
+  /* Name + Role: Spacing/4xl tall, the role at the bottom */
+  .card__text{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:var(--space-4xl)}
+  .card__text p:last-child{color:var(--color-text-secondary)}
+  .card__img img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+  /* Team card fades in over the slow duration after the person changes (see TeamSection.astro) */
+  .card{transition:opacity var(--motion-duration-slow) var(--motion-ease-out)}
+  .card.is-swapping{opacity:0;transition:none}
+  .card__img{overflow:hidden;width:var(--c-contact-avatar-size);height:var(--c-contact-avatar-size);flex-shrink:0;border-radius:var(--layout-corner-radius)}
+}

@@ -1,0 +1,13 @@
+/* Shared: the text rows of Image and Text cards. Staff Grid and Offices cards are Image and Text
+   instances in Figma, so their rows follow the same rules. Imported by ImageAndText.astro,
+   StaffGrid.astro and Offices.astro. */
+@layer components {
+  /* Figma "Secondary" row: role (or subtitle, address) and the optional location line */
+  .staff__secondary,.office__secondary,.image-text__secondary{display:flex;align-items:flex-start;gap:var(--space-3xs)}
+  .staff__role,.office__address,.image-text__subtitle{flex:1;min-width:0;margin:0}
+  .staff__location,.office__location,.image-text__location{flex-shrink:0;color:var(--color-text-secondary);text-decoration:none;white-space:nowrap}
+  /* Image and Text cards (Work, More work, and the Staff Grid and Offices cards, which are Image and Text instances in Figma):
+     Primary and Secondary keep their text style, but Figma binds their size to Components/Card/title-type (20 / 18 / 16).
+     Location and Tertiary (office email) stay Large Body / Large Body Subheader. */
+  .image-text__title,.image-text__subtitle,.staff__text .t-large-body,.office__city,.office__address{font-size:var(--c-card-title-type)}
+}

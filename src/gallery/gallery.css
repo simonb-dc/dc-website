@@ -16,220 +16,222 @@
    The .is-hover rules live next to the hover rules they force, in each component's file in src/styles/.
    Breakpoints are the site's own: 640 and 1280.
    ============================================================ */
+/* In the top cascade layer: the gallery chrome is drawn over the site's own layers (see
+   src/styles/global.css). */
+@layer gallery {
+  .g{
+    /* Surfaces */
+    --gallery-bg:#08090a;
+    --gallery-panel:#0f1011;
+    --gallery-surface:rgba(255,255,255,0.02);
+    --gallery-hover:rgba(255,255,255,0.05);
+    /* Borders */
+    --gallery-border:rgba(255,255,255,0.08);
+    --gallery-border-subtle:rgba(255,255,255,0.05);
+    /* Text */
+    --gallery-text-primary:#f7f8f8;
+    --gallery-text-secondary:#d0d6e0;
+    --gallery-text-tertiary:#8a8f98;
+    --gallery-text-quaternary:#62666d; /* non-text only (dots, rules): below 4.5:1 on the background */
+    /* Interactive controls only */
+    --gallery-accent:#7170ff;
+    /* Passing status only */
+    --gallery-green:#27a644;
+    /* Type */
+    --gallery-font:"Inter Variable","Inter",ui-sans-serif,system-ui,sans-serif;
+    --gallery-features:"cv01","ss03";
+    --gallery-weight-normal:400;
+    --gallery-weight-medium:510;
+    --gallery-weight-semibold:590;
+    --gallery-text-xs:12px;
+    --gallery-text-sm:13px;
+    --gallery-text-md:15px;
+    --gallery-text-lg:20px;
+    --gallery-text-xl:28px;
+    /* Space and shape */
+    --gallery-space-1:4px;
+    --gallery-space-2:8px;
+    --gallery-space-3:12px;
+    --gallery-space-4:16px;
+    --gallery-space-5:24px;
+    --gallery-space-6:32px;
+    --gallery-space-7:48px;
+    --gallery-radius-sm:4px;
+    --gallery-radius:6px;
+    --gallery-radius-lg:8px;
+    --gallery-bar-height:52px;
+    --gallery-index-width:240px;
 
-.g{
-  /* Surfaces */
-  --gallery-bg:#08090a;
-  --gallery-panel:#0f1011;
-  --gallery-surface:rgba(255,255,255,0.02);
-  --gallery-hover:rgba(255,255,255,0.05);
-  /* Borders */
-  --gallery-border:rgba(255,255,255,0.08);
-  --gallery-border-subtle:rgba(255,255,255,0.05);
-  /* Text */
-  --gallery-text-primary:#f7f8f8;
-  --gallery-text-secondary:#d0d6e0;
-  --gallery-text-tertiary:#8a8f98;
-  --gallery-text-quaternary:#62666d; /* non-text only (dots, rules): below 4.5:1 on the background */
-  /* Interactive controls only */
-  --gallery-accent:#7170ff;
-  /* Passing status only */
-  --gallery-green:#27a644;
-  /* Type */
-  --gallery-font:"Inter Variable","Inter",ui-sans-serif,system-ui,sans-serif;
-  --gallery-features:"cv01","ss03";
-  --gallery-weight-normal:400;
-  --gallery-weight-medium:510;
-  --gallery-weight-semibold:590;
-  --gallery-text-xs:12px;
-  --gallery-text-sm:13px;
-  --gallery-text-md:15px;
-  --gallery-text-lg:20px;
-  --gallery-text-xl:28px;
-  /* Space and shape */
-  --gallery-space-1:4px;
-  --gallery-space-2:8px;
-  --gallery-space-3:12px;
-  --gallery-space-4:16px;
-  --gallery-space-5:24px;
-  --gallery-space-6:32px;
-  --gallery-space-7:48px;
-  --gallery-radius-sm:4px;
-  --gallery-radius:6px;
-  --gallery-radius-lg:8px;
-  --gallery-bar-height:52px;
-  --gallery-index-width:240px;
+    min-height:100dvh;
+    background:var(--gallery-bg);
+    color-scheme:dark; /* the frame is always dark */
+  }
 
-  min-height:100dvh;
-  background:var(--gallery-bg);
-  color-scheme:dark; /* the frame is always dark */
+  /* ---------- Chrome type ---------- */
+  .g-chrome{
+    font-family:var(--gallery-font);
+    font-feature-settings:var(--gallery-features);
+    font-size:var(--gallery-text-sm);
+    font-weight:var(--gallery-weight-normal);
+    line-height:1.5;
+    letter-spacing:-0.006em;
+    color:var(--gallery-text-secondary);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  .g-chrome :is(h1,h2,h3,h4,p,ul,dl,dd){margin:0}
+  .g-chrome ul{list-style:none;padding:0}
+  .g-muted{color:var(--gallery-text-tertiary)}
+
+  /* Links and controls: accent marks interaction (hover, focus, selected) */
+  .g-link{color:var(--gallery-text-secondary);text-decoration:underline;text-decoration-color:var(--gallery-border);text-underline-offset:3px;
+    transition:color var(--motion-duration-fast) var(--motion-ease-out),text-decoration-color var(--motion-duration-fast) var(--motion-ease-out)}
+  .g-link:hover{color:var(--gallery-accent);text-decoration-color:currentColor}
+  .g :is(.g-link,.g-seg__btn,.g-index a,.g-skip,.g-row__states):focus-visible{outline:2px solid var(--gallery-accent);outline-offset:2px;border-radius:var(--gallery-radius-sm)}
+
+  /* Status dots: green = built (passing), grey ring = not built */
+  .g-dot{flex:none;display:inline-block;width:8px;height:8px;border-radius:999px}
+  .g-dot--built{background:var(--gallery-green)}
+  .g-dot--unbuilt{box-shadow:inset 0 0 0 1.5px var(--gallery-text-quaternary)}
+
+  /* ---------- Top bar ---------- */
+  .g-bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:var(--gallery-space-3) var(--gallery-space-5);
+    min-height:var(--gallery-bar-height);box-sizing:border-box;padding:var(--gallery-space-2) var(--gallery-space-4);
+    padding-top:max(var(--gallery-space-2),env(safe-area-inset-top,0px));
+    background:var(--gallery-panel);border-bottom:1px solid var(--gallery-border)}
+  .g-bar__brand{display:flex;align-items:center;gap:var(--gallery-space-3);margin-right:auto}
+  .g-bar__title{color:var(--gallery-text-primary);font-weight:var(--gallery-weight-semibold)}
+  .g-bar__count{display:inline-flex;align-items:center;gap:var(--gallery-space-2);color:var(--gallery-text-tertiary);font-size:var(--gallery-text-xs)}
+  .g-bar__figma{font-size:var(--gallery-text-xs)}
+
+  /* Skip link: shown on keyboard focus */
+  .g-skip{position:absolute;left:var(--gallery-space-4);top:-100px;z-index:60;padding:var(--gallery-space-2) var(--gallery-space-3);
+    background:var(--gallery-panel);color:var(--gallery-text-primary);border:1px solid var(--gallery-border);border-radius:var(--gallery-radius)}
+  .g-skip:focus-visible{top:var(--gallery-space-2)}
+
+  /* Segmented width switch */
+  .g-seg{display:inline-flex;padding:2px;gap:2px;border:1px solid var(--gallery-border);border-radius:var(--gallery-radius-lg);background:var(--gallery-surface)}
+  .g-seg__btn{min-width:44px;min-height:28px;padding:0 var(--gallery-space-3);border-radius:var(--gallery-radius);
+    font-family:inherit;font-feature-settings:inherit;font-size:var(--gallery-text-sm);font-weight:var(--gallery-weight-medium);
+    color:var(--gallery-text-tertiary);transition:color var(--motion-duration-fast) var(--motion-ease-out),background-color var(--motion-duration-fast) var(--motion-ease-out)}
+  .g-seg__btn:hover{color:var(--gallery-text-primary);background:var(--gallery-hover)}
+  .g-seg__btn[aria-pressed="true"]{color:var(--gallery-text-primary);background:var(--gallery-hover);box-shadow:inset 0 -2px 0 var(--gallery-accent)}
+
+  /* ---------- Layout: index beside the stage (from 1280) ---------- */
+  .g-layout{display:block}
+  .g-stage{min-width:0}
+
+  /* Index: a block above the rows below 1280, a sticky column from 1280 */
+  .g-index{padding:var(--gallery-space-5) var(--gallery-space-4);border-bottom:1px solid var(--gallery-border);
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--gallery-space-5) var(--gallery-space-4);align-items:start}
+  .g-legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--gallery-space-1) var(--gallery-space-4);font-size:var(--gallery-text-xs);color:var(--gallery-text-tertiary)}
+  .g-legend li{display:inline-flex;align-items:center;gap:var(--gallery-space-2)}
+  .g-index__group{display:flex;flex-direction:column;gap:var(--gallery-space-1)}
+  .g-index__heading{padding:0 var(--gallery-space-2) var(--gallery-space-1);font-size:var(--gallery-text-xs);font-weight:var(--gallery-weight-medium);color:var(--gallery-text-tertiary)}
+  .g-index__heading a{color:inherit}
+  .g-index__heading a:hover{color:var(--gallery-text-primary)}
+  .g-index__link{display:flex;align-items:center;gap:var(--gallery-space-3);min-height:28px;padding:0 var(--gallery-space-2);border-radius:var(--gallery-radius);
+    color:var(--gallery-text-secondary);font-weight:var(--gallery-weight-medium);transition:background-color var(--motion-duration-fast) var(--motion-ease-out),color var(--motion-duration-fast) var(--motion-ease-out)}
+  .g-index__link:hover{background:var(--gallery-hover);color:var(--gallery-text-primary)}
+  .g-index__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  @media (min-width:1280px){
+    .g-layout{display:grid;grid-template-columns:var(--gallery-index-width) minmax(0,1fr)}
+    .g-index{position:sticky;top:var(--gallery-bar-height);align-self:start;box-sizing:border-box;height:calc(100dvh - var(--gallery-bar-height));overflow-y:auto;
+      display:flex;flex-direction:column;gap:var(--gallery-space-5);padding:var(--gallery-space-5) var(--gallery-space-3);
+      border-bottom:0;border-right:1px solid var(--gallery-border);background:var(--gallery-bg);scrollbar-width:thin;scrollbar-color:var(--gallery-border) transparent}
+    .g-legend{flex-direction:column;padding:0 var(--gallery-space-2)}
+  }
+
+  /* Inside the width preview frame: no bar, no index */
+  [data-frame] .g-bar,[data-frame] .g-index{display:none}
+  [data-frame] .g-layout{display:block}
+  /* While a width is chosen, the outer index is hidden so the frame gets the whole window */
+  .g-layout[data-framed]{display:block}
+  .g-layout[data-framed] .g-index{display:none}
+
+  /* ---------- Width preview frame ---------- */
+  .g-frame:not([hidden]){overflow-x:auto;padding:var(--gallery-space-4) 0}
+  .g-frame__iframe{box-sizing:content-box;display:block;margin-inline:auto;max-width:none;height:calc(100dvh - var(--gallery-bar-height) - var(--gallery-space-6));
+    border:0;box-shadow:0 0 0 1px var(--gallery-border);border-radius:var(--gallery-radius-lg);background:var(--gallery-bg)}
+
+  /* ---------- Intro and sections ---------- */
+  .g-main{display:flex;flex-direction:column}
+  .g-intro{display:flex;flex-direction:column;gap:var(--gallery-space-3);padding:var(--gallery-space-7) var(--gallery-space-4) var(--gallery-space-6)}
+  .g-intro__title{font-size:var(--gallery-text-xl);font-weight:var(--gallery-weight-semibold);line-height:1.2;letter-spacing:-0.022em;color:var(--gallery-text-primary)}
+  .g-intro__text{max-width:68ch;font-size:var(--gallery-text-md);color:var(--gallery-text-tertiary)}
+  .g-section{border-top:1px solid var(--gallery-border);scroll-margin-top:var(--gallery-bar-height)}
+  .g-section__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--gallery-space-2) var(--gallery-space-4);padding:var(--gallery-space-6) var(--gallery-space-4) var(--gallery-space-4)}
+  .g-section__title{font-size:var(--gallery-text-lg);font-weight:var(--gallery-weight-semibold);line-height:1.3;letter-spacing:-0.012em;color:var(--gallery-text-primary)}
+  .g-section__note{color:var(--gallery-text-tertiary)}
+  [data-frame] .g-section{scroll-margin-top:0}
+
+  /* ---------- One row per component ---------- */
+  /* The meta always sits above the states, so every specimen gets the full
+     width of the frame (or of the stage at Fit): what the media queries see is
+     what it has. */
+  .g-row{display:flex;flex-direction:column;border-top:1px solid var(--gallery-border-subtle);scroll-margin-top:var(--gallery-bar-height)}
+  [data-frame] .g-row{scroll-margin-top:0}
+  .g-row__meta{display:flex;flex-direction:column;gap:var(--gallery-space-3);padding:var(--gallery-space-5) var(--gallery-space-4) var(--gallery-space-4)}
+  .g-row__title{display:flex;align-items:center;gap:var(--gallery-space-3)}
+  .g-row__name{font-size:var(--gallery-text-md);font-weight:var(--gallery-weight-semibold);line-height:1.4;color:var(--gallery-text-primary);overflow-wrap:anywhere}
+  .g-row__status{font-size:var(--gallery-text-xs);color:var(--gallery-text-tertiary);padding-left:calc(8px + var(--gallery-space-3))}
+  .g-props{display:flex;flex-direction:column;gap:var(--gallery-space-3)}
+  .g-prop{display:flex;flex-direction:column;gap:var(--gallery-space-1)}
+  .g-prop dt{font-size:var(--gallery-text-xs);font-weight:var(--gallery-weight-medium);color:var(--gallery-text-tertiary)}
+  .g-prop dd{margin:0;overflow-wrap:anywhere}
+  .g-files{display:flex;flex-wrap:wrap;gap:var(--gallery-space-1)}
+  .g-file{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--gallery-text-xs);padding:1px var(--gallery-space-2);
+    border:1px solid var(--gallery-border);border-radius:var(--gallery-radius-sm);background:var(--gallery-surface);color:var(--gallery-text-secondary)}
+  .g-links{display:flex;flex-wrap:wrap;gap:var(--gallery-space-1) var(--gallery-space-3)}
+
+  /* The states: one strip, one full-width state after another, scrolling sideways */
+  .g-row__states{position:relative;outline-offset:-2px;min-width:0;container-type:inline-size;overflow-x:auto;padding:0 0 var(--gallery-space-6);
+    scrollbar-width:thin;scrollbar-color:var(--gallery-border) transparent}
+  .g-row__strip{display:flex;gap:var(--gallery-space-5);align-items:flex-start;width:max-content;min-width:100%}
+  .g-panel{display:flex;flex-direction:column;gap:var(--gallery-space-3)}
+  /* Panels run edge to edge, so a specimen at 320 gets all 320px; only the labels are inset */
+  .g-panel :is(.g-panel__label,.g-state__label){padding-inline:var(--gallery-space-4)}
+  .g-panel__label{font-size:var(--gallery-text-xs);font-weight:var(--gallery-weight-medium);color:var(--gallery-text-tertiary)}
+  .g-panel__none{width:calc(100cqi - 2 * var(--gallery-space-4));margin-inline:var(--gallery-space-4);box-sizing:border-box;padding:var(--gallery-space-4);
+    border:1px dashed var(--gallery-border);border-radius:var(--gallery-radius-lg);color:var(--gallery-text-tertiary)}
+  /* Every state takes the strip's full width (100cqi: the frame's width when a
+     width is chosen, the stage's width at Fit), so every plate is exactly the
+     width the width switch sets. Rows of small samples keep the plate's own
+     padding inside that width. Further states are a sideways scroll away. */
+  .g-states{display:flex;gap:var(--gallery-space-5);align-items:flex-start}
+  .g-state{margin:0;flex:none;width:100cqi;display:flex;flex-direction:column;gap:var(--gallery-space-2)}
+  .g-state__label{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gallery-space-1) var(--gallery-space-3);font-size:var(--gallery-text-xs)}
+  .g-state__name{color:var(--gallery-text-secondary);font-weight:var(--gallery-weight-medium)}
+  .g-state__variant{display:contents}
+  /* A breakpoint-variant label shows at its own width (State.astro `responsive`) */
+  .g-bp--desktop,.g-bp--tablet{display:none}
+  @media (min-width:640px){.g-bp--mobile{display:none}.g-bp--tablet{display:contents}}
+  @media (min-width:1280px){.g-bp--tablet{display:none}.g-bp--desktop{display:contents}}
+  .g-state__caption{flex-basis:100%;color:var(--gallery-text-tertiary)}
+  .g-chip{padding:0 var(--gallery-space-2);border:1px solid var(--gallery-border);border-radius:999px;color:var(--gallery-text-tertiary);background:var(--gallery-surface)}
+
+  /* ---------- The plate: the site, unchanged ---------- */
+  /* Plates follow the site theme (data-theme on <html>), like any site page */
+  .g-plate{color-scheme:light}
+  :root[data-theme="dark"] .g-plate{color-scheme:dark}
+  /* The page colour and text colour come from the site's tokens; the font and
+     type settings are the body's own (styles/base/base.css), because the gallery font is
+     only ever set on .g-chrome elements. The border sits outside the content. */
+  .g-plate{min-width:0;overflow-x:auto;box-sizing:border-box;background:var(--color-surface-page);color:var(--color-text-primary);
+    box-shadow:inset 0 0 0 1px var(--gallery-border);border-radius:var(--gallery-radius-sm);padding:var(--gallery-space-5)}
+  /* Wide blocks are Sections, which bring their own screen margin and rhythm: no extra padding */
+  .g-states--wide .g-plate{padding:0}
+  /* Small samples inside a wide panel (the arrows) still get breathing room */
+  .g-states--wide .g-plate > :is(button,.g-narrow){margin:var(--gallery-space-5)}
+
+  /* ---------- Keep components in their plates ---------- */
+  .g-card{max-width:var(--base-88)}
+  .g-narrow{max-width:var(--base-128)}
+  /* The nav is not sticky and the menu is not fixed */
+  .g-plate .nav{position:static}
+  .menu-btn.g-show,.g-menu-box .menu-btn{display:inline-flex}
+  .g-menu-box{position:relative;overflow:hidden}
+  .g-menu-box .menu{position:relative;inset:auto;opacity:1;visibility:visible;transition:none}
+  .g-mark{display:contents}
 }
-
-/* ---------- Chrome type ---------- */
-.g-chrome{
-  font-family:var(--gallery-font);
-  font-feature-settings:var(--gallery-features);
-  font-size:var(--gallery-text-sm);
-  font-weight:var(--gallery-weight-normal);
-  line-height:1.5;
-  letter-spacing:-0.006em;
-  color:var(--gallery-text-secondary);
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-}
-.g-chrome :is(h1,h2,h3,h4,p,ul,dl,dd){margin:0}
-.g-chrome ul{list-style:none;padding:0}
-.g-muted{color:var(--gallery-text-tertiary)}
-
-/* Links and controls: accent marks interaction (hover, focus, selected) */
-.g-link{color:var(--gallery-text-secondary);text-decoration:underline;text-decoration-color:var(--gallery-border);text-underline-offset:3px;
-  transition:color var(--motion-duration-fast) var(--motion-ease-out),text-decoration-color var(--motion-duration-fast) var(--motion-ease-out)}
-.g-link:hover{color:var(--gallery-accent);text-decoration-color:currentColor}
-.g :is(.g-link,.g-seg__btn,.g-index a,.g-skip,.g-row__states):focus-visible{outline:2px solid var(--gallery-accent);outline-offset:2px;border-radius:var(--gallery-radius-sm)}
-
-/* Status dots: green = built (passing), grey ring = not built */
-.g-dot{flex:none;display:inline-block;width:8px;height:8px;border-radius:999px}
-.g-dot--built{background:var(--gallery-green)}
-.g-dot--unbuilt{box-shadow:inset 0 0 0 1.5px var(--gallery-text-quaternary)}
-
-/* ---------- Top bar ---------- */
-.g-bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:var(--gallery-space-3) var(--gallery-space-5);
-  min-height:var(--gallery-bar-height);box-sizing:border-box;padding:var(--gallery-space-2) var(--gallery-space-4);
-  padding-top:max(var(--gallery-space-2),env(safe-area-inset-top,0px));
-  background:var(--gallery-panel);border-bottom:1px solid var(--gallery-border)}
-.g-bar__brand{display:flex;align-items:center;gap:var(--gallery-space-3);margin-right:auto}
-.g-bar__title{color:var(--gallery-text-primary);font-weight:var(--gallery-weight-semibold)}
-.g-bar__count{display:inline-flex;align-items:center;gap:var(--gallery-space-2);color:var(--gallery-text-tertiary);font-size:var(--gallery-text-xs)}
-.g-bar__figma{font-size:var(--gallery-text-xs)}
-
-/* Skip link: shown on keyboard focus */
-.g-skip{position:absolute;left:var(--gallery-space-4);top:-100px;z-index:60;padding:var(--gallery-space-2) var(--gallery-space-3);
-  background:var(--gallery-panel);color:var(--gallery-text-primary);border:1px solid var(--gallery-border);border-radius:var(--gallery-radius)}
-.g-skip:focus-visible{top:var(--gallery-space-2)}
-
-/* Segmented width switch */
-.g-seg{display:inline-flex;padding:2px;gap:2px;border:1px solid var(--gallery-border);border-radius:var(--gallery-radius-lg);background:var(--gallery-surface)}
-.g-seg__btn{min-width:44px;min-height:28px;padding:0 var(--gallery-space-3);border-radius:var(--gallery-radius);
-  font-family:inherit;font-feature-settings:inherit;font-size:var(--gallery-text-sm);font-weight:var(--gallery-weight-medium);
-  color:var(--gallery-text-tertiary);transition:color var(--motion-duration-fast) var(--motion-ease-out),background-color var(--motion-duration-fast) var(--motion-ease-out)}
-.g-seg__btn:hover{color:var(--gallery-text-primary);background:var(--gallery-hover)}
-.g-seg__btn[aria-pressed="true"]{color:var(--gallery-text-primary);background:var(--gallery-hover);box-shadow:inset 0 -2px 0 var(--gallery-accent)}
-
-/* ---------- Layout: index beside the stage (from 1280) ---------- */
-.g-layout{display:block}
-.g-stage{min-width:0}
-
-/* Index: a block above the rows below 1280, a sticky column from 1280 */
-.g-index{padding:var(--gallery-space-5) var(--gallery-space-4);border-bottom:1px solid var(--gallery-border);
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--gallery-space-5) var(--gallery-space-4);align-items:start}
-.g-legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--gallery-space-1) var(--gallery-space-4);font-size:var(--gallery-text-xs);color:var(--gallery-text-tertiary)}
-.g-legend li{display:inline-flex;align-items:center;gap:var(--gallery-space-2)}
-.g-index__group{display:flex;flex-direction:column;gap:var(--gallery-space-1)}
-.g-index__heading{padding:0 var(--gallery-space-2) var(--gallery-space-1);font-size:var(--gallery-text-xs);font-weight:var(--gallery-weight-medium);color:var(--gallery-text-tertiary)}
-.g-index__heading a{color:inherit}
-.g-index__heading a:hover{color:var(--gallery-text-primary)}
-.g-index__link{display:flex;align-items:center;gap:var(--gallery-space-3);min-height:28px;padding:0 var(--gallery-space-2);border-radius:var(--gallery-radius);
-  color:var(--gallery-text-secondary);font-weight:var(--gallery-weight-medium);transition:background-color var(--motion-duration-fast) var(--motion-ease-out),color var(--motion-duration-fast) var(--motion-ease-out)}
-.g-index__link:hover{background:var(--gallery-hover);color:var(--gallery-text-primary)}
-.g-index__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-@media (min-width:1280px){
-  .g-layout{display:grid;grid-template-columns:var(--gallery-index-width) minmax(0,1fr)}
-  .g-index{position:sticky;top:var(--gallery-bar-height);align-self:start;box-sizing:border-box;height:calc(100dvh - var(--gallery-bar-height));overflow-y:auto;
-    display:flex;flex-direction:column;gap:var(--gallery-space-5);padding:var(--gallery-space-5) var(--gallery-space-3);
-    border-bottom:0;border-right:1px solid var(--gallery-border);background:var(--gallery-bg);scrollbar-width:thin;scrollbar-color:var(--gallery-border) transparent}
-  .g-legend{flex-direction:column;padding:0 var(--gallery-space-2)}
-}
-
-/* Inside the width preview frame: no bar, no index */
-[data-frame] .g-bar,[data-frame] .g-index{display:none}
-[data-frame] .g-layout{display:block}
-/* While a width is chosen, the outer index is hidden so the frame gets the whole window */
-.g-layout[data-framed]{display:block}
-.g-layout[data-framed] .g-index{display:none}
-
-/* ---------- Width preview frame ---------- */
-.g-frame:not([hidden]){overflow-x:auto;padding:var(--gallery-space-4) 0}
-.g-frame__iframe{box-sizing:content-box;display:block;margin-inline:auto;max-width:none;height:calc(100dvh - var(--gallery-bar-height) - var(--gallery-space-6));
-  border:0;box-shadow:0 0 0 1px var(--gallery-border);border-radius:var(--gallery-radius-lg);background:var(--gallery-bg)}
-
-/* ---------- Intro and sections ---------- */
-.g-main{display:flex;flex-direction:column}
-.g-intro{display:flex;flex-direction:column;gap:var(--gallery-space-3);padding:var(--gallery-space-7) var(--gallery-space-4) var(--gallery-space-6)}
-.g-intro__title{font-size:var(--gallery-text-xl);font-weight:var(--gallery-weight-semibold);line-height:1.2;letter-spacing:-0.022em;color:var(--gallery-text-primary)}
-.g-intro__text{max-width:68ch;font-size:var(--gallery-text-md);color:var(--gallery-text-tertiary)}
-.g-section{border-top:1px solid var(--gallery-border);scroll-margin-top:var(--gallery-bar-height)}
-.g-section__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--gallery-space-2) var(--gallery-space-4);padding:var(--gallery-space-6) var(--gallery-space-4) var(--gallery-space-4)}
-.g-section__title{font-size:var(--gallery-text-lg);font-weight:var(--gallery-weight-semibold);line-height:1.3;letter-spacing:-0.012em;color:var(--gallery-text-primary)}
-.g-section__note{color:var(--gallery-text-tertiary)}
-[data-frame] .g-section{scroll-margin-top:0}
-
-/* ---------- One row per component ---------- */
-/* The meta always sits above the states, so every specimen gets the full
-   width of the frame (or of the stage at Fit): what the media queries see is
-   what it has. */
-.g-row{display:flex;flex-direction:column;border-top:1px solid var(--gallery-border-subtle);scroll-margin-top:var(--gallery-bar-height)}
-[data-frame] .g-row{scroll-margin-top:0}
-.g-row__meta{display:flex;flex-direction:column;gap:var(--gallery-space-3);padding:var(--gallery-space-5) var(--gallery-space-4) var(--gallery-space-4)}
-.g-row__title{display:flex;align-items:center;gap:var(--gallery-space-3)}
-.g-row__name{font-size:var(--gallery-text-md);font-weight:var(--gallery-weight-semibold);line-height:1.4;color:var(--gallery-text-primary);overflow-wrap:anywhere}
-.g-row__status{font-size:var(--gallery-text-xs);color:var(--gallery-text-tertiary);padding-left:calc(8px + var(--gallery-space-3))}
-.g-props{display:flex;flex-direction:column;gap:var(--gallery-space-3)}
-.g-prop{display:flex;flex-direction:column;gap:var(--gallery-space-1)}
-.g-prop dt{font-size:var(--gallery-text-xs);font-weight:var(--gallery-weight-medium);color:var(--gallery-text-tertiary)}
-.g-prop dd{margin:0;overflow-wrap:anywhere}
-.g-files{display:flex;flex-wrap:wrap;gap:var(--gallery-space-1)}
-.g-file{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--gallery-text-xs);padding:1px var(--gallery-space-2);
-  border:1px solid var(--gallery-border);border-radius:var(--gallery-radius-sm);background:var(--gallery-surface);color:var(--gallery-text-secondary)}
-.g-links{display:flex;flex-wrap:wrap;gap:var(--gallery-space-1) var(--gallery-space-3)}
-
-/* The states: one strip, one full-width state after another, scrolling sideways */
-.g-row__states{position:relative;outline-offset:-2px;min-width:0;container-type:inline-size;overflow-x:auto;padding:0 0 var(--gallery-space-6);
-  scrollbar-width:thin;scrollbar-color:var(--gallery-border) transparent}
-.g-row__strip{display:flex;gap:var(--gallery-space-5);align-items:flex-start;width:max-content;min-width:100%}
-.g-panel{display:flex;flex-direction:column;gap:var(--gallery-space-3)}
-/* Panels run edge to edge, so a specimen at 320 gets all 320px; only the labels are inset */
-.g-panel :is(.g-panel__label,.g-state__label){padding-inline:var(--gallery-space-4)}
-.g-panel__label{font-size:var(--gallery-text-xs);font-weight:var(--gallery-weight-medium);color:var(--gallery-text-tertiary)}
-.g-panel__none{width:calc(100cqi - 2 * var(--gallery-space-4));margin-inline:var(--gallery-space-4);box-sizing:border-box;padding:var(--gallery-space-4);
-  border:1px dashed var(--gallery-border);border-radius:var(--gallery-radius-lg);color:var(--gallery-text-tertiary)}
-/* Every state takes the strip's full width (100cqi: the frame's width when a
-   width is chosen, the stage's width at Fit), so every plate is exactly the
-   width the width switch sets. Rows of small samples keep the plate's own
-   padding inside that width. Further states are a sideways scroll away. */
-.g-states{display:flex;gap:var(--gallery-space-5);align-items:flex-start}
-.g-state{margin:0;flex:none;width:100cqi;display:flex;flex-direction:column;gap:var(--gallery-space-2)}
-.g-state__label{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gallery-space-1) var(--gallery-space-3);font-size:var(--gallery-text-xs)}
-.g-state__name{color:var(--gallery-text-secondary);font-weight:var(--gallery-weight-medium)}
-.g-state__variant{display:contents}
-/* A breakpoint-variant label shows at its own width (State.astro `responsive`) */
-.g-bp--desktop,.g-bp--tablet{display:none}
-@media (min-width:640px){.g-bp--mobile{display:none}.g-bp--tablet{display:contents}}
-@media (min-width:1280px){.g-bp--tablet{display:none}.g-bp--desktop{display:contents}}
-.g-state__caption{flex-basis:100%;color:var(--gallery-text-tertiary)}
-.g-chip{padding:0 var(--gallery-space-2);border:1px solid var(--gallery-border);border-radius:999px;color:var(--gallery-text-tertiary);background:var(--gallery-surface)}
-
-/* ---------- The plate: the site, unchanged ---------- */
-/* Plates follow the site theme (data-theme on <html>), like any site page */
-.g-plate{color-scheme:light}
-:root[data-theme="dark"] .g-plate{color-scheme:dark}
-/* The page colour and text colour come from the site's tokens; the font and
-   type settings are the body's own (styles/base/base.css), because the gallery font is
-   only ever set on .g-chrome elements. The border sits outside the content. */
-.g-plate{min-width:0;overflow-x:auto;box-sizing:border-box;background:var(--color-surface-page);color:var(--color-text-primary);
-  box-shadow:inset 0 0 0 1px var(--gallery-border);border-radius:var(--gallery-radius-sm);padding:var(--gallery-space-5)}
-/* Wide blocks are Sections, which bring their own screen margin and rhythm: no extra padding */
-.g-states--wide .g-plate{padding:0}
-/* Small samples inside a wide panel (the arrows) still get breathing room */
-.g-states--wide .g-plate > :is(button,.g-narrow){margin:var(--gallery-space-5)}
-
-/* ---------- Keep components in their plates ---------- */
-.g-card{max-width:var(--base-88)}
-.g-narrow{max-width:var(--base-128)}
-/* The nav is not sticky and the menu is not fixed */
-.g-plate .nav{position:static}
-.menu-btn.g-show,.g-menu-box .menu-btn{display:inline-flex}
-.g-menu-box{position:relative;overflow:hidden}
-.g-menu-box .menu{position:relative;inset:auto;opacity:1;visibility:visible;transition:none}
-.g-mark{display:contents}
-

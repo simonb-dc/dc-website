@@ -1,0 +1,7 @@
+/* GridOneByThree.astro */
+@layer components {
+  /* Grid 1x3 adapts by design (Figma): a wrapping row, each column at least
+     Spacing/8xl (320 / 288 / 192), --space-lg apart both ways. */
+  .grid-1x3{flex-direction:row;flex-wrap:wrap;gap:var(--space-lg)}
+  .grid-1x3__col{flex:1 1 var(--space-8xl);min-width:min(100%,var(--space-8xl));display:flex}
+}

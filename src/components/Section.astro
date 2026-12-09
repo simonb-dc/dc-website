@@ -20,7 +20,7 @@
      Use sparingly; the layout test allows for it.
    - `pad` names a padding the rhythms don't give, where the Figma block binds
      its own (Quote, the Contact page's
-     Contact and Offices). The values live in styles/components/section.css (`.section--pad-*`) and
+     Contact and Offices). The values live in Section.css (`.section--pad-*`) and
      in the layout test's `pads` table.
    - Inside, the content is a column with --space-md between children
      (the "section title and its content" gap).
@@ -28,6 +28,7 @@
    Values above are Desktop / Tablet / Mobile. Rules: Figma library
    Cqgnv95u1nRFuvZmxSLy0S, page "Layout rules". */
 import type { HTMLAttributes } from "astro/types";
+import "./Section.css";
 
 export type SectionWidth = "full" | "large" | "medium" | "small";
 export type SectionRhythm = "compact" | "standard" | "feature" | "statement";

@@ -1,0 +1,8 @@
+/* CaseStudyImageDouble.astro */
+@layer components {
+  /* Case Study Image / Double adapts by design (Figma): a wrapping row, each
+     image at least Spacing/8xl (320 / 288 / 192), --space-xs apart, and
+     --space-xl between rows once they wrap (on mobile). */
+  .cs-double{flex-direction:row;flex-wrap:wrap;gap:var(--space-xl) var(--space-xs)}
+  .cs-double > .cs-figure{flex:1 1 var(--space-8xl);min-width:min(100%,var(--space-8xl))}
+}

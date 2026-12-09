@@ -1,0 +1,22 @@
+/* ImageAndText.astro */
+@layer components {
+  /* Image and Text (Figma card): image, then title, subtitle and tags.
+     Gaps are the Figma component's, per Image Ratio. 1:1 (square, the default):
+     image to text --space-2xs, title to subtitle --space-5xs. 5:3 (the wide card,
+     from tablet): image to text --space-xs, title to subtitle --space-4xs.
+     Subtitle to tags is --space-2xs in both. Image Grid, Related and Work Feature
+     cards override the image gap where their Figma instances do. */
+  .image-text{display:flex;flex-direction:column;gap:var(--space-2xs);min-width:0}
+  .image-text__main{display:flex;flex-direction:column;gap:var(--space-2xs);color:inherit;text-decoration:none}
+  .image-text__img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--layout-corner-radius)}
+  .image-text__head{display:flex;flex-direction:column;gap:var(--space-5xs);color:inherit;text-decoration:none}
+  .image-text__name{position:relative}
+  .image-text__subtitle{color:var(--color-text-secondary)}
+  .image-text__link:focus-visible{outline-offset:var(--space-5xs);border-radius:var(--layout-corner-radius)}
+  @media (min-width:640px){
+    .image-text__img--wide{aspect-ratio:5/3}
+    .image-text--wide .image-text__head{gap:var(--space-4xs)}
+    /* Weight only: Figma's wide card (A) is Large Body Subheader from 640, Large Body below. A class can't switch at a breakpoint. */
+    .image-text--wide .image-text__subtitle{font-weight:500}
+  }
+}
