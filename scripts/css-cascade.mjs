@@ -56,7 +56,10 @@ function subjectOf(sel) {
   return { classes, pseudoEl };
 }
 
-/** Parse CSS into declarations. `ctx` = { file, group, start }. */
+/** Parse CSS into declarations. `ctx` = { file, group, start }.
+ *  @param {string} text
+ *  @param {{ file: string, group: string, start?: number }} ctx
+ *  @param {{ decls: any[], layerOrder: string[] }} [out] */
 export function parseCss(text, ctx, out = { decls: [], layerOrder: [] }) {
   let pos = ctx.start ?? 0;
   const walk = (css, layer, media) => {
@@ -261,6 +264,7 @@ export function findOrderDependencies(parsed, markup) {
 /** The site's stylesheets: global.css and its @imports form one ordered group; every other
  *  stylesheet under src/ is loaded by a component or page and is its own group. */
 export function loadSiteCss(root) {
+  /** @type {{ decls: any[], layerOrder: string[] }} */
   const parsed = { decls: [], layerOrder: [] };
   const seen = new Set();
   const addChain = (file, group) => {
