@@ -1,28 +1,30 @@
 import { test, expect } from "@playwright/test";
 import { settle } from "./helpers";
 
-/* Figma's Filter is left-aligned at 1280, 640 and 320 (changed 2 Dec): every
-   row of tags starts at the content's left edge. Shared by the Chromium test
+/* Figma's Filter is centred at 1280, 640 and 320 (changed 10 Dec): every row of
+   tags, wrapped rows included, has the same space on its left and its right. Shared by the Chromium test
    (work-filter.spec.ts) and the iPhone WebKit test (work-filter.webkit.spec.ts). */
-export function filterLeftAligned() {
+export function filterCentred() {
   for (const width of [320, 375, 640, 1280]) {
-    test(`Work filter rows start at the left edge (${width})`, async ({ page }) => {
+    test(`Work filter rows are centred (${width})`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/work/");
       await settle(page);
       const m = await page.evaluate(() => {
         const content = document.querySelector("[data-work-filter] .section__content")!.getBoundingClientRect();
         const tags = [...document.querySelectorAll("[data-work-filter] .work-filter__row > .tag")].map(t => t.getBoundingClientRect());
-        const rows = new Map<number, number>();
+        const rows = new Map<number, { left: number; right: number }>();
         for (const t of tags) {
           const top = Math.round(t.top);
-          rows.set(top, Math.min(rows.get(top) ?? Infinity, t.left));
+          const r = rows.get(top) ?? { left: Infinity, right: -Infinity };
+          rows.set(top, { left: Math.min(r.left, t.left), right: Math.max(r.right, t.right) });
         }
-        return { left: content.left, rows: [...rows.values()] };
+        return { left: content.left, right: content.right, rows: [...rows.values()] };
       });
       expect(m.rows.length, "the filter shows").toBeGreaterThan(0);
-      for (const [i, x] of m.rows.entries()) {
-        expect(Math.abs(x - m.left), `row ${i + 1} starts at the left edge (${x} vs ${m.left})`).toBeLessThanOrEqual(1);
+      for (const [i, r] of m.rows.entries()) {
+        const before = r.left - m.left, after = m.right - r.right;
+        expect(Math.abs(before - after), `row ${i + 1} is centred (${before} left, ${after} right)`).toBeLessThanOrEqual(1);
       }
     });
   }
