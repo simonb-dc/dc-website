@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync, readdirSync } from "node:fs";
-import { filterLeftAligned } from "./work-filter-align";
+import { filterCentred } from "./work-filter-align";
 
 /* The Work filter matches a card on its project's tags plus every tag on its
    case study page (filterTags in src/data/case-studies.ts); the card itself
@@ -49,4 +49,4 @@ test("old tag addresses show their renamed tag (?tag=graphic-design is Design)",
 });
 
 // Rows start at the left edge at 320, 375, 640 and 1280 (Figma Filter, 2 Dec)
-filterLeftAligned();
+filterCentred();

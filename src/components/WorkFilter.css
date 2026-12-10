@@ -2,5 +2,5 @@
 @layer components {
   /* Work filter (Figma "Filter" 79:10998): All plus the eight tags, wrapping, centred */
   .work-filter{gap:var(--space-4xs)} /* Figma Filter: 8 */
-  .work-filter__row{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:var(--space-4xs)} /* Figma Filter: left-aligned at every breakpoint (2 Dec) */
+  .work-filter__row{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-4xs)} /* Figma Filter: centred at every breakpoint, each wrapped row too (10 Dec) */
 }
