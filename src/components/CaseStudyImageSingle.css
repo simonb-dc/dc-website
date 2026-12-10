@@ -1,0 +1,8 @@
+/* CaseStudyImageSingle.astro */
+@layer components {
+  /* Case Study Image / Single: Figma's frame spaces the image and caption --space-2xs */
+  .cs-single-block{gap:var(--space-2xs)}
+  /* Case Study Image / Single, inset: --space-lg in from each side of the
+     content at every size (Figma 1088 of 1216, 496 of 592, 216 of 280) */
+  .cs-single--inset{padding-inline:var(--space-lg)}
+}

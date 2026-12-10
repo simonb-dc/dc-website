@@ -1,0 +1,27 @@
+/* VideoEmbed.astro */
+@layer components {
+  /* Video (VideoEmbed): the poster is the play button, sized by the image
+     classes it carries, so the slot keeps Figma's ratio and radius before and
+     after playing. No play glyph: Figma has none (drift log). The poster with no
+     Figma image is drawn with the fill Figma gives that slot (Foxtel's former Related cards; none now, drift log row 37). */
+  .video-embed{position:relative;display:block;width:100%;overflow:hidden;isolation:isolate;border-radius:var(--layout-corner-radius)}
+  .video-embed__frame{display:block}
+  .video-embed__poster{display:block;background:var(--color-text-primary)}
+  /* Framerate's player (VideoEmbed script) sits over the poster. The player
+     draws the 16:9 video contained in its frame, so the frame is cover-cropped:
+     16:9, at least as wide and as tall as the slot, centred, clipped by the slot.
+     No pointer events, so hover and click never reach the player. Hidden until
+     it fades in (see motion.css). */
+  .video-embed__layer{position:absolute;inset:0;container-type:size;pointer-events:none}
+  .video-embed__iframe{position:absolute;top:50%;left:50%;width:max(100cqw, 100cqh * 16 / 9);height:max(100cqh, 100cqw * 9 / 16);translate:-50% -50%;border:0;pointer-events:none;opacity:0}
+  .video-embed__iframe.is-playing{opacity:1}
+}
+
+@layer motion {
+  @media screen{
+    /* Framerate background video (VideoEmbed): fades in over its poster once
+         revealed and loaded, as a content photo does. It only ever loads with
+         motion allowed, so this needs no .motion-ready. */
+    .video-embed__iframe{transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
+  }
+}

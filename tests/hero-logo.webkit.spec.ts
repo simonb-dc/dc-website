@@ -3,7 +3,7 @@ import { settle } from "./helpers";
 
 /* Home hero logo tiles in Safari (WebKit, iPhone emulation; see the webkit-iphone project in
    playwright.config.ts). WebKit paints a <video>, even showing only its poster, in its own layer;
-   without the card's isolation and the tile's z-index (site.css, HERO) the video painted over the
+   without the card's isolation and the tile's z-index (components/Hero.css) the video painted over the
    tile's background and only the Kia mark (masked, so also its own layer) showed. Each tile's
    corner, which no logo covers, must show the tile's colour in both themes. */
 

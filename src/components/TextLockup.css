@@ -1,0 +1,12 @@
+/* TextLockup.astro */
+@layer components {
+  .lockup{align-items:center;text-align:center}
+  .lockup--left{align-items:flex-start;text-align:left}
+  .lockup__eyebrow{color:var(--color-text-secondary);max-width:var(--layout-content-width-md)}
+  .lockup__lines{display:flex;flex-direction:column;gap:var(--space-md);width:100%;max-width:var(--layout-content-width-md)}
+  .lockup__line--sub{color:var(--color-text-secondary)}
+  /* Text Lockup with tags: lines sit together, --space-sm to the tags */
+  .lockup--tagged{gap:var(--space-sm)}
+  .lockup--tagged .lockup__lines{gap:0}
+  .lockup__tags{width:100%;max-width:var(--layout-content-width-md)}
+}

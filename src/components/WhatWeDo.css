@@ -1,0 +1,39 @@
+/* WhatWeDo.astro */
+@layer components {
+  /* What we do: eyebrow, three display words (links), closing statement */
+  /* Figma binds a different step per breakpoint variant (Mobile 2xl / Tablet xl / Desktop lg between header and
+     statement; md / sm / xs inside the header) so each resolves to a constant 64px and 24px. Mirrored here. */
+  .what-we-do{gap:var(--space-2xl);align-items:stretch;text-align:center}
+  .what-we-do__header{display:flex;flex-direction:column;gap:var(--space-md)}
+  @media (min-width:640px){.what-we-do{gap:var(--space-xl)}.what-we-do__header{gap:var(--space-sm)}}
+  @media (min-width:1280px){.what-we-do{gap:var(--space-lg)}.what-we-do__header{gap:var(--space-xs)}}
+  .what-we-do__eyebrow{margin:0;color:var(--color-text-body)}
+  .what-we-do__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center}
+  .what-we-do__item{position:relative;height:1em}
+  .what-we-do__link{color:var(--color-text-primary);text-decoration:none}
+  .what-we-do__word{display:inline-block}
+  /* Services pill (Figma 1:1454, 1:1460, 1:1466), shown on hover and keyboard focus. As in Figma, the
+     ".Services Button" frame (.what-we-do__pill-wrap) is centred on the word's row both ways and holds the
+     pill below a Spacing/xs top padding (24 / 16 / 12), so the pill sits half that below the row's centre. */
+  /* The frame fades in and out as a whole (Figma shows it only in the hover state) */
+  .what-we-do__pill-wrap{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;padding-top:var(--space-xs);pointer-events:none;
+    opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease-out)}
+  .what-we-do__pill{display:block;white-space:nowrap;
+    padding:var(--c-button-services-spacing-vertical) var(--c-button-services-spacing-horizontal);border-radius:var(--layout-corner-radius-full);
+    font-size:var(--c-button-services-type)}
+  .what-we-do__pill--design{background:var(--color-service-design);color:var(--color-service-on-design)}
+  .what-we-do__pill--engineer{background:var(--color-service-engineer);color:var(--color-service-on-engineer)}
+  .what-we-do__pill--activate{background:var(--color-service-activate);color:var(--color-service-on-activate)}
+  .what-we-do__link:focus-visible .what-we-do__pill-wrap,
+  .is-hover .what-we-do__pill-wrap,.what-we-do__link.is-hover .what-we-do__pill-wrap{opacity:1}
+  @media (hover:hover){.what-we-do__link:hover .what-we-do__pill-wrap{opacity:1}}
+  /* Touch screens (Figma What We Do TOUCH BEHAVIOUR, 27 Nov 2026): hovering never shows the pill; the script in
+     WhatWeDo.astro marks the word nearest the screen's vertical centre (.is-current) and its pill fades in, one at
+     a time, over Motion 300 ease-out (instant with reduced motion: the durations are 0 then). Keyboard focus takes over. */
+  @media (hover:none){
+    .what-we-do__pill-wrap{transition-duration:var(--motion-duration-medium)}
+    .what-we-do__item.is-current .what-we-do__pill-wrap{opacity:1}
+    .what-we-do__list:has(.what-we-do__link:focus-visible) .what-we-do__link:not(:focus-visible) .what-we-do__pill-wrap{opacity:0}
+  }
+  .what-we-do__text{margin:0;color:var(--color-text-secondary)}
+}

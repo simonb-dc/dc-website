@@ -1,0 +1,15 @@
+:root{
+  --nav-height:69px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (min-width:640px){:root{--nav-height:77px}}
+@media (min-width:1280px){:root{--nav-height:93px}}
+/* Motion tokens (--motion-*) live in tokens.css. Reduced motion zeroes the
+   durations here, because it is behaviour rather than a token value. */
+@media (prefers-reduced-motion:reduce){
+  :root{--motion-duration-fast:0ms;--motion-duration-medium:0ms;--motion-duration-slow:0ms}
+}
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}

@@ -2,21 +2,26 @@ import { test, expect, type Page } from "@playwright/test";
 
 /* Hover looks only on screens that can hover. iOS Safari keeps :hover on an element after a tap
    until the next tap elsewhere, so an unguarded hover rule leaves its look stuck on (the theme
-   switch showed both dots filled). Every :hover rule in site.css sits in @media (hover:hover). */
+   switch showed both dots filled). Every :hover rule in the site styles sits in @media (hover:hover). */
 
 const filled = (page: Page) =>
   page.locator(".theme-toggle:visible .theme-toggle__dot").evaluateAll(els =>
     els.map(e => getComputedStyle(e).backgroundColor !== "rgba(0, 0, 0, 0)"));
 
+// Component styles load only on the pages that use the component, so this reads the component
+// gallery, which renders every component (tests/gallery.spec.ts), and skips the gallery's own
+// chrome (its cascade layer).
 test("every :hover rule in the site styles is inside @media (hover: hover)", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/components/");
   const unguarded = await page.evaluate(() => {
     const out: string[] = [];
     let found = 0;
     const walk = (rules: CSSRuleList, guarded: boolean) => {
       for (const r of rules) {
+        if (r instanceof CSSLayerBlockRule && r.name === "gallery") continue;
         if (r instanceof CSSMediaRule) walk(r.cssRules, guarded || /\(\s*hover\s*:\s*hover\s*\)/.test(r.conditionText));
         else if (r instanceof CSSStyleRule && r.selectorText.includes(":hover")) { found++; if (!guarded) out.push(r.selectorText); }
+        else if (r instanceof CSSGroupingRule) walk(r.cssRules, guarded); // @layer, @supports
       }
     };
     for (const sheet of document.styleSheets) {

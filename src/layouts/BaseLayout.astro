@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import "../styles/fonts.css";
 import "../styles/tokens.css";
-import "../styles/site.css";
+import "../styles/global.css";
 import motionScript from "../scripts/motion.js?raw";
 import pageThemes from "../data/page-themes.json";
 
@@ -39,6 +39,9 @@ const matterFaces = ["/fonts/matter/matter-regular.woff2", "/fonts/matter/matter
 <html lang="en" data-theme={theme} data-motion={motionOff ? "off" : undefined}>
 <head>
 <meta charset="utf-8">
+<!-- Cascade layer order, before any stylesheet: component styles load per page in no fixed
+     order, so the layers set it (see src/styles/global.css and docs/css-architecture.md). -->
+<style is:inline>@layer base, components, pages, motion, gallery;</style>
 <!-- Development only: stops search engines indexing the preview site. Remove at launch. -->
 {!noindex && <meta name="robots" content="noindex, nofollow">}
 <!-- PERMANENT: internal pages (the component gallery at /components/) pass `noindex`.

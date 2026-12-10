@@ -1,0 +1,23 @@
+/* Global: box sizing, body, page wrapper, focus ring, .sr-only. Loaded on every page (global.css). */
+@layer base {
+  /* ============================================================
+     BASE
+     ============================================================ */
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--nav-height));-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--color-surface-page);color:var(--color-text-primary);font-family:var(--font-primary);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--color-surface-page)}
+  h1,h2,h3,p{margin:0}
+  img{max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--color-text-primary);outline-offset:3px;border-radius:2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .page{padding-inline:var(--screen-margin)}
+  .wrap{max-width:var(--layout-max-width);margin-inline:auto;width:100%}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  /* Figma Location Section: label to options Spacing/2xs on Desktop and Tablet, Spacing/xs on Mobile (16 / 12 / 12; Figma, 3 Dec) */
+  legend{padding:0;margin-bottom:var(--space-xs)}
+  @media (min-width:640px){legend{margin-bottom:var(--space-2xs)}}
+}

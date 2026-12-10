@@ -56,7 +56,7 @@
     if (!root.classList) return;
     /* Capturing listener added now, so no image load/error is missed. It runs
        whatever the motion setting, so a header photo's grey frame (shown with
-       JS on, see site.css) always drops once the photo is in. */
+       JS on, see styles/motion.css) always drops once the photo is in. */
     var show = function (img) { img.classList.add("is-loaded"); };
     var onDone = function (e) {
       var img = e.target;

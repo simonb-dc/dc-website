@@ -1,6 +1,11 @@
 ---
 import Logo from "./Logo.astro";
 import { navLinks, type NavPage } from "./navLinks";
+import "../styles/shared/logo.css";
+import "../styles/shared/menu-button.css";
+import "../styles/shared/theme-toggle.css";
+import "../styles/shared/cta.css";
+import "./Nav.css";
 
 interface Props {
   /** The page being shown, marked with aria-current */
@@ -54,7 +59,7 @@ const { current } = Astro.props;
     label();
   };
   toggles.forEach(t => t.addEventListener("click", () => {
-    /* Cross-fade where supported (timing set in site.css); instant otherwise. */
+    /* Cross-fade where supported (timing set in styles/motion.css); instant otherwise. */
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce && "startViewTransition" in document) (document as any).startViewTransition(apply);
     else apply();

@@ -1,0 +1,32 @@
+/* WorkFeature.astro */
+@layer components {
+  /* Work Feature mobile binds --space-3xs (8) on B to D; A (square on mobile) keeps the default --space-2xs (10) */
+  @media (max-width:639.98px){
+    .work-feature .image-text:not(.image-text--wide) .image-text__main{gap:var(--space-3xs)}
+  }
+  /* Work Feature: one column on mobile (cards are --space-xl apart: Figma Mobile binds Spacing/xl, 48px, between all four).
+     From tablet: two rows of two, staggered. As in Figma, each card (A to D)
+     carries its own padding and the cards share each row equally after it
+     (flex: 1 1 0), so the rows have no gap of their own. */
+  .work-feature{gap:var(--space-xl)}
+  /* Figma Work Feature Mobile (I594:17171;1:1684): its cards' tags are 4xs apart, not the .Tags 5xs */
+  @media (max-width:639.98px){.work-feature .tags{column-gap:var(--space-4xs)}}
+  .work-feature__row{display:flex;flex-direction:column;gap:var(--space-xl)}
+  @media (min-width:640px){
+    .work-feature{gap:0}
+    .work-feature__row{flex-direction:row;gap:0}
+    .work-feature__item{flex:1 1 0}
+    .work-feature__row--top{align-items:flex-end}
+    .work-feature__row--bottom{align-items:flex-start}
+    /* A hangs lower than B: A sits on the row's bottom, B 48 / 64 above it */
+    .work-feature__item--a{padding:var(--space-lg) var(--space-sm) 0 0} /* bottom Spacing/none (Figma, 3 Dec) */
+    .work-feature__item--b{padding:0 0 var(--space-lg) var(--space-sm)}
+    /* Row 2 is inset 96 / 128 each side; C starts lower than D */
+    .work-feature__item--c{padding:var(--space-lg) var(--space-lg) 0 var(--space-2xl)}
+    .work-feature__item--d{padding:0 var(--space-2xl) var(--space-sm) 0}
+  }
+  @media (min-width:1280px){
+    .work-feature__item--c{padding-top:var(--space-2xl)}
+    .work-feature__item--d{padding-bottom:var(--space-2xl)}
+  }
+}

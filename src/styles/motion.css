@@ -1,0 +1,39 @@
+/* Global motion: section reveal, photo fade-in and the theme cross-fade. Loaded on every page
+   (global.css). Component motion (the Hero stagger, the Framerate fade) is in the component's
+   own file, in the same motion layer. */
+@layer motion {
+  @media screen{
+    /* Content photos (img[data-fade]) fade in once loaded (opacity only). Each
+         sits in a frame (.fade-frame or the carousel slide) with
+         the grey placeholder behind, so the grey shows only until the photo
+         arrives and does not fade. The frame drops its grey one fade later (an
+         instant 0s step after the delay), so no grey fringe shows at the rounded
+         corners at rest. */
+    .fade-frame{border-radius:var(--layout-corner-radius)}
+    .motion-ready .fade-frame{transition:background-color 0s var(--motion-duration-medium)}
+    .motion-ready .fade-frame:has(> .fade-skip){transition:none}
+    .motion-ready .fade-frame:has(> img[data-fade]:not(.is-loaded)){background-color:var(--color-surface-subtle)}
+    .motion-ready main img[data-fade]{
+        transition:opacity var(--motion-duration-medium) var(--motion-ease-out)}
+    .motion-ready main img[data-fade]:not(.is-loaded){opacity:0}
+    .motion-ready main img[data-fade].fade-skip{transition:none}
+    /* Page header photos (Header, Profile: data-fade="fast"). With JS on, the grey
+         shows from first paint whatever the motion setting, so the frame is never
+         empty while the photo loads, and drops once it is in (motion.js marks it
+         .is-loaded in every case). With motion on, the photo fades in over the fast
+         duration and the grey drops one fade later. With JS off nothing would
+         remove the grey, so it is not shown. */
+    @media (scripting:enabled){
+        .fade-frame:has(> img[data-fade="fast"]:not(.is-loaded)){background-color:var(--color-surface-subtle)}
+      }
+    .motion-ready .fade-frame:has(> img[data-fade="fast"]){transition-delay:var(--motion-duration-fast)}
+    .motion-ready main img[data-fade="fast"]{transition-duration:var(--motion-duration-fast)}
+  }
+  /* Accordion and Wider Team rows: the row's height opens and closes over
+     --motion-duration-medium, --motion-ease-out (src/scripts/details-motion.js;
+     instant with reduced motion, JS off or data-motion="off"). */
+
+  /* Light / dark switch: cross-fade of the whole page (View Transitions API). */
+  ::view-transition-old(root),::view-transition-new(root){
+    animation-duration:var(--motion-duration-medium);animation-timing-function:var(--motion-ease-out)}
+}

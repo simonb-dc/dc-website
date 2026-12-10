@@ -1,0 +1,10 @@
+/* Accordion.astro */
+@layer components {
+  .accordion__item{border-top:1px solid var(--color-border-default)}
+  .accordion__header{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding-block:var(--space-2xs)}
+  .accordion__header::-webkit-details-marker{display:none}
+  .accordion__icon{flex-shrink:0}
+  .accordion__item[open] .accordion__icon-v{display:none}
+  .accordion__body{color:var(--color-text-secondary);padding-bottom:var(--space-2xs)}
+  .accordion__header:focus-visible{outline-offset:2px}
+}

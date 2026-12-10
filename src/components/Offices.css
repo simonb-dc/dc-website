@@ -1,0 +1,26 @@
+/* Offices.astro */
+@layer components {
+  /* Offices (Figma "Offices"): lockup and Location grid, 1 / 2 / 3 columns.
+     City, address and email sit --space-4xs apart in every variant. City is Large Body and
+     the address Large Body Subheader on tablet and desktop, regular with a 120% line height
+     on mobile; both take their size from --c-card-title-type (see styles/shared/card-text.css). Email
+     is Large Body. */
+  .offices{gap:var(--space-lg)}
+  .offices__lockup{display:flex;flex-direction:column;gap:var(--space-sm);width:100%;max-width:var(--layout-content-width-sm);margin-inline:auto;text-align:center}
+  .offices__intro{margin:0;color:var(--color-text-secondary)}
+  .offices__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-md) var(--space-xs)}
+  .office{display:flex;flex-direction:column;gap:var(--space-2xs)}
+  .office__img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;background:var(--color-surface-subtle);border-radius:var(--layout-corner-radius)}
+  .office__text{display:flex;flex-direction:column;gap:var(--space-4xs);overflow-wrap:anywhere}
+  .office__head{display:flex;flex-direction:column;gap:var(--space-4xs)}
+  .office__city{margin:0;color:var(--color-text-primary)}
+  .office__address{font-style:normal;white-space:pre-line;color:var(--color-text-secondary)}
+  .office__email{align-self:flex-start;color:var(--color-text-secondary);transition:color var(--motion-duration-fast) var(--motion-ease-out)}
+  .office__email:focus-visible,.is-hover .office__email,.office__email.is-hover{color:var(--color-text-primary)}
+  @media (hover:hover){.office__email:hover{color:var(--color-text-primary)}}
+  @media (max-width:639.98px){
+    .office__text .office__address{font-size:var(--c-card-title-type);font-weight:400;line-height:1.2}
+  }
+  @media (min-width:640px){.offices__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:1280px){.offices__grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--space-sm)}}
+}
